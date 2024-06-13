@@ -11,8 +11,9 @@ import jakarta.persistence.Table;
 @Table(name = "usuario")
 public class Usuario {
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "usuId", nullable = false)
-    private Integer id;
+    private Long id;
     
     @Column(name = "usuEmail", length = 254, nullable = false)
     private String email;
@@ -23,10 +24,10 @@ public class Usuario {
     @Column(name = "usuContraseña", length = 45)
     private String contraseña;
     
-    public Integer getUsuId() {
+    public Long getUsuId() {
         return id;
     }
-    public void setUsuId(Integer usuId) {
+    public void setUsuId(Long usuId) {
         this.id = usuId;
     }
     public String getUsuEmail() {
