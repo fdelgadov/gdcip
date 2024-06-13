@@ -1,7 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-const routes: Routes = [];
+import { CategoriaComponent } from './categoria/categoria.component';
+
+const routes: Routes = [
+  { path: 'categoria', component: CategoriaComponent},
+  { path: '', redirectTo: '/categoria', pathMatch: 'full'}
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
