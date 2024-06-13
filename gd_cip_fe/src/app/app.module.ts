@@ -5,11 +5,13 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
 import { CategoriaComponent } from './categoria/categoria.component';
+import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    CategoriaComponent
+    CategoriaComponent,
+    CrearCampeonatoComponent
   ],
   imports: [
     BrowserModule,
