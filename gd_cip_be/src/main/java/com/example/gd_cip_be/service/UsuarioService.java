@@ -11,7 +11,7 @@ public class UsuarioService {
     @Autowired
     UsuarioRepository r;
     
-    public Usuario getById(Long id) {
+    public Usuario getById(Integer id) {
         return r.findById(id)
             .orElseThrow(() -> new RuntimeException("Usuario no encontrado con id " + id));
     }
