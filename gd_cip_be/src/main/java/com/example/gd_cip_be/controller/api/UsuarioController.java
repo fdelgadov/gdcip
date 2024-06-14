@@ -19,7 +19,7 @@ public class UsuarioController {
     @Autowired
     UsuarioService s;
     
-    @GetMapping(path = "{id}")
+    @GetMapping(path = "/{id}")
     public Usuario getById(@PathVariable("id") Long id) {
         return s.getById(id);
     }
@@ -27,5 +27,10 @@ public class UsuarioController {
     @PostMapping
     public Usuario insertUsuario(@RequestBody Usuario u) {
         return s.insertUsuario(u);
+    }
+    
+    @PostMapping(path = "/login")
+    public Usuario getByEmail(@RequestBody Usuario u) {
+        return s.getByEmail(u.getUsuEmail());
     }
 }

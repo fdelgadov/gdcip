@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UsuarioService } from '../services/usuario.service';
 
 @Component({
   selector: 'app-login-cip',
@@ -8,12 +9,23 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 })
 export class LoginCipComponent {
   loginForm = new FormGroup({
-    cip: new FormControl('', [Validators.required]),
+    usuEmail: new FormControl('', [Validators.required]),
   });
 
+  constructor(
+    private service: UsuarioService
+  ){}
+
   onSubmit() {
+    const v = this.loginForm.value
     if (this.loginForm.valid) {
-      console.log(this.loginForm.value);
+      console.log(v);
+
+      let request;
+      request = this.service.loginCip(v);
+      request.subscribe((data) => {
+        console.log(data);
+      })
     }
   }
 }

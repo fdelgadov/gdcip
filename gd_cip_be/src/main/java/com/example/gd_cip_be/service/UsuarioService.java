@@ -19,4 +19,8 @@ public class UsuarioService {
     public Usuario insertUsuario(Usuario u) {
         return r.save(u);
     }
+    
+    public Usuario getByEmail(String email) {
+        return r.getByEmail(email);
+    }
 }
