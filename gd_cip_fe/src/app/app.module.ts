@@ -7,10 +7,15 @@ import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { HttpClientModule } from '@angular/common/http';
 
+import { CategoriaComponent } from './categoria/categoria.component';
+import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
+
 @NgModule({
   declarations: [
     AppComponent,
-    LoginCipComponent
+    LoginCipComponent,
+    CategoriaComponent,
+    CrearCampeonatoComponent
   ],
   imports: [
     BrowserModule,
