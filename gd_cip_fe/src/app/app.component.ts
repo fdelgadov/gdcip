@@ -7,4 +7,7 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'gd_cip_fe';
+  username= "juampe";
+  nuevoCampeonatoOpen= false;
+  isLoggedIn= false;
 }
