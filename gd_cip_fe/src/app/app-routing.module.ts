@@ -3,12 +3,18 @@ import { RouterModule, Routes } from '@angular/router';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { CategoriaComponent } from './categoria/categoria.component';
 import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
+import { UserLoginComponent } from './user-login/user-login.component';
+import { AdminLoginComponent } from './admin-login/admin-login.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
   { path: 'crear-campeonato', component: CrearCampeonatoComponent},
-  { path: 'login_cip', component: LoginCipComponent }
+  { path: 'login_cip', component: LoginCipComponent },
+  { path: 'user-login', component: UserLoginComponent },
+  { path: 'admin-login', component: AdminLoginComponent },
+  { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

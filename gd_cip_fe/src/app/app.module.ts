@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
@@ -10,12 +9,17 @@ import { HttpClientModule } from '@angular/common/http';
 import { CategoriaComponent } from './categoria/categoria.component';
 import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
 
+import { UserLoginComponent } from './user-login/user-login.component';
+import { AdminLoginComponent } from './admin-login/admin-login.component';
+
 @NgModule({
   declarations: [
     AppComponent,
     LoginCipComponent,
     CategoriaComponent,
-    CrearCampeonatoComponent
+    CrearCampeonatoComponent,
+    UserLoginComponent,
+    AdminLoginComponent
   ],
   imports: [
     BrowserModule,
