@@ -8,9 +8,9 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { CategoriaComponent } from './categoria/categoria.component';
 import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
-
 import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
+import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +19,8 @@ import { AdminLoginComponent } from './admin-login/admin-login.component';
     CategoriaComponent,
     CrearCampeonatoComponent,
     UserLoginComponent,
-    AdminLoginComponent
+    AdminLoginComponent,
+    MisCampeonatosComponent
   ],
   imports: [
     BrowserModule,

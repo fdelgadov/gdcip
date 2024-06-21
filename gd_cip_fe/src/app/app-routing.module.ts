@@ -5,6 +5,7 @@ import { CategoriaComponent } from './categoria/categoria.component';
 import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
 import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
+import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -12,9 +13,9 @@ const routes: Routes = [
   { path: 'login_cip', component: LoginCipComponent },
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
+  { path: 'mis-campeonatos', component: MisCampeonatosComponent },
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
-
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
