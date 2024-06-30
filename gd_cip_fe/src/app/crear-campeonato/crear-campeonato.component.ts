@@ -7,8 +7,12 @@ import { Component } from '@angular/core';
 })
 export class CrearCampeonatoComponent {
   
+  constructor() {}
+
   crearCampeonato() {
     // Lógica para crear el campeonato
     console.log('Campeonato creado');
   }
+
+
 }

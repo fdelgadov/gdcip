@@ -27,3 +27,9 @@
 .deporte-button:hover {
   background-color: #4CAF50;
 }
+/* styles.css (o styles.scss) */
+.mat-dialog-container {
+  border: none;
+  padding: 24px;
+  margin: 0;
+}

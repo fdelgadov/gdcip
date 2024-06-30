@@ -13,4 +13,5 @@ export class UsuarioService {
   loginCip(cip: any){
     return this.http.post(`${this.urlApi}/login`, cip)
   }
+
 }
