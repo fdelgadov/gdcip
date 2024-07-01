@@ -3,17 +3,9 @@
   <input type="text" class="crear-campeonato-title" placeholder="Título" />
 
   <h4>Fases del campeonato</h4>
-  <div class="fase-option">
-    <input type="radio" id="todosContraTodos" name="fase" value="todosContraTodos" checked>
-    <label for="todosContraTodos">Todos contra Todos</label>
-  </div>
-  <div class="fase-option">
-    <input type="radio" id="todosContraTodosEliminatoria" name="fase" value="todosContraTodosEliminatoria">
-    <label for="todosContraTodosEliminatoria">Todos contra Todos + Eliminatoria</label>
-  </div>
-  <div class="fase-option">
-    <input type="radio" id="eliminatoria" name="fase" value="eliminatoria">
-    <label for="eliminatoria">Eliminatoria</label>
+  <div class="fase-option" *ngFor="let fase of fases">
+    <input type="radio" [id]="fase.idfases" name="fase" [value]="fase.nombre" checked>
+    <label [for]="fase.idfases">{{ fase.nombre }}</label>
   </div>
   <p class="message">Aún puede crear y eliminar las fases más tarde.</p>
 

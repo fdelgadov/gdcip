@@ -6,6 +6,8 @@ import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { HttpClientModule } from '@angular/common/http';
 import { MatDialogModule } from '@angular/material/dialog'//ng add @angular/material
+import { CommonModule } from '@angular/common';
+
 
 import { CategoriaComponent } from './categoria/categoria.component';
 import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
@@ -30,7 +32,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     ReactiveFormsModule,
     HttpClientModule,
     MatDialogModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    CommonModule
 
   ],
   providers: [],

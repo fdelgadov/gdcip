@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { FasesService } from '../services/SCrearCamp/fases.service';
 
 @Component({
   selector: 'app-crear-campeonato',
@@ -6,8 +7,22 @@ import { Component } from '@angular/core';
   styleUrls: ['./crear-campeonato.component.css']
 })
 export class CrearCampeonatoComponent {
-  
-  constructor() {}
+
+
+  fases: any[] = [];
+
+  constructor(private fasesService: FasesService) {}
+
+  ngOnInit() {
+    this.fasesService.getFases().subscribe(
+      data => {
+        this.fases = data;
+      },
+      error => {
+        console.error('Error al obtener las gases:', error);
+      }
+    );
+  }
 
   crearCampeonato() {
     // Lógica para crear el campeonato

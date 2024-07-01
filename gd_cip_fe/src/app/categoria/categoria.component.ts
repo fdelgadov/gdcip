@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { CrearCampeonatoComponent } from '../crear-campeonato/crear-campeonato.component';
+import { DeporteService } from '../services/SCrearCamp/deporte.service';
 
 @Component({
   selector: 'app-categoria',
@@ -8,13 +9,16 @@ import { CrearCampeonatoComponent } from '../crear-campeonato/crear-campeonato.c
   styleUrls: ['./categoria.component.css']
 })
 export class CategoriaComponent {
-  deportes: string[] = [
-    'Fútbol',
-    'Baloncesto',
-    'Voley'
-  ];
+  deportes: any[] = [];
 
-  constructor(public dialog: MatDialog) {}
+  constructor(private deporteService: DeporteService, public dialog: MatDialog) {}
+  
+  //Datos de deporte
+  ngOnInit() {
+    this.deporteService.getDeportes().subscribe(data => {
+      this.deportes = data;
+    });
+  }
 
   abrirModalCrearCampeonato(): void {
     // Abrir la modal para crear campeonato
