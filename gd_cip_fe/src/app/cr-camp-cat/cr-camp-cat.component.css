@@ -2,10 +2,10 @@
     position: relative;
     z-index: 1;
     width: 600px;
-    margin: 100px auto;
+    margin: 0px auto;
     padding: 30px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    border: 0px solid #ddd;
+    border-radius: 0px;
     background-color: rgba(255, 255, 255, 0.95);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
     text-align: center;
