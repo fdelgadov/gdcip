@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+
 import { CrearCampeonatoComponent } from '../crear-campeonato/crear-campeonato.component';
 import { DeporteService } from '../services/SCrearCamp/deporte.service';
 
@@ -11,7 +12,12 @@ import { DeporteService } from '../services/SCrearCamp/deporte.service';
 export class CategoriaComponent {
   deportes: any[] = [];
 
-  constructor(private deporteService: DeporteService, public dialog: MatDialog) {}
+  constructor(
+    private deporteService: DeporteService, 
+    public dialog: MatDialog,
+    public dialogRef: MatDialogRef<CategoriaComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any
+  ) {}
   
   //Datos de deporte
   ngOnInit() {
@@ -20,15 +26,19 @@ export class CategoriaComponent {
     });
   }
 
-  abrirModalCrearCampeonato(): void {
-    // Abrir la modal para crear campeonato
-    const dialogRef = this.dialog.open(CrearCampeonatoComponent);
+  abrirModalCrearCampeonato(deporte: any): void {
+    const dialogRef = this.dialog.open(CrearCampeonatoComponent, {
+      data: { 
+        tipoCampeonato: this.data.tipoCampeonato,
+        deporte: deporte,
+        campeonatoId: this.data.campeonatoId
+      }
+    });
 
-    // Cerrar la modal actual de categorías después de abrir la siguiente modal
-    dialogRef.afterClosed().subscribe(() => {
-      //dialogRef.afterOpened(); // Cerrar la modal de categorías
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.dialogRef.close(result);
+      }
     });
   }
-
-  
 }

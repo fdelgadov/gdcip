@@ -119,7 +119,7 @@
                       Campeonato con más de una categoría. Por ejemplo, divisiones por edad, género, deportes u otras categorías.
                     </ng-container>
                   </p>
-                  <a *ngIf="tipo.idTC === 1" (click)="openCategoriaModal()" class="btn btn-primary">Seleccionar</a>
+                  <a *ngIf="tipo.idTC === 1" (click)="openCategoriaModal(tipo)" class="btn btn-primary">Seleccionar</a>
                   <a *ngIf="tipo.idTC === 2" (click)="openCrCampCatModal(tipo)" class="btn btn-primary">Seleccionar</a>
                 </div>
               </div>

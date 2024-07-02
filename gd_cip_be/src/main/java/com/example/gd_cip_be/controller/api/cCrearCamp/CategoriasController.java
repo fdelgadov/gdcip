@@ -2,6 +2,7 @@ package com.example.gd_cip_be.controller.api.cCrearCamp;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.gd_cip_be.entity.eCrearCamp.Categorias;
@@ -25,4 +26,13 @@ public class CategoriasController {
     public Categorias getCategoriasById(@PathVariable Long id) {
         return categoriasService.getCategoriasById(id);
     }
+
+    @PostMapping
+    public ResponseEntity<Categorias> crearCategorias(@RequestBody Categorias categorias){
+        Categorias nuevaCategorias = categoriasService.crearCategorias(categorias);
+        return ResponseEntity.ok(nuevaCategorias);
+    }
+
+
+
 }

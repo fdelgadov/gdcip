@@ -20,4 +20,8 @@ public class CategoriasService {
     public Categorias getCategoriasById(Long id) {
         return categoriasRepository.findById(id).orElse(null);
     }
+
+    public Categorias crearCategorias(Categorias categorias){
+        return categoriasRepository.save(categorias);
+    }
 }

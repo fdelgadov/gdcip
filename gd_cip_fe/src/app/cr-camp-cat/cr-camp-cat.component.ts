@@ -41,7 +41,6 @@ export class CrCampCatComponent {
       },
       error => {
         console.error('Error al crear el campeonato:', error); // Mostrar detalles del error en la consola
-        // Puedes agregar aquí lógica adicional para manejar el error en la interfaz de usuario
       }
     );
   }
