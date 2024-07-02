@@ -6,6 +6,7 @@ import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.co
 import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
+import {CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -14,6 +15,7 @@ const routes: Routes = [
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
   { path: 'mis-campeonatos', component: MisCampeonatosComponent },
+  { path: 'cr-camp-cat', component: CrCampCatComponent},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

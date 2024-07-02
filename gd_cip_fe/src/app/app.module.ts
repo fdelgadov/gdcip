@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
@@ -15,6 +16,7 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 
 @NgModule({
   declarations: [
@@ -24,10 +26,12 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     CrearCampeonatoComponent,
     UserLoginComponent,
     AdminLoginComponent,
-    MisCampeonatosComponent
+    MisCampeonatosComponent,
+    CrCampCatComponent
   ],
   imports: [
     BrowserModule,
+    FormsModule,
     AppRoutingModule,
     ReactiveFormsModule,
     HttpClientModule,

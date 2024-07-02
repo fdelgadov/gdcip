@@ -20,4 +20,8 @@ public class CampeonatoService {
     public Campeonato getCampeonatoById(Long id) {
         return campeonatoRepository.findById(id).orElse(null);
     }
+
+    public Campeonato crearCampeonato(Campeonato campeonato) {
+        return campeonatoRepository.save(campeonato);
+    }
 }

@@ -19,7 +19,7 @@ export class CrearCampeonatoComponent {
         this.fases = data;
       },
       error => {
-        console.error('Error al obtener las gases:', error);
+        console.error('Error al obtener las fases:', error);
       }
     );
   }

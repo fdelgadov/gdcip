@@ -120,7 +120,7 @@
                     </ng-container>
                   </p>
                   <a *ngIf="tipo.idTC === 1" (click)="openCategoriaModal()" class="btn btn-primary">Seleccionar</a>
-                  <a *ngIf="tipo.idTC === 2" href="#" class="btn btn-primary">Seleccionar</a>
+                  <a *ngIf="tipo.idTC === 2" (click)="openCrCampCatModal(tipo)" class="btn btn-primary">Seleccionar</a>
                 </div>
               </div>
             </div>

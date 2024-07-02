@@ -1,7 +1,11 @@
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+
 import { CategoriaComponent } from '../categoria/categoria.component';
+import { CrCampCatComponent } from '../cr-camp-cat/cr-camp-cat.component';
+
 import { TipoCampService } from '../services/SCrearCamp/tipo-camp.service';
+import { CampeonatoService } from '../services/SCrearCamp/campeonato.service';
 
 
 @Component({
@@ -17,8 +21,9 @@ export class MisCampeonatosComponent{
   
   tiposCampeonato: any[] = [];
 
-  constructor(public dialog: MatDialog, private tipoCampeonatoService: TipoCampService) {}
+  constructor(public dialog: MatDialog, private tipoCampeonatoService: TipoCampService, private campeonatoService: CampeonatoService)  {}
 
+  //Get a la base de datos de los tipos de campeonato
   ngOnInit() {
     this.tipoCampeonatoService.getTiposCampeonato().subscribe(
       data => {
@@ -29,10 +34,19 @@ export class MisCampeonatosComponent{
       }
     );
   }
-
-  //Ventana modal
+  //Ventana modal categoria
   openCategoriaModal(): void {
     this.dialog.open(CategoriaComponent);
   }
 
+  //Ventana modal cr-camp-cat
+  openCrCampCatModal(tipo: any): void{
+    const dialogRef = this.dialog.open(CrCampCatComponent, {
+      data: { tipoCampeonato: tipo }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('El diálogo se cerró con resultado:', result);
+    });
+  }
 }
