@@ -1,5 +1,5 @@
 INSERT INTO `gd_cip`.`tipo_campeonato` (`idTC`, `tipo`) VALUES ('1', 'Campeonato único');
-INSERT INTO `gd_cip`.`tipo_campeonato` (`idTC`, `tipo`) VALUES ('2', 'Camperonato con Categorías');
+INSERT INTO `gd_cip`.`tipo_campeonato` (`idTC`, `tipo`) VALUES ('2', 'Campeonato con Categorías');
 
 INSERT INTO `gd_cip`.`deporte` (`iddeporte`, `nombre`) VALUES ('1', 'Fútbol');
 INSERT INTO `gd_cip`.`deporte` (`iddeporte`, `nombre`) VALUES ('2', 'Voley');
