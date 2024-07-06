@@ -4,8 +4,8 @@
       <h2 class="text-center mb-4">Iniciar Sesión</h2>
       <div class="form-group">
         <label for="email" class="form-label">CIP</label>
-        <input type="usuEmail" type="text" class="form-control" id="email" formControlName="usuEmail">
-        <div *ngIf="loginForm.controls.usuEmail.errors?.['required'] && (loginForm.controls.usuEmail.dirty || loginForm.controls.usuEmail.touched)" class="text-danger small">CIP es requerido.</div>
+        <input type="usuEmail" type="text" class="form-control" id="email" formControlName="cip">
+        <div *ngIf="loginForm.controls.cip.errors?.['required'] && (loginForm.controls.cip.dirty || loginForm.controls.cip.touched)" class="text-danger small">CIP es requerido.</div>
       </div>
       <button type="submit" class="btn btn-primary w-100">Ingresar</button>
     </div>

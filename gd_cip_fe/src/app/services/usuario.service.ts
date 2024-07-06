@@ -5,12 +5,12 @@ import { HttpClient } from '@angular/common/http'
   providedIn: 'root'
 })
 export class UsuarioService {
-  private urlApi = "http://localhost:8080/usuario"
+  private urlApi = "http://localhost:8080/usuarioCIP"
   constructor(
     private http: HttpClient,
   ) { }
 
   loginCip(cip: any){
-    return this.http.post(`${this.urlApi}/login`, cip)
+    return this.http.get(`${this.urlApi}/${cip}`)
   }
 }
