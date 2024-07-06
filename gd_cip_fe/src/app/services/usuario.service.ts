@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http'
+import { GlobalService } from './global.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioService {
-  private urlApi = "http://localhost:8080/usuarioCIP"
+  private urlApi = `${this.gs.rootPath}/usuarioCIP`
   constructor(
+    private gs: GlobalService,
     private http: HttpClient,
   ) { }
 

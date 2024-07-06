@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UsuarioAdminService } from '../services/usuario-admin.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-admin-login',
@@ -9,20 +11,35 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class AdminLoginComponent implements OnInit {
   loginForm!: FormGroup;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private service: UsuarioAdminService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      cip: ['', Validators.required],
-      username: ['', Validators.required],
-      password: ['', Validators.required]
+      cip: [''],
+      usuEmail: ['', Validators.required],
+      usuContraseña: ['', Validators.required]
     });
   }
 
   onLogin(): void {
+    const v = this.loginForm.value
+
     if (this.loginForm.valid) {
       // Lógica de inicio de sesión aquí
       console.log('Formulario de administrador válido', this.loginForm.value);
+      
+      let request;
+      request = this.service.loginAdmin(v);
+      request.subscribe((data) => {
+        console.log(data);
+
+        if (data != null)
+          this.router.navigate(['/mis-campeonatos'])
+      })
     } else {
       console.log('Formulario de administrador inválido');
     }
