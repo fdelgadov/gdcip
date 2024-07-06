@@ -25,8 +25,12 @@ export class CategoriaComponent {
       this.deportes = data;
     });
   }
-
+  
   abrirModalCrearCampeonato(deporte: any): void {
+    this.dialogRef.close({ deporte, tipoCampeonato: this.data.tipoCampeonato });
+  }
+
+  /*abrirModalCrearCampeonato(deporte: any): void {
     const dialogRef = this.dialog.open(CrearCampeonatoComponent, {
       data: { 
         tipoCampeonato: this.data.tipoCampeonato,
@@ -40,5 +44,5 @@ export class CategoriaComponent {
         this.dialogRef.close(result);
       }
     });
-  }
+  }*/
 }

@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 
 import { CategoriaComponent } from '../categoria/categoria.component';
 import { CrCampCatComponent } from '../cr-camp-cat/cr-camp-cat.component';
+import { CrearCampeonatoComponent } from '../crear-campeonato/crear-campeonato.component';
 
 import { TipoCampService } from '../services/SCrearCamp/tipo-camp.service';
 import { CampeonatoService } from '../services/SCrearCamp/campeonato.service';
@@ -42,16 +43,67 @@ export class MisCampeonatosComponent{
 
     const campeonato = {
       nombreCamp: "", // Campo vacío para el nombre
-      tipoCampeonato: tipo // Asignar el tipo de campeonato
+      tipoCampeonato: tipo // Asignar el tipo de campeonato ala tabla
+    };
+
+    const dialogRef = this.dialog.open(CategoriaComponent, {
+      data: { tipoCampeonato: tipo}
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('Datos Recibidos:', result);
+        this.createCampeonato(result.tipoCampeonato, result.deporte);
+      }
+    });
+
+  }
+
+  createCampeonato(tipoCampeonato: any, deporte: any): void {
+    const campeonato = {
+      nombreCamp: "", // Campo vacío para el nombre
+      tipoCampeonato: tipoCampeonato // Asignar el tipo de campeonato
     };
 
     this.campeonatoService.createCampeonato(campeonato).subscribe(
       (newCampeonato: any) => {
         console.log('Created campeonato:', newCampeonato);
+
+        // Abrir el modal después de crear el campeonato
+        const dialogRef = this.dialog.open(CrearCampeonatoComponent, {
+          data: { 
+            tipoCampeonato: tipoCampeonato,
+            deporte: deporte,
+            campeonatoId: newCampeonato.idCamp
+          }
+        });
+
+        dialogRef.afterClosed().subscribe(result => {
+          if (result) {
+            console.log('El diálogo de CrearCampeonatoComponent se cerró con resultado:', result);
+          }
+        });
+      },
+      error => {
+        console.error('Error al crear el campeonato:', error);
+      }
+    );
+  }
+
+
+
+    // Crear el campeonato antes de abrir el modal
+    /*this.campeonatoService.createCampeonato(campeonato).subscribe(
+      (newCampeonato: any) => {
+        console.log('Created campeonato:', newCampeonato);
+
+        // Abrir el modal después de crear el campeonato
         const dialogRef = this.dialog.open(CategoriaComponent, {
           data: { tipoCampeonato: tipo, campeonatoId: newCampeonato.idCamp }
         });
 
+      //No hacer nada en particular cuando el modal se cierra,
+      //solo asegurar que la operación no se repita.
         dialogRef.afterClosed().subscribe(result => {
           if (result) {
             console.log('El diálogo se cerró con resultado:', result);
@@ -62,9 +114,10 @@ export class MisCampeonatosComponent{
         console.error('Error al crear el campeonato:', error);
       }
     );
-  }
+  }*/
 
-  //Ventana modal cr-camp-cat
+
+  //Ventana modal cr-camp-cat(la que sale al momento de selccionar cameponato con categorias)
   openCrCampCatModal(tipo: any): void{
     const dialogRef = this.dialog.open(CrCampCatComponent, {
       data: { tipoCampeonato: tipo }
