@@ -4,11 +4,12 @@
         <ul class="nav flex-column">
   <!-- Area de Login -->
           <div class="row m-3 text-white">
-            <div *ngIf="isLoggedIn; else loginTemplate">
+            <div *ngIf="ngOnInit; else loginTemplate">
               <p>
                 <img alt="photo" src="https://github.com/midudev.png" width="25" height="25" />
                 Bienvenido, {{ username }}
               </p>
+              <button type="button" class="btn btn-secondary btn-sm" (click)="logOut()">Cerrar Sesión</button>
             </div>
               <ng-template #loginTemplate>
                 <h4>
@@ -40,6 +41,7 @@
                 Mis campeonatos 
               </a>
             </li>
+            
             <li class="nav-item mt-3">
               <a class="nav-link text-white" href="#">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-list-columns-reverse" viewBox="0 0 16 16">

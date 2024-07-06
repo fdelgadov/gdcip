@@ -13,7 +13,7 @@ const routes: Routes = [
   { path: 'login_cip', component: LoginCipComponent },
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
-  { path: 'mis-campeonatos', component: MisCampeonatosComponent },
+  { path: 'home', component: MisCampeonatosComponent },// mis-campeonatos = home
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

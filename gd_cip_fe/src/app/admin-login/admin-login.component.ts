@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-
+import { AuthGoogleService } from '../auth-google.service'; //servicio de autenticación
 @Component({
   selector: 'app-admin-login',
   templateUrl: './admin-login.component.html',
@@ -9,7 +9,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class AdminLoginComponent implements OnInit {
   loginForm!: FormGroup;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private authGoogleService: AuthGoogleService) {} // Inyecta el servicio de autenticación
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
@@ -26,10 +26,11 @@ export class AdminLoginComponent implements OnInit {
     } else {
       console.log('Formulario de administrador inválido');
     }
+    
   }
 
   loginWithGoogle(): void {
-    // Lógica de inicio de sesión con Google aquí
+    this.authGoogleService.loginAdmin(); // Usa el servicio de autenticación para iniciar sesión con Google
   }
 
   loginWithFacebook(): void {
