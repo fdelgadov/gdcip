@@ -28,7 +28,7 @@ export class AuthGoogleService {
   }
 
   logoutAdmin(){
-    this.oauthService.logOut()
+    this.oauthService.logOut();
   }
   getProfile(){
     return this.oauthService.getIdentityClaims();

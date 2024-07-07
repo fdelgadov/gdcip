@@ -29,8 +29,13 @@ public class UsuarioController {
         return s.insertUsuario(u);
     }
     
-    @PostMapping(path = "/login")
+    @PostMapping(path = "/getEmail")
     public Usuario getByEmail(@RequestBody Usuario u) {
         return s.getByEmail(u.getUsuEmail());
+    }
+    
+    @PostMapping(path = "/login")
+    public Usuario login(@RequestBody Usuario u) {
+        return s.login(u.getUsuEmail(), u.getUsuContraseña());
     }
 }
