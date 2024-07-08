@@ -4,11 +4,14 @@
         <ul class="nav flex-column">
   <!-- Area de Login -->
           <div class="row m-3 text-white">
-            <div *ngIf="isLoggedIn; else loginTemplate">
-              <p>
-                <img alt="photo" src="https://github.com/midudev.png" width="25" height="25" />
+            <div *ngIf="isLoggedIn; else loginTemplate">  
+              <h4>
+                <img alt="photo" src="https://github.com/midudev.png" width="40" height="40" />
                 Bienvenido, {{ username }}
-              </p>
+              </h4>
+              <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <button type="button" class="btn btn-link btn-sm " (click)="isLoggedIn = false">Cerrar Sesion</button>
+              </div>
             </div>
               <ng-template #loginTemplate>
                 <h4>
@@ -130,8 +133,13 @@
               </div>
             </div>
           </div>
+          <div class="d-grid gap-2 col-6 mx-auto mt-5">
+            <button class="btn btn-primary" type="button">Button</button>
+            <button class="btn btn-primary" type="button">Button</button>
+          </div>
         </div>
       </div>
+      
     </div>
   </div>
   

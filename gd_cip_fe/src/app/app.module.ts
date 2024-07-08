@@ -11,6 +11,7 @@ import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.co
 import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
+import { RegisterUserComponent } from './register-user/register-user.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.compo
     CrearCampeonatoComponent,
     UserLoginComponent,
     AdminLoginComponent,
-    MisCampeonatosComponent
+    MisCampeonatosComponent,
+    RegisterUserComponent
   ],
   imports: [
     BrowserModule,
