@@ -1,6 +1,9 @@
 import { Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { RegisterUserService } from '../services/register-user.service';
+
+
 
 @Component({
   selector: 'app-register-user',
@@ -10,7 +13,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class RegisterUserComponent implements OnInit {
   registerForm!: FormGroup;
 
-  constructor(private fb: FormBuilder, private router: Router) {}
+  constructor(private fb: FormBuilder, private router: Router, private userService: RegisterUserService) {}
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
@@ -41,13 +44,19 @@ export class RegisterUserComponent implements OnInit {
   }
 
   onRegister(): void {
-    
     if (this.registerForm.valid) {
-      // Lógica de registro aquí
-      console.log('Formulario de registro válido', this.registerForm.value);
-  
-      // Redirige al usuario a la página de inicio de sesión de administrador
-      this.router.navigate(['/admin-login']);
+      const userData = this.registerForm.value;
+      this.userService.register(userData).subscribe(
+        response => {
+          console.log('Registro exitoso:', response);
+          // Aquí puedes redirigir al usuario a otra página después de un éxito
+          this.router.navigate(['/success-page']); // Ajusta la ruta según sea necesario
+        },
+        error => {
+          console.error('Error durante el registro:', error);
+          // Manejo de errores, por ejemplo, mostrar un mensaje al usuario
+        }
+      );
     } else {
       console.log('Formulario de registro inválido');
     }
