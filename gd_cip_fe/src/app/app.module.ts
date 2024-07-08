@@ -13,6 +13,8 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { Menu1Component } from './menu1/menu1.component';
 
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -21,13 +23,14 @@ import { Menu1Component } from './menu1/menu1.component';
     CrearCampeonatoComponent,
     UserLoginComponent,
     AdminLoginComponent,
-    Menu1Component
+    Menu1Component,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    NoopAnimationsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
