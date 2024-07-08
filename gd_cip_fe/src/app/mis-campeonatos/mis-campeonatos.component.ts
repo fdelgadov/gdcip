@@ -9,4 +9,10 @@ export class MisCampeonatosComponent {
   username= "juampe";
   nuevoCampeonatoOpen= false;
   isLoggedIn= false;
+  listCampeonatos= false;
+  campeonatosCreados = [
+    { id: 1, nombre: 'Campeonato 1' },
+    { id: 2, nombre: 'Campeonato 2' },
+    // Agrega más objetos según sea necesario
+  ];
 }
