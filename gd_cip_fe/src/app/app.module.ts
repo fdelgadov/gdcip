@@ -1,10 +1,13 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { HttpClientModule } from '@angular/common/http';
+import { MatDialogModule } from '@angular/material/dialog'//ng add @angular/material
+import { CommonModule } from '@angular/common';
 
 import { CategoriaComponent } from './categoria/categoria.component';
 import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.component';
@@ -15,6 +18,8 @@ import { OAuthModule } from 'angular-oauth2-oidc';
 import { Menu1Component } from './menu1/menu1.component';
 
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 
 @NgModule({
   declarations: [
@@ -26,6 +31,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
     AdminLoginComponent,
     MisCampeonatosComponent,
     Menu1Component,
+    CrCampCatComponent,
   ],
   imports: [
     BrowserModule,
@@ -33,7 +39,11 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
     ReactiveFormsModule,
     HttpClientModule,
     OAuthModule.forRoot(),
-    NoopAnimationsModule
+    NoopAnimationsModule,
+    FormsModule,
+    MatDialogModule,
+    BrowserAnimationsModule,
+    CommonModule
   ],
   providers: [],
   bootstrap: [AppComponent]
