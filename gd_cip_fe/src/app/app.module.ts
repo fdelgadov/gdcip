@@ -12,6 +12,9 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { OAuthModule } from 'angular-oauth2-oidc';
+import { Menu1Component } from './menu1/menu1.component';
+
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
@@ -21,14 +24,16 @@ import { OAuthModule } from 'angular-oauth2-oidc';
     CrearCampeonatoComponent,
     UserLoginComponent,
     AdminLoginComponent,
-    MisCampeonatosComponent
+    MisCampeonatosComponent,
+    Menu1Component,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     ReactiveFormsModule,
     HttpClientModule,
-    OAuthModule.forRoot()
+    OAuthModule.forRoot(),
+    NoopAnimationsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
