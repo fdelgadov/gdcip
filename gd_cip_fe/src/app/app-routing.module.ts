@@ -8,11 +8,13 @@ import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { Menu1Component } from './menu1/menu1.component';
 import {CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
+import { RegisterUserComponent } from './register-user/register-user.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
   { path: 'crear-campeonato', component: CrearCampeonatoComponent},
   { path: 'login_cip', component: LoginCipComponent },
+  { path: 'register-user', component: RegisterUserComponent},
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
   { path: 'home', component: MisCampeonatosComponent },// mis-campeonatos = home

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { AuthGoogleService } from '../auth-google.service'; //servicio de autenticación
 import { Router } from '@angular/router';
 import { UsuarioAdminService } from '../services/usuario-admin.service';
@@ -11,7 +11,6 @@ import { CrearCampeonatoComponent } from '../crear-campeonato/crear-campeonato.c
 import { TipoCampService } from '../services/SCrearCamp/tipo-camp.service';
 import { CampeonatoService } from '../services/SCrearCamp/campeonato.service';
 
-
 @Component({
   selector: 'app-mis-campeonatos',
   templateUrl: './mis-campeonatos.component.html',
@@ -22,7 +21,17 @@ export class MisCampeonatosComponent implements OnInit {
   nuevoCampeonatoOpen= false;
   isLoggedIn= false;
   tiposCampeonato: any[] = [];
+  @Input() campeonatos: any[] = [];
+  listCampeonatos= false;
  
+
+  campeonatosCreados = [
+    { id: 1, nombre: 'Campeonato 1' },
+    { id: 2, nombre: 'Campeonato 2' },
+    // Agrega más objetos según sea necesario
+    
+  ];
+
   constructor(
     private authGoogleService: AuthGoogleService,
     private router: Router,
@@ -39,6 +48,8 @@ export class MisCampeonatosComponent implements OnInit {
   }
 
   ngOnInit(){
+    this.campeonatos = this.campeonatos || []; // Asegúrate de tener un valor predeterminado
+
     this.tipoCampeonatoService.getTiposCampeonato().subscribe(
       data => {
         this.tiposCampeonato = data;

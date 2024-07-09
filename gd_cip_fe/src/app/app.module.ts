@@ -20,6 +20,7 @@ import { Menu1Component } from './menu1/menu1.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
+import { RegisterUserComponent } from './register-user/register-user.component';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
     MisCampeonatosComponent,
     Menu1Component,
     CrCampCatComponent,
+    RegisterUserComponent
   ],
   imports: [
     BrowserModule,
