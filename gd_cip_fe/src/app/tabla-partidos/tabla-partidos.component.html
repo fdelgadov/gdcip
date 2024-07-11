@@ -1,0 +1,32 @@
+<div class="matches-container">
+  <div class="matches-header">
+    <h2>Juegos</h2>
+    <div class="dropdowns">
+      <select>
+        <option>1° Fase</option>
+        <!-- Otras opciones -->
+      </select>
+      <select *ngIf="phaseSelected" >
+        <option>1° Fecha</option>
+        <!-- Otras opciones -->
+      </select>
+    </div>
+    <button>...</button>
+  </div>
+  <button *ngIf="!phaseSelected" class="add-date-button" (click)="addDate()">AGREGAR FECHA</button>
+  <button *ngIf="phaseSelected" class="generate-button" (click)="generateMatches()">GENERAR PARTIDOS</button>
+  <div *ngIf="matches.length === 0 && phaseSelected" class="no-matches"></div>
+  <div class="match" *ngFor="let match of matches">
+    <div class="team">
+      <img src="assets/team-icon.png" alt="Team Icon">
+      <span>{{ match.team1 }}</span>
+    </div>
+    <div class="score">{{ match.score1 }} : {{ match.score2 }}</div>
+    <div class="team">
+      <img src="assets/team-icon.png" alt="Team Icon">
+      <span>{{ match.team2 }}</span>
+    </div>
+    <div class="group">{{ match.group }}</div>
+    <div class="status" [ngClass]="{'finalized': match.status === 'Finalizado'}">{{ match.status }}</div>
+  </div>
+</div>
