@@ -1,7 +1,6 @@
 package com.example.gd_cip_be.controller.api;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -12,7 +11,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.gd_cip_be.entity.Usuario;
 import com.example.gd_cip_be.service.UsuarioService;
 
-@CrossOrigin
 @RestController
 @RequestMapping(path = "usuario")
 public class UsuarioController {

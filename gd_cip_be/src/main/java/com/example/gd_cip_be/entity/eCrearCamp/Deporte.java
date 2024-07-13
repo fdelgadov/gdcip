@@ -12,11 +12,11 @@ import jakarta.persistence.Table;
 public class Deporte {
 
     @Id
-    @Column(name = "iddeporte", nullable = false)
+    @Column(name = "depId", nullable = false)
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long iddeporte;
 
-    @Column(name = "nombre", length = 150)
+    @Column(name = "depNombre", length = 150)
     private String nombre;
 
 
