@@ -10,14 +10,14 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "campeonato_unico")
+@Table(name = "campeonato_")
 public class Campeonato {
     @Id
-    @Column(name = "camUniId", nullable = false)
+    @Column(name = "camId", nullable = false)
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idCamp;
 
-    @Column(name = "camUniTitulo", length = 150)
+    @Column(name = "camTitulo", length = 150)
     private String nombreCamp;
 
     @ManyToOne
