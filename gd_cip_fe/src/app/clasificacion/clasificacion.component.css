@@ -1,229 +1,253 @@
 /* Eliminar estilos por defecto de Angular Material en las celdas del encabezado */
 .mat-header-cell {
-  background-color: transparent !important;
+  background-color: transparent !important; /* Asegura que el fondo sea transparente */
 }
 
-.pos-header{
-  left: 0;
+/* Estilo para la celda de posición en el encabezado */
+.pos-header {
+  left: 0; /* Posición fija a la izquierda */
   z-index: 2; /* Mayor prioridad para que quede encima */
 }
 
 /* Estilos para las celdas del encabezado */
 .header-cell {
-  background-color: #ffffff; /* Color de fondo */
+  background-color: #ffffff; /* Color de fondo de las celdas del encabezado */
   color: rgb(7, 7, 7); /* Color del texto */
 }
 
+/* Estilos para las filas de la tabla */
 .custom-row {
-  margin-bottom: 10px; /* Ajusta este valor según el espacio que desees entre filas */
-  background-color:white;
-  color: black;
+  margin-bottom: 10px; /* Espacio entre filas */
+  background-color: white; /* Color de fondo de la fila */
+  color: black; /* Color del texto */
 }
 
+/* Estilo general del contenedor */
 .container {
-  padding: 300px;  
-
+  padding: 300px; /* Espacio interno del contenedor */
 }
 
+/* Estilo para columnas alternas */
 .alternate-column {
-  background-color: #e0f7fa; /* Color celeste claro */
+  background-color: #e0f7fa; /* Color celeste claro para columnas alternas */
 }
-  
-  .header {
-    display: flex;
-    align-items: center;
-    background-color: rgba(0, 0, 0, 0.705);
-    border-radius: 20px; /* Ajusta este valor según sea necesario */
-    padding: 5px; /* Agrega un poco de espacio interno si lo deseas */
-  }
-  
-  .custom-slide-toggle {
-    color: #090b0e; /* Cambia el color del texto */
-    font-size: 16px; /* Cambia el tamaño del texto */
-  }
-  
-  .custom-slide-toggle .mat-slide-toggle-bar {
-    background-color: #000000; /* Cambia el color de la barra */
-  }
-  
-  .custom-slide-toggle .mat-slide-toggle-thumb {
-    background-color: #000000; /* Cambia el color del thumb */
-  }
-  
-  .custom-slide-toggle .mat-slide-toggle-checked .mat-slide-toggle-thumb {
-    background-color: #000000; /* Cambia el color del thumb cuando está activado */
-  }
-  
-  .custom-slide-toggle .mat-slide-toggle-checked .mat-slide-toggle-bar {
-    background-color: #000000; /* Cambia el color de la barra cuando está activada */
-  }
 
-  .custom-form-field {
-    width: 25%;
-    color: #ffffff;
-  }
-  
-  .custom-form-field .mat-form-field-label {
-    color: #ffffff; /* Cambia el color del label */
-    font-size: 16px; /* Cambia el tamaño del label */
-  }
-  
-  .custom-form-field .mat-select {
-    color: #000000; /* Cambia el color del texto del select */
-    font-size: 0px; /* Cambia el tamaño del texto del select */
-  }
-  
-  .custom-form-field .mat-option {
-    color: #0f0f0f; /* Cambia el color del texto de las opciones */
-    font-size: 14px; /* Cambia el tamaño del texto de las opciones */
-  }
-  
-  button {
-    background-color: #04167a;
-    color: white;
-    margin-left: 127px; /* Ajusta este valor según sea necesario */
-    margin-right: 80px; /* Ajusta este valor según sea necesario */
-    display: block; /* Asegura que el botón se comporte como bloque */
-    
-  }
-  
-  button mat-icon {
-    color: white;
-    
-  }
-  
-  .scroll-container {
-    overflow-x: auto;
-    white-space: nowrap;
-    
-  }
-  
-  table{
-    width: 100%;
-    min-width: 120px; /* Ajusta este valor según sea necesario */
-    background-color:rgb(240, 239, 239);
-  }
-  
-  .mat-header-cell.mat-cell {
-    padding: 8px;
-    border-bottom: none;
-  }
-  
-  .mat-sticky {
-    position: -webkit-sticky;
-    position: sticky;
-    z-index: 1;
-  }
-  
-  .pos-column {
-    left: 0;
-    z-index: 2; /* Mayor prioridad para que quede encima */
-    background-color: #04167a;
-    color: rgb(255, 255, 255);
-  }
-  
-  .team-column {
-    left: 60px; /* Ajusta según el ancho de la columna "POS" */
-    z-index: 2; /* Mayor prioridad para que quede encima */
-    background-color: #ffffff;
-    color: #04167a;
-    min-width: 200px;
-  }
-  
-  .mat-sticky.mat-header-cell {
-    z-index: 3; /* Asegura que el encabezado esté encima de las celdas */
-
-  }
-
-  .bracket {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-top: 20px;
-
+/* Estilo del encabezado */
+.header {
+  display: flex; /* Flexbox para alinear elementos */
+  align-items: center; /* Alinea verticalmente los elementos */
+  background-color: rgba(0, 0, 0, 0.705); /* Color de fondo semitransparente */
+  border-radius: 20px; /* Bordes redondeados */
+  padding: 5px; /* Espacio interno del encabezado */
 }
+
+/* Estilo del toggle personalizado */
+.custom-slide-toggle {
+  color: #090b0e; /* Color del texto del toggle */
+  font-size: 16px; /* Tamaño del texto del toggle */
+}
+
+/* Estilos del toggle en diferentes estados */
+.custom-slide-toggle .mat-slide-toggle-bar {
+  background-color: #000000; /* Color de la barra del toggle */
+}
+
+.custom-slide-toggle .mat-slide-toggle-thumb {
+  background-color: #000000; /* Color del "thumb" del toggle */
+}
+
+.custom-slide-toggle .mat-slide-toggle-checked .mat-slide-toggle-thumb {
+  background-color: #000000; /* Color del "thumb" cuando está activado */
+}
+
+.custom-slide-toggle .mat-slide-toggle-checked .mat-slide-toggle-bar {
+  background-color: #000000; /* Color de la barra cuando está activada */
+}
+
+/* Estilo para el campo de formulario personalizado */
+.custom-form-field {
+  width: 25%; /* Ancho del campo de formulario */
+  color: #ffffff; /* Color del texto */
+}
+
+.custom-form-field .mat-form-field-label {
+  color: #ffffff; /* Color del label */
+  font-size: 16px; /* Tamaño del label */
+}
+
+.custom-form-field .mat-select {
+  color: #000000; /* Color del texto del select */
+  font-size: 0px; /* Tamaño del texto del select (puede ser un error) */
+}
+
+.custom-form-field .mat-option {
+  color: #0f0f0f; /* Color del texto de las opciones */
+  font-size: 14px; /* Tamaño del texto de las opciones */
+}
+
+/* Estilo para botones */
+button {
+  background-color: #04167a; /* Color de fondo del botón */
+  color: white; /* Color del texto del botón */
+  margin-left: 127px; /* Espacio a la izquierda del botón */
+  margin-right: 80px; /* Espacio a la derecha del botón */
+  display: block; /* Comportamiento de bloque */
+}
+
+button mat-icon {
+  color: white; /* Color del icono en el botón */
+}
+
+/* Estilo para contenedor de scroll */
+.scroll-container {
+  overflow-x: auto; /* Habilita el scroll horizontal */
+  white-space: nowrap; /* Evita el wrap de contenido */
+}
+
+/* Estilo para la tabla */
+table {
+  width: 100%; /* Ancho total de la tabla */
+  min-width: 120px; /* Ancho mínimo de la tabla */
+  background-color: rgb(240, 239, 239); /* Color de fondo de la tabla */
+}
+
+/* Estilo para celdas del encabezado */
+.mat-header-cell.mat-cell {
+  padding: 8px; /* Espacio interno de las celdas */
+  border-bottom: none; /* Sin borde inferior */
+}
+
+/* Estilo para celdas "sticky" */
+.mat-sticky {
+  position: -webkit-sticky; /* Soporte para Safari */
+  position: sticky; /* Posición fija al hacer scroll */
+  z-index: 1; /* Prioridad del z-index */
+}
+
+/* Estilo de columna de posición */
+.pos-column {
+  left: 0; /* Fija a la izquierda */
+  z-index: 2; /* Prioridad para estar encima */
+  background-color: #04167a; /* Color de fondo */
+  color: rgb(255, 255, 255); /* Color del texto */
+}
+
+/* Estilo de columna de equipo */
+.team-column {
+  left: 60px; /* Ajusta según el ancho de la columna "POS" */
+  z-index: 2; /* Mayor prioridad */
+  background-color: #ffffff; /* Color de fondo */
+  color: #04167a; /* Color del texto */
+  min-width: 200px; /* Ancho mínimo de la columna */
+}
+
+/* Estilo de celdas "sticky" en el encabezado */
+.mat-sticky.mat-header-cell {
+  z-index: 3; /* Asegura que el encabezado esté encima de las celdas */
+}
+
+/* Estilos para el bracket */
+.bracket {
+  display: flex; /* Flexbox para alinear filas */
+  flex-direction: row; /* Alineación horizontal */
+  align-items: center; /* Alineación vertical */
+  margin-top: 20px; /* Margen superior */
+}
+
 .round {
-    margin: 0 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  margin: 0 20px; /* Margen horizontal para la ronda */
+  display: flex; /* Flexbox para alinear elementos */
+  flex-direction: column; /* Alineación vertical */
+  align-items: center; /* Alineación centrada */
 }
+
 .match {
-    display: flex;
-    justify-content: space-between;
-    width: 200px;
-    margin: 50px 0;
-    padding: 10px;
-    background-color: #fff;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    position: relative;
-    
+  display: flex; /* Flexbox para alinear elementos */
+  justify-content: space-between; /* Espaciado entre elementos */
+  width: 200px; /* Ancho del partido */
+  margin: 50px 0; /* Margen vertical */
+  padding: 10px; /* Espacio interno */
+  background-color: #fff; /* Color de fondo */
+  border: 1px solid #ccc; /* Borde */
+  border-radius: 5px; /* Bordes redondeados */
+  position: relative; /* Posicionamiento relativo */
 }
+
 .match span {
-    font-weight: bold;
+  font-weight: bold; /* Negrita para el texto */
 }
+
+/* Conectores para el bracket */
 .connector-left {
-    width: 20px;
-    height: 2px;
-    background-color: green;
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    transform: translateY(-50%);
+  width: 20px; /* Ancho del conector */
+  height: 2px; /* Altura del conector */
+  background-color: green; /* Color del conector */
+  position: absolute; /* Posicionamiento absoluto */
+  top: 50%; /* Centro vertical */
+  left: 100%; /* Alineación a la derecha */
+  transform: translateY(-50%); /* Centra verticalmente */
 }
+
 .connector-right {
-    width: 20px;
-    height: 2px;
-    background-color: green;
-    position: absolute;
-    top: 50%;
-    right: 100%;
-    transform: translateY(-50%);
+  width: 20px; /* Ancho del conector */
+  height: 2px; /* Altura del conector */
+  background-color: green; /* Color del conector */
+  position: absolute; /* Posicionamiento absoluto */
+  top: 50%; /* Centro vertical */
+  right: 100%; /* Alineación a la izquierda */
+  transform: translateY(-50%); /* Centra verticalmente */
 }
+
+/* Estilo para líneas verticales */
 .vertical-line {
-    position: relative;
-    width: 2px;
-    background-color: green;
-    margin-left: 20px;
+  position: relative; /* Posicionamiento relativo */
+  width: 2px; /* Ancho de la línea */
+  background-color: green; /* Color de la línea */
+  margin-left: 20px; /* Margen a la izquierda */
 }
+
 .vertical-line::before,
 .vertical-line::after {
-    content: '';
-    position: absolute;
-    width: 2px;
-    background-color: green;
+  content: ''; /* Contenido vacío para pseudo-elementos */
+  position: absolute; /* Posicionamiento absoluto */
+  width: 2px; /* Ancho de la línea */
+  background-color: green; /* Color de la línea */
 }
+
 .vertical-line::before {
-    height: 72px; /* Ajusta este valor según sea necesario */
-    top: 0px; /* Mueve la línea hacia arriba */
+  height: 72px; /* Altura de la línea superior */
+  top: 0px; /* Mueve la línea hacia arriba */
 }
+
 .vertical-line::after {
-    height: 0px; /* Ajusta este valor según sea necesario */
-    bottom: -35px; /* Mueve la línea hacia abajo */
+  height: 0px; /* Altura de la línea inferior */
+  bottom: -35px; /* Mueve la línea hacia abajo */
 }
+
+/* Estilo para líneas verticales inversas */
 .vertical-line-inverse {
-    position: relative;
-    width: 2px;
-    background-color: green;
-    margin-left: 20px;
+  position: relative; /* Posicionamiento relativo */
+  width: 2px; /* Ancho de la línea */
+  background-color: green; /* Color de la línea */
+  margin-left: 20px; /* Margen a la izquierda */
 }
+
 .vertical-line-inverse::before,
 .vertical-line-inverse::after {
-    content: '';
-    position: absolute;
-    width: 2px;
-    background-color: green;
+  content: ''; /* Contenido vacío para pseudo-elementos */
+  position: absolute; /* Posicionamiento absoluto */
+  width: 2px; /* Ancho de la línea */
+  background-color: green; /* Color de la línea */
 }
+
 .vertical-line-inverse::before {
-    height: 0px; /* Ajusta este valor según sea necesario */
-    top: 0px; /* Mueve la línea hacia arriba */
+  height: 0px; /* Altura de la línea superior */
+  top: 0px; /* Mueve la línea hacia arriba */
 }
+
 .vertical-line-inverse::after {
-    height: 72px; /* Ajusta este valor según sea necesario */
-    bottom: -2px; /* Mueve la línea hacia abajo */
+  height: 72px; /* Altura de la línea inferior */
+  bottom: -2px; /* Mueve la línea hacia abajo */
 }
-
-
 
   
