@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthGoogleService } from '../auth-google.service'; //servicio de autenticación
+import { AuthGoogleService } from '../auth-google.service'; //servicio de autenticación de Google
+import { FacebookService } from '../facebook.service';
 import { UsuarioAdminService } from '../services/usuario-admin.service';
 import { Router } from '@angular/router';
 
@@ -17,6 +18,7 @@ export class AdminLoginComponent implements OnInit {
     private service: UsuarioAdminService,
     private router: Router,
     private authGoogleService: AuthGoogleService,
+    private facebookService: FacebookService
   ) {}
 
   ngOnInit(): void {
@@ -54,6 +56,25 @@ export class AdminLoginComponent implements OnInit {
   }
 
   loginWithFacebook(): void {
-    // Lógica de inicio de sesión con Facebook aquí
+    this.facebookService.login().then(userInfo => {
+      console.log('Usuario logueado con Facebook:', userInfo);
+      // Envía la información al backend si es necesario
+      // this.sendToBackend(response.authResponse.accessToken);
+    }).catch(error => {
+      console.log('Error al iniciar sesión con Facebook:', error);
+    });
+  } 
+  /* 
+  sendToBackend(accessToken: string) {
+    // Aquí puedes usar HttpClient para enviar el token al backend
+    this.http.post('http://localhost:8080/api/auth/facebook', { accessToken })
+      .subscribe(response => {
+        console.log('Datos enviados al backend: ', { accessToken })
+        console.log('Respuesta del servidor:', response);
+      }, error => {
+        console.error('Error al enviar el token al backend:', error);
+      });
   }
+
+  */
 }
