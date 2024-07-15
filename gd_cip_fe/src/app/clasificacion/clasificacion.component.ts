@@ -7,15 +7,11 @@ import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.comp
 - Hasta donde pude revisar, las tablas se generan recibiendo todos estos requisitos: 
         .nombre del equipo(obligatorio), 
         .añadir jugadores(mas que todo para que se actualizen los resultados a los valores de la tabla sobre todo goles)
-        .los grupos pueden generarse manualmente por el usuario o aleatoriamente, esto desde menu-campeonato(opciones: al azar, definir grupos o editar nombre de grupo) 
-            .Al azar, solo abre un modal para seleccionar los equipos que queremos incluir, la otra opcion es manual.
-        .el usuario define la cantidad de grupos Sin grupo(inhabilita la opcion de filtrar por grupo) y 2-16(habilita la funcion)
-        .Al momento de crear una fase, las tablas pertenecen a Todos contra todos(TCT) y la segunda fase es eliminatorias,no se generan automaticamente, solo una fase por defecto TCT
+        .sin grupos
         .Los datos de la tabla se actualizan al momento de que el partido este en un estado de finalizado.
         .Los equipos escalan en la tabla, segun los resultados del partido
         .Todos empiezan en 0
         .
--
 */
 
 // Interfaz que define la estructura de un equipo
@@ -30,15 +26,6 @@ interface Team {
   gf: number; // Goles a favor :  Entero
   gc: number; // Goles en contra : Entero
   dif: number; // Diferencia de goles: Entero positivo y negativo
-              //PG Promedio de goles: float
-              //% Aprovechamiento: entero 0-100
-              //PE Puntos extra: Entero
-              //TR Tarjeta Roja: Entero
-              //TAM Tarjeta Amarilla: Entero
-              //TAZ Trajeta Azul: ENTERO
-              //TJ Todas las Tarjetas: Entero
-              //JL Juego Limpio: Entero
-              //IT Index Tecnique: Entero
 }
 
 // Interfaz que define la estructura de un grupo
