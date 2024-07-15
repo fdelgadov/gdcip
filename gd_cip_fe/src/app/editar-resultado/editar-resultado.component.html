@@ -1,0 +1,51 @@
+<div class="container">
+  <header>
+    <button class="back-button">←</button>
+    <h1>EDITAR RESULTADO</h1>
+    <div class="status-selector">
+      <select [(ngModel)]="selectedStatus">
+        <option value="finalizado">Finalizado</option>
+        <option value="no-finalizado">No Finalizado</option>
+        <option value="en-vivo">En Vivo</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="teams">
+    <div class="team">
+      <img src="path/to/team1/logo" alt="Equipo 1 Logo">
+      <h2>{{ equipo1.nombre }}</h2>
+      <div class="details">
+        <app-editable-box title="Goles" [items]="equipo1.goles"></app-editable-box>
+        <app-editable-box title="Tarjetas Amarillas" [items]="equipo1.tarjetasAmarillas"></app-editable-box>
+        <app-editable-box title="Tarjetas Rojas" [items]="equipo1.tarjetasRojas"></app-editable-box>
+        <app-editable-box title="Faltas" [items]="equipo1.faltas"></app-editable-box>
+        <app-editable-box title="Alineación" [items]="equipo1.alineacion"></app-editable-box>
+        <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones"></app-editable-box>
+        <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra"></app-editable-box>
+        <app-editable-box title="Portero" [items]="equipo1.portero"></app-editable-box>
+        <app-editable-box title="Jugadas del Partido" [items]="equipo1.jugadasDelPartido"></app-editable-box>
+      </div>
+    </div>
+
+    <div class="score">
+      <h1>{{ marcador.equipo1 }} x {{ marcador.equipo2 }}</h1>
+    </div>
+
+    <div class="team">
+      <img src="path/to/team2/logo" alt="Equipo 2 Logo">
+      <h2>{{ equipo2.nombre }}</h2>
+      <div class="details">
+        <app-editable-box title="Goles" [items]="equipo2.goles"></app-editable-box>
+        <app-editable-box title="Tarjetas Amarillas" [items]="equipo2.tarjetasAmarillas"></app-editable-box>
+        <app-editable-box title="Tarjetas Rojas" [items]="equipo2.tarjetasRojas" ></app-editable-box>
+        <app-editable-box title="Faltas" [items]="equipo2.faltas" ></app-editable-box>
+        <app-editable-box title="Alineación" [items]="equipo2.alineacion"></app-editable-box>
+        <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones"></app-editable-box>
+        <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra"></app-editable-box>
+        <app-editable-box title="Portero" [items]="equipo2.portero"></app-editable-box>
+        <app-editable-box title="Jugadas del Partido" [items]="equipo2.jugadasDelPartido"></app-editable-box>
+      </div>
+    </div>
+  </div>
+</div>

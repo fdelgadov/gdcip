@@ -1,0 +1,9 @@
+<div class="editable-box">
+  <h3 (click)="toggle()">{{ title }}</h3>
+  <ul *ngIf="isOpen">
+    <li *ngFor="let item of items; let i = index">
+      <input [(ngModel)]="items[i]" (ngModelChange)="updateItems()" placeholder="Añadir valor">
+    </li>
+  </ul>
+  <button (click)="addItem()">Añadir</button>
+</div>

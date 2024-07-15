@@ -75,6 +75,5 @@ export class AdminLoginComponent implements OnInit {
         console.error('Error al enviar el token al backend:', error);
       });
   }
-
   */
 }

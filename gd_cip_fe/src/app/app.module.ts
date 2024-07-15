@@ -22,6 +22,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { TablaPartidosComponent } from './tabla-partidos/tabla-partidos.component';
+import { EditarResultadoComponent } from './editar-resultado/editar-resultado.component';
+import { EditableBoxComponent } from './editable-box/editable-box.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +37,9 @@ import { TablaPartidosComponent } from './tabla-partidos/tabla-partidos.componen
     Menu1Component,
     CrCampCatComponent,
     RegisterUserComponent,
-    TablaPartidosComponent
+    TablaPartidosComponent,
+    EditarResultadoComponent,
+    EditableBoxComponent
   ],
   imports: [
     BrowserModule,
