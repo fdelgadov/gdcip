@@ -7,8 +7,9 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { Menu1Component } from './menu1/menu1.component';
-import {CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
+import { CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { ClasificacionComponent } from './clasificacion/clasificacion.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -20,6 +21,7 @@ const routes: Routes = [
   { path: 'home', component: MisCampeonatosComponent },// mis-campeonatos = home
   { path: 'menu1', component: Menu1Component},
   { path: 'cr-camp-cat', component: CrCampCatComponent},
+  { path: 'clasificacion', component: ClasificacionComponent},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

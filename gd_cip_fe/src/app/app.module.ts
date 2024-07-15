@@ -6,7 +6,18 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { HttpClientModule } from '@angular/common/http';
+
 import { MatDialogModule } from '@angular/material/dialog'//ng add @angular/material
+import { MatTableModule } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatOptionModule } from '@angular/material/core'; // Importa el módulo de MatOption
+import { MatInputModule } from '@angular/material/input'; // Importa el módulo de MatInput si usas inputs
+
+
 import { CommonModule } from '@angular/common';
 
 import { CategoriaComponent } from './categoria/categoria.component';
@@ -21,6 +32,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { ClasificacionComponent } from './clasificacion/clasificacion.component';
+import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
 
 @NgModule({
   declarations: [
@@ -33,19 +46,30 @@ import { RegisterUserComponent } from './register-user/register-user.component';
     MisCampeonatosComponent,
     Menu1Component,
     CrCampCatComponent,
-    RegisterUserComponent
+    RegisterUserComponent,
+    ClasificacionComponent,
+    MenuCampeonatoComponent
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     ReactiveFormsModule,
     HttpClientModule,
     OAuthModule.forRoot(),
     NoopAnimationsModule,
     FormsModule,
-    MatDialogModule,
     BrowserAnimationsModule,
-    CommonModule
+    CommonModule,
+    MatDialogModule,
+    MatTableModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSlideToggleModule,
+    MatOptionModule,
+    MatInputModule
   ],
   providers: [],
   bootstrap: [AppComponent]

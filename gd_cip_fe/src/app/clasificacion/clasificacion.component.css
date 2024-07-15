@@ -1,0 +1,229 @@
+/* Eliminar estilos por defecto de Angular Material en las celdas del encabezado */
+.mat-header-cell {
+  background-color: transparent !important;
+}
+
+.pos-header{
+  left: 0;
+  z-index: 2; /* Mayor prioridad para que quede encima */
+}
+
+/* Estilos para las celdas del encabezado */
+.header-cell {
+  background-color: #ffffff; /* Color de fondo */
+  color: rgb(7, 7, 7); /* Color del texto */
+}
+
+.custom-row {
+  margin-bottom: 10px; /* Ajusta este valor según el espacio que desees entre filas */
+  background-color:white;
+  color: black;
+}
+
+.container {
+  padding: 300px;  
+
+}
+
+.alternate-column {
+  background-color: #e0f7fa; /* Color celeste claro */
+}
+  
+  .header {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.705);
+    border-radius: 20px; /* Ajusta este valor según sea necesario */
+    padding: 5px; /* Agrega un poco de espacio interno si lo deseas */
+  }
+  
+  .custom-slide-toggle {
+    color: #090b0e; /* Cambia el color del texto */
+    font-size: 16px; /* Cambia el tamaño del texto */
+  }
+  
+  .custom-slide-toggle .mat-slide-toggle-bar {
+    background-color: #000000; /* Cambia el color de la barra */
+  }
+  
+  .custom-slide-toggle .mat-slide-toggle-thumb {
+    background-color: #000000; /* Cambia el color del thumb */
+  }
+  
+  .custom-slide-toggle .mat-slide-toggle-checked .mat-slide-toggle-thumb {
+    background-color: #000000; /* Cambia el color del thumb cuando está activado */
+  }
+  
+  .custom-slide-toggle .mat-slide-toggle-checked .mat-slide-toggle-bar {
+    background-color: #000000; /* Cambia el color de la barra cuando está activada */
+  }
+
+  .custom-form-field {
+    width: 25%;
+    color: #ffffff;
+  }
+  
+  .custom-form-field .mat-form-field-label {
+    color: #ffffff; /* Cambia el color del label */
+    font-size: 16px; /* Cambia el tamaño del label */
+  }
+  
+  .custom-form-field .mat-select {
+    color: #000000; /* Cambia el color del texto del select */
+    font-size: 0px; /* Cambia el tamaño del texto del select */
+  }
+  
+  .custom-form-field .mat-option {
+    color: #0f0f0f; /* Cambia el color del texto de las opciones */
+    font-size: 14px; /* Cambia el tamaño del texto de las opciones */
+  }
+  
+  button {
+    background-color: #04167a;
+    color: white;
+    margin-left: 127px; /* Ajusta este valor según sea necesario */
+    margin-right: 80px; /* Ajusta este valor según sea necesario */
+    display: block; /* Asegura que el botón se comporte como bloque */
+    
+  }
+  
+  button mat-icon {
+    color: white;
+    
+  }
+  
+  .scroll-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    
+  }
+  
+  table{
+    width: 100%;
+    min-width: 120px; /* Ajusta este valor según sea necesario */
+    background-color:rgb(240, 239, 239);
+  }
+  
+  .mat-header-cell.mat-cell {
+    padding: 8px;
+    border-bottom: none;
+  }
+  
+  .mat-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    z-index: 1;
+  }
+  
+  .pos-column {
+    left: 0;
+    z-index: 2; /* Mayor prioridad para que quede encima */
+    background-color: #04167a;
+    color: rgb(255, 255, 255);
+  }
+  
+  .team-column {
+    left: 60px; /* Ajusta según el ancho de la columna "POS" */
+    z-index: 2; /* Mayor prioridad para que quede encima */
+    background-color: #ffffff;
+    color: #04167a;
+    min-width: 200px;
+  }
+  
+  .mat-sticky.mat-header-cell {
+    z-index: 3; /* Asegura que el encabezado esté encima de las celdas */
+
+  }
+
+  .bracket {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 20px;
+
+}
+.round {
+    margin: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.match {
+    display: flex;
+    justify-content: space-between;
+    width: 200px;
+    margin: 50px 0;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    position: relative;
+    
+}
+.match span {
+    font-weight: bold;
+}
+.connector-left {
+    width: 20px;
+    height: 2px;
+    background-color: green;
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+}
+.connector-right {
+    width: 20px;
+    height: 2px;
+    background-color: green;
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    transform: translateY(-50%);
+}
+.vertical-line {
+    position: relative;
+    width: 2px;
+    background-color: green;
+    margin-left: 20px;
+}
+.vertical-line::before,
+.vertical-line::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background-color: green;
+}
+.vertical-line::before {
+    height: 72px; /* Ajusta este valor según sea necesario */
+    top: 0px; /* Mueve la línea hacia arriba */
+}
+.vertical-line::after {
+    height: 0px; /* Ajusta este valor según sea necesario */
+    bottom: -35px; /* Mueve la línea hacia abajo */
+}
+.vertical-line-inverse {
+    position: relative;
+    width: 2px;
+    background-color: green;
+    margin-left: 20px;
+}
+.vertical-line-inverse::before,
+.vertical-line-inverse::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background-color: green;
+}
+.vertical-line-inverse::before {
+    height: 0px; /* Ajusta este valor según sea necesario */
+    top: 0px; /* Mueve la línea hacia arriba */
+}
+.vertical-line-inverse::after {
+    height: 72px; /* Ajusta este valor según sea necesario */
+    bottom: -2px; /* Mueve la línea hacia abajo */
+}
+
+
+
+  
