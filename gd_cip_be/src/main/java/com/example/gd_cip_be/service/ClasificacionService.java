@@ -56,10 +56,10 @@ public class ClasificacionService {
     public List<ClasificacionPosDetDTO> ordenarPorCriterio(List<ClasificacionDet> lista){
         List<ClasificacionPosDetDTO> res = new ArrayList<ClasificacionPosDetDTO>();
         
-        int i = 1;
-        for(ClasificacionDet c: lista) {
-            res.add(new ClasificacionPosDetDTO(i, c));
-            i += 1;
+        int j = 1;
+        for(int i=lista.size()-1; i>=0; i--) {
+            res.add(new ClasificacionPosDetDTO(j, lista.get(i)));
+            j++;
         }
         
         return res;
