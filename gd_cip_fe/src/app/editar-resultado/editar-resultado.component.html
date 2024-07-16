@@ -1,50 +1,60 @@
 <div class="container">
-  <header>
-    <button class="back-button">←</button>
-    <h1>EDITAR RESULTADO</h1>
-    <div class="status-selector">
-      <select [(ngModel)]="selectedStatus">
-        <option value="finalizado">Finalizado</option>
+  <header class="d-flex align-items-center justify-content-between py-3 border-bottom bg-success">
+    <button class="btn btn-link text-white back-button">
+      <i class="bi bi-arrow-left"></i>
+    </button>
+    <h1 class="text-center text-white m-0" style="position: absolute; left: 50%; transform: translateX(-50%);">EDITAR RESULTADO</h1>
+  </header>
+
+  <div class="status-score mt-4 text-center">
+    <div class="status-selector mb-3" style="width:20%; position: relative; left: 50%; transform: translateX(-50%);">
+      <select class="form-control" [(ngModel)]="selectedStatus">
+        <option value="finalizado" >Finalizado</option>
         <option value="no-finalizado">No Finalizado</option>
         <option value="en-vivo">En Vivo</option>
       </select>
     </div>
-  </header>
+    <div class="score d-flex justify-content-center align-items-center">
+      <div class="carousel d-flex align-items-center">
+        <button (click)="decrementScore('equipo1')">-</button>
+        <h1>{{ marcador.equipo1 }}</h1>
+        <button (click)="incrementScore('equipo1')">+</button>
+      </div>
+      <span class="mx-3">x</span>
+      <div class="carousel d-flex align-items-center">
+        <button (click)="decrementScore('equipo2')">-</button>
+        <h1>{{ marcador.equipo2 }}</h1>
+        <button (click)="incrementScore('equipo2')">+</button>
+      </div>
+    </div>
+  </div>
 
-  <div class="teams">
-    <div class="team">
-      <img src="path/to/team1/logo" alt="Equipo 1 Logo">
+  <div class="teams row mt-4">
+    <div class="team col-md-6 d-flex flex-column align-items-center border p-4 rounded bg-light">
+      <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       <h2>{{ equipo1.nombre }}</h2>
-      <div class="details">
+      <div class="details w-100">
         <app-editable-box title="Goles" [items]="equipo1.goles"></app-editable-box>
-        <app-editable-box title="Tarjetas Amarillas" [items]="equipo1.tarjetasAmarillas"></app-editable-box>
-        <app-editable-box title="Tarjetas Rojas" [items]="equipo1.tarjetasRojas"></app-editable-box>
+        <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true"></app-editable-box>
         <app-editable-box title="Faltas" [items]="equipo1.faltas"></app-editable-box>
         <app-editable-box title="Alineación" [items]="equipo1.alineacion"></app-editable-box>
         <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones"></app-editable-box>
         <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra"></app-editable-box>
-        <app-editable-box title="Portero" [items]="equipo1.portero"></app-editable-box>
-        <app-editable-box title="Jugadas del Partido" [items]="equipo1.jugadasDelPartido"></app-editable-box>
+        <app-editable-box title="Asistencias" [items]="equipo1.asistencias"></app-editable-box>
       </div>
     </div>
 
-    <div class="score">
-      <h1>{{ marcador.equipo1 }} x {{ marcador.equipo2 }}</h1>
-    </div>
-
-    <div class="team">
-      <img src="path/to/team2/logo" alt="Equipo 2 Logo">
+    <div class="team col-md-6 d-flex flex-column align-items-center border p-4 rounded bg-light mt-4 mt-md-0">
+      <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       <h2>{{ equipo2.nombre }}</h2>
-      <div class="details">
+      <div class="details w-100">
         <app-editable-box title="Goles" [items]="equipo2.goles"></app-editable-box>
-        <app-editable-box title="Tarjetas Amarillas" [items]="equipo2.tarjetasAmarillas"></app-editable-box>
-        <app-editable-box title="Tarjetas Rojas" [items]="equipo2.tarjetasRojas" ></app-editable-box>
-        <app-editable-box title="Faltas" [items]="equipo2.faltas" ></app-editable-box>
+        <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [isCardBox]="true"></app-editable-box>
+        <app-editable-box title="Faltas" [items]="equipo2.faltas"></app-editable-box>
         <app-editable-box title="Alineación" [items]="equipo2.alineacion"></app-editable-box>
         <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones"></app-editable-box>
         <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra"></app-editable-box>
-        <app-editable-box title="Portero" [items]="equipo2.portero"></app-editable-box>
-        <app-editable-box title="Jugadas del Partido" [items]="equipo2.jugadasDelPartido"></app-editable-box>
+        <app-editable-box title="Asistencias" [items]="equipo2.asistencias"></app-editable-box>
       </div>
     </div>
   </div>

@@ -6,79 +6,41 @@ import { Component } from '@angular/core';
   styleUrls: ['./editar-resultado.component.css']
 })
 export class EditarResultadoComponent {
-  // Datos para los equipos
   equipo1 = {
     nombre: 'Equipo 1',
     goles: [],
-    tarjetasAmarillas: [],
-    tarjetasRojas: [],
+    tarjetas: [],
     faltas: [],
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    portero: [],
-    jugadasDelPartido: []
+    asistencias: []
   };
 
   equipo2 = {
     nombre: 'Equipo 2',
     goles: [],
-    tarjetasAmarillas: [],
-    tarjetasRojas: [],
+    tarjetas: [],
     faltas: [],
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    portero: [],
-    jugadasDelPartido: []
+    asistencias: []
   };
 
-  // Estado del partido
   selectedStatus = 'No Finalizado';
   marcador = {
     equipo1: 0,
     equipo2: 0
   };
 
-  // Métodos para manejar cambios
-  actualizarGoles(equipo: number, goles: string[]) {
-
+  incrementScore(equipo: 'equipo1' | 'equipo2') {
+    this.marcador[equipo]++;
   }
 
-  actualizarTarjetasAmarillas(equipo: number, tarjetas: string[]) {
-
-  }
-
-  actualizarTarjetasRojas(equipo: number, tarjetas: string[]) {
-
-  }
-
-  actualizarFaltas(equipo: number, faltas: string[]) {
-
-  }
-
-  actualizarAlineacion(equipo: number, alineacion: string[]) {
-
-  }
-
-  actualizarSustituciones(equipo: number, sustituciones: string[]) {
-
-  }
-
-  actualizarGolEnContra(equipo: number, golEnContra: string[]) {
-
-  }
-
-  actualizarPortero(equipo: number, portero: string[]) {
-
-  }
-
-  actualizarJugadasDelPartido(equipo: number, jugadas: string[]) {
-
-  }
-
-  // Método para cambiar el estado del partido
-  cambiarEstadoPartido(estado: string) {
-    this.selectedStatus = estado;
+  decrementScore(equipo: 'equipo1' | 'equipo2') {
+    if (this.marcador[equipo] > 0) {
+      this.marcador[equipo]--;
+    }
   }
 }

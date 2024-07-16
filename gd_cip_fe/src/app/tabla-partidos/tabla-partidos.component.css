@@ -1,20 +1,14 @@
 .matches-container {
-  width: 400px;
   background-color: white;
   border: 1px solid #ddd;
   border-radius: 5px;
-  padding: 10px;
-}
-
-.matches-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .matches-header h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 1.5rem;
   color: #2e7d32;
 }
 
@@ -22,42 +16,14 @@
   margin-right: 5px;
 }
 
-button {
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-button.generate-button, button.add-date-button {
-  display: block;
-  width: 100%;
-  background-color: #1a237e;
-  color: white;
-  border-radius: 20px;
-  margin: 10px 0;
-  padding: 10px;
-  font-size: 16px;
-}
-
-button.generate-button {
-  margin-top: 20px;
-}
-
 .no-matches {
   text-align: center;
-  font-size: 24px;
+  font-size: 1.5rem;
   margin: 20px 0;
   color: #1a237e;
 }
 
 .match {
-  display: flex;
-  align-items: center;
   border-bottom: 1px solid #ddd;
   padding: 10px 0;
 }
@@ -66,30 +32,32 @@ button.generate-button {
   border-bottom: none;
 }
 
-.team {
-  display: flex;
-  align-items: center;
-}
-
 .team img {
-  width: 24px;
-  height: 24px;
-  margin-right: 5px;
+  width: 50px;
+  height: 50px;
 }
 
 .score {
-  flex-grow: 1;
-  text-align: center;
-  font-size: 18px;
+  font-size: 1.25rem;
+  font-weight: bold;
 }
 
 .group {
-  font-size: 14px;
-  margin: 2px;
+  font-size: 0.875rem;
   color: #757575;
 }
 
 .status.finalized {
   color: #4caf50;
+  font-weight: bold;
+}
+
+.status.in-progress {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.status.not-started {
+  color: #f44336;
   font-weight: bold;
 }
