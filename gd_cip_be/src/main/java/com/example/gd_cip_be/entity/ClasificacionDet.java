@@ -1,5 +1,6 @@
 package com.example.gd_cip_be.entity;
 
+import enums.Criterio;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -9,7 +10,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "clasificacion_det")
-public class ClasificacionDet {
+public class ClasificacionDet implements Comparable<ClasificacionDet> {
     
     @Id
     @Column
@@ -38,7 +39,7 @@ public class ClasificacionDet {
     private Integer claDetGolesContra;
     
     @Column
-    private Integer claDetDiferenciaGoles;
+    private Integer claDetDiferenciaPuntos;
     
     @Column
     private Integer claDetAprovechamiento;
@@ -119,12 +120,12 @@ public class ClasificacionDet {
         this.claDetGolesContra = claDetGolesContra;
     }
 
-    public Integer getClaDetDiferenciaGoles() {
-        return claDetDiferenciaGoles;
+    public Integer getClaDetDiferenciaPuntos() {
+        return claDetDiferenciaPuntos;
     }
 
-    public void setClaDetDiferenciaGoles(Integer claDetDiferenciaGoles) {
-        this.claDetDiferenciaGoles = claDetDiferenciaGoles;
+    public void setClaDetDiferenciaPuntos(Integer claDetDiferenciaGoles) {
+        this.claDetDiferenciaPuntos = claDetDiferenciaGoles;
     }
 
     public Integer getClaDetAprovechamiento() {
@@ -165,5 +166,37 @@ public class ClasificacionDet {
 
     public void setClaDetCabeceraId(Long claDetCabeceraId) {
         this.claDetCabeceraId = claDetCabeceraId;
+    }
+    
+    public int getValueByCriterio(Criterio criterio) {
+        switch (criterio) {
+        case PUNTOS: {
+            return this.claDetPuntos;
+        }
+        case APROVECHAMIENTO:{
+            return this.claDetAprovechamiento;
+        }
+        case DIFERENCIA_PUNTOS:{
+            return this.claDetDiferenciaPuntos;
+        }
+        case GOLES_FAVOR:{
+            return this.claDetGolesFavor;
+        }
+        case VICTORIAS:{
+            return this.claDetGanados;
+        }
+        case GOLES_CONTRA:{
+            return this.claDetGolesContra;
+        }
+        default:
+            throw new IllegalArgumentException("Unexpected value: " + criterio);
+        }
+    }
+
+    @Override
+    public int compareTo(ClasificacionDet o) {
+        if(this.claDetPuntos > o.claDetPuntos) return 1;
+        if(this.claDetPuntos < o.claDetPuntos) return -1;
+        return 0;
     }
 }
