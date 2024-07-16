@@ -6,7 +6,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.gd_cip_be.entity.Clasificacion;
+import com.example.gd_cip_be.dto.ClasificacionPosDTO;
+import com.example.gd_cip_be.entity.ClasificacionDet;
 import com.example.gd_cip_be.service.ClasificacionService;
 
 @RestController
@@ -17,7 +18,7 @@ public class ClasificacionController {
     ClasificacionService s;
     
     @GetMapping(path = "/{id}")
-    public Clasificacion getById(@PathVariable("id") Long id) {
-        return s.getById(id);
+    public ClasificacionPosDTO getById(@PathVariable("id") Long id) {
+        return s.getClasificacionPosById(id);
     }
 }

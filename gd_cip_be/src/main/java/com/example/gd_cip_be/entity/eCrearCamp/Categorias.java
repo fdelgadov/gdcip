@@ -15,7 +15,7 @@ public class Categorias {
 
     @Id
     @Column(name = "idCat", nullable = false)
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idCat;
 
     @Column(name = "catNombre", length = 150)

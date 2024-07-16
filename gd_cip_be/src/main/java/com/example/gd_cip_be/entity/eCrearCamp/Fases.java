@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 public class Fases {
     @Id
     @Column(name = "idfases", nullable = false)
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long idfases;
 
     @Column(name = "nombre", length = 150)
