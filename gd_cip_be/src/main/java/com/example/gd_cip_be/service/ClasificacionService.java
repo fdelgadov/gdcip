@@ -26,6 +26,17 @@ public class ClasificacionService {
     
     List<Criterio> criterios;
     
+    public ClasificacionService() {
+        criterios = new ArrayList<Criterio>();
+                
+        criterios.add(Criterio.PUNTOS);
+        criterios.add(Criterio.VICTORIAS);
+        criterios.add(Criterio.DIFERENCIA_PUNTOS);
+        criterios.add(Criterio.GOLES_FAVOR);
+        criterios.add(Criterio.GOLES_CONTRA);
+        criterios.add(Criterio.APROVECHAMIENTO);
+    }
+    
     public ClasificacionPosDTO getClasificacionPosById(Long id) {
         ClasificacionPosDTO res = null;
         
@@ -33,68 +44,140 @@ public class ClasificacionService {
                 .orElseThrow(() -> new RuntimeException("No se encontró cabecera con id "+id+""));
                 
         List<ClasificacionDet> detalles =  cdr.findAllByClaDetCabeceraId(id);
+        detalles = ordenarPorCriterioRecursivo(detalles, 0);
         
-        criterios.add(Criterio.PUNTOS);
-        criterios.add(Criterio.VICTORIAS);
-        criterios.add(Criterio.DIFERENCIA_PUNTOS);
-        criterios.add(Criterio.GOLES_FAVOR);
-        criterios.add(Criterio.GOLES_CONTRA);
-        criterios.add(Criterio.APROVECHAMIENTO);
-        
-        List<ClasificacionPosDetDTO> detalle = ordenarPorCriterio(detalles, 0);
+        List<ClasificacionPosDetDTO> detalle = ordenarPorCriterio(detalles);
         
         res = new ClasificacionPosDTO(cabecera, detalle);
         
         return res;
     }
     
-    public List<ClasificacionPosDetDTO> ordenarPorCriterio(List<ClasificacionDet> lista, int idxCriterio){
+    public List<ClasificacionPosDetDTO> ordenarPorCriterio(List<ClasificacionDet> lista){
         List<ClasificacionPosDetDTO> res = new ArrayList<ClasificacionPosDetDTO>();
-        if(idxCriterio == -1) {
-            int i = 1;
-            for(ClasificacionDet c: lista) {
-                res.add(new ClasificacionPosDetDTO(i, c));
-                i += 1;
-            }
-            
-            return res;
+        
+        int i = 1;
+        for(ClasificacionDet c: lista) {
+            res.add(new ClasificacionPosDetDTO(i, c));
+            i += 1;
         }
         
-        lista.sort((o1, o2) -> {
-            return  o1.compareTo(o2);
-        });
-        
-
-        
-        return null;
+        return res;
     }
     
-    public List<ClasificacionDet> ordenarPorCriterioRecursivo(List<ClasificacionDet> lista, int idxCriterio){
-        List<ClasificacionDet> res = new ArrayList<ClasificacionDet>();
+    /*
+    ordenarPorCriterioRecursivo(lista, criterio): Lista
+        res: Array
+        aux: Array
         
-        List<ClasificacionDet> aux = new ArrayList<ClasificacionDet>();
-        int auxNum = 0;
-        boolean noNull = false;
-        for(int i=0; i<lista.size(); i++) {
-            int value = lista.get(i).getValueByCriterio(criterios.get(idxCriterio));
+        estado: SIN_COPIA
+        
+        for i in (0, lista.size-1):
+            x = lista[i]
+            if SIN_COPIA:
+                if x == lista[i+1]:
+                    aux.add(x)
+                    estado = EN_COPIA
+                else:
+                    res.add(x)
+
+            if EN_COPIA:
+                if x == lista[i-1]:
+                    aux.add(x)
+                else:
+                    aux = ordenarPorCriterioRecursivo(aux, criterio+1)
+                    
+                    for j in aux:
+                        res.add(j)
+                        
+                    aux = Array
+                    res.add(x)
+                    estado = SIN_COPIA
+                    
+        if SIN_COPIA:
+            res.add(lista[-1])
+        else:
+            if lista[-1] == lista[-2]:
+                aux.add(lista[-1])
+                aux = ordenarPorCriterioRecursivo(aux, criterio+1)
+                for j in aux:
+                    res.add(j)
+            else:
+                aux = ordenarPorCriterioRecursivo(aux, criterio+1)
+                for j in aux:
+                    res.add(j)
+                res.add(lista[-1])
+                
+        return res;
+     */
+    public List<ClasificacionDet> ordenarPorCriterioRecursivo(List<ClasificacionDet> lista, int idxCriterio){
+        Criterio criterio = criterios.get(idxCriterio);
+        
+        List<ClasificacionDet> ordenado = new ArrayList<ClasificacionDet>(lista);
+        ordenado.sort((o1, o2) -> {
+            Integer a = o1.getValueByCriterio(criterio);
+            Integer b = o2.getValueByCriterio(criterio);
             
-            if(!noNull) {
-                auxNum = value;
-                noNull = true;
-                continue;
-            }
-            if(value == auxNum) {
-                res.add(lista.get(i));
+            return a.compareTo(b);
+        });
+        List<ClasificacionDet> res = new ArrayList<ClasificacionDet>();
+        List<ClasificacionDet> aux = new ArrayList<ClasificacionDet>();
+        
+        boolean enCopia = false;
+        
+        for(int i=0; i<ordenado.size()-1; i++) {
+            int value = ordenado.get(i).getValueByCriterio(criterio);
+            
+            if(!enCopia) {
+                if(value == ordenado.get(i+1).getValueByCriterio(criterio)) {
+                    aux.add(ordenado.get(i));
+                    enCopia = true;
+                }
+                else {
+                    res.add(ordenado.get(i));
+                }
             }
             else {
-                List<ClasificacionDet> temp = new ArrayList<>(res);
-                ordenarPorCriterioRecursivo(temp, idxCriterio+1);
-                for(ClasificacionDet c: temp) {
-                    res.add(c);
+                if(value == ordenado.get(i-1).getValueByCriterio(criterio)) {
+                    aux.add(ordenado.get(i));
+                }
+                else {
+                    aux = ordenarPorCriterioRecursivo(aux, idxCriterio+1);
+                    
+                    for(ClasificacionDet c: aux) {
+                        res.add(c);
+                    }
+                    
+                    aux = new ArrayList<ClasificacionDet>(); 
+                    res.add(ordenado.get(i));
+                    enCopia = false;
                 }
             }
         }
         
-        return null;
+        if(!enCopia) {
+            res.add(ordenado.getLast());
+        }
+        else {
+            if(ordenado.getLast() == ordenado.get(ordenado.size()-2)) {
+                aux.add(ordenado.getLast());
+                aux = ordenarPorCriterioRecursivo(aux, idxCriterio+1);
+                
+                for(ClasificacionDet c: aux) {
+                    res.add(c);
+                }
+            }
+            else {
+                aux = ordenarPorCriterioRecursivo(aux, idxCriterio+1);
+                
+                for(ClasificacionDet c: aux) {
+                    res.add(c);
+                }
+                
+                res.add(ordenado.getLast());
+            }
+        }
+        
+        return res;
     }
 }
