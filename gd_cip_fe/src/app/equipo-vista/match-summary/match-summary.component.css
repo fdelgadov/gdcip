@@ -1,0 +1,83 @@
+
+.match-summary {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    animation: slideIn 0.5s;
+    /*border-radius: 20px solid #ddd;*/
+  }
+
+  .match-summary:hover{
+    background-color: #dddddd33;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+
+  .state {
+    text-align: center;
+    font-size: 12px;
+    padding: 0px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.state.no-realizado {
+    color: rgb(2, 2, 2);
+    background-color: #bdbcbc;
+}
+
+.state.en-vivo {
+    color: rgb(0, 0, 0);
+    background-color: red;
+}
+
+.state.finalizado {
+    color: rgb(0, 0, 0);
+    background-color: green;
+}
+  .team-icon img {
+    width: 90px;
+    height: 90px;
+    margin-left: 100px;
+    margin-right: 110px;
+  }
+  
+  .score {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px;
+    border: 1px solid #bdbcbc; /* Agrega un borde negro de 2px */
+    background-color: #eee;
+    color: black;
+  }
+  
+  .score span {
+    margin: 0 5px;
+  }
+  
+  .team-nam {
+    margin-top: 1px;
+    font-size: 12px; /* Ajusta el tamaño de la letra según tus necesidades */
+    color: rgb(0, 0, 0); /* Ajusta el color según tus necesidades */
+    text-align: center;
+ }
+
+ .DatosPart h6 {
+  
+  margin: 0;
+  align-items: center; /* Centra horizontalmente */
+  font-size: 10px;
+  color: #333;
+  margin-top: auto;
+  max-width: auto;
+  background-color: #bdbcbc;
+ }

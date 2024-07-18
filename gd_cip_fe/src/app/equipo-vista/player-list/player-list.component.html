@@ -1,0 +1,41 @@
+<div class="info-tab">
+  <table>
+      <thead>
+        <tr>
+          <th>Jugadores</th>
+          <th>G</th>
+          <th>J</th>
+          <th>T.AM</th>
+          <th>T.R</th>
+          <th>T.AZ</th>
+          <th>FAL</th>
+          <th>ASS</th>
+          <th *ngIf="viewMode === 'admin'">Editar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let player of players">
+          <td>
+            <div class="player-details">
+              <img src="{{ player.icon }}" alt="Icono de jugador" class="player-icon">
+              <p class="player-name">{{player.name}}</p> 
+              <p class="player-number">{{ player.nrocamiseta }}</p>
+              <p class="player-position">{{ player.posicion }}</p>
+            </div>
+          </td>
+            
+          <td>⚽{{ player.goals }}</td>
+          <td>{{ player.matches }}</td>
+          <td>🟨{{ player.yellowCards }}</td>
+          <td>🟥{{ player.redCards }}</td>
+          <td>🟦{{ player.blueCards }}</td>
+          <td>{{ player.fouls }}</td>
+          <td>{{ player.assists }}</td>
+          <td *ngIf="viewMode === 'admin'">
+            <button (click)="openEditModal()"><mat-icon>edit</mat-icon></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  

@@ -17,7 +17,6 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatOptionModule } from '@angular/material/core'; // Importa el módulo de MatOption
 import { MatInputModule } from '@angular/material/input'; // Importa el módulo de MatInput si usas inputs
 
-
 import { CommonModule } from '@angular/common';
 
 import { CategoriaComponent } from './categoria/categoria.component';
@@ -34,6 +33,12 @@ import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { ClasificacionComponent } from './clasificacion/clasificacion.component';
 import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
+import { EquipoVistaComponent } from './equipo-vista/equipo-vista.component';
+import { TeamCardComponent } from './equipo-vista/team-card/team-card.component';
+import { PlayerListComponent } from './equipo-vista/player-list/player-list.component';
+import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summary.component';
+import { GestInfoCampComponent } from './gest-info-camp/gest-info-camp.component';
+import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/player-edit-modal.component';
 
 @NgModule({
   declarations: [
@@ -48,7 +53,13 @@ import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.compo
     CrCampCatComponent,
     RegisterUserComponent,
     ClasificacionComponent,
-    MenuCampeonatoComponent
+    MenuCampeonatoComponent,
+    EquipoVistaComponent,
+    TeamCardComponent,
+    PlayerListComponent,
+    MatchSummaryComponent,
+    GestInfoCampComponent,
+    PlayerEditModalComponent
   ],
   imports: [
     BrowserModule,

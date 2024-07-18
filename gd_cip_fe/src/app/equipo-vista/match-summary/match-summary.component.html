@@ -1,0 +1,58 @@
+
+
+<div [ngClass]="{'disabled': viewMode === 'user'}" class="match-summary" (click)="viewMode === 'admin' && openModal()" >
+  
+      <div class="team-icon">
+        <img [src]="match.team1.icon" alt="Team 1 Icon">
+        <div class="team-nam">Equipo 4</div>
+      </div>
+    
+      <div class="state" [ngClass]="getStateClass(match.state)">
+        <div class="score">
+          <span>{{ match.team1.score }}</span>
+          <span>:</span>
+          <span>{{ match.team2.score }}</span>
+        </div>
+        {{ match.state }}
+      </div>
+
+      <div class="team-icon">
+        <img [src]="match.team2.icon" alt="Team 2 Icon">
+        <div class="team-nam"> Equipo 2</div>
+      </div>
+</div>
+
+
+  <div class="match-summary">
+    <div class="team-icon">
+      <img [src]="match.team1.icon" alt="Team 1 Icon">
+      <div class="team-nam">Equipo 4</div>
+    </div>
+    <div class="score">
+      <span>{{ match.team1.score }}</span>
+      <span>:</span>
+      <span>{{ match.team2.score }}</span>
+    </div>
+    
+    <div class="team-icon">
+      <img [src]="match.team2.icon" alt="Team 2 Icon">
+      <div class="team-nam"> Equipo 2</div>
+    </div>
+  </div>
+
+  <div class="match-summary">
+    <div class="team-icon">
+      <img [src]="match.team1.icon" alt="Team 1 Icon">
+      <div class="team-nam">Equipo 4</div>
+    </div>
+    <div class="score">
+      <span>{{ match.team1.score }}</span>
+      <span>:</span>
+      <span>{{ match.team2.score }}</span>
+    </div>
+    
+    <div class="team-icon">
+      <img [src]="match.team2.icon" alt="Team 2 Icon">
+      <div class="team-nam"> Equipo 2</div>
+    </div>
+  </div>

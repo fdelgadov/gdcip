@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { CategoriaComponent } from './categoria/categoria.component';
@@ -10,6 +10,7 @@ import { Menu1Component } from './menu1/menu1.component';
 import { CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { ClasificacionComponent } from './clasificacion/clasificacion.component';
+import { EquipoVistaComponent } from './equipo-vista/equipo-vista.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -22,6 +23,7 @@ const routes: Routes = [
   { path: 'menu1', component: Menu1Component},
   { path: 'cr-camp-cat', component: CrCampCatComponent},
   { path: 'clasificacion', component: ClasificacionComponent},
+  { path: 'equipo-vista', component: EquipoVistaComponent},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
