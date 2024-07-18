@@ -6,6 +6,7 @@ import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.co
 import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { Menu1Component } from './menu1/menu1.component';
+import { Menu2Component } from './menu2/menu2.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -14,6 +15,7 @@ const routes: Routes = [
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
   { path: 'menu1', component: Menu1Component},
+  { path: 'menu2', component: Menu2Component},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

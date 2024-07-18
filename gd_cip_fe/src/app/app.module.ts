@@ -12,8 +12,9 @@ import { CrearCampeonatoComponent } from './crear-campeonato/crear-campeonato.co
 import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { Menu1Component } from './menu1/menu1.component';
-
+import { Menu2Component } from './menu2/menu2.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
     UserLoginComponent,
     AdminLoginComponent,
     Menu1Component,
+    Menu2Component,
   ],
   imports: [
     BrowserModule,
