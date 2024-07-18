@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-editar-resultado',
   templateUrl: './editar-resultado.component.html',
   styleUrls: ['./editar-resultado.component.css']
 })
-export class EditarResultadoComponent {
+export class EditarResultadoComponent implements OnInit {
   equipo1 = {
     nombre: 'Equipo 1',
     goles: [],
@@ -28,11 +28,19 @@ export class EditarResultadoComponent {
     asistencias: []
   };
 
-  selectedStatus = 'No Finalizado';
+  selectedStatus = 'no-finalizado';
   marcador = {
     equipo1: 0,
     equipo2: 0
   };
+
+  ngOnInit() {
+    this.initializeStatus();
+  }
+
+  initializeStatus() {
+    // Aquí puedes inicializar el estado del partido según sea necesario
+  }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
@@ -42,5 +50,13 @@ export class EditarResultadoComponent {
     if (this.marcador[equipo] > 0) {
       this.marcador[equipo]--;
     }
+  }
+
+  onStatusChange(newStatus: string) {
+    console.log('Estado del partido cambiado a:', newStatus);
+  }
+
+  guardar() {
+    console.log('Marcador guardado:', this.marcador);
   }
 }

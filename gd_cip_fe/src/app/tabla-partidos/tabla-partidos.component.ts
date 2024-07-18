@@ -2,8 +2,10 @@ import { Component, OnInit } from '@angular/core';
 
 interface Match {
   team1: string;
+  team1Icon?: string;
   score1: number;
   team2: string;
+  team2Icon?: string;
   score2: number;
   group: string;
   status: string;
@@ -26,11 +28,13 @@ export class TablaPartidosComponent {
   generateMatches(): void {
     const newMatch: Match = {
       team1: 'Equipo 1',
+      team1Icon: '', // Coloca la URL del icono del equipo o déjalo vacío
       score1: 0,
       team2: 'Equipo 2',
+      team2Icon: '', // Coloca la URL del icono del equipo o déjalo vacío
       score2: 0,
       group: 'Grupo X',
-      status: 'Finalizado'
+      status: 'No Finalizado'
     };
     this.matches.push(newMatch);
   }

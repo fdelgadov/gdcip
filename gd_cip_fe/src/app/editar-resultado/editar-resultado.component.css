@@ -1,12 +1,45 @@
+.border-rect {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 20px;
+}
+
 .score .carousel button {
-  background: none;
+  background: #28a745;
   border: none;
   cursor: pointer;
   font-size: 24px;
-  padding: 5px;
+  padding: 5px 10px;
+  color: white;
+  border-radius: 4px;
+  transition: background-color 0.3s;
 }
+
+.score .carousel button:hover {
+  background: #218838;
+}
+
 .score h1 {
   margin: 0 10px;
   font-size: 36px;
   color: black;
+}
+
+.carousel-item {
+  text-align: center;
+}
+
+.btn-outline-primary {
+  font-size: 24px;
+  padding: 10px 20px;
+}
+
+.header {
+  position: relative;
+}
+
+.header h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }

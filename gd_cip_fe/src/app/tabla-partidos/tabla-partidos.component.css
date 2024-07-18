@@ -37,6 +37,11 @@
   height: 50px;
 }
 
+.team i {
+  font-size: 2rem;
+  color: #757575;
+}
+
 .score {
   font-size: 1.25rem;
   font-weight: bold;
