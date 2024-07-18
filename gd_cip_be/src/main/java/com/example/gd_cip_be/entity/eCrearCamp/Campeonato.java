@@ -14,7 +14,7 @@ import jakarta.persistence.Table;
 public class Campeonato {
     @Id
     @Column(name = "camId", nullable = false)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCamp;
 
     @Column(name = "camTitulo", length = 150)

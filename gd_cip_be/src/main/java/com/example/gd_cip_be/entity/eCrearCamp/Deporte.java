@@ -13,7 +13,7 @@ public class Deporte {
 
     @Id
     @Column(name = "depId", nullable = false)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long iddeporte;
 
     @Column(name = "depNombre", length = 150)
