@@ -21,6 +21,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
+import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +35,9 @@ import { RegisterUserComponent } from './register-user/register-user.component';
     MisCampeonatosComponent,
     Menu1Component,
     CrCampCatComponent,
-    RegisterUserComponent
+    RegisterUserComponent,
+    OpcionesInfoCampeonatoComponent,
+    MenuCampeonatoComponent
   ],
   imports: [
     BrowserModule,
