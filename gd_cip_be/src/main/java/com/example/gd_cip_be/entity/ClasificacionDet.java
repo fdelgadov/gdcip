@@ -1,6 +1,7 @@
 package com.example.gd_cip_be.entity;
 
-import enums.Criterio;
+import com.example.gd_cip_be.enums.Criterio;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
