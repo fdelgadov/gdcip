@@ -1,0 +1,13 @@
+<!--Muestra solo datos del equipo, es el que aparece primero-->>
+<div class="team-card">  
+  <img [src]="team.image" alt="Team Image" class="team-image">
+    <div class="team-info">
+      <h2>{{ team.name }}</h2>
+      <div class="team-stats">
+        <p>Ganados: {{ team.wins }} </p> 
+        <p>Empates: {{ team.draws }} </p> 
+        <p>Perdido: {{ team.losses }}</p>
+      </div> 
+    </div>
+</div>
+  

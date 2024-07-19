@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { CategoriaComponent } from './categoria/categoria.component';
@@ -7,8 +7,14 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { Menu1Component } from './menu1/menu1.component';
-import {CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
+import { CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { InicioMenu2Component } from './inicio-menu2/inicio-menu2.component';
+import { TablaPartidosComponent } from './tabla-partidos/tabla-partidos.component';
+import { EditarResultadoComponent } from './editar-resultado/editar-resultado.component';
+import { ClasificacionComponent } from './clasificacion/clasificacion.component';
+import { EquipoVistaComponent } from './equipo-vista/equipo-vista.component';
+import { Menu2Component } from './menu2/menu2.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -20,6 +26,13 @@ const routes: Routes = [
   { path: 'home', component: MisCampeonatosComponent },// mis-campeonatos = home
   { path: 'menu1', component: Menu1Component},
   { path: 'cr-camp-cat', component: CrCampCatComponent},
+  { path: 'mis-campeonatos', component: MisCampeonatosComponent },
+  { path: 'inicio-menu2', component: InicioMenu2Component},
+  { path: 'partidos', component: TablaPartidosComponent},
+  { path: 'editar-resultado', component: EditarResultadoComponent},
+  { path: 'clasificacion', component: ClasificacionComponent},
+  { path: 'equipo-vista', component: EquipoVistaComponent},
+  { path: 'menu2', component: Menu2Component},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

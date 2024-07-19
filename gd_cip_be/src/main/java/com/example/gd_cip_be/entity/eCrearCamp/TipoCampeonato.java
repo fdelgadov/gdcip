@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 public class TipoCampeonato {
     @Id
     @Column(name = "idTC", nullable = false)
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idTC;
 
     @Column(name = "tipo", length = 150)
