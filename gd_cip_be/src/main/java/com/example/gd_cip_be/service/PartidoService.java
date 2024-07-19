@@ -22,6 +22,9 @@ public class PartidoService {
     @Autowired
     TarjetaService ts;
     
+    @Autowired
+    FaltaService fs;
+    
     public Partido getById(Long id) {
         return pr.findById(id).orElseThrow(() -> new RuntimeException("Partido con id "+id+" no encontrado."));
     }
@@ -38,7 +41,7 @@ public class PartidoService {
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 1),
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 2),
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 3),
-                null,
+                fs.getByPartidoIdEquipoId(partidoId, equipoId),
                 null,
                 null,
                 null,
