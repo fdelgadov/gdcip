@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { AuthGoogleService } from '../auth-google.service'; //servicio de autenticación de Google
+import { FacebookService } from '../facebook.service';
+import { UsuarioAdminService } from '../services/usuario-admin.service';
+import { Router } from '@angular/router';
 
 declare var FB: any;
 
@@ -12,12 +16,20 @@ declare var FB: any;
 export class AdminLoginComponent implements OnInit {
   loginForm!: FormGroup;
 
-  constructor(private fb: FormBuilder, private http: HttpClient) {}
+  constructor(
+    private fb: FormBuilder,
+    private service: UsuarioAdminService,
+    private router: Router,
+    private authGoogleService: AuthGoogleService,
+    private facebookService: FacebookService,
+    private http: HttpClient
+  ) {}
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      username: ['', Validators.required],
-      password: ['', Validators.required]
+      cip: [''],
+      usuEmail: ['', Validators.required],
+      usuContraseña: ['', Validators.required]
     });
     // Inicializar el SDK de Facebook
     (window as any).fbAsyncInit = function() {
@@ -42,16 +54,29 @@ export class AdminLoginComponent implements OnInit {
   }
 
   onLogin(): void {
+    const v = this.loginForm.value
+
     if (this.loginForm.valid) {
       // Lógica de inicio de sesión aquí
       console.log('Formulario de administrador válido', this.loginForm.value);
+      
+      let request;
+      request = this.service.loginAdmin(v);
+      request.subscribe((data) => {
+        console.log(data);
+
+        if (data != null){
+          this.router.navigate(['/home'])
+        }
+      })
     } else {
       console.log('Formulario de administrador inválido');
     }
+    
   }
 
   loginWithGoogle(): void {
-    // Lógica de inicio de sesión con Google aquí
+    this.authGoogleService.loginAdmin(); // Usa el servicio de autenticación para iniciar sesión con Google
   }
 
   loginWithFacebook(): void {
@@ -73,6 +98,7 @@ export class AdminLoginComponent implements OnInit {
     // Aquí puedes usar HttpClient para enviar el token al backend
     this.http.post('http://localhost:8080/api/auth/facebook', { accessToken })
       .subscribe(response => {
+        console.log('Datos enviados al backend: ', { accessToken })
         console.log('Respuesta del servidor:', response);
       }, error => {
         console.error('Error al enviar el token al backend:', error);

@@ -1,8 +1,8 @@
 <div>
   <div class="buttons-container">
-    <h2 >Deportes</h2>
+    <h2>Deportes</h2>
     <div *ngFor="let deporte of deportes">
-      <button class="deporte-button">{{ deporte }}</button>
+      <button (click)="abrirModalCrearCampeonato(deporte)" class="deporte-button">{{ deporte.nombre }}</button>
     </div>
   </div>  
 </div>

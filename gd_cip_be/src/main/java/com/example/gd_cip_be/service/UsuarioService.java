@@ -23,4 +23,17 @@ public class UsuarioService {
     public Usuario getByEmail(String email) {
         return r.getByEmail(email);
     }
+    
+    public Usuario login(String email, String contraseña) {
+        Usuario u = r.getByEmail(email);
+        
+        if(u == null)
+            return null;
+        if(u.getUsuContraseña().contentEquals(contraseña)) {
+            return u;
+        }
+        else {
+            return null;
+        }
+    }
 }
