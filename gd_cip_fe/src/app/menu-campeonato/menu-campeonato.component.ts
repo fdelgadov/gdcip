@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 
-
 @Component({
   selector: 'app-menu-campeonato',
   templateUrl: './menu-campeonato.component.html',
@@ -18,5 +17,4 @@ export class MenuCampeonatoComponent {
     { nombre: 'Equipo 5' },
     { nombre: 'Equipo 6' }, 
   ];
-
 }

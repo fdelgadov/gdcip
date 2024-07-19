@@ -6,7 +6,17 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
 import { HttpClientModule } from '@angular/common/http';
+
 import { MatDialogModule } from '@angular/material/dialog'//ng add @angular/material
+import { MatTableModule } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatOptionModule } from '@angular/material/core'; // Importa el módulo de MatOption
+import { MatInputModule } from '@angular/material/input'; // Importa el módulo de MatInput si usas inputs
+
 import { CommonModule } from '@angular/common';
 
 import { CategoriaComponent } from './categoria/categoria.component';
@@ -28,6 +38,13 @@ import { AgregarEquipoComponent } from './agregar-equipo/agregar-equipo.componen
 import { TablaPartidosComponent } from './tabla-partidos/tabla-partidos.component';
 import { EditarResultadoComponent } from './editar-resultado/editar-resultado.component';
 import { EditableBoxComponent } from './editable-box/editable-box.component';
+import { ClasificacionComponent } from './clasificacion/clasificacion.component';
+import { EquipoVistaComponent } from './equipo-vista/equipo-vista.component';
+import { TeamCardComponent } from './equipo-vista/team-card/team-card.component';
+import { PlayerListComponent } from './equipo-vista/player-list/player-list.component';
+import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summary.component';
+import { GestInfoCampComponent } from './gest-info-camp/gest-info-camp.component';
+import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/player-edit-modal.component';
 
 @NgModule({
   declarations: [
@@ -47,19 +64,35 @@ import { EditableBoxComponent } from './editable-box/editable-box.component';
     AgregarEquipoComponent,
     TablaPartidosComponent,
     EditarResultadoComponent,
-    EditableBoxComponent
+    EditableBoxComponent,
+    ClasificacionComponent,
+    EquipoVistaComponent,
+    TeamCardComponent,
+    PlayerListComponent,
+    MatchSummaryComponent,
+    GestInfoCampComponent,
+    PlayerEditModalComponent
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     ReactiveFormsModule,
     HttpClientModule,
     OAuthModule.forRoot(),
     NoopAnimationsModule,
     FormsModule,
-    MatDialogModule,
     BrowserAnimationsModule,
-    CommonModule
+    CommonModule,
+    MatDialogModule,
+    MatTableModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSlideToggleModule,
+    MatOptionModule,
+    MatInputModule
   ],
   providers: [],
   bootstrap: [AppComponent]
