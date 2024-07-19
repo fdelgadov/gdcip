@@ -1,4 +1,4 @@
-package enums;
+package com.example.gd_cip_be.enums;
 
 public enum Criterio {
     PUNTOS,

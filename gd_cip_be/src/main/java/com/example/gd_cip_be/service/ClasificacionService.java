@@ -12,8 +12,7 @@ import com.example.gd_cip_be.entity.ClasificacionCab;
 import com.example.gd_cip_be.entity.ClasificacionDet;
 import com.example.gd_cip_be.entity.repository.ClasificacionCabRepository;
 import com.example.gd_cip_be.entity.repository.ClasificacionDetRepository;
-
-import enums.Criterio;
+import com.example.gd_cip_be.enums.Criterio;
 
 @Service
 public class ClasificacionService {
