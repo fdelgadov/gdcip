@@ -14,6 +14,7 @@ import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { Menu1Component } from './menu1/menu1.component';
 import { Menu2Component } from './menu2/menu2.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { VistaPartidoComponent } from './vista-partido/vista-partido.component';
 
 
 @NgModule({
@@ -26,6 +27,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
     AdminLoginComponent,
     Menu1Component,
     Menu2Component,
+    VistaPartidoComponent,
   ],
   imports: [
     BrowserModule,
