@@ -14,6 +14,7 @@ import { TablaPartidosComponent } from './tabla-partidos/tabla-partidos.componen
 import { EditarResultadoComponent } from './editar-resultado/editar-resultado.component';
 import { ClasificacionComponent } from './clasificacion/clasificacion.component';
 import { EquipoVistaComponent } from './equipo-vista/equipo-vista.component';
+import { Menu2Component } from './menu2/menu2.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -31,6 +32,7 @@ const routes: Routes = [
   { path: 'editar-resultado', component: EditarResultadoComponent},
   { path: 'clasificacion', component: ClasificacionComponent},
   { path: 'equipo-vista', component: EquipoVistaComponent},
+  { path: 'menu2', component: Menu2Component},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

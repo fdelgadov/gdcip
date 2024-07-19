@@ -26,7 +26,7 @@ import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { Menu1Component } from './menu1/menu1.component';
-
+import { Menu2Component } from './menu2/menu2.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
@@ -45,6 +45,7 @@ import { PlayerListComponent } from './equipo-vista/player-list/player-list.comp
 import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summary.component';
 import { GestInfoCampComponent } from './gest-info-camp/gest-info-camp.component';
 import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/player-edit-modal.component';
+
 
 @NgModule({
   declarations: [
@@ -71,7 +72,8 @@ import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/playe
     PlayerListComponent,
     MatchSummaryComponent,
     GestInfoCampComponent,
-    PlayerEditModalComponent
+    PlayerEditModalComponent,
+    Menu2Component,
   ],
   imports: [
     BrowserModule,
