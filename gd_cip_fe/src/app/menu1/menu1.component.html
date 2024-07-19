@@ -149,13 +149,13 @@
                                         <p class="card-text">Campaonato con una sola modalidad y una sola categoria</p>
                                         <!--Se agregaron modificaciones temporales para mostra datos-->
                                         <button type="button" class="btn btn-success" data-bs-toggle="modal"
-                                            data-bs-target="#exampleModal">
+                                            href="#exampleModal">
                                             Seleccionar
                                         </button>
                                         <!-- Modal boton-->
                                         <div class="modal fade" id="exampleModal" tabindex="-1"
                                             aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                            <div class="modal-dialog">
+                                            <div class="modal-dialog modal-sm">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
                                                         <h5 class="modal-title" id="exampleModalLabel">Creacion de
@@ -164,19 +164,15 @@
                                                             aria-label="Close"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <div class="mb-3">
+                                                        <app-lista-deportes/>
+                                                        <!--<div class="mb-3">
                                                             <label for="exampleFormControlTextarea1"
                                                                 class="form-label">Nombre del Campeonato</label>
                                                             <textarea class="form-control"
                                                                 id="exampleFormControlTextarea1" rows="1"></textarea>
-                                                        </div>
+                                                        </div>-->
                                                     </div>
-                                                    <div class="modal-footer">
-                                                        <button type="button" class="btn btn-secondary"
-                                                            data-bs-dismiss="modal">Cerrar</button>
-                                                        <button type="button" class="btn btn-primary">Crear
-                                                            Campeonato</button>
-                                                    </div>
+                                                    
                                                 </div>
                                             </div>
                                         </div>

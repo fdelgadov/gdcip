@@ -15,7 +15,7 @@ export class ListaCampeonatosComponent {
   navigateToMenu2() {
     this.router.navigate(['/menu2']);
   }
-  editarCampeonato1 = false;
+  
   campeonatos = [
     { nombre: 'Campeonato 1' },
     { nombre: 'Campeonato 2' },
