@@ -34,6 +34,9 @@ public class PartidoService {
     @Autowired
     PorteroService ps;
     
+    @Autowired
+    JugadaService js;
+    
     public Partido getById(Long id) {
         return pr.findById(id).orElseThrow(() -> new RuntimeException("Partido con id "+id+" no encontrado."));
     }
@@ -55,7 +58,7 @@ public class PartidoService {
                 ss.getByPartidoIdEquipoId(partidoId, equipoId),
                 gs.getByPartidoIdEquipoId(partidoId, equipoId, 1),
                 ps.getByPartidoIdEquipoId(partidoId, equipoId),
-                null);
+                js.getByPartidoIdEquipoId(partidoId, equipoId));
         
         return res;
     }
