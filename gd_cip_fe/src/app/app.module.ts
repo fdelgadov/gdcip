@@ -46,6 +46,13 @@ import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summar
 import { GestInfoCampComponent } from './gest-info-camp/gest-info-camp.component';
 import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/player-edit-modal.component';
 
+import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
+import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
+
+// Importaciones de Angular Material
+import { MatListModule } from '@angular/material/list';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 @NgModule({
   declarations: [
@@ -74,6 +81,9 @@ import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/playe
     GestInfoCampComponent,
     PlayerEditModalComponent,
     Menu2Component,
+    OpcionesInfoCampeonatoComponent,
+    MenuCampeonatoComponent,
+    GestionJugadoresComponent
   ],
   imports: [
     BrowserModule,
@@ -94,7 +104,14 @@ import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/playe
     MatIconModule,
     MatSlideToggleModule,
     MatOptionModule,
-    MatInputModule
+    MatInputModule,
+    // Importaciones de Angular Material
+    MatInputModule,
+    MatButtonModule,
+    MatListModule,
+    MatIconModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   providers: [],
   bootstrap: [AppComponent]
