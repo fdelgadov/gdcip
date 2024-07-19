@@ -11,6 +11,7 @@ import {CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
+import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -24,6 +25,7 @@ const routes: Routes = [
   { path: 'cr-camp-cat', component: CrCampCatComponent},
   { path: 'opciones-info-campeonato', component: OpcionesInfoCampeonatoComponent },
   { path: 'menu-campeonato', component: MenuCampeonatoComponent },
+  { path: 'gestion-jugadores', component: GestionJugadoresComponent },
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

@@ -23,6 +23,15 @@ import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
+import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
+
+// Importaciones de Angular Material
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatListModule } from '@angular/material/list';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 @NgModule({
   declarations: [
@@ -37,7 +46,8 @@ import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.compo
     CrCampCatComponent,
     RegisterUserComponent,
     OpcionesInfoCampeonatoComponent,
-    MenuCampeonatoComponent
+    MenuCampeonatoComponent,
+    GestionJugadoresComponent
   ],
   imports: [
     BrowserModule,
@@ -49,7 +59,14 @@ import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.compo
     FormsModule,
     MatDialogModule,
     BrowserAnimationsModule,
-    CommonModule
+    CommonModule,
+    // Importaciones de Angular Material
+    MatInputModule,
+    MatButtonModule,
+    MatListModule,
+    MatIconModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   providers: [],
   bootstrap: [AppComponent]
