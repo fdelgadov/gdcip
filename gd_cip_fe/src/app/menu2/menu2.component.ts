@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
   styleUrls: ['./menu2.component.css']
 })
 export class Menu2Component {
-  nameCampeonato= "Campeonato ##"
+  nameCampeonato= "C01";
   username= "juampe";
   nuevoCampeonatoOpen= true;
   isLoggedIn= true;
