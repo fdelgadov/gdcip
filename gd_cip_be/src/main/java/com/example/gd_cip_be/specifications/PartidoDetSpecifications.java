@@ -18,4 +18,9 @@ public class PartidoDetSpecifications {
         return (root, query, criteriaBuilder) ->
             criteriaBuilder.equal(root.get("colorId"), colorId);
     }
+    
+    public static Specification<Object> isEnContra(Integer v){
+        return (root, query, criteriaBuilder) ->
+            criteriaBuilder.equal(root.get("enContra"), v);
+    }
 }

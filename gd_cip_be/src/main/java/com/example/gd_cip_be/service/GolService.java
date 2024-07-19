@@ -17,11 +17,12 @@ public class GolService {
     @Autowired
     GolRepository gr;
     
-    public List<Gol> getByPartidoIdEquipoId(Long partidoId, Long equipoId){
+    public List<Gol> getByPartidoIdEquipoId(Long partidoId, Long equipoId, Integer enContra){
         Specification<Object> isInPartido = PartidoDetSpecifications.isInPartido(partidoId);
         Specification<Object> isInEquipo = PartidoDetSpecifications.isInEquipo(equipoId);
+        Specification<Object> isEnContra = PartidoDetSpecifications.isEnContra(enContra);
         
-        Specification<Object> finalSpec = Specification.where(isInPartido).and(isInEquipo);
+        Specification<Object> finalSpec = Specification.where(isInPartido).and(isInEquipo).and(isEnContra);
         
         List<Gol> res = new ArrayList<Gol>();
         

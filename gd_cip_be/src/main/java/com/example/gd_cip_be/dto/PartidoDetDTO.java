@@ -13,7 +13,7 @@ public class PartidoDetDTO {
     private List alineacion;
     private List sustituciones;
     private List golesContra;
-    private List protero;
+    private List portero;
     private List jugadasPartido;    
     
     public PartidoDetDTO(
@@ -25,7 +25,7 @@ public class PartidoDetDTO {
             List alineacion,
             List sustituciones,
             List golesContra,
-            List protero,
+            List portero,
             List jugadasPartido)
     {
         this.goles = goles;
@@ -36,7 +36,7 @@ public class PartidoDetDTO {
         this.alineacion = alineacion;
         this.sustituciones = sustituciones;
         this.golesContra = golesContra;
-        this.protero = protero;
+        this.portero = portero;
         this.jugadasPartido = jugadasPartido;
     }
 
@@ -104,12 +104,12 @@ public class PartidoDetDTO {
         this.golesContra = golesContra;
     }
 
-    public List getProtero() {
-        return protero;
+    public List getPortero() {
+        return portero;
     }
 
-    public void setProtero(List protero) {
-        this.protero = protero;
+    public void setPortero(List portero) {
+        this.portero = portero;
     }
 
     public List getJugadasPartido() {

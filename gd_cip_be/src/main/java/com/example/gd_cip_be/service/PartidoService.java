@@ -28,6 +28,9 @@ public class PartidoService {
     @Autowired
     AlineacionService as;
     
+    @Autowired
+    SustitucionService ss;
+    
     public Partido getById(Long id) {
         return pr.findById(id).orElseThrow(() -> new RuntimeException("Partido con id "+id+" no encontrado."));
     }
@@ -40,14 +43,14 @@ public class PartidoService {
         PartidoDetDTO res = null;
         
         res = new PartidoDetDTO(
-                gs.getByPartidoIdEquipoId(partidoId, equipoId),
+                gs.getByPartidoIdEquipoId(partidoId, equipoId, 0),
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 1),
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 2),
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 3),
                 fs.getByPartidoIdEquipoId(partidoId, equipoId),
                 as.getByPartidoIdEquipoId(partidoId, equipoId),
-                null,
-                null,
+                ss.getByPartidoIdEquipoId(partidoId, equipoId),
+                gs.getByPartidoIdEquipoId(partidoId, equipoId, 1),
                 null,
                 null);
         
