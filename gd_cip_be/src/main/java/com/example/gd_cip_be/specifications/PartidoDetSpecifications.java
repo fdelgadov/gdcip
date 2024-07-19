@@ -2,8 +2,6 @@ package com.example.gd_cip_be.specifications;
 
 import org.springframework.data.jpa.domain.Specification;
 
-import com.example.gd_cip_be.entity.Gol;
-
 public class PartidoDetSpecifications {
     
     public static Specification<Object> isInPartido(Long partidoId){
@@ -14,5 +12,10 @@ public class PartidoDetSpecifications {
     public static Specification<Object> isInEquipo(Long equipoId){
         return (root, query, criteriaBuilder) ->
             criteriaBuilder.equal(root.get("equipoId"), equipoId);
+    }
+    
+    public static Specification<Object> isColor(Integer colorId){
+        return (root, query, criteriaBuilder) ->
+            criteriaBuilder.equal(root.get("colorId"), colorId);
     }
 }

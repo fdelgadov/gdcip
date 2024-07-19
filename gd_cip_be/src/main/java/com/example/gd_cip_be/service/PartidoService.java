@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.gd_cip_be.dto.PartidoDetDTO;
+import com.example.gd_cip_be.entity.Gol;
 import com.example.gd_cip_be.entity.Partido;
 import com.example.gd_cip_be.entity.repository.PartidoRepository;
 
@@ -17,6 +18,9 @@ public class PartidoService {
     
     @Autowired
     GolService gs;
+    
+    @Autowired
+    TarjetaService ts;
     
     public Partido getById(Long id) {
         return pr.findById(id).orElseThrow(() -> new RuntimeException("Partido con id "+id+" no encontrado."));
@@ -31,9 +35,9 @@ public class PartidoService {
         
         res = new PartidoDetDTO(
                 gs.getByPartidoIdEquipoId(partidoId, equipoId),
-                null,
-                null,
-                null,
+                ts.getByPartidoIdEquipoId(partidoId, equipoId, 1),
+                ts.getByPartidoIdEquipoId(partidoId, equipoId, 2),
+                ts.getByPartidoIdEquipoId(partidoId, equipoId, 3),
                 null,
                 null,
                 null,
