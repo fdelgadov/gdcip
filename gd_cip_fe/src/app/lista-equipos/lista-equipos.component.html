@@ -2,6 +2,31 @@
     <form class="d-flex mt-5 " role="search">
         <input class="form-control me-2" type="search" placeholder="Nombre del Equipo" aria-label="Search">
         <button class="btn btn-outline-success" type="submit">Buscar</button>
+        <button type="button" class="btn btn-outline-success ml-2" data-bs-toggle="modal"
+            data-bs-target="#exampleModal">
+            Añadir
+        </button>
+        <!-- Modal boton-->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Creacion de
+                            Equipo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <app-agregar-equipo/>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary">Crear
+                            Equipo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Se agregaron modificaciones temporales para mostra datos-->
     </form>
 </div>
 
@@ -11,10 +36,20 @@
         <div *ngFor="let equipo of equipos">
             <div class="row">
                 <div class="col-11">
-                    <button type="button" class="list-group-item list-group-item-action ">
+                    <button type="button" class="list-group-item list-group-item-action " (click)="editarEquipo1 = !editarEquipo1">
                         <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
                         {{equipo.nombre}}
                     </button>
+
+
+                    <div *ngIf="editarEquipo1">
+                        <div class="container-4 m-5 ">
+                        <app-agregar-equipo/>
+                        </div>
+                    </div>
+
+
+
                 </div>
                 <div class="col-1">
                     <button>

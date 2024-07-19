@@ -22,13 +22,13 @@ export class InicioMenu2Component {
   privacidadTorneo = "Publico";
   emailOrganizador = "renatobegazo@gmail.com";
   phoneNumberOrganizador = "981041701";
-  campeonatos = [
-    { nombre: 'Campeonato 1' },
-    { nombre: 'Campeonato 2' },
-    { nombre: 'Campeonato 3' },
-    { nombre: 'Campeonato 4' },
-    { nombre: 'Campeonato 5' },
-    { nombre: 'Campeonato 6' }, 
+  equipos = [
+    { nombre: 'Equipo 1' },
+    { nombre: 'Equipo 2' },
+    { nombre: 'Equipo 3' },
+    { nombre: 'Equipo 4' },
+    { nombre: 'Equipo 5' },
+    { nombre: 'Equipo 6' }, 
   ];
   comentarios: Comentario[] = [
     new Comentario('Usuario 1', 'Este es un gran producto.', "17/06/2023"),

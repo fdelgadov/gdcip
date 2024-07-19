@@ -16,12 +16,12 @@
       </div>
     </div>
     <div class="col-auto">
-      <button class="btn btn-primary">
+      <button class="btn btn-success">
         <i class="bi bi-three-dots-vertical"></i>
       </button>
     </div>
   </div>
-  <button *ngIf="!phaseSelected" class="btn btn-primary w-100 mb-2" (click)="addDate()">AGREGAR FECHA</button>
+  <button *ngIf="!phaseSelected" class="btn btn-success w-100 mb-2" (click)="addDate()">AGREGAR FECHA</button>
   <button *ngIf="phaseSelected" class="btn btn-success w-100 mb-2" (click)="generateMatches()">GENERAR PARTIDOS</button>
   <div *ngIf="matches.length === 0 && phaseSelected" class="no-matches">No hay partidos</div>
   <div *ngFor="let match of matches" class="match row align-items-center mb-3">
@@ -36,7 +36,28 @@
       <i *ngIf="!match.team2Icon" class="bi bi-trophy-fill"></i>
       <span>{{ match.team2 }}</span>
     </div>
-    <div class="group col-12 text-center mt-2">{{ match.group }}</div>
+    <div class="group col-12 text-center mt-2">
+      {{ match.group }}
+      <button class="btn btn-transparent " data-bs-toggle="modal" data-bs-target="#exampleModal2">
+        <i class="bi bi-three-dots-vertical"></i>
+      </button>
+      
+       <!-- Modal boton-->
+       <div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Creacion de Campeonato</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <app-opciones-info-campeonato/>
+            </div>
+        </div>
+        </div>
+    </div>
+    <!--Se agregaron modificaciones temporales para mostra datos-->
+    </div>
     <div class="status col-12 text-center mt-2" [ngClass]="{'finalized': match.status === 'Finalizado', 'in-progress': match.status === 'En Progreso', 'not-started': match.status === 'No Iniciado'}">{{ match.status }}</div>
   </div>
 </div>

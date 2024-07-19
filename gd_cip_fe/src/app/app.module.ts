@@ -53,6 +53,7 @@ import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores
 import { MatListModule } from '@angular/material/list';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { ListaCampeonatosComponent } from './lista-campeonatos/lista-campeonatos.component';
 
 @NgModule({
   declarations: [
@@ -83,7 +84,8 @@ import { MatNativeDateModule } from '@angular/material/core';
     Menu2Component,
     OpcionesInfoCampeonatoComponent,
     MenuCampeonatoComponent,
-    GestionJugadoresComponent
+    GestionJugadoresComponent,
+    ListaCampeonatosComponent
   ],
   imports: [
     BrowserModule,
