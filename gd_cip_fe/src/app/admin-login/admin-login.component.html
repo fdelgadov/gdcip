@@ -1,7 +1,7 @@
 <div class="background-container"></div>
 <div class="login-container">
     <h2>LOGIN - ADMIN</h2>
-    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">        
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
         <div class="form-group">
             <label for="username">Usuario:</label>
             <input type="text" id="username" formControlName="usuEmail">
@@ -11,10 +11,8 @@
             <input type="password" id="password" formControlName="usuContraseña">
         </div>
         <button type="submit">LOGIN</button>
-    </form>
-    <a href="#">Nueva Cuenta</a>
-    <div>
+        <a href="#">Nueva Cuenta</a>
         <button class="google-btn" (click)="loginWithGoogle()">Inicia sesión con Google</button>
         <button class="facebook-btn" (click)="loginWithFacebook()">Inicia sesión con Facebook</button>
-    </div>
+    </form>
 </div>

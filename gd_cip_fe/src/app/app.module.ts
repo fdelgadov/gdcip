@@ -25,6 +25,9 @@ import { InicioMenu2Component } from './inicio-menu2/inicio-menu2.component';
 import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
 import { ListaEquiposComponent } from './lista-equipos/lista-equipos.component';
 import { AgregarEquipoComponent } from './agregar-equipo/agregar-equipo.component';
+import { TablaPartidosComponent } from './tabla-partidos/tabla-partidos.component';
+import { EditarResultadoComponent } from './editar-resultado/editar-resultado.component';
+import { EditableBoxComponent } from './editable-box/editable-box.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +44,10 @@ import { AgregarEquipoComponent } from './agregar-equipo/agregar-equipo.componen
     InicioMenu2Component,
     MenuCampeonatoComponent,
     ListaEquiposComponent,
-    AgregarEquipoComponent
+    AgregarEquipoComponent,
+    TablaPartidosComponent,
+    EditarResultadoComponent,
+    EditableBoxComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,66 @@
+<div class="container border-rect">
+  <header class="d-flex align-items-center justify-content-between py-3 border-bottom bg-success">
+    <button class="btn btn-link text-white back-button">
+      <i class="bi bi-arrow-left" style="font-size: 2em"></i>
+    </button>
+    <h1 class="text-center text-white m-0" style="position: absolute; left: 50%; transform: translateX(-50%);">EDITAR RESULTADO</h1>
+    <div class="col-auto">
+      <button class="btn btn-primary">
+        <i class="bi bi-three-dots-vertical"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="status-score mt-4 text-center">
+    <div class="status-selector mb-3" style="width:20%; position: relative; left: 50%; transform: translateX(-50%);">
+      <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange($event)">
+        <option value="finalizado">Finalizado</option>
+        <option value="no-finalizado">No Finalizado</option>
+        <option value="en-vivo">En Vivo</option>
+      </select>
+    </div>
+    <div class="score d-flex justify-content-center align-items-center">
+      <div class="carousel d-flex align-items-center">
+        <button class="btn btn-success btn-sm" (click)="decrementScore('equipo1')">-</button>
+        <h1>{{ marcador.equipo1 }}</h1>
+        <button class="btn btn-success btn-sm" (click)="incrementScore('equipo1')">+</button>
+      </div>
+      <span class="mx-5 h2">x</span>
+      <div class="carousel d-flex align-items-center">
+        <button class="btn btn-success btn-sm" (click)="decrementScore('equipo2')">-</button>
+        <h1>{{ marcador.equipo2 }}</h1>
+        <button class="btn btn-success btn-sm" (click)="incrementScore('equipo2')">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="teams row mt-4 justify-content-center ">
+    <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light mb-4 mb-md-0 me-md-4">
+      <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
+      <h2>{{ equipo1.nombre }}</h2>
+      <div class="details w-100">
+        <app-editable-box title="Goles" [items]="equipo1.goles"></app-editable-box>
+        <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true"></app-editable-box>
+        <app-editable-box title="Faltas" [items]="equipo1.faltas"></app-editable-box>
+        <app-editable-box title="Alineación" [items]="equipo1.alineacion"></app-editable-box>
+        <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones"></app-editable-box>
+        <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra"></app-editable-box>
+        <app-editable-box title="Asistencias" [items]="equipo1.asistencias"></app-editable-box>
+      </div>
+    </div>
+
+    <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
+      <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
+      <h2>{{ equipo2.nombre }}</h2>
+      <div class="details w-100">
+        <app-editable-box title="Goles" [items]="equipo2.goles"></app-editable-box>
+        <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [isCardBox]="true"></app-editable-box>
+        <app-editable-box title="Faltas" [items]="equipo2.faltas"></app-editable-box>
+        <app-editable-box title="Alineación" [items]="equipo2.alineacion"></app-editable-box>
+        <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones"></app-editable-box>
+        <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra"></app-editable-box>
+        <app-editable-box title="Asistencias" [items]="equipo2.asistencias"></app-editable-box>
+      </div>
+    </div>
+  </div>
+</div>
