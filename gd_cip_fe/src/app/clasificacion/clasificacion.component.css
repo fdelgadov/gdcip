@@ -1,3 +1,34 @@
+/* Estilos generales */
+.dropdown {
+  text-align: center;
+}
+
+/* Estilo del select */
+.styled-select select {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 100px;
+  background-color: #f9f9f9;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Animación */
+}
+
+
+.Clasificación-content{
+    background-color: #fff;
+    background: rgba(255, 255, 255, 0.7);
+    border-color: #000000;
+    margin: 2% auto;
+    padding: 40px;
+    width: 100%;
+    max-width: 700px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agrega una sombra */
+}
+
 /* Eliminar estilos por defecto de Angular Material en las celdas del encabezado */
 .mat-header-cell {
   background-color: transparent !important; /* Asegura que el fondo sea transparente */
@@ -36,7 +67,7 @@
 .header {
   display: flex; /* Flexbox para alinear elementos */
   align-items: center; /* Alinea verticalmente los elementos */
-  background-color: rgba(0, 0, 0, 0.705); /* Color de fondo semitransparente */
+  background-color: rgb(255, 255, 255); /* Color de fondo semitransparente */
   border-radius: 20px; /* Bordes redondeados */
   padding: 5px; /* Espacio interno del encabezado */
 }
@@ -89,8 +120,8 @@
 button {
   background-color: #04167a; /* Color de fondo del botón */
   color: white; /* Color del texto del botón */
-  margin-left: 127px; /* Espacio a la izquierda del botón */
-  margin-right: 80px; /* Espacio a la derecha del botón */
+  margin-left: 175px; /* Espacio a la izquierda del botón */
+  margin-right: 0px; /* Espacio a la derecha del botón */
   display: block; /* Comportamiento de bloque */
 }
 
@@ -249,5 +280,23 @@ table {
   height: 72px; /* Altura de la línea inferior */
   bottom: -2px; /* Mueve la línea hacia abajo */
 }
+
+
+.toggle-container {
+  display: flex;
+  align-items: center; /* Centramos verticalmente */
+  padding-left: 70px;
+  border-color: #04167a;
+}
+
+/* Estilo para el texto */
+.toggle-text {
+  font-weight: bold;
+  margin-right: 11px;
+  font-size: 14px;
+  color: #333;
+}
+
+
 
   

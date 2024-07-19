@@ -88,10 +88,11 @@ export class ClasificacionComponent implements OnInit {
     this.updatePhaseData(); // Actualiza los datos de la fase al inicializar
   }
 
+  
   // Método que se llama al cambiar de fase
   onPhaseChange(event: any) {
-    this.selectedPhase = event.value; // Actualiza la fase seleccionada
-    this.updatePhaseData(); // Actualiza los datos de la fase
+    this.selectedPhase = event.target.value;
+    this.updatePhaseData();
   }
 
   // Método para alternar agrupación
