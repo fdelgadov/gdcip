@@ -16,22 +16,35 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Animación */
 }
 
+.Clasificación-content.admin-mode{
+  background-color: #fff;
+  background: rgba(255, 255, 255, 0.7);
+  border-color: #000000;
+  margin: 2% auto;
+  padding: 40px;
+  width: 100%;
+  max-width: 700px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agrega una sombra */
+}
 
-.Clasificación-content{
+.Clasificación-content.user-mode{
     background-color: #fff;
     background: rgba(255, 255, 255, 0.7);
     border-color: #000000;
     margin: 2% auto;
     padding: 40px;
     width: 100%;
-    max-width: 700px;
+    max-width: 1200px;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agrega una sombra */
-}
+    margin-right: 50px;
+  }
 
 /* Eliminar estilos por defecto de Angular Material en las celdas del encabezado */
 .mat-header-cell {
   background-color: transparent !important; /* Asegura que el fondo sea transparente */
+  
 }
 
 /* Estilo para la celda de posición en el encabezado */
@@ -44,6 +57,8 @@
 .header-cell {
   background-color: #ffffff; /* Color de fondo de las celdas del encabezado */
   color: rgb(7, 7, 7); /* Color del texto */
+  left: 0px;
+ 
 }
 
 /* Estilos para las filas de la tabla */
@@ -51,16 +66,21 @@
   margin-bottom: 10px; /* Espacio entre filas */
   background-color: white; /* Color de fondo de la fila */
   color: black; /* Color del texto */
+  
 }
 
-/* Estilo general del contenedor */
-.container {
-  padding: 300px; /* Espacio interno del contenedor */
-}
-
-/* Estilo para columnas alternas */
+/* -------------------Estilo para columnas alternas-------------- */
 .alternate-column {
   background-color: #e0f7fa; /* Color celeste claro para columnas alternas */
+  display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+}
+
+.column{
+  display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
 }
 
 /* Estilo del encabezado */
@@ -69,10 +89,10 @@
   align-items: center; /* Alinea verticalmente los elementos */
   background-color: rgb(255, 255, 255); /* Color de fondo semitransparente */
   border-radius: 20px; /* Bordes redondeados */
-  padding: 5px; /* Espacio interno del encabezado */
+  padding: 0px; /* Espacio interno del encabezado */
 }
 
-/* Estilo del toggle personalizado */
+/*---------------- Estilo del toggle personalizado --------------------*/
 .custom-slide-toggle {
   color: #090b0e; /* Color del texto del toggle */
   font-size: 16px; /* Tamaño del texto del toggle */
@@ -95,35 +115,15 @@
   background-color: #000000; /* Color de la barra cuando está activada */
 }
 
-/* Estilo para el campo de formulario personalizado */
-.custom-form-field {
-  width: 25%; /* Ancho del campo de formulario */
-  color: #ffffff; /* Color del texto */
-}
-
-.custom-form-field .mat-form-field-label {
-  color: #ffffff; /* Color del label */
-  font-size: 16px; /* Tamaño del label */
-}
-
-.custom-form-field .mat-select {
-  color: #000000; /* Color del texto del select */
-  font-size: 0px; /* Tamaño del texto del select (puede ser un error) */
-}
-
-.custom-form-field .mat-option {
-  color: #0f0f0f; /* Color del texto de las opciones */
-  font-size: 14px; /* Tamaño del texto de las opciones */
-}
-
-/* Estilo para botones */
-button {
+/*-------------------Estilo para boton add ---------------------*/
+button.admin-mode {
   background-color: #04167a; /* Color de fondo del botón */
   color: white; /* Color del texto del botón */
-  margin-left: 175px; /* Espacio a la izquierda del botón */
-  margin-right: 0px; /* Espacio a la derecha del botón */
+  margin-left: 170px; /* Espacio a la izquierda del botón */
+   /* Espacio a la derecha del botón */
   display: block; /* Comportamiento de bloque */
 }
+
 
 button mat-icon {
   color: white; /* Color del icono en el botón */
@@ -133,23 +133,24 @@ button mat-icon {
 .scroll-container {
   overflow-x: auto; /* Habilita el scroll horizontal */
   white-space: nowrap; /* Evita el wrap de contenido */
+  
 }
 
-/* Estilo para la tabla */
+/* ---------------Estilo para la tabla- -------------------*/
 table {
   width: 100%; /* Ancho total de la tabla */
-  min-width: 120px; /* Ancho mínimo de la tabla */
   background-color: rgb(240, 239, 239); /* Color de fondo de la tabla */
 }
 
 /* Estilo para celdas del encabezado */
 .mat-header-cell.mat-cell {
-  padding: 8px; /* Espacio interno de las celdas */
+  padding: 0px; /* Espacio interno de las celdas */
   border-bottom: none; /* Sin borde inferior */
+  
 }
 
 /* Estilo para celdas "sticky" */
-.mat-sticky {
+.mat-sticky{
   position: -webkit-sticky; /* Soporte para Safari */
   position: sticky; /* Posición fija al hacer scroll */
   z-index: 1; /* Prioridad del z-index */
@@ -161,6 +162,7 @@ table {
   z-index: 2; /* Prioridad para estar encima */
   background-color: #04167a; /* Color de fondo */
   color: rgb(255, 255, 255); /* Color del texto */
+  max-width: 60px;
 }
 
 /* Estilo de columna de equipo */
@@ -169,15 +171,30 @@ table {
   z-index: 2; /* Mayor prioridad */
   background-color: #ffffff; /* Color de fondo */
   color: #04167a; /* Color del texto */
-  min-width: 200px; /* Ancho mínimo de la columna */
+  min-width: 300px; /* Ancho mínimo de la columna 600 user mode*/ 
 }
 
 /* Estilo de celdas "sticky" en el encabezado */
 .mat-sticky.mat-header-cell {
   z-index: 3; /* Asegura que el encabezado esté encima de las celdas */
 }
+/*-----------------------Switch Clasificacion por grupo-----------------*/
+.toggle-container {
+  display: flex;
+  align-items: center; /* Centramos verticalmente */
+  margin-left: auto;
+  border-color: #04167a;
+}
 
-/* Estilos para el bracket */
+/* Estilo para el texto */
+.toggle-text {
+  font-weight: bold;
+  margin-right: 11px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ------------------Estilo Fase 2--------------- */
 .bracket {
   display: flex; /* Flexbox para alinear filas */
   flex-direction: row; /* Alineación horizontal */
@@ -281,22 +298,10 @@ table {
   bottom: -2px; /* Mueve la línea hacia abajo */
 }
 
-
-.toggle-container {
-  display: flex;
-  align-items: center; /* Centramos verticalmente */
-  padding-left: 70px;
-  border-color: #04167a;
+.mat-sticky.team-column img {
+  width: 45px; /* Ajusta el ancho según tus necesidades */
+  margin-right: 10px; /* Espacio entre la imagen y el texto */
 }
-
-/* Estilo para el texto */
-.toggle-text {
-  font-weight: bold;
-  margin-right: 11px;
-  font-size: 14px;
-  color: #333;
-}
-
 
 
   

@@ -47,6 +47,9 @@ interface Match {
 })
 
 export class ClasificacionComponent implements OnInit {
+  
+  selectedView: string = 'admin';
+
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif']; // Columnas a mostrar en la tabla
   isGrouped: boolean = false; // Estado para determinar si se agrupan los equipos
   selectedPhase: string = '1'; // Fase seleccionada por defecto
@@ -120,5 +123,11 @@ export class ClasificacionComponent implements OnInit {
   // Método que se llama al hacer clic en una fila de la tabla
   onRowClick(row: Team): void {
     console.log('Fila clickeada:', row); // Muestra en consola la fila clickeada
+  }
+
+
+  onRadioChange(event: Event) {
+    const inputElement = event.target as HTMLInputElement;
+    this.selectedView = inputElement.value;
   }
 }
