@@ -1,3 +1,4 @@
+/* CSS de la informacion del equipo*/
 .team-content.admin-mode{
     background: url('/assets/FondoEQUIPO.jpg') no-repeat center center;
     background-size: cover;
@@ -24,7 +25,7 @@
     position: relative; /* Importante para controlar la posición */
     margin-right: 50px;
 }
-
+/* CSS del boton para regresar*/
 .back-button {
     position: relative;
     top: 10px;
@@ -40,6 +41,7 @@
   color: #ffffff; /* Cambia el color al pasar el mouse */
 }
 
+/* CSS de la tabla de jugadores*/
 .players-content.admin-mode{
     background-color: #fff;
     background: rgba(243, 243, 243, 0.7);
@@ -63,6 +65,7 @@
     margin-right: 50px; 
 }
 
+/* CSS de la lista de partidos con el match*/
 .match-content.admin-mode{
     background-color: #fff;
     background: rgba(255, 255, 255, 0.7);
