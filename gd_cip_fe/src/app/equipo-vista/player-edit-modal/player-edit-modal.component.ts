@@ -12,7 +12,7 @@ export class PlayerEditModalComponent {
     @Output() closeModalEvent = new EventEmitter<void>();
 
     saveChanges() {
-        // Lógica para guardar los cambios (puedes enviar los datos al servidor)
+        // Lógica para guardar los cambios 
         this.savePlayerChanges.emit(this.editedPlayer);
         this.closeModal();
     }

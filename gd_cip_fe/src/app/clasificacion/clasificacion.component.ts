@@ -48,7 +48,7 @@ interface Match {
 
 export class ClasificacionComponent implements OnInit {
   
-  selectedView: string = 'admin';
+  selectedView: string = 'admin'; //Variable definida en admin, para cambiar entre los valores
 
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif']; // Columnas a mostrar en la tabla
   isGrouped: boolean = false; // Estado para determinar si se agrupan los equipos

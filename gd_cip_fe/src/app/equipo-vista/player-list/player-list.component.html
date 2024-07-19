@@ -1,3 +1,5 @@
+<!--Esta el la tabla de jugadores-->
+<!--Todos los datos estan en el componente principal que es equipo-vista.component-->
 <div class="info-tab">
   <table>
       <thead>
@@ -10,7 +12,7 @@
           <th>T.AZ</th>
           <th>FAL</th>
           <th>ASS</th>
-          <th *ngIf="viewMode === 'admin'">Editar</th>
+          <th *ngIf="viewMode === 'admin'">Editar</th><!--Condicional para habilitar editar solo en admin-->
         </tr>
       </thead>
       <tbody>
@@ -32,7 +34,7 @@
           <td>{{ player.fouls }}</td>
           <td>{{ player.assists }}</td>
           <td *ngIf="viewMode === 'admin'">
-            <button (click)="openEditModal()"><mat-icon>edit</mat-icon></button>
+            <button (click)="openEditModal()"><mat-icon>edit</mat-icon></button><!--Solo abre el modal de editar-->
           </td>
         </tr>
       </tbody>

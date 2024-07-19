@@ -11,12 +11,12 @@ export class MatchSummaryComponent {
   @Input() match: any;
   
   @Input()
-  viewMode: string = 'user';
+  viewMode: string = 'user'; //Variable para cambiar de entre user y admin
 
   constructor(public dialog: MatDialog) {}
 
 
-  openModal() {
+  openModal() { //Solo abre el modal de cambiar estado (gest-info-camp), se supone que ahi debe de ir el modal hecho para editar los resultados del partido
     const dialogRef = this.dialog.open(GestInfoCampComponent, {
       width: '250px',
       data: { state: this.match.state }
@@ -28,7 +28,7 @@ export class MatchSummaryComponent {
       }
     });
   }
-
+//Tambien pertenece al cambio de estado, que pertenece  a gest-info-camp
   getStateClass(state: string) {
     return {
       'no-realizado': state === 'No realizado',

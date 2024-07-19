@@ -1,3 +1,4 @@
+/*----------Esta cosa es del boton de editar--------*/
 button {
   background: none;
   border: none;
@@ -17,7 +18,7 @@ button:hover mat-icon {
 button:active {
   transform: scale(0.9); /* Reduce el tamaño del botón al presionarlo */
 }
-
+/*----------Div de la tabla--------*/
 .info-tab {
   background: rgba(255, 255, 255, 0.7);
   align-items: center;
@@ -26,7 +27,7 @@ button:active {
  
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agrega una sombra */
 }
-
+/*----------Editar la tabla--------*/
 table {
   width: 100%;
   border-collapse: collapse;

@@ -12,9 +12,9 @@ export class PlayerListComponent {
   players: any[] = [];
 
   @Input()
-  viewMode: string = 'user';
+  viewMode: string = 'user'; //solo maneja las vistas
 
-  constructor(public dialog: MatDialog) {}
+  constructor(public dialog: MatDialog) {} /*----------Mat dialog para abrir el modal de editar--------*/
 
   openEditModal() {
     this.dialog.open(PlayerEditModalComponent);// Clonar el objeto para evitar cambios directos
