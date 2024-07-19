@@ -9,6 +9,7 @@ import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.compo
 import { Menu1Component } from './menu1/menu1.component';
 import {CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { InicioMenu2Component } from './inicio-menu2/inicio-menu2.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -20,6 +21,8 @@ const routes: Routes = [
   { path: 'home', component: MisCampeonatosComponent },// mis-campeonatos = home
   { path: 'menu1', component: Menu1Component},
   { path: 'cr-camp-cat', component: CrCampCatComponent},
+  { path: 'mis-campeonatos', component: MisCampeonatosComponent },
+  { path: 'inicio-menu2', component: InicioMenu2Component},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
