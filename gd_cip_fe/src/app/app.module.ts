@@ -12,6 +12,10 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { InicioMenu2Component } from './inicio-menu2/inicio-menu2.component';
+import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
+import { ListaEquiposComponent } from './lista-equipos/lista-equipos.component';
+import { AgregarEquipoComponent } from './agregar-equipo/agregar-equipo.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +26,11 @@ import { RegisterUserComponent } from './register-user/register-user.component';
     UserLoginComponent,
     AdminLoginComponent,
     MisCampeonatosComponent,
-    RegisterUserComponent
+    RegisterUserComponent,
+    InicioMenu2Component,
+    MenuCampeonatoComponent,
+    ListaEquiposComponent,
+    AgregarEquipoComponent
   ],
   imports: [
     BrowserModule,

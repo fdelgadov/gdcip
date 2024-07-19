@@ -7,6 +7,7 @@ import { UserLoginComponent } from './user-login/user-login.component';
 import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { MisCampeonatosComponent } from './mis-campeonatos/mis-campeonatos.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { InicioMenu2Component } from './inicio-menu2/inicio-menu2.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -16,6 +17,7 @@ const routes: Routes = [
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
   { path: 'mis-campeonatos', component: MisCampeonatosComponent },
+  { path: 'inicio-menu2', component: InicioMenu2Component},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
