@@ -25,6 +25,9 @@ public class PartidoService {
     @Autowired
     FaltaService fs;
     
+    @Autowired
+    AlineacionService as;
+    
     public Partido getById(Long id) {
         return pr.findById(id).orElseThrow(() -> new RuntimeException("Partido con id "+id+" no encontrado."));
     }
@@ -42,7 +45,7 @@ public class PartidoService {
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 2),
                 ts.getByPartidoIdEquipoId(partidoId, equipoId, 3),
                 fs.getByPartidoIdEquipoId(partidoId, equipoId),
-                null,
+                as.getByPartidoIdEquipoId(partidoId, equipoId),
                 null,
                 null,
                 null,
