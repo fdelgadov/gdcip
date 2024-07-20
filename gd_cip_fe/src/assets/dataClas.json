@@ -1,0 +1,25 @@
+{
+    "groups": [
+      {
+        "name": "GRUPO A",
+        "teams": [
+          { "position": 1, "team": "eq 1", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 },
+          { "position": 2, "team": "eq 2", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 }
+        ]
+      },
+      {
+        "name": "GRUPO B",
+        "teams": [
+          { "position": 1, "team": "eq 3", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 },
+          { "position": 2, "team": "eq 4", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 }
+        ]
+      }
+    ],
+    
+    "allTeamsDataSource": [
+      { "position": 1, "team": "eq 1", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 },
+      { "position": 2, "team": "eq 2", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 },
+      { "position": 3, "team": "eq 3", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 },
+      { "position": 4, "team": "eq 4", "pts": 0, "j": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "dif": 0 }
+    ]
+  }
