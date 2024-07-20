@@ -66,7 +66,7 @@ export class AdminLoginComponent implements OnInit {
         console.log(data);
 
         if (data != null){
-          this.router.navigate(['/home'])
+          this.router.navigate(['/menu1'])
         }
       })
     } else {
