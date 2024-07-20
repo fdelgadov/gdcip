@@ -18,6 +18,8 @@ import { Menu2Component } from './menu2/menu2.component';
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
 import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
+import { ListaEquiposComponent } from './lista-equipos/lista-equipos.component';
+import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -39,6 +41,8 @@ const routes: Routes = [
   { path: 'opciones-info-campeonato', component: OpcionesInfoCampeonatoComponent },
   { path: 'menu-campeonato', component: MenuCampeonatoComponent },
   { path: 'gestion-jugadores', component: GestionJugadoresComponent },
+  { path: 'lista-equipos', component: ListaEquiposComponent},
+  { path: 'lista-deportes', component: ListaDeportesComponent},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
