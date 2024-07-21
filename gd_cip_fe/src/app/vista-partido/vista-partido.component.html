@@ -1,41 +1,60 @@
-<div class="container mt-3 text-center rounded-3">
+<div class="container mt-3 text-center text-white rounded-3 bg-success">
     <p class="p-3 h1">{{nameCampeonato}}</p>
 </div>
 <div class="container my-4 mt-0 text-center bg-body-tertiary rounded-3">
     <div class="d-flex justify-content-center align-items-center mb-3">
         <div class="p-2">
             <img src="https://img.freepik.com/vector-premium/icono-vector-trofeo-vector-copa-oro-mejor-ilustracion-logotipo-torneo-o-campeonato_289688-374.jpg" alt="Equipo1" class="icon rounded-circle">
+            <p class="my-2">{{nameTeam1}}</p>
         </div>
-        <div class="p-2">
+        <div class="p-2 pt-0 border border-success border-2 rounded-3 my-3 mx-5">
             <h1 class="display-4 my-2">{{contadorGolesEquipo1}} : {{contadorGolesEquipo2}}</h1>
-            <small class="text-muted">GRUPO {{grupo}}</small>
+            <strong class="text-success-emphasis ">{{estadoPartido}}</strong>
         </div>
         <div class="p-2">
             <img src="https://img.freepik.com/vector-premium/icono-vector-trofeo-vector-copa-oro-mejor-ilustracion-logotipo-torneo-o-campeonato_289688-374.jpg" alt="Equipo2" class="icon rounded-circle">
+            <p class="my-2">{{nameTeam2}}</p>
         </div>
     </div>
 </div>
   
-    <div class="container bg-body-tertiary rounded-3 align-items-center">
-        <p class="pt-3 h4">Jugadores destacados</p>
+    <div class="container bg-body-tertiary rounded-3">
+        <p class="pt-3 h4">Jugadores</p>
+        <hr> <!--Linea separadora-->
         <div class="row" >
-            <div class="col-md-6 mb-3 w-25 h-25">
-                <div class="card h-100 text-center">
-                    <img src="https://static.vecteezy.com/system/resources/previews/014/165/698/non_2x/soccer-player-flat-icon-vector.jpg" class="card-img-top img-thumbnail" alt="jugador">
-                    <div class="card-body">
-                    
-                            <p class="card-text h5">{{playerStarE1}}</p>
-                    
+            <div class="col-md-6 mb-3">
+                <div class="card m-3" style="max-width: 540px;">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="https://static.vecteezy.com/system/resources/previews/014/165/698/non_2x/soccer-player-flat-icon-vector.jpg" class="card-img-top img-thumbnail icon" alt="jugador">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <div class="container">
+                                    <div class="row">
+                                      <div class="col">
+                                        {{numPlayer}}
+                                      </div>
+                                      <div class="col">
+                                        <p class="card-title">{{namePlayer1}}</p>
+                                        
+                                      </div>
+                                      <div class="col">
+                                        Column
+                                      </div>
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                
             </div>
-            <div class="col-md-6 mb-3 w-25 h-25">
+            <div class="col-md-6 mb-3 m-s">
                 <div class="card h-100 text-center">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcZBoL3UoljtLLWAhJi8tNQXJWvCKnoT86qUAr3KCAq8PUYQHzYaDmSo6wH-t_qaYW1oA&usqp=CAU" class="card-img-top img-fluid img-thumbnail" alt="jugador">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcZBoL3UoljtLLWAhJi8tNQXJWvCKnoT86qUAr3KCAq8PUYQHzYaDmSo6wH-t_qaYW1oA&usqp=CAU" class="card-img-top img-fluid img-thumbnail icon" alt="jugador">
                     <div class="card-body">
-                        
-                            <p class="card-text h5">{{playerStarE2}}</p>
-                        
+                        <p class="card-text">{{namePlayer2}}</p>
                     </div>
                 </div>
             </div>
@@ -44,18 +63,19 @@
 
     <div class="container my-4 bg-body-tertiary rounded-3">
         <p class="pt-3 h4">Jugadas del partido</p>
+        <hr>
         <div class="list-group">
             <div class="list-group-item list-group-item-action">
                 <div class="d-flex w-100 justify-content-between">
-                    <h5 class="mb-1 text-success">GOOL!</h5>
+                    <p class="h6 strong mb-1 text-success">¡GOOOL!</p>
                 </div>
-                <p class="mb-1">{{playerStarE1}}</p>
+                <p class="mb-1">{{namePlayer1}}</p>
             </div>
             <div class="list-group-item list-group-item-action">
                 <div class="d-flex w-100 justify-content-between">
-                    <h5 class="mb-1 text-success">GOOL!</h5>
+                    <p class="h6 strong mb-1 text-success">¡GOOOL!</p>
                 </div>
-                <p class="mb-1">{{playerStarE2}}</p>
+                <p class="mb-1">{{namePlayer2}}</p>
             </div>
         </div>
     </div>

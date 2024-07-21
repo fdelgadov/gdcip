@@ -9,7 +9,10 @@ export class VistaPartidoComponent {
   nameCampeonato= "Campeonato Nuevo";
   contadorGolesEquipo1 = 1;
   contadorGolesEquipo2 = 3;
-  grupo = "G";
-  playerStarE1 = "Juan";
-  playerStarE2 = "Pedro";
+  estadoPartido = "Finalizado";
+  nameTeam1 = "Team CHIP";
+  nameTeam2 = "Ingeniosos";
+  namePlayer1 = "Juan A.";
+  namePlayer2 = "Pedro B.";
+  numPlayer = 12;
 }
