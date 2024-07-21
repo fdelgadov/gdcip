@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
+declare var bootstrap: any;
+
 interface Match {
   team1: string;
   team1Icon?: string;
@@ -41,5 +43,17 @@ export class TablaPartidosComponent {
   
   addDate(): void {
     this.phaseSelected = true;
+  }
+
+  openOptions(match: any) {
+    const modalElement = document.getElementById('matchModal');
+    const modal = new bootstrap.Modal(modalElement);
+    modal.show();
+  }
+
+  openTeamModal() {
+    const modalElement = document.getElementById('teamModal');
+    const modal = new bootstrap.Modal(modalElement);
+    modal.show();
   }
 }
