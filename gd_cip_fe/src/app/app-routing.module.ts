@@ -43,7 +43,7 @@ const routes: Routes = [
   { path: 'gestion-jugadores', component: GestionJugadoresComponent },
   { path: 'lista-equipos', component: ListaEquiposComponent},
   { path: 'lista-deportes', component: ListaDeportesComponent},
-  { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
+  { path: '', redirectTo: 'user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
 @NgModule({

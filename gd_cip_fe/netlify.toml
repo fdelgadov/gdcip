@@ -1,0 +1,18 @@
+[build]
+  # Configura el directorio base para el frontend
+  base    = ""
+  # Configura el comando de construcción para el frontend
+  command = "npm install && ng build --configuration production"
+  # Configura el directorio donde se almacenan los archivos construidos
+  publish = "dist"
+
+# Opcional: Configuración del entorno de despliegue (variables de entorno)
+[build.environment]
+  NODE_VERSION = "16" # Especifica la versión de Node.js si es necesario
+
+# Configuración de redirecciones y reglas de reescritura
+[[redirects]]
+  from = "/api/*"
+  to   = "https://your-backend-url/api/:splat"
+  status = 200
+  force = true
