@@ -26,8 +26,8 @@ public class PartidoDetDTO {
             List sustituciones,
             List golesContra,
             List portero,
-            List jugadasPartido)
-    {
+            List jugadasPartido
+    ){
         this.goles = goles;
         this.tarjetasAmarillas = tarjetasAmarillas;
         this.tarjetasRojas = tarjetasRojas;
