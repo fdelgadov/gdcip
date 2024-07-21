@@ -44,7 +44,7 @@ export class ClasificacionComponent implements OnInit {
   ngOnInit(): void {
     this.loadClasificacionData();
   }
-
+//Carga de datos
   loadClasificacionData(): void {
     this.clasificacionService.getClasificacionData().subscribe(data => {
       // Procesar y actualizar los datos
@@ -88,7 +88,7 @@ export class ClasificacionComponent implements OnInit {
       this.finalMatch = { team1: '', team2: '' }; // Actualizar según los resultados
     }
   }
-
+//Esta parte debe redirigir a la vista del perfil del equipo (Equipo-vista)
   onRowClick(row: Team): void {
     console.log('Fila clickeada:', row);
   }
