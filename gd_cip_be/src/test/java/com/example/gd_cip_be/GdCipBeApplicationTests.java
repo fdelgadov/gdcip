@@ -9,5 +9,4 @@ class GdCipBeApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }

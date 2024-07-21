@@ -1,0 +1,67 @@
+<div class="col-12">
+    <form class="d-flex mt-5 " role="search">
+        <input class="form-control me-2" type="search" placeholder="Nombre del Equipo" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Buscar</button>
+        <button type="button" class="btn btn-outline-success ml-2" data-bs-toggle="modal"
+            data-bs-target="#exampleModal">
+            Añadir
+        </button>
+        <!-- Modal boton-->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Creacion de
+                            Equipo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <app-agregar-equipo/>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary">Crear
+                            Equipo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Se agregaron modificaciones temporales para mostra datos-->
+    </form>
+</div>
+
+<div class="row mt-3 ml-3   ">
+    <h3>Equipos:</h3>
+    <ul class="list-group list-group-flush list-group-item-action m-3">
+        <div *ngFor="let equipo of equipos">
+            <div class="row">
+                <div class="col-11">
+                    <button type="button" class="list-group-item list-group-item-action " (click)="editarEquipo1 = !editarEquipo1">
+                        <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
+                        {{equipo.nombre}}
+                    </button>
+
+
+                    <div *ngIf="editarEquipo1">
+                        <div class="container-4 m-5 ">
+                        <app-agregar-equipo/>
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="col-1">
+                    <button>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
+                            class="bi bi-person-plus-fill" viewBox="0 0 16 16">
+                            <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                            <path fill-rule="evenodd"
+                                d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </ul>
+</div>

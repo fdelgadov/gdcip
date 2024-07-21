@@ -1,0 +1,15 @@
+.editable-box {
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #ffffff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.editable-box:hover {
+  border-color: #4caf50;
+  box-shadow: 0 0 10px #4caf50;
+}
+.card-icon {
+  font-size: 1.5rem;
+}

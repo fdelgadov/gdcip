@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { UsuarioService } from '../services/usuario.service';
 
 @Component({
   selector: 'app-user-login',
@@ -10,7 +11,11 @@ import { Router } from '@angular/router';
 export class UserLoginComponent implements OnInit {
   loginForm!: FormGroup; 
 
-  constructor(private fb: FormBuilder, private router: Router) {}
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private service: UsuarioService,
+  ) {}
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
@@ -19,9 +24,17 @@ export class UserLoginComponent implements OnInit {
   }
 
   onLogin(): void {
+    const v = this.loginForm.value
+
     if (this.loginForm.valid) {
       // Lógica de inicio de sesión aquí
       console.log('Formulario de usuario válido', this.loginForm.value);
+
+      let request;
+      request = this.service.loginCip(v.cip)
+      request.subscribe((data) => {
+        console.log(data);
+      })
     } else {
       console.log('Formulario de usuario inválido');
     }

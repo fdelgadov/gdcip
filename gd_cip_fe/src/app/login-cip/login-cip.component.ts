@@ -9,7 +9,7 @@ import { UsuarioService } from '../services/usuario.service';
 })
 export class LoginCipComponent {
   loginForm = new FormGroup({
-    usuEmail: new FormControl('', [Validators.required]),
+    cip: new FormControl('', [Validators.required]),
   });
 
   constructor(
@@ -22,7 +22,7 @@ export class LoginCipComponent {
       console.log(v);
 
       let request;
-      request = this.service.loginCip(v);
+      request = this.service.loginCip(v.cip);
       request.subscribe((data) => {
         console.log(data);
       })
