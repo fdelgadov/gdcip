@@ -21,4 +21,9 @@ public class JugadorService {
     public Jugador save(Jugador o) {
         return jr.save(o);
     }
+    
+    public Jugador getById(Long id) {
+        return jr.findById(id).orElseThrow(
+            () -> new RuntimeException("No se encontró jugador con id "+id+"."));
+    }
 }
