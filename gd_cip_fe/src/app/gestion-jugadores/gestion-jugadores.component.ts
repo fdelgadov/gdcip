@@ -1,6 +1,7 @@
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
+import { PlayerService } from '../services/player.service';
 
 interface Player {
   id?: number;
@@ -19,7 +20,7 @@ interface Player {
   styleUrls: ['./gestion-jugadores.component.css']
 })
 
-export class GestionJugadoresComponent {
+export class GestionJugadoresComponent implements OnInit {
   @ViewChild('playerDialog') playerDialog!: TemplateRef<any>;
 
   players: Player[] = [];
@@ -29,7 +30,11 @@ export class GestionJugadoresComponent {
   isEditing: boolean = false;
   currentPlayerId?: number;
 
-  constructor(private fb: FormBuilder, private dialog: MatDialog) {
+  constructor(
+    private fb: FormBuilder,
+    private dialog: MatDialog,
+    private playerService: PlayerService
+  ) {
     this.playerForm = this.fb.group({
       name: [''],
       shortName: [''],
@@ -38,6 +43,17 @@ export class GestionJugadoresComponent {
       document: [''],
       birthDate: [''],
       phone: ['']
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadPlayers();
+  }
+
+  loadPlayers(): void {
+    this.playerService.getPlayers().subscribe(players => {
+      this.players = players;
+      this.filterPlayers();
     });
   }
 
@@ -56,34 +72,37 @@ export class GestionJugadoresComponent {
 
   savePlayer(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
-      const index = this.players.findIndex(p => p.id === this.currentPlayerId);
-      this.players[index] = { id: this.currentPlayerId, ...this.playerForm.value };
+      const updatedPlayer: Player = { id: this.currentPlayerId, ...this.playerForm.value };
+      this.playerService.updatePlayer(updatedPlayer).subscribe(() => {
+        this.loadPlayers();
+        this.dialog.closeAll();
+      });
     } else {
-      const newPlayer: Player = {
-        id: Date.now(),
-        ...this.playerForm.value
-      };
-      this.players.push(newPlayer);
+      const newPlayer: Player = { ...this.playerForm.value };
+      this.playerService.addPlayer(newPlayer).subscribe(() => {
+        this.loadPlayers();
+        this.dialog.closeAll();
+      });
     }
-    this.filterPlayers();
-    this.dialog.closeAll();
   }
 
   closeDialog(): void {
     this.dialog.closeAll();
   }
+
   deletePlayer(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
-      this.players = this.players.filter(player => player.id !== this.currentPlayerId);
-      this.filterPlayers();
+      this.playerService.deletePlayer(this.currentPlayerId).subscribe(() => {
+        this.loadPlayers();
+        this.dialog.closeAll();
+      });
     }
-    this.dialog.closeAll();
   }
 
   filterPlayers(): void {
-    this.filteredPlayers = this.players.filter(player => 
+    this.filteredPlayers = this.players.filter(player =>
       player.name.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
-
 }
+
