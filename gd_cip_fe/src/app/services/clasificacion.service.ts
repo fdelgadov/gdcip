@@ -2,16 +2,47 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+
+interface ClasificacionDet {
+  claDetId: number;
+  claDetPuntos: number;
+  claDetJuegos: number;
+  claDetGanados: number;
+  claDetEmpates: number;
+  claDetPerdidos: number;
+  claDetGolesFavor: number;
+  claDetGolesContra: number;
+  claDetDiferenciaGoles: number;
+  claDetAprovechamiento: number;
+  claDetPuntosExtra: number;
+  claDetEquipoId: number;
+}
+
+interface ClasificacionDetalle {
+  posicion: number;
+  clasificacionDet: ClasificacionDet;
+}
+
+interface ClasificacionData {
+  cabecera: {
+    claCabId: number;
+    claCabGrupoId: number;
+  };
+  detalle: ClasificacionDetalle[];
+}
+
+
 @Injectable({
   providedIn: 'root'
 })
 export class ClasificacionService {
 
-  private dataUrl = 'assets/dataClas.json'; // Ruta al archivo JSON
+  private apiUrl = 'http://localhost:8080/clasificacion/1'; // Ruta api
 
   constructor(private http: HttpClient) { }
 
-  getClasificacionData(): Observable<any> {
-    return this.http.get<any>(this.dataUrl);
+  getClasificacionData(): Observable<ClasificacionData> {
+    return this.http.get<ClasificacionData>(this.apiUrl);
   }
+
 }

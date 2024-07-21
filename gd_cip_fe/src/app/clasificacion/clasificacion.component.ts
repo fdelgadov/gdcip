@@ -21,10 +21,6 @@ interface Group {
   teams: Team[];
 }
 
-interface ClasificacionData {
-  groups: Group[];
-  allTeamsDataSource: Team[];
-}
 
 @Component({
   selector: 'app-clasificacion',
@@ -32,7 +28,6 @@ interface ClasificacionData {
   styleUrls: ['./clasificacion.component.css']
 })
 export class ClasificacionComponent implements OnInit {
-
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
@@ -52,9 +47,21 @@ export class ClasificacionComponent implements OnInit {
 
   loadClasificacionData(): void {
     this.clasificacionService.getClasificacionData().subscribe(data => {
-      this.groups = data.groups;
-      this.allTeamsDataSource = data.allTeamsDataSource;
-      this.updatePhaseData();
+      // Procesar y actualizar los datos
+      this.allTeamsDataSource = data.detalle.map(d => ({
+        position: d.posicion,
+        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`, // Aquí deberías mapear el nombre del equipo real
+        pts: d.clasificacionDet.claDetPuntos,
+        j: d.clasificacionDet.claDetJuegos,
+        g: d.clasificacionDet.claDetGanados,
+        e: d.clasificacionDet.claDetEmpates,
+        p: d.clasificacionDet.claDetPerdidos,
+        gf: d.clasificacionDet.claDetGolesFavor,
+        gc: d.clasificacionDet.claDetGolesContra,
+        dif: d.clasificacionDet.claDetDiferenciaGoles
+      }));
+      
+      this.updatePhaseData(); // Actualizar datos según la fase seleccionada
     });
   }
 
@@ -73,12 +80,12 @@ export class ClasificacionComponent implements OnInit {
 
   updatePhaseData(): void {
     if (this.selectedPhase === '2') {
-      const topTeams = this.groups.map(group => group.teams[0].team);
+      const topTeams = this.allTeamsDataSource.slice(0, 4); // Puedes ajustar según el criterio de selección
       this.semiFinalMatches = [
-        { team1: topTeams[0], team2: topTeams[1] },
-        { team1: topTeams[2], team2: topTeams[3] }
+        { team1: topTeams[0].team, team2: topTeams[1].team },
+        { team1: topTeams[2].team, team2: topTeams[3].team }
       ];
-      this.finalMatch = { team1: '', team2: '' };
+      this.finalMatch = { team1: '', team2: '' }; // Actualizar según los resultados
     }
   }
 
