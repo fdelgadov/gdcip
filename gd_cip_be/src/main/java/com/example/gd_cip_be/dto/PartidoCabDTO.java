@@ -6,8 +6,8 @@ public class PartidoCabDTO {
 
     private Long Id;  
     private Long faseId;     
-    private Equipo equipo1Id;   
-    private Equipo equipo2Id;   
+    private Equipo equipo1;   
+    private Equipo equipo2;   
     private String fecha;   
     private String tipoResultado;   
     private Integer marcadorEquipo1;
@@ -26,8 +26,8 @@ public class PartidoCabDTO {
         super();
         Id = id;
         this.faseId = faseId;
-        this.equipo1Id = equipo1Id;
-        this.equipo2Id = equipo2Id;
+        this.equipo1 = equipo1Id;
+        this.equipo2 = equipo2Id;
         this.fecha = fecha;
         this.tipoResultado = tipoResultado;
         this.marcadorEquipo1 = marcadorEquipo1;
@@ -50,20 +50,20 @@ public class PartidoCabDTO {
         this.faseId = faseId;
     }
 
-    public Equipo getEquipo1Id() {
-        return equipo1Id;
+    public Equipo getEquipo1() {
+        return equipo1;
     }
 
-    public void setEquipo1Id(Equipo equipo1Id) {
-        this.equipo1Id = equipo1Id;
+    public void setEquipo1(Equipo equipo1) {
+        this.equipo1 = equipo1;
     }
 
-    public Equipo getEquipo2Id() {
-        return equipo2Id;
+    public Equipo getEquipo2() {
+        return equipo2;
     }
 
-    public void setEquipo2Id(Equipo equipo2Id) {
-        this.equipo2Id = equipo2Id;
+    public void setEquipo2(Equipo equipo2) {
+        this.equipo2 = equipo2;
     }
 
     public String getFecha() {
@@ -97,4 +97,5 @@ public class PartidoCabDTO {
     public void setMarcadorEquipo2(Integer marcadorEquipo2) {
         this.marcadorEquipo2 = marcadorEquipo2;
     }
+
 }
