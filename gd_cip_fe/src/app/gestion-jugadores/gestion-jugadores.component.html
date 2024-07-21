@@ -1,0 +1,85 @@
+<div class="container player-management">
+    <h1 class="title bg-success">Jugadores</h1>
+    <div class="row justify-content-center search-add-container">
+        <div class="col-md-6">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" placeholder="Nombre del jugador" [(ngModel)]="searchTerm"
+                    (ngModelChange)="filterPlayers()">
+                <div class="input-group-append">
+                    <button class="btn btn-success" type="button" (click)="openAddPlayerDialog()">Añadir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <p>Total: {{ filteredPlayers.length }}</p>
+            <ul class="list-group">
+                <li class="list-group-item" *ngFor="let player of filteredPlayers"
+                    (click)="openEditPlayerDialog(player)">
+                    <span>{{ player.name }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Dialog Template -->
+    <ng-template #playerDialog class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title">{{ isEditing ? 'Editar Jugador' : 'Añadir Jugador' }}</h1>
+                    <button type="button" class="close" (click)="closeDialog()">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="playerForm" class="form-horizontal">
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="name">Nombre del jugador</label>
+                                <input id="name" type="text" class="form-control" formControlName="name">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="shortName">Nombre abreviado</label>
+                                <input id="shortName" type="text" class="form-control" formControlName="shortName">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="position">Posición de jugador</label>
+                                <input id="position" type="text" class="form-control" formControlName="position">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="number">Nº de camiseta/Registro</label>
+                                <input id="number" type="text" class="form-control" formControlName="number">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="document">Documento</label>
+                                <input id="document" type="text" class="form-control" formControlName="document">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="birthDate">Fecha de nacimiento</label>
+                                <input id="birthDate" type="date" class="form-control" formControlName="birthDate">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="phone">Teléfono</label>
+                                <input id="phone" type="text" class="form-control" formControlName="phone">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="deletePlayer()">Quitar</button>
+                    <button type="button" class="btn btn-success" (click)="savePlayer()">{{ isEditing ? 'Actualizar' :
+                        'Guardar'
+                        }}</button>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</div>

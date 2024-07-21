@@ -1,88 +1,32 @@
-<div class="container">
-    <div class="row mt-4">
-        <h2>{{nombreOlimpiada}}</h2>
-        <h4>{{nombreTorneo}}</h4>
-    </div>
-    <div class="row mt-4 ">
-        <div class="card " style="height: 300px">
-            <img src="../../assets/portadaSoccer.jpg" class="card-img" alt="..." style="height: 100%;">
-            <div class="card-img-overlay ">
-                <ul class="list-group list-group-horizontal ">
-                    <li class="list-group-item bg-transparent text-light">
-                        Organizador
-                        <br>
-                        {{organizador}}
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <span class="placeholder bg-success mt-5" style="width: 100%;"></span>
-    <div class="row mt-5">
-        <h3>Acerca de: </h3>
-        <ul class="list-unstyled m-3">
-            <h4>Anexos:</h4>
-            <ul class="list-unstyled m-3">
-                <a href="#">Bases Generales Olimpiadas Internas 2024</a>
-            </ul>
-        </ul>
-    </div>
-    <span class="placeholder bg-success" style="width: 100%;"></span>
-    <div class="row mt-5">
-        <h3>Resultados de Campeonato </h3>
-        <!-- Presentacion de Resultados del torneo -->
-        <div class="row mt-5">
-            <div class="col-sm-4 mb-3 mb-sm-0 ">
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <div class="card text-center" style="width: 300px;">
-                    <img src="../../assets/logoEquipo.jpg" class="card-img-top " alt="...">
-                    <div class="card-body ">
-                        <h5 class="card-title">Puesto 2</h5>
-                        <p class="card-text">{{equipos[1].nombre}}</p>
-                    </div>
-                  </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="card  text-center" style="width: 300px;">
-                    <img src="../../assets/logoEquipo.jpg" class="card-img-top rounded-5" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Puesto 1</h5>
-                        <p class="card-text">{{equipos[0].nombre}}</p>
-                    </div>
-                  </div>
-            </div>
-            <div class="col-sm-4">
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <div class="card  text-center" style="width: 300px;">
-                    <img src="../../assets/logoEquipo.jpg" class="card-img-top" alt="...">
-                    <div class="card-body">
-                      <h5 class="card-title">Puesto 3</h5>
-                      <p class="card-text">{{equipos[2].nombre}}</p>
-                    </div>
-                  </div>
-              </div>
-          </div>
-          <!--Fin de presentacion de Resultados-->
-    </div>
-    <span class="placeholder bg-success mt-5" style="width: 100%;"></span>   
-    <div class="row mt-3">
-        <h3>Equipos:</h3>
+<div class="menu-campeonato">
+    <ul>
+        <li>
+            <a href="/lista-equipos"><i class="fas fa-users icono"></i> Equipos</a>
+        </li>
         
-            <div *ngFor="let equipo of equipos">
-                <div class="col-sm-4">
-                    <div class="card  text-center mt-4" style="width: 120px;">
-                        <img src="../../assets/logoEquipo.jpg" class="card-img-top" alt="...">
-                        <div class="card-body">
-                          <p class="card-text">{{equipo.nombre}}</p>
-                        </div>
-                      </div>
-                  </div>
-            </div>
-        
-    </div>
-    
+        <li>
+            <a href="#"><i class="fas fa-layer-group icono"></i> Grupos</a>
+        </li>
+        <li>
+            <a href="#"><i class="fas fa-tasks icono"></i> Fases</a>
+        </li>
+        <li>
+            <a href="#"><i class="fas fa-table icono"></i> Tabla</a>
+        </li>
+        <li>
+            <a href="#"><i class="fas fa-print icono"></i> Imprimir</a>
+        </li>
+        <li>
+            <a href="#"><i class="fas fa-image icono"></i> Imagen</a>
+        </li>
+        <li>
+            <a href="#"><i class="fas fa-search icono"></i> Criterios de clasificación</a>
+        </li>
+        <li>
+            <a href="#"><i class="fas fa-random icono"></i> Reordenar</a>
+        </li>
+        <li>
+            <a href="#"><i class="fas fa-link icono"></i> Html de incorporación</a>
+        </li>
+    </ul>
 </div>

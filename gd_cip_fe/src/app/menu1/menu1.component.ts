@@ -9,4 +9,18 @@ export class Menu1Component {
   username= "juampe";
   nuevoCampeonatoOpen= false;
   isLoggedIn= false;
+
+  menuItems = {
+    misCampeonatosMenu: true,
+    registroEquiposMenu: false,
+    registroJugadoresMenu: false,
+  };
+
+  resetMenuItems() {
+    Object.keys(this.menuItems).forEach((key: string) => {
+      // Afirmación de tipo como índice del objeto menuItems
+      (this.menuItems as {[key: string]: boolean})[key] = false;
+    });
+  }
+
 }

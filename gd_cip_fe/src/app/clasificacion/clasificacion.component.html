@@ -22,9 +22,30 @@
           </div>
         </div>
         
-        <button mat-icon-button (click)="openMenuCampeonato()" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
+        <!--Se va a editar el boton temporalmente -->
+        <!--<button mat-icon-button (click)="openMenuCampeonato()" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
           <mat-icon>add</mat-icon>
         </button>
+        Se va a editar el boton temporalmente -->
+
+        <button mat-icon-button  data-bs-toggle="modal" data-bs-target="#exampleModal" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
+          <mat-icon>add</mat-icon>
+        </button>
+         <!-- Modal boton-->
+         <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Creacion de Campeonato</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                  <app-menu-campeonato/>
+              </div>
+          </div>
+          </div>
+      </div>
+      <!--Se agregaron modificaciones temporales para mostra datos-->
         
           <div *ngIf="selectedPhase === '1'" class="toggle-container">
             <div class="toggle-text">Clasificación por grupos</div>
