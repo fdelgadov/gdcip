@@ -35,7 +35,7 @@ export class ClasificacionComponent implements OnInit {
 
   groups: Group[] = [];
   allTeamsDataSource: Team[] = [];
-
+//Esta cosa es de la fase 2, n otiene mucha importancia
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
 
@@ -50,15 +50,15 @@ export class ClasificacionComponent implements OnInit {
       // Procesar y actualizar los datos
       this.allTeamsDataSource = data.detalle.map(d => ({
         position: d.posicion,
-        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`, // Aquí deberías mapear el nombre del equipo real
-        pts: d.clasificacionDet.claDetPuntos,
-        j: d.clasificacionDet.claDetJuegos,
-        g: d.clasificacionDet.claDetGanados,
-        e: d.clasificacionDet.claDetEmpates,
-        p: d.clasificacionDet.claDetPerdidos,
-        gf: d.clasificacionDet.claDetGolesFavor,
-        gc: d.clasificacionDet.claDetGolesContra,
-        dif: d.clasificacionDet.claDetDiferenciaGoles
+        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`, //Aca de debe llamar por el nombre del equipo
+        pts: d.clasificacionDet.claDetPuntos ?? 0,
+        j: d.clasificacionDet.claDetJuegos ?? 0,
+        g: d.clasificacionDet.claDetGanados ?? 0,
+        e: d.clasificacionDet.claDetEmpates ?? 0,
+        p: d.clasificacionDet.claDetPerdidos ?? 0,
+        gf: d.clasificacionDet.claDetGolesFavor ?? 0,
+        gc: d.clasificacionDet.claDetGolesContra ?? 0,
+        dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
       }));
       
       this.updatePhaseData(); // Actualizar datos según la fase seleccionada
@@ -77,7 +77,7 @@ export class ClasificacionComponent implements OnInit {
   openMenuCampeonato(): void {
     this.dialog.open(MenuCampeonatoComponent);
   }
-
+//Esto todavia es un prototipo de la fase de eliminatorias. El que esta en fase 2
   updatePhaseData(): void {
     if (this.selectedPhase === '2') {
       const topTeams = this.allTeamsDataSource.slice(0, 4); // Puedes ajustar según el criterio de selección
