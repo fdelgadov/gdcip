@@ -20,6 +20,7 @@ import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.compo
 import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
 import { ListaEquiposComponent } from './lista-equipos/lista-equipos.component';
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
+import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -36,6 +37,7 @@ const routes: Routes = [
   { path: 'partidos', component: TablaPartidosComponent},
   { path: 'editar-resultado', component: EditarResultadoComponent},
   { path: 'clasificacion', component: ClasificacionComponent},
+  { path: 'clasificacion-user', component: ClasificacionUsuarioComponent}, 
   { path: 'equipo-vista', component: EquipoVistaComponent},
   { path: 'menu2', component: Menu2Component},
   { path: 'opciones-info-campeonato', component: OpcionesInfoCampeonatoComponent },
