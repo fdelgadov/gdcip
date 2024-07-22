@@ -1,3 +1,6 @@
+.matches-container{
+  
+}
 .match-summary {
   display: flex; /* Utiliza Flexbox para alinear los elementos hijos */
   align-items: center; /* Centra verticalmente los elementos hijos */

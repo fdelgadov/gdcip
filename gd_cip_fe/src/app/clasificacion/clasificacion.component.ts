@@ -2,25 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';
 import { ClasificacionService } from '../services/clasificacion.service';
-
-interface Team {
-  position: number;
-  team: string;
-  pts: number;
-  j: number;
-  g: number;
-  e: number;
-  p: number;
-  gf: number;
-  gc: number;
-  dif: number;
-}
-
-interface Group {
-  name: string;
-  teams: Team[];
-}
-
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-clasificacion',
@@ -33,24 +15,27 @@ export class ClasificacionComponent implements OnInit {
   isGrouped: boolean = false;
   selectedPhase: string = '1';
 
-  groups: Group[] = [];
-  allTeamsDataSource: Team[] = [];
-//Esta cosa es de la fase 2, n otiene mucha importancia
+  groups: { name: string, teams: any[] }[] = [];
+  allTeamsDataSource: any[] = [];
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
 
-  constructor(public dialog: MatDialog, private clasificacionService: ClasificacionService) {}
+  constructor(
+    public dialog: MatDialog, 
+    private clasificacionService: ClasificacionService, 
+    private router: Router) 
+  {}
 
   ngOnInit(): void {
     this.loadClasificacionData();
   }
-//Carga de datos
+//Carga datos de clasificacion
   loadClasificacionData(): void {
     this.clasificacionService.getClasificacionData().subscribe(data => {
-      // Procesar y actualizar los datos
       this.allTeamsDataSource = data.detalle.map(d => ({
+        id: d.clasificacionDet.claDetEquipoId,
         position: d.posicion,
-        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`, //Aca de debe llamar por el nombre del equipo
+        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`,
         pts: d.clasificacionDet.claDetPuntos ?? 0,
         j: d.clasificacionDet.claDetJuegos ?? 0,
         g: d.clasificacionDet.claDetGanados ?? 0,
@@ -61,7 +46,7 @@ export class ClasificacionComponent implements OnInit {
         dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
       }));
       
-      this.updatePhaseData(); // Actualizar datos según la fase seleccionada
+      this.updatePhaseData();
     });
   }
 
@@ -77,24 +62,32 @@ export class ClasificacionComponent implements OnInit {
   openMenuCampeonato(): void {
     this.dialog.open(MenuCampeonatoComponent);
   }
-//Esto todavia es un prototipo de la fase de eliminatorias. El que esta en fase 2
+
+  //Esto todavia no es funcional, es de fase 2
   updatePhaseData(): void {
     if (this.selectedPhase === '2') {
-      const topTeams = this.allTeamsDataSource.slice(0, 4); // Puedes ajustar según el criterio de selección
+      const topTeams = this.allTeamsDataSource.slice(0, 4);
       this.semiFinalMatches = [
         { team1: topTeams[0].team, team2: topTeams[1].team },
         { team1: topTeams[2].team, team2: topTeams[3].team }
       ];
-      this.finalMatch = { team1: '', team2: '' }; // Actualizar según los resultados
+      this.finalMatch = { team1: '', team2: '' };
     }
   }
-//Esta parte debe redirigir a la vista del perfil del equipo (Equipo-vista)
-  onRowClick(row: Team): void {
-    console.log('Fila clickeada:', row);
+//Obtiene los datos para mostrar en Equipo-vista
+  setTeamData(row: any): void {
+    this.clasificacionService.setSelectedTeam({
+      name: row.team,
+      wins: row.g,
+      draws: row.e,
+      loses: row.p,
+      id: row.id
+    });
+    this.router.navigate(['/equipo-vista']);//esto navegabilidad, debe arreglarse en front
   }
-
-  onRadioChange(event: Event): void {
-    const inputElement = event.target as HTMLInputElement;
-    this.selectedView = inputElement.value;
+//envia los datos al momento de seleccionar el equipo en la tabla clasificacion
+  onRowClick(row: any): void {
+    this.setTeamData(row);
   }
 }
+

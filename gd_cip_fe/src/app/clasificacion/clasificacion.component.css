@@ -27,13 +27,8 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.Clasificación-content.admin-mode {
+.Clasificación-content{
   max-width: 700px;
-}
-
-.Clasificación-content.user-mode {
-  max-width: 1200px;
-  margin-right: 50px;
 }
 
 /* Estilos para eliminar estilos por defecto de Angular Material en las celdas del encabezado */
@@ -91,7 +86,7 @@
 }
 
 /* Estilo para botón "add" */
-button.admin-mode {
+button {
   background-color: #04167a;
   color: white;
   margin-left: 170px;
@@ -277,8 +272,7 @@ table {
 }
 
 @media (max-width: 768px) {
-  .Clasificación-content.admin-mode,
-  .Clasificación-content.user-mode {
+  .Clasificación-content.admin-mode{
     max-width: 100%;
     padding: 20px;
   }
@@ -287,7 +281,7 @@ table {
     width: 100%;
   }
 
-  button.admin-mode {
+  button{
     margin-left: 0;
   }
 }

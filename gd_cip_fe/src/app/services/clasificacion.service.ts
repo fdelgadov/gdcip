@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable,BehaviorSubject } from 'rxjs';
 
 
 interface ClasificacionDet {
@@ -38,6 +38,8 @@ interface ClasificacionData {
 export class ClasificacionService {
 
   private apiUrl = 'http://localhost:8080/clasificacion/1'; // Ruta api
+  private selectedTeamSource = new BehaviorSubject<any>(null);
+  selectedTeam$ = this.selectedTeamSource.asObservable();
 
   constructor(private http: HttpClient) { }
 
@@ -45,4 +47,11 @@ export class ClasificacionService {
     return this.http.get<ClasificacionData>(this.apiUrl);
   }
 
+  setSelectedTeam(team: any): void {
+    this.selectedTeamSource.next(team);
+  }
+
+  getSelectedTeam(): any {
+    return this.selectedTeamSource.getValue();
+  }
 }
