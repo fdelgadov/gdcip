@@ -17,56 +17,63 @@
             <option>1° Fase</option>
             <!-- Otras opciones -->
           </select>
-          <select class="form-select" *ngIf="phaseSelected">
-            <option>1° Fecha</option>
-            <!-- Otras opciones -->
+          <select class="form-select me-2" (change)="onDateChange($event)">
+            <option *ngFor="let date of matchDates" [value]="date.fecha">{{ date.fecha }}</option>
           </select>
         </div>
       </div>
     </div>
   </div>
-  <button *ngIf="!phaseSelected" class="btn btn-success w-100 mb-2" (click)="addDate()">AGREGAR FECHA</button>
-  <button *ngIf="phaseSelected" class="btn btn-success w-100 mb-2" (click)="generateMatches()">GENERAR PARTIDOS</button>
-  <div *ngIf="matches.length === 0 && phaseSelected" class="no-matches">No hay partidos</div>
-  <div *ngFor="let match of matches" class="match row align-items-center mb-3">
-    <div class="team col text-center" click="openTeamModal()">
-      <img *ngIf="match.team1Icon" [src]="match.team1Icon" alt="Team Icon" class="img-fluid">
-      <i *ngIf="!match.team1Icon" class="bi bi-trophy-fill"></i>
-      <span>{{ match.team1 }}</span>
-    </div>
-    <div class="score col text-center" (click)="openOptions(match)">
-      {{ match.score1 }} : {{ match.score2 }}
-    </div>
-    <div class="team col text-center" click="openTeamModal()">
-      <img *ngIf="match.team2Icon" [src]="match.team2Icon" alt="Team Icon" class="img-fluid">
-      <i *ngIf="!match.team2Icon" class="bi bi-trophy-fill"></i>
-      <span>{{ match.team2 }}</span>
-    </div>
-    <div class="group col-12 text-center mt-2">
-      {{ match.group }}
-    </div>
-  
-    <!-- Modal para opciones-->
-    <div class="modal fade" id="matchModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-sm">
-        <div class="modal-content">
-          <div class="modal-body">
-            <app-opciones-info-campeonato></app-opciones-info-campeonato>
-          </div>
+  <button *ngIf="selectedDate" class="btn btn-success w-100 mb-2" (click)="addMatch()">AGREGAR PARTIDO</button>
+  <div *ngIf="matchDates.length === 0" class="no-matches">No hay partidos</div>
+  <div *ngFor="let date of matchDates">
+    <div *ngIf="date.fecha === selectedDate">
+      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
+        <div class="team col text-center" (click)="openTeamModal()">
+          <img *ngIf="match.team1Icon" [src]="match.team1Icon" alt="Team Icon" class="img-fluid">
+          <i *ngIf="!match.team1Icon" class="bi bi-trophy-fill"></i>
+          <span>{{ match.team1 }}</span>
+        </div>
+        <div class="score col text-center" (click)="openOptions(match)">
+          {{ match.score1 }} : {{ match.score2 }}
+        </div>
+        <div class="team col text-center" (click)="openTeamModal()">
+          <img *ngIf="match.team2Icon" [src]="match.team2Icon" alt="Team Icon" class="img-fluid">
+          <i *ngIf="!match.team2Icon" class="bi bi-trophy-fill"></i>
+          <span>{{ match.team2 }}</span>
+        </div>
+        <div class="group col-12 text-center mt-2">
+          {{ match.group }}
+        </div>
+        <div class="status col-12 text-center mt-2" [ngClass]="{
+          'finalized': match.status === 'REALIZADO',
+          'not-started': match.status === 'NO REALIZADO'
+        }">
+          {{ match.status }}
         </div>
       </div>
     </div>
-  
-    <!-- Modal para elegir equipo-->
-    <div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-sm">
-        <div class="modal-content">
-          <div class="modal-body">
-            <!-- <app-elegir-equipo></app-elegir-equipo> -->
-          </div>
+  </div>
+
+  <!-- Modal para opciones-->
+  <div class="modal fade" id="matchModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-body">
+          <app-opciones-info-campeonato></app-opciones-info-campeonato>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para elegir equipo-->
+  <div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-body">
+          <!-- <app-elegir-equipo></app-elegir-equipo> -->
         </div>
       </div>
     </div>
   </div>
 </div>
-
