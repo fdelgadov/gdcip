@@ -4,6 +4,7 @@ import { Location } from '@angular/common';
 import { ClasificacionService } from '../services/clasificacion.service';
 import { EquipoVistaService } from '../services/equipo-vista.service';
 import { group } from '@angular/animations';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-equipo-vista',
@@ -60,30 +61,36 @@ export class EquipoVistaComponent {
     }
   }
 
-  loadJugadorData():void{
-    const selectedTeam = this.clasificacionService.getSelectedTeam();//Obtiene es id del equipo
-    if(selectedTeam){
-      const partidoId = 1; // Sollo asumimos esto, es decir que solo va a aparecer este partido
-      const equipoId = selectedTeam.id; //Id del equipo con el que esta relacionado
-      //const equipoId = 1;
-
+  loadJugadorData(): void {
+    const selectedTeam = this.clasificacionService.getSelectedTeam(); // Obtiene el id del equipo
+    if (selectedTeam) {
+      const partidoId = 1; // Suponemos esto, es decir, que solo va a aparecer este partido
+      const equipoId = selectedTeam.id; // Id del equipo con el que está relacionado
+  
       this.equipoVistaService.getPartidoData(partidoId, equipoId).subscribe((data) => {
-        // Datos recibidos y guardados en players
-        this.players = data.alineacion.map(jugador => ({
-          //Tengo que llamar a la informacion relacionada a la tabla jugador
-          icon: '/assets/perfil.jpg', 
-          name: `Jugador ${jugador.id}`,//Obtiene el id de partido detalle, pero no de jugador
-          nrocamiseta: jugador.numero, //
-          posicion: '| Posición', 
-
-          goals: data.goles.filter(gol => gol.jugadorId === jugador.jugadorId).length,
-          matches: data.jugadasPartido.filter(jugadas =>jugadas.jugadorId=== jugador.jugadorId).length, 
-          yellowCards: data.tarjetasAmarillas.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
-          redCards: data.tarjetasRojas.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
-          blueCards: data.tarjetasAzules.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
-          fouls: data.faltas.filter(falta => falta.jugadorId === jugador.jugadorId).length,
-          assists: data.goles.filter(gol => gol.asistenciaId === jugador.jugadorId).length
-        }));
+        // Recibimos los datos del partido
+        const jugadores = data.alineacion.map(jugador => jugador.jugadorId);
+  
+        // Hacemos las solicitudes para obtener los nombres de los jugadores
+        const jugadorObservables = jugadores.map(id => this.equipoVistaService.getJugadorById(id));
+  
+        //conforjoing espeor a las solicitudes que terminen
+        forkJoin(jugadorObservables).subscribe(jugadoresData => {
+          this.players = data.alineacion.map((jugador, index) => ({
+            icon: '/assets/perfil.jpg',
+            name: jugadoresData[index].name, // Aquí utilizamos el nombre del jugador
+            nrocamiseta: jugadoresData[index].number,
+            posicion: `| ${jugadoresData[index].position}`,
+  
+            goals: data.goles.filter(gol => gol.jugadorId === jugador.jugadorId).length,
+            matches: data.jugadasPartido.filter(jugadas => jugadas.jugadorId === jugador.jugadorId).length,
+            yellowCards: data.tarjetasAmarillas.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
+            redCards: data.tarjetasRojas.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
+            blueCards: data.tarjetasAzules.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
+            fouls: data.faltas.filter(falta => falta.jugadorId === jugador.jugadorId).length,
+            assists: data.goles.filter(gol => gol.asistenciaId === jugador.jugadorId).length
+          }));
+        });
       });
     }
   }

@@ -162,8 +162,14 @@ export class EquipoVistaService {
     return this.http.get<DatosEquipo>(url);
   }
 
+  //obtener todos los jugadores
   getJugadoresData(): Observable<Jugador> {
     return this.http.get<Jugador>(this.jugaUrl);
+  }
+  //Obtener jugador por id
+  getJugadorById(jugadorId: number): Observable<Jugador> {
+    const url = `${this.jugaUrl}/${jugadorId}`;
+    return this.http.get<Jugador>(url);
   }
 
 }
