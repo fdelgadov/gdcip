@@ -30,4 +30,8 @@ public class GolService {
         
         return res;
     }
+    
+    public List<Gol> saveAll(List<Gol> g) {
+        return gr.saveAll(g);
+    }
 }

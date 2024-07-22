@@ -29,4 +29,8 @@ public class JugadaService {
         
         return res;
     }
+    
+    public List<Jugada> saveAll(List<Jugada> jugadas){
+        return jr.saveAll(jugadas);
+    }
 }

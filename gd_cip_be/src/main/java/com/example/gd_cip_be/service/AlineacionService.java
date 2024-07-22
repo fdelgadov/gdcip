@@ -29,4 +29,8 @@ public class AlineacionService {
         
         return res;
     }
+    
+    public List<Alineacion> saveAll(List<Alineacion> alineaciones){
+        return ar.saveAll(alineaciones);
+    }
 }

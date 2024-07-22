@@ -29,4 +29,8 @@ public class SustitucionService {
         
         return res;
     }
+    
+    public List<Sustitucion> saveAll(List<Sustitucion> sustituciones){
+        return sr.saveAll(sustituciones);
+    }
 }
