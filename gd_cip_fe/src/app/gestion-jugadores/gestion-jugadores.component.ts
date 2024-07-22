@@ -52,6 +52,7 @@ export class GestionJugadoresComponent implements OnInit {
 
   loadPlayers(): void {
     this.playerService.getPlayers().subscribe(players => {
+      console.log(players);
       this.players = players;
       this.filterPlayers();
     });

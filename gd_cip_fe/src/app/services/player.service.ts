@@ -18,7 +18,7 @@ interface Player {
   providedIn: 'root'
 })
 export class PlayerService {
-  private urlApi = `${this.gs.rootPath}/players`;
+  private urlApi = `${this.gs.rootPath}/jugador`;
 
   constructor(
     private gs: GlobalService,
@@ -34,7 +34,7 @@ export class PlayerService {
   }
 
   updatePlayer(player: Player): Observable<Player> {
-    return this.http.put<Player>(`${this.urlApi}/${player.id}`, player);
+    return this.http.post<Player>(`${this.urlApi}`, player);
   }
 
   deletePlayer(playerId: number): Observable<void> {
