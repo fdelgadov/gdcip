@@ -34,18 +34,18 @@ export class TablaPartidosComponent implements OnInit {
    loadMatches(): void {
     this.partidosService.getPartidos().subscribe(data => {
       console.log(data);
-      /* console.log(data.map(item => item.equipoId1));
-      console.log(data.map(item => item.equipoId1.nombre));
+      console.log(data.map(item => item.equipo1));
+      console.log(data.map(item => item.equipo1.nombre));
       this.matches = data.map(item => ({
-        team1: item.equipoId1.nombre,
+        team1: item.equipo1.nombre,
         team1Icon: '', // Puedes asignar la URL del icono si está disponible
         score1: 0, // Ajusta esto según los datos recibidos
-        team2: item.equipoId2.nombre,
+        team2: item.equipo2.nombre,
         team2Icon: '', // Puedes asignar la URL del icono si está disponible
         score2: 0, // Ajusta esto según los datos recibidos
         group: 'Grupo X', // Ajusta esto según los datos recibidos
         status: item.tipoResultado
-      })); */
+      }));
     });
   } 
 

@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class PartidosService {
-  private apiUrl = 'http://localhost:8080/partido/detalle?partidoId=1&equipoId=1'; // Cambia esta URL según sea necesario
+  private apiUrl = 'http://localhost:8080/partido?faseId=1'; // Cambia esta URL según sea necesario
 
   constructor(private http: HttpClient) { }
 
