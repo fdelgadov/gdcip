@@ -10,13 +10,13 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 -- Schema gd_cip
 -- -----------------------------------------------------
-DROP SCHEMA IF EXISTS `gd_cip` ;
+DROP SCHEMA IF EXISTS `gd-cip` ;
 
 -- -----------------------------------------------------
 -- Schema gd_cip
 -- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `gd_cip` DEFAULT CHARACTER SET utf8 ;
-USE `gd_cip` ;
+CREATE SCHEMA IF NOT EXISTS `gd-cip` DEFAULT CHARACTER SET utf8 ;
+USE `gd-cip` ;
 
 -- -----------------------------------------------------
 -- Table `gd_cip`.`USUARIO`
