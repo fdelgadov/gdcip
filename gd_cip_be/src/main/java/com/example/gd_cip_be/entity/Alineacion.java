@@ -16,8 +16,8 @@ public class Alineacion {
     @Column(name = "aliJugadorId")
     private Long jugadorId;
     
-    @Column(name = "aliNumero")
-    private Integer numero;
+    @Column(name = "aliPosicion")
+    private String posicion;
     
     @Column(name = "aliPartidoId")
     private Long partidoId;
@@ -41,12 +41,12 @@ public class Alineacion {
         this.jugadorId = jugadorId;
     }
 
-    public Integer getNumero() {
-        return numero;
+    public String getPosicion() {
+        return posicion;
     }
 
-    public void setNumero(Integer numero) {
-        this.numero = numero;
+    public void setPosicion(String posicion) {
+        this.posicion = posicion;
     }
 
     public Long getPartidoId() {
@@ -64,4 +64,5 @@ public class Alineacion {
     public void setEquipoId(Long equipoId) {
         this.equipoId = equipoId;
     }
+
 }
