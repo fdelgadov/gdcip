@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-opciones-info-campeonato',
@@ -6,5 +6,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./opciones-info-campeonato.component.css']
 })
 export class OpcionesInfoCampeonatoComponent {
+  @Output() onVistaPartido = new EventEmitter <void> ();
 
+  vistaPartido(){
+    this.onVistaPartido.emit();
+  }
 }

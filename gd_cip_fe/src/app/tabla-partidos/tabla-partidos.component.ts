@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+
 
 interface Match {
   team1: string;
@@ -20,6 +21,7 @@ interface Match {
 export class TablaPartidosComponent {
   matches: Match[] = [];
   phaseSelected = false;
+  @Output() onVistaPartidoOpen = new EventEmitter <void> (); 
 
   constructor() { }
 
@@ -42,4 +44,9 @@ export class TablaPartidosComponent {
   addDate(): void {
     this.phaseSelected = true;
   }
+
+  onVistaPartido(){
+    this.onVistaPartidoOpen.emit();
+  }
+
 }
