@@ -114,7 +114,7 @@ export class EquipoVistaComponent {
         // Hacemos las solicitudes para obtener los nombres de los jugadores
         const jugadorObservables = jugadores.map(id => this.equipoVistaService.getJugadorById(id));
   
-        //conforjoing espeor a las solicitudes que terminen
+        //conforjoing espero a las solicitudes que terminen
         forkJoin(jugadorObservables).subscribe(jugadoresData => {
           this.players = data.alineacion.map((jugador, index) => ({
             icon: '/assets/perfil.jpg',
@@ -135,17 +135,31 @@ export class EquipoVistaComponent {
     }
   }
 
-  loadPartidoData(): void {
-    const selectedTeam = this.clasificacionService.getSelectedTeam();
-    if (selectedTeam) {
-      const equipoNombre = selectedTeam.name;
-      this.equipoVistaService.getAllPartidos().subscribe((data: any[]) => {
-        this.matches = data.filter(match =>
-          match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre
-        );
-      });
-    }
+  //Filtramos los partidos en relacion al nombre del equipo
+  //Filtramos los partidos en relacion al nombre del equipo
+loadPartidoData(): void {
+  const selectedTeam = this.clasificacionService.getSelectedTeam();
+  if (selectedTeam) {
+    const equipoNombre = selectedTeam.name;
+    this.equipoVistaService.getAllPartidos().subscribe((data: any[]) => {
+      this.matches = data
+        .filter(match =>
+          match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre,
+        )
+        .map(match => ({
+          ...match,
+          equipo1: {
+            ...match.equipo1,
+            icon1: '/assets/team1-icon.png' // Ajusta la lógica según tus necesidades
+          },
+          equipo2: {
+            ...match.equipo2,
+            icon2: '/assets/team2-icon.png' // Ajusta la lógica según tus necesidades
+          }
+        }));
+    });
   }
+}
 
   //boton para regresar, debe mejorarse.
   goBack(): void{

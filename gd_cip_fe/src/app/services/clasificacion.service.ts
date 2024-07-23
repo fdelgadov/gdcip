@@ -42,7 +42,7 @@ export class ClasificacionService {
 
   private selectedTeamSource = new BehaviorSubject<any>(null);
   selectedTeam$ = this.selectedTeamSource.asObservable();
-
+  
   constructor(private http: HttpClient) { }
 
   getClasificacionData(): Observable<ClasificacionData> {
