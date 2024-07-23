@@ -7,27 +7,30 @@ import { EditarResultadoService } from '../services/edit-result.service';
   styleUrls: ['./editar-resultado.component.css']
 })
 export class EditarResultadoComponent implements OnInit {
-  equipo1 = {
+  equipo1: any = {
     nombre: 'Equipo 1',
-    goles: [] as any[],
-    tarjetas: [] as any[],
-    faltas: [] as any[],
-    alineacion: [] as any[],
-    sustituciones: [] as any[],
-    golEnContra: [] as any[],
-    asistencias: [] as any[]
+    goles: [],
+    tarjetas: [],
+    faltas: [],
+    alineacion: [],
+    sustituciones: [],
+    golEnContra: [],
+    asistencias: []
   };
 
-  equipo2 = {
+  equipo2: any = {
     nombre: 'Equipo 2',
-    goles: [] as any[],
-    tarjetas: [] as any[],
-    faltas: [] as any[],
-    alineacion: [] as any[],
-    sustituciones: [] as any[],
-    golEnContra: [] as any[],
-    asistencias: [] as any[]
+    goles: [],
+    tarjetas: [],
+    faltas: [],
+    alineacion: [],
+    sustituciones: [],
+    golEnContra: [],
+    asistencias: []
   };
+
+  mejorJugador: number | null = null;
+  allPlayers: any[] = [];
 
   selectedStatus = 'no-finalizado';
   marcador = {
@@ -39,6 +42,14 @@ export class EditarResultadoComponent implements OnInit {
 
   ngOnInit() {
     this.loadPartido(1);
+    this.loadAllPlayers();
+  }
+
+  loadAllPlayers() {
+    this.allPlayers = [
+      ...this.equipo1.alineacion,
+      ...this.equipo2.alineacion
+    ];
   }
 
   loadPartido(partidoId: number) {
