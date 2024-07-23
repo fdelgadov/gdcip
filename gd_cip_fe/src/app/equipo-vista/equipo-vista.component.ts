@@ -134,8 +134,7 @@ export class EquipoVistaComponent {
       });
     }
   }
-
-  //Filtramos los partidos en relacion al nombre del equipo
+  
   //Filtramos los partidos en relacion al nombre del equipo
 loadPartidoData(): void {
   const selectedTeam = this.clasificacionService.getSelectedTeam();
@@ -150,11 +149,11 @@ loadPartidoData(): void {
           ...match,
           equipo1: {
             ...match.equipo1,
-            icon1: '/assets/team1-icon.png' // Ajusta la lógica según tus necesidades
+            icon1: '/assets/team1-icon.png' 
           },
           equipo2: {
             ...match.equipo2,
-            icon2: '/assets/team2-icon.png' // Ajusta la lógica según tus necesidades
+            icon2: '/assets/team2-icon.png'
           }
         }));
     });
