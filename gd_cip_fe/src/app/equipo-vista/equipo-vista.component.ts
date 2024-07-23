@@ -3,8 +3,10 @@ import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { ClasificacionService } from '../services/clasificacion.service';
 import { EquipoVistaService } from '../services/equipo-vista.service';
+import { PartidosService } from 'src/app/services/partidos.service';
 import { group } from '@angular/animations';
 import { forkJoin } from 'rxjs';
+
 
 @Component({
   selector: 'app-equipo-vista',
@@ -16,7 +18,7 @@ export class EquipoVistaComponent {
   constructor(
     private clasificacionService: ClasificacionService,
     private location: Location,
-    private equipoVistaService: EquipoVistaService
+    private equipoVistaService: EquipoVistaService,
   ) {}
   selectedView: string = 'admin';
 
@@ -38,17 +40,55 @@ export class EquipoVistaComponent {
   /* Informacion del partido, donde solo se lista los partidos que tiene el equipo seleccionado*/
   /* Pienso que tiene la misma estructura del tabla partidos de Julio, Solo seria ponerle un filtro*/
   
-  match = {
-    team1: { name1:'Equipo 4',icon1: '/assets/team1-icon.png', score1: 0 },
-    team2: { name2:'Equipo 2',icon2: '/assets/team2-icon.png', score2: 1 },
-    state:'No Realizado',
-  };
+  matches: any[] = [];
+ /* matches = [
+    {
+      equipo1: {
+        nombre: 'Equipo 1',
+        icon1: '/assets/team1-icon.png'
+      },
+      equipo2: {
+        nombre: 'Equipo 2',
+        icon2: '/assets/team2-icon.png'
+      },
+      marcadorEquipo1: 0,
+      marcadorEquipo2: 0,
+      tipoResultado: 'Finalizado'
+    },
+    {
+      equipo1: {
+        nombre: 'Equipo 3',
+        icon1: '/assets/team1-icon.png'
+      },
+      equipo2: {
+        nombre: 'Equipo 1',
+        icon2: '/assets/team2-icon.png'
+      },
+      marcadorEquipo1: 1,
+      marcadorEquipo2: 1,
+      tipoResultado: 'En vivo'
+    },
 
+    {
+      equipo1: {
+        nombre: 'Equipo 1',
+        icon1: '/assets/team1-icon.png'
+      },
+      equipo2: {
+        nombre: 'Equipo 4',
+        icon2: '/assets/team2-icon.png'
+      },
+      marcadorEquipo1: 1,
+      marcadorEquipo2: 0,
+      tipoResultado: 'No Realizado'
+    }
+  ];*/
 
 
   ngOnInit(): void {
     this.loadEquipoData();
     this.loadJugadorData();
+    this.loadPartidoData();
   }
 
   loadEquipoData():void{
@@ -95,15 +135,23 @@ export class EquipoVistaComponent {
     }
   }
 
-  loadPartidoData(){
-
+  loadPartidoData(): void {
+    const selectedTeam = this.clasificacionService.getSelectedTeam();
+    if (selectedTeam) {
+      const equipoNombre = selectedTeam.name;
+      this.equipoVistaService.getAllPartidos().subscribe((data: any[]) => {
+        this.matches = data.filter(match =>
+          match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre
+        );
+      });
+    }
   }
+
   //boton para regresar, debe mejorarse.
   goBack(): void{
     this.location.back();
   }
   
-
   /* Cambio de vista entre admin y administracion*/
   onRadioChange(event: Event) {
     const inputElement = event.target as HTMLInputElement;

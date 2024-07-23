@@ -38,6 +38,8 @@ interface ClasificacionData {
 export class ClasificacionService {
 
   private apiUrl = 'http://localhost:8080/clasificacion/1'; // Ruta api
+  private eqUrl = 'http://localhost:8080/equipo';
+
   private selectedTeamSource = new BehaviorSubject<any>(null);
   selectedTeam$ = this.selectedTeamSource.asObservable();
 
@@ -46,6 +48,11 @@ export class ClasificacionService {
   getClasificacionData(): Observable<ClasificacionData> {
     return this.http.get<ClasificacionData>(this.apiUrl);
   }
+
+  getAllEquipos(): Observable<any[]> {
+    return this.http.get<any[]>(this.eqUrl);
+  }
+
 
   setSelectedTeam(team: any): void {
     this.selectedTeamSource.next(team);

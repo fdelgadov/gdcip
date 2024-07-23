@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { GlobalService } from './global.service';
 
 interface ClasificacionDet {
   claDetId: number;
@@ -149,8 +150,13 @@ export class EquipoVistaService {
   private clasUrl = 'http://localhost:8080/clasificacion/1';
   private partUrl = 'http://localhost:8080/partido/detalle';
   private jugaUrl = 'http://localhost:8080/jugador';
+  private pUrl = `${this.gs.rootPath}/partido?faseId=1`;
 
-  constructor(private http: HttpClient) { }
+
+  constructor(
+    private http: HttpClient,  
+    private gs: GlobalService,
+  ) { }
 
   getClasificacionData(): Observable<ClasificacionData> {
     return this.http.get<ClasificacionData>(this.clasUrl);
@@ -172,4 +178,7 @@ export class EquipoVistaService {
     return this.http.get<Jugador>(url);
   }
 
+  getAllPartidos(): Observable<any[]> {
+    return this.http.get<any[]>(this.pUrl);
+  }
 }
