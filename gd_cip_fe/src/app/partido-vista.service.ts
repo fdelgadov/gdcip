@@ -7,12 +7,16 @@ import { GlobalService } from './services/global.service';
   providedIn: 'root'
 })
 export class PartidoVistaService {
-  private apiUrl = this.gs.rootPath; // Cambia esto por la URL real de tu API
+  private apiUrl = this.gs.rootPath;
 
-  constructor(private http: HttpClient, private gs:GlobalService) { }
+  constructor(
+    private http: HttpClient, 
+    private gs:GlobalService
+  ) { }
 
-  getPartidos(id: string): Observable<any> {
+  getPartido(id: string): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/partido?id=${id}`);
   }
 
+  
 }

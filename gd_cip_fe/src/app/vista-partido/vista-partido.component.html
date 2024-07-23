@@ -1,5 +1,5 @@
-<div class="container mt-3 text-center text-white rounded-3 bg-success">
-    <p class="p-3 h1">{{nameCampeonato}}</p>
+<div class="container my-0 text-center text-white rounded-2 bg-success">
+    <p class="p-3 h2">{{nameCampeonato}}</p>
 </div>
 <div class="container my-4 mt-0 text-center bg-body-tertiary rounded-3">
     <div class="d-flex justify-content-center align-items-center mb-3">
@@ -18,14 +18,14 @@
     </div>
 </div>
   
-    <div class="container bg-body-tertiary rounded-3">
-        <p class="pt-3 h4">Jugadores</p>
+    <div class="container bg-body-tertiary rounded-2">
+        <p class="pt-3 h5">Jugadores</p>
         <hr> <!--Linea separadora-->
         <div class="row justify-content-evenly" >
-            <div class="col-md-5 mb-3 mx-1">
-                <!--inicio Card jugador-->
-                <div class="card m-1" style="max-width: 500px" *ngFor="let player of playersEquip1">
-                    <div class="row px-3 py-0" *ngIf="player.goles !== 0 || player.golesContra !== 0 || player.tarj_red !== 0 || player.tarj_yellow !==0 || player.tarj_blue !==0 || player.cambios !== null ">
+            <div class="col-md-6 mb-3">
+                <!--inicio Card jugadores Equipo 1-->
+                <div class="card m-1" *ngFor="let player of playersEquip1">
+                    <div class="row px-2 py-0" *ngIf="player.goles !== 0 || player.golesContra !== 0 || player.tarj_red !== 0 || player.tarj_yellow !==0 || player.tarj_blue !==0 || player.cambios !== null ">
                         <div class="col-md-2 g-0 m-1" style="max-width: 70px">
                             <img src="https://static.vecteezy.com/system/resources/previews/014/165/698/non_2x/soccer-player-flat-icon-vector.jpg" class="card-img-top img-thumbnail icon" alt="jugador">
                         </div>
@@ -74,10 +74,10 @@
                 </div>
                 <!--fin Card jugador-->
             </div>
-            <div class="col-md-5 mb-3 mx-1">
-                <!--inicio Card jugador-->
-                <div class="card m-1" style="max-width: 500px;" *ngFor="let player of playersEquip2">
-                    <div class="row px-3 py-0" *ngIf="player.goles !== 0 || player.golesContra !== 0 || player.tarj_red !== 0 || player.tarj_yellow !==0 || player.tarj_blue !==0 || player.cambios !== null ">
+            <div class="col-md-6 mb-3">
+                <!--inicio Card jugadors Equipo 2-->
+                <div class="card m-1" *ngFor="let player of playersEquip2">
+                    <div class="row px-2 py-0" *ngIf="player.goles !== 0 || player.golesContra !== 0 || player.tarj_red !== 0 || player.tarj_yellow !==0 || player.tarj_blue !==0 || player.cambios !== null ">
                         <div class="col-md-2 g-0 m-1">
                             <img src="https://static.vecteezy.com/system/resources/previews/014/165/698/non_2x/soccer-player-flat-icon-vector.jpg" class="card-img-top img-thumbnail icon" alt="jugador">
                         </div>
@@ -129,8 +129,8 @@
         </div>
     </div>
 
-    <div class="container my-4 bg-body-tertiary rounded-3">
-        <p class="pt-3 h4">Jugadas del partido</p>
+    <div class="container my-4 bg-body-tertiary rounded-2">
+        <p class="pt-3 h5">Jugadas del partido</p>
         
         <hr>
 
@@ -141,55 +141,162 @@
                         <div class="d-flex justify-content-between p-md-1">
                             <div class="d-flex flex-row">
                                 <div class="align-self-center">
-                                    <i class="fas fa-futbol text-success-emphasis fa-4x me-4"></i>
+                                    <i class="fas fa-futbol fa-4x me-4 text-black" style="font-weight: 400;"></i>
                                 </div>
                                 <div>
-                                    <p class="h4">Goles</p>
+                                    <p class="h5">Goles</p>
                                     <p class="mb-0">Listado de jugadores</p>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h1 mb-0">Cantidad ##</h2>
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
             <div class="col-xl-6 col-md-12 w-100">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
                             <div class="d-flex flex-row">
                                 <div class="align-self-center">
-                                    <i class="fas fa-futbol text-success-emphasis fa-4x me-4"></i>
+                                    <i class="fas fa-futbol fa-4x me-4 text-danger" style="font-weight: 400;"></i>
                                 </div>
                                 <div>
-                                    <p class="h4">Goles</p>
+                                    <p class="h5">Goles en contra</p>
                                     <p class="mb-0">Listado de jugadores</p>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h1 mb-0">Cantidad ##</h2>
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            
             <div class="col-xl-6 col-md-12 w-100">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
                             <div class="d-flex flex-row">
                                 <div class="align-self-center">
-                                    <h2 class="h1 mb-0 me-4">$76,456.00</h2>
+                                    <i class="fas fa-exclamation-triangle fa-4x me-4 text-black"></i>
                                 </div>
                                 <div>
-                                    <h4>Total Sales</h4>
-                                    <p class="mb-0">Monthly Sales Amount</p>
+                                    <p class="h5">Faltas</p>
+                                    <p class="mb-0">Listado de jugadores</p>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <i class="far fa-heart text-danger fa-3x"></i>
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-square fa-4x me-4 text-danger"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Tarjetas rojas</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-square fa-4x me-4 text-warning"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Tarjetas amarillas</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-square fa-4x me-4" style="color: blue;"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Tarjetas azules</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-arrow-right fa-4x me-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Cambios de entrada/p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-arrow-left fa-4x me-4 text-danger"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Cambios de salida</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
                             </div>
                         </div>
                     </div>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { PartidoVistaService } from '../partido-vista.service';
 
 @Component({
   selector: 'app-vista-partido',
@@ -6,30 +7,54 @@ import { Component } from '@angular/core';
   styleUrls: ['./vista-partido.component.css']
 })
 
-export class VistaPartidoComponent {
+export class VistaPartidoComponent implements OnInit{
+  
   nameCampeonato= "Campeonato Nuevo";
   contadorGolesEquipo1 = 1;
   contadorGolesEquipo2 = 3;
-  estadoPartido = "Finalizado";
-  nameTeam1 = "Team CHIP";
-  nameTeam2 = "Ingeniosos";
 
-  
-  partido = [
-    { estado: "En vivo"
-    },
-  ];
+  nameTeam1: string = '';
+  nameTeam2: string = '';
+  estadoPartido: string = '';
 
-  equipo1 = [
-    { nombre: 'Team CHIP'
-    },
-  ];
+  partido: any = [];
+  equipo1: any = [];
+  equipo2: any = [];
+  playersEquip1: any = [];
+  playersEquip2: any = [];
 
-  equipo2 = [
-    { nombre: 'Ingeniosos'
-    },
-  ];
 
+  constructor(private partidoService: PartidoVistaService) {}
+
+  ngOnInit(): void {
+    this.cargarPartido("1"); // Cambiar '1' por el ID real que necesitas
+  }
+
+  cargarPartido(id: string): void {
+    this.partidoService.getPartido(id).subscribe(
+      data => {
+        if (data && data.length > 0) {
+          const partido = data[0];
+          this.estadoPartido = partido.tipoResultado;
+          this.nameTeam1 = partido.equipo1.nombre;
+          this.nameTeam2 = partido.equipo2.nombre;
+        }
+        // Aquí debes adaptar los datos recibidos a tus variables
+        /*
+        this.partido = data;
+        this.equipo1 = data.equipo1;
+        this.equipo2 = data.equipo2;
+        this.playersEquip1 = data.playersEquip1;
+        this.playersEquip2 = data.playersEquip2;
+        */
+      },
+      error => {
+        console.error('Error al cargar los partidos', error);
+      }
+    );
+  }
+
+  /*
   playersEquip1 = [
     { nombre: 'Jugador1 Equipo1', 
       numero: 10,
@@ -66,6 +91,7 @@ export class VistaPartidoComponent {
       cambios: "salida"
     },
   ];
+  */
   
   getArray(count: number): any[] {
     return new Array(count);
