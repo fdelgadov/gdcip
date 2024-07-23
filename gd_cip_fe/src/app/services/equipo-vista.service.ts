@@ -1,0 +1,175 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+interface ClasificacionDet {
+  claDetId: number;
+  claDetPuntos: number;
+  claDetJuegos: number;
+  claDetGanados: number;
+  claDetEmpates: number;
+  claDetPerdidos: number;
+  claDetGolesFavor: number;
+  claDetGolesContra: number;
+  claDetDiferenciaGoles: number;
+  claDetAprovechamiento: number;
+  claDetPuntosExtra: number;
+  claDetEquipoId: number;
+}
+
+interface ClasificacionDetalle {
+  posicion: number;
+  clasificacionDet: ClasificacionDet;
+}
+
+interface ClasificacionData {
+  cabecera: {
+    claCabId: number;
+    claCabGrupoId: number;
+  };
+  detalle: ClasificacionDetalle[];
+}
+
+export interface Gol {
+  id: number;
+  jugadorId: number;
+  asistenciaId: number;
+  descripcion: string;
+  tiempo: number;
+  minuto: number;
+  segundo: number;
+  enContra: number;
+  partidoId: number;
+  equipoId: number;
+}
+
+export interface Tarjeta {
+  id: number;
+  jugadorId: number;
+  tiempo: number;
+  minuto: number;
+  segundo: number;
+  descripcion: string;
+  color: number;
+  partidoId: number;
+  equipoId: number;
+}
+
+export interface Falta {
+  id: number;
+  jugadorId: number;
+  tiempo: number;
+  minuto: number;
+  segundo: number;
+  partidoId: number;
+  equipoId: number;
+}
+
+export interface Alineacion {
+  id: number;
+  jugadorId: number;
+  numero: number;
+  partidoId: number;
+  equipoId: number;
+}
+
+export interface Sustitucion {
+  id: number;
+  jugadorEntraId: number;
+  jugadorSaleId: number;
+  descripcion: string;
+  tiempo: number;
+  minuto: number;
+  segundo: number;
+  partidoId: number;
+  equipoId: number;
+}
+
+export interface JugadaPartido {
+  id: number;
+  jugadorId: number;
+  descripcion: string;
+  tiempo: number;
+  minuto: number;
+  segundo: number;
+  partidoId: number;
+  equipoId: number;
+}
+
+export interface DatosEquipo {
+  goles: Gol[];
+  jugadasPartido: JugadaPartido[];
+  tarjetasAmarillas: Tarjeta[];
+  tarjetasRojas: Tarjeta[];
+  tarjetasAzules: Tarjeta[];
+  faltas: Falta[];
+  alineacion: Alineacion[];
+  sustituciones: Sustitucion[];
+  golesContra: Gol[];
+  portero: Alineacion[];
+}
+
+export interface Jugador {
+  id: number;
+  email: string;
+  name: string;
+  shortName: string;
+  position: string;
+  document: string;
+  phone: string;
+  birthDate: string;
+  number: string;
+}
+
+
+export interface Partido {
+  faseId: number;
+  equipo1: Equipo;
+  equipo2: Equipo;
+  fecha: string;
+  tipoResultado: 'FINALIZADO' | 'PENDIENTE';
+  id: number;
+}
+
+export interface Equipo {
+  id: number;
+  email: string;
+  nombre: string;
+  entrenador: string;
+  grupoId: number;
+  campeonatoId: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EquipoVistaService {
+
+
+  private clasUrl = 'http://localhost:8080/clasificacion/1';
+  private partUrl = 'http://localhost:8080/partido/detalle';
+  private jugaUrl = 'http://localhost:8080/jugador';
+
+  constructor(private http: HttpClient) { }
+
+  getClasificacionData(): Observable<ClasificacionData> {
+    return this.http.get<ClasificacionData>(this.clasUrl);
+  }
+
+
+  getPartidoData(partidoId: number, equipoId: number): Observable<DatosEquipo> {
+    const url = `${this.partUrl}?partidoId=${partidoId}&equipoId=${equipoId}`;
+    return this.http.get<DatosEquipo>(url);
+  }
+
+  //obtener todos los jugadores
+  getJugadoresData(): Observable<Jugador> {
+    return this.http.get<Jugador>(this.jugaUrl);
+  }
+  //Obtener jugador por id
+  getJugadorById(jugadorId: number): Observable<Jugador> {
+    const url = `${this.jugaUrl}/${jugadorId}`;
+    return this.http.get<Jugador>(url);
+  }
+
+}
