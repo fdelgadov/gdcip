@@ -1,5 +1,7 @@
 package com.example.gd_cip_be.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,5 +16,17 @@ public class EquipoService {
     
     public Equipo getById(Long id) {
         return er.findById(id).orElseThrow(() -> new RuntimeException());
+    }
+    
+    public List<Equipo> getAll(){
+        return er.findAll();
+    }
+    
+    public void deleteById(Long id) {
+        er.deleteById(id);
+    }
+    
+    public Equipo save(Equipo o) {
+        return er.save(o);
     }
 }
