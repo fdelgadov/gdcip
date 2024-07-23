@@ -77,7 +77,25 @@ public class PartidoService {
                 ss.getByPartidoIdEquipoId(partidoId, equipoId),
                 gs.getByPartidoIdEquipoId(partidoId, equipoId, 1),
                 ps.getByPartidoIdEquipoId(partidoId, equipoId),
-                js.getByPartidoIdEquipoId(partidoId, equipoId));
+                js.getByPartidoIdEquipoId(partidoId, equipoId)
+        );
+        
+        return res;
+    }
+    
+    public PartidoDetDTO savePartidoEquipoId(PartidoDetDTO o) {
+        PartidoDetDTO res = new PartidoDetDTO(
+                gs.saveAll(o.getGoles()),
+                ts.saveAll(o.getTarjetasAmarillas()),
+                ts.saveAll(o.getTarjetasRojas()),
+                ts.saveAll(o.getTarjetasAzules()),
+                fs.saveAll(o.getFaltas()),
+                as.saveAll(o.getAlineacion()),
+                ss.saveAll(o.getSustituciones()),
+                gs.saveAll(o.getGolesContra()),
+                ps.saveAll(o.getPortero()),
+                js.saveAll(o.getJugadasPartido())
+        );
         
         return res;
     }

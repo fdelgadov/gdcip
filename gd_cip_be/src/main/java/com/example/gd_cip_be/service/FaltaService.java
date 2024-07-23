@@ -29,4 +29,8 @@ public class FaltaService {
         
         return res;
     }
+    
+    public List<Falta> saveAll(List<Falta> faltas){
+        return fr.saveAll(faltas);
+    }
 }

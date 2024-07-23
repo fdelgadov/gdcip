@@ -30,4 +30,8 @@ public class TarjetaService {
         
         return res;
     }
+    
+    public List<Tarjeta> saveAll(List<Tarjeta> tarjetas){
+        return tr.saveAll(tarjetas);
+    }
 }

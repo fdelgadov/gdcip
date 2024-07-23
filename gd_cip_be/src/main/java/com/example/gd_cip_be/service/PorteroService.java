@@ -29,4 +29,8 @@ public class PorteroService {
         
         return res;
     }
+    
+    public List<Portero> saveAll(List<Portero> porteros){
+        return pr.saveAll(porteros);
+    }
 }
