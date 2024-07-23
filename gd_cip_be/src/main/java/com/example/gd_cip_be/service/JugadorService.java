@@ -26,4 +26,8 @@ public class JugadorService {
         return jr.findById(id).orElseThrow(
             () -> new RuntimeException("No se encontró jugador con id "+id+"."));
     }
+    
+    public void deleteById(Long id) {
+        jr.deleteById(id);
+    }
 }
