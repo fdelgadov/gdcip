@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
-interface Player {
+export interface Player {
   id?: number;
   name: string;
   shortName: string;
@@ -27,6 +27,10 @@ export class PlayerService {
 
   getPlayers(): Observable<Player[]> {
     return this.http.get<Player[]>(this.urlApi);
+  }
+
+  getPlayer(id: number): Observable<Player> {
+    return this.http.get<Player>(`${this.urlApi}/${id}`);
   }
 
   addPlayer(player: Player): Observable<Player> {

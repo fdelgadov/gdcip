@@ -1,22 +1,36 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { PlayerService, Player } from '../services/player.service';
 
 @Component({
   selector: 'app-editable-box',
   templateUrl: './editable-box.component.html',
   styleUrls: ['./editable-box.component.css']
 })
-export class EditableBoxComponent {
+export class EditableBoxComponent implements OnInit {
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() isCardBox: boolean = false;
   @Output() itemsChange = new EventEmitter<any[]>();
   isOpen: boolean = false;
+  players: Player[] = [];
+
+  constructor(private playerService: PlayerService) {}
+
+  ngOnInit() {
+    this.loadPlayers();
+  }
+
+  loadPlayers() {
+    this.playerService.getPlayers().subscribe(players => {
+      this.players = players;
+    });
+  }
 
   addItem() {
     if (this.isOpen == true) {
       this.toggle();
     }
-    this.items.push(this.isCardBox ? { type: 'amarilla', description: '' } : '');
+    this.items.push(this.isCardBox ? { type: 'amarilla', description: '' } : { jugadorId: null, description: '' });
     this.updateItems();
   }
 
@@ -28,24 +42,29 @@ export class EditableBoxComponent {
     this.isOpen = !this.isOpen;
   }
 
-  changeCardType(index: number, direction: number) {
-    const types = ['amarilla', 'roja', 'azul'];
-    let currentIndex = types.indexOf(this.items[index].type);
-    currentIndex = (currentIndex + direction + types.length) % types.length;
-    this.items[index].type = types[currentIndex];
-    this.updateItems();
-  } 
-  
-  getCardClass(type: string) {
-    switch(type) {
+  getCardClass(type: string): string {
+    switch (type) {
       case 'amarilla':
-        return 'text-warning bi bi-square-fill';
+        return 'card-icon-yellow';
       case 'roja':
-        return 'text-danger bi bi-square-fill';
-      case 'azul':
-        return 'text-primary bi bi-square-fill';
+        return 'card-icon-red';
+      case 'dobleAmarilla':
+        return 'card-icon-double-yellow';
       default:
         return '';
     }
+  }
+
+  changeCardType(index: number, increment: number) {
+    const cardTypes = ['amarilla', 'dobleAmarilla', 'roja'];
+    const currentType = this.items[index].type;
+    let newIndex = cardTypes.indexOf(currentType) + increment;
+    if (newIndex < 0) {
+      newIndex = cardTypes.length - 1;
+    } else if (newIndex >= cardTypes.length) {
+      newIndex = 0;
+    }
+    this.items[index].type = cardTypes[newIndex];
+    this.updateItems();
   }
 }

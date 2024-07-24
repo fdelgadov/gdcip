@@ -12,13 +12,23 @@
   </header>
 
   <div class="status-score mt-4 text-center">
-    <div class="status-selector mb-3" style="width:20%; position: relative; left: 50%; transform: translateX(-50%);">
-      <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange($event)">
-        <option value="finalizado">Finalizado</option>
-        <option value="no-finalizado">No Finalizado</option>
-        <option value="en-vivo">En Vivo</option>
-      </select>
+    <div class="status-selector mb-3 d-flex flex-row justify-content-center align-items-center" style="width: 100%; max-width: 800px; margin: 0 auto;">
+      <div class="w-50 pe-2">
+        <label for="form-select" class="form-label">Estado del partido:</label>
+        <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange($event)" id="form-select">
+          <option value="finalizado">Finalizado</option>
+          <option value="no-finalizado">No Finalizado</option>
+          <option value="en-vivo">En Vivo</option>
+        </select>
+      </div>
+      <div class="w-50 ps-2">
+        <label for="bestPlayer" class="form-label">Mejor Jugador:</label>
+        <select id="bestPlayer" [(ngModel)]="mejorJugador" class="form-select">
+          <option *ngFor="let player of allPlayers" [value]="player.id">{{ player.name }}</option>
+        </select>
+      </div>
     </div>
+
     <div class="score d-flex justify-content-center align-items-center">
       <div class="carousel d-flex align-items-center">
         <button class="btn btn-success btn-sm" (click)="decrementScore('equipo1')">-</button>
@@ -34,7 +44,7 @@
     </div>
   </div>
 
-  <div class="teams row mt-4 justify-content-center ">
+  <div class="teams row mt-4 justify-content-center">
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light mb-4 mb-md-0 me-md-4">
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       <h2>{{ equipo1.nombre }}</h2>
@@ -48,7 +58,7 @@
         <app-editable-box title="Asistencias" [items]="equipo1.asistencias"></app-editable-box>
       </div>
     </div>
-
+  
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       <h2>{{ equipo2.nombre }}</h2>
@@ -62,5 +72,5 @@
         <app-editable-box title="Asistencias" [items]="equipo2.asistencias"></app-editable-box>
       </div>
     </div>
-  </div>
+  </div>  
 </div>
