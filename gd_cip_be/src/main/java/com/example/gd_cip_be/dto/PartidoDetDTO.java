@@ -2,32 +2,31 @@ package com.example.gd_cip_be.dto;
 
 import java.util.List;
 
+import com.example.gd_cip_be.entity.Alineacion;
+import com.example.gd_cip_be.entity.Falta;
 import com.example.gd_cip_be.entity.Gol;
+import com.example.gd_cip_be.entity.Jugada;
+import com.example.gd_cip_be.entity.Portero;
+import com.example.gd_cip_be.entity.Sustitucion;
+import com.example.gd_cip_be.entity.Tarjeta;
 
 public class PartidoDetDTO {
-    private List goles;
-    private List tarjetasAmarillas;
-    private List tarjetasRojas;
-    private List tarjetasAzules;
-    private List faltas;
-    private List alineacion;
-    private List sustituciones;
-    private List golesContra;
-    private List portero;
-    private List jugadasPartido;    
+    private List<Gol> goles;
+    private List<Tarjeta> tarjetasAmarillas;
+    private List<Tarjeta> tarjetasRojas;
+    private List<Tarjeta> tarjetasAzules;
+    private List<Falta> faltas;
+    private List<Alineacion> alineacion;
+    private List<Sustitucion> sustituciones;
+    private List<Gol> golesContra;
+    private List<Portero> portero;
+    private List<Jugada> jugadasPartido;
     
-    public PartidoDetDTO(
-            List goles,
-            List tarjetasAmarillas,
-            List tarjetasRojas,
-            List tarjetasAzules,
-            List faltas,
-            List alineacion,
-            List sustituciones,
-            List golesContra,
-            List portero,
-            List jugadasPartido
-    ){
+    public PartidoDetDTO(List<Gol> goles, List<Tarjeta> tarjetasAmarillas, List<Tarjeta> tarjetasRojas,
+            List<Tarjeta> tarjetasAzules, List<Falta> faltas, List<Alineacion> alineacion,
+            List<Sustitucion> sustituciones, List<Gol> golesContra, List<Portero> portero,
+            List<Jugada> jugadasPartido) {
+        super();
         this.goles = goles;
         this.tarjetasAmarillas = tarjetasAmarillas;
         this.tarjetasRojas = tarjetasRojas;
@@ -40,83 +39,84 @@ public class PartidoDetDTO {
         this.jugadasPartido = jugadasPartido;
     }
 
-    public List getGoles() {
+    public List<Gol> getGoles() {
         return goles;
     }
 
-    public void setGoles(List goles) {
+    public void setGoles(List<Gol> goles) {
         this.goles = goles;
     }
 
-    public List getTarjetasAmarillas() {
+    public List<Tarjeta> getTarjetasAmarillas() {
         return tarjetasAmarillas;
     }
 
-    public void setTarjetasAmarillas(List tarjetasAmarillas) {
+    public void setTarjetasAmarillas(List<Tarjeta> tarjetasAmarillas) {
         this.tarjetasAmarillas = tarjetasAmarillas;
     }
 
-    public List getTarjetasRojas() {
+    public List<Tarjeta> getTarjetasRojas() {
         return tarjetasRojas;
     }
 
-    public void setTarjetasRojas(List tarjetasRojas) {
+    public void setTarjetasRojas(List<Tarjeta> tarjetasRojas) {
         this.tarjetasRojas = tarjetasRojas;
     }
 
-    public List getTarjetasAzules() {
+    public List<Tarjeta> getTarjetasAzules() {
         return tarjetasAzules;
     }
 
-    public void setTarjetasAzules(List tarjetasAzules) {
+    public void setTarjetasAzules(List<Tarjeta> tarjetasAzules) {
         this.tarjetasAzules = tarjetasAzules;
     }
 
-    public List getFaltas() {
+    public List<Falta> getFaltas() {
         return faltas;
     }
 
-    public void setFaltas(List faltas) {
+    public void setFaltas(List<Falta> faltas) {
         this.faltas = faltas;
     }
 
-    public List getAlineacion() {
+    public List<Alineacion> getAlineacion() {
         return alineacion;
     }
 
-    public void setAlineacion(List alineacion) {
+    public void setAlineacion(List<Alineacion> alineacion) {
         this.alineacion = alineacion;
     }
 
-    public List getSustituciones() {
+    public List<Sustitucion> getSustituciones() {
         return sustituciones;
     }
 
-    public void setSustituciones(List sustituciones) {
+    public void setSustituciones(List<Sustitucion> sustituciones) {
         this.sustituciones = sustituciones;
     }
 
-    public List getGolesContra() {
+    public List<Gol> getGolesContra() {
         return golesContra;
     }
 
-    public void setGolesContra(List golesContra) {
+    public void setGolesContra(List<Gol> golesContra) {
         this.golesContra = golesContra;
     }
 
-    public List getPortero() {
+    public List<Portero> getPortero() {
         return portero;
     }
 
-    public void setPortero(List portero) {
+    public void setPortero(List<Portero> portero) {
         this.portero = portero;
     }
 
-    public List getJugadasPartido() {
+    public List<Jugada> getJugadasPartido() {
         return jugadasPartido;
     }
 
-    public void setJugadasPartido(List jugadasPartido) {
+    public void setJugadasPartido(List<Jugada> jugadasPartido) {
         this.jugadasPartido = jugadasPartido;
     }
+    
 }

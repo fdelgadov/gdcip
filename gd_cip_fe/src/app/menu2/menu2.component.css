@@ -1,3 +1,6 @@
+
+
+
 .resize-height {
     height: 100%; /* Altura completa por defecto */
 }
@@ -7,4 +10,11 @@
     .resize-height {
         height: 15%;
     }
+}
+
+#contenedor_esquema,
+.ca-menu,
+#formulario_esquema {
+    margin: 0;
+    padding: 0;
 }
