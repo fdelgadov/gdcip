@@ -15,37 +15,80 @@ public class Campeonato {
     @Id
     @Column(name = "camUniId", nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idCamp;
+    private Long id;
 
     @Column(name = "camUniTitulo")
-    private String nombreCamp;
+    private String tituloCampeonato;
+    
+    @Column(name = "camUniOrganizadorNombre")
+    private String organizadorNombre;
+    
+    @Column(name = "camUniOrganizadorEmail")
+    private String organizadorEmail;
+    
+    @Column(name = "camUniOrganizadorNumero")
+    private String organizadorNumero;
 
-    @ManyToOne
-    @JoinColumn(name = "tipo_campeonato_idTC")
-    private TipoCampeonato tipoCampeonato;
+    @Column(name = "camUniFechaInicio")
+    private String fechaInicio;
+    
+    @Column(name = "camUniFechaFin")
+    private String fechaFin;
 
-    //Getters y setters
-    public Long getIdCamp() {
-        return idCamp;
+    public Long getId() {
+        return id;
     }
 
-    public void setIdCamp(Long idCamp) {
-        this.idCamp = idCamp;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public String getNombreCamp() {
-        return nombreCamp;
+    public String getTituloCampeonato() {
+        return tituloCampeonato;
     }
 
-    public void setNombreCamp(String nombreCamp) {
-        this.nombreCamp = nombreCamp;
+    public void setTituloCampeonato(String tituloCampeonato) {
+        this.tituloCampeonato = tituloCampeonato;
     }
 
-    public TipoCampeonato getTipoCampeonato() {
-        return tipoCampeonato;
+    public String getOrganizadorNombre() {
+        return organizadorNombre;
     }
 
-    public void setTipoCampeonato(TipoCampeonato tipoCampeonato) {
-        this.tipoCampeonato = tipoCampeonato;
+    public void setOrganizadorNombre(String organizadorNombre) {
+        this.organizadorNombre = organizadorNombre;
     }
+
+    public String getOrganizadorEmail() {
+        return organizadorEmail;
+    }
+
+    public void setOrganizadorEmail(String organizadorEmail) {
+        this.organizadorEmail = organizadorEmail;
+    }
+
+    public String getOrganizadorNumero() {
+        return organizadorNumero;
+    }
+
+    public void setOrganizadorNumero(String organizadorNumero) {
+        this.organizadorNumero = organizadorNumero;
+    }
+
+    public String getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(String fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+
+    public String getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(String fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+    
 }
