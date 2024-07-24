@@ -32,11 +32,13 @@ export class VistaPartidoComponent implements OnInit{
 
   cargarPartido(id: string): void {
     this.partidoService.getPartido(id).subscribe(
-      data => {
+
+      (data) => {
+        console.log(data)
         if (data && data.length > 0) {
           const partido = data[0];
           this.estadoPartido = partido.tipoResultado;
-          this.nameTeam1 = partido.equipo1.nombre;
+          this.nameTeam1 = partido.equipo1.id;
           this.nameTeam2 = partido.equipo2.nombre;
         }
         // Aquí debes adaptar los datos recibidos a tus variables

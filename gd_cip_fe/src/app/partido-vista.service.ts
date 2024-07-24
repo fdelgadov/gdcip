@@ -15,7 +15,7 @@ export class PartidoVistaService {
   ) { }
 
   getPartido(id: string): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/partido?id=${id}`);
+    return this.http.get<any>(`${this.apiUrl}/partido?faseId=${id}`);
   }
 
   
