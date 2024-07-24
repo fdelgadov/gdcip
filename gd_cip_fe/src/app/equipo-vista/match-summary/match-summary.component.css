@@ -1,90 +1,140 @@
-.matches-container{
-  
+.matches-container {
+  padding: 10px;
 }
+
 .match-summary {
-  display: flex; /* Utiliza Flexbox para alinear los elementos hijos */
-  align-items: center; /* Centra verticalmente los elementos hijos */
-  padding: 20px; /* Añade un espacio interno de 20px alrededor del contenido */
-  cursor: pointer; /* Cambia el cursor a una mano al pasar sobre el elemento, indicando que es interactivo */
-  justify-content: space-between; /* Distribuye el espacio entre los elementos hijos de manera uniforme */
-  border-bottom: 1px solid #eee; /* Añade un borde inferior gris claro */
-  animation: slideIn 0.5s; /* Aplica una animación de entrada durante 0.5 segundos */
-  /* border-radius: 20px solid #ddd; */
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  animation: slideIn 0.5s;
+  transition: background-color 0.3s;
 }
 
 .match-summary:hover {
-  background-color: #dddddd33; /* Cambia el fondo a un gris claro al pasar el cursor sobre el elemento */
+  background-color: #dddddd33;
 }
 
 @keyframes slideIn {
   from {
-    transform: translateY(-20px); /* Mueve el elemento hacia arriba */
-    opacity: 0; /* Comienza con opacidad 0 */
+    transform: translateY(-20px);
+    opacity: 0;
   }
   to {
-    transform: translateY(0); /* Mueve el elemento a su posición original */
-    opacity: 1; /* Aumenta la opacidad a 1 */
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
 .state {
-  text-align: center; /* Centra el texto horizontalmente */
-  font-size: 12px; /* Tamaño de fuente de 12px */
-  padding: 0px; /* Sin espacio interno */
-  margin-top: 10px; /* Añade un margen superior de 10px */
-  font-weight: bold; /* Texto en negrita */
+  text-align: center;
+  font-size: 12px;
+  padding: 5px;
+  margin-top: 10px;
+  font-weight: bold;
 }
 
 .state.no-realizado {
-  color: rgb(2, 2, 2); /* Color del texto negro */
-  background-color: #bdbcbc; /* Color de fondo gris */
+  color: rgb(2, 2, 2);
+  background-color: #bdbcbc;
 }
 
 .state.en-vivo {
-  color: rgb(0, 0, 0); /* Color del texto negro */
-  background-color: red; /* Color de fondo rojo */
+  color: rgb(0, 0, 0);
+  background-color: red;
 }
 
 .state.finalizado {
-  color: rgb(0, 0, 0); /* Color del texto negro */
-  background-color: green; /* Color de fondo verde */
+  color: rgb(0, 0, 0);
+  background-color: green;
 }
 
 .team-icon img {
-  width: 90px; /* Ancho de la imagen de 90px */
-  height: 90px; /* Altura de la imagen de 90px */
-  margin-left: 100px; /* Margen izquierdo de 100px */
-  margin-right: 110px; /* Margen derecho de 110px */
+  width: 60px;
+  height: 60px;
+  margin: 0 10px;
 }
 
 .score {
-  display: flex; /* Utiliza Flexbox para alinear los elementos hijos */
-  align-items: center; /* Centra verticalmente los elementos hijos */
-  font-size: 15px; /* Tamaño de fuente de 15px */
-  font-weight: bold; /* Texto en negrita */
-  padding: 10px; /* Añade un espacio interno de 10px alrededor del contenido */
-  border: 1px solid #bdbcbc; /* Añade un borde gris */
-  background-color: #eee; /* Color de fondo gris claro */
-  color: black; /* Color del texto negro */
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 5px;
+  border: 1px solid #bdbcbc;
+  background-color: #eee;
+  color: black;
 }
 
 .score span {
-  margin: 0 5px; /* Añade un margen horizontal de 5px */
+  margin: 0 5px;
 }
 
 .team-nam {
-  margin-top: 1px; /* Margen superior de 1px */
-  font-size: 12px; /* Tamaño de fuente de 12px */
-  color: rgb(0, 0, 0); /* Color del texto negro */
-  text-align: center; /* Centra el texto horizontalmente */
+  margin-top: 1px;
+  font-size: 12px;
+  color: rgb(0, 0, 0);
+  text-align: center;
 }
 
 .DatosPart h6 {
-  margin: 0; /* Sin margen */
-  align-items: center; /* Centra horizontalmente */
-  font-size: 10px; /* Tamaño de fuente de 10px */
-  color: #333; /* Color del texto gris oscuro */
-  margin-top: auto; /* Margen superior automático */
-  max-width: auto; /* Ancho máximo automático */
-  background-color: #bdbcbc; /* Color de fondo gris */
+  margin: 0;
+  align-items: center;
+  font-size: 10px;
+  color: #333;
+  margin-top: auto;
+  max-width: auto;
+  background-color: #bdbcbc;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .match-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .team-icon {
+    display: flex;
+    align-items: center;
+  }
+  
+  .team-icon img {
+    width: 50px;
+    height: 50px;
+    margin: 0 5px;
+  }
+  
+  .score {
+    font-size: 12px;
+    padding: 5px;
+    border: none;
+  }
+  
+  .state {
+    font-size: 10px;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .match-summary {
+    padding: 5px;
+  }
+  
+  .team-icon img {
+    width: 40px;
+    height: 40px;
+    margin: 0 2px;
+  }
+  
+  .score {
+    font-size: 10px;
+  }
+  
+  .state {
+    font-size: 8px;
+  }
 }

@@ -15,10 +15,13 @@ export class ClasificacionComponent implements OnInit {
   isGrouped: boolean = false;
   selectedPhase: string = '1';
 
-  groups: { name: string, teams: any[] }[] = [];
-  allTeamsDataSource: any[] = [];
+  groups: { name: string, teams: any[] }[] = [];//por grupos
+  allTeamsDataSource: any[] = [];//array de todos los equipos
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
+  equipos: { [key: number]: string } = {}; //tabla equipos
+
+
 
   constructor(
     public dialog: MatDialog, 
@@ -30,12 +33,18 @@ export class ClasificacionComponent implements OnInit {
     this.loadClasificacionData();
   }
 //Carga datos de clasificacion
-  loadClasificacionData(): void {
+loadClasificacionData(): void {
+  this.clasificacionService.getAllEquipos().subscribe(equiposData => {
+    this.equipos = equiposData.reduce((acc, equipo) => {
+      acc[equipo.id] = equipo.nombre;
+      return acc;
+    }, {});
+    
     this.clasificacionService.getClasificacionData().subscribe(data => {
       this.allTeamsDataSource = data.detalle.map(d => ({
         id: d.clasificacionDet.claDetEquipoId,
         position: d.posicion,
-        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`,
+        team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
         pts: d.clasificacionDet.claDetPuntos ?? 0,
         j: d.clasificacionDet.claDetJuegos ?? 0,
         g: d.clasificacionDet.claDetGanados ?? 0,
@@ -45,10 +54,11 @@ export class ClasificacionComponent implements OnInit {
         gc: d.clasificacionDet.claDetGolesContra ?? 0,
         dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
       }));
-      
+
       this.updatePhaseData();
     });
-  }
+  });
+}
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;
