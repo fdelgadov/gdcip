@@ -32,6 +32,7 @@ export class ListaEquiposComponent implements OnInit {
 
   players: Player[] = [];
   equipos: Equipo[] = [];
+  desplegablesEquipos: boolean[] = [];
 
   constructor(
     private playerService: PlayerService,
@@ -42,8 +43,9 @@ export class ListaEquiposComponent implements OnInit {
     this.loadPlayers();
     this.loadEquipos();
     
-
+  
   }
+
 
   loadPlayers(): void {
     this.playerService.getPlayers().subscribe(players => {
@@ -55,6 +57,8 @@ export class ListaEquiposComponent implements OnInit {
     this.equipoService.getEquipos().subscribe(equipos => {
       console.log(equipos);
       this.equipos = equipos;
+      this.desplegablesEquipos = new Array(this.equipos.length).fill(false);
+      console.log(this.desplegablesEquipos);
     });
   }
 
