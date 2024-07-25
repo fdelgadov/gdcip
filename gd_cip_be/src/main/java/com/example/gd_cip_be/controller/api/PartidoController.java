@@ -28,6 +28,11 @@ public class PartidoController {
         return ps.getByFaseId(faseId);
     }
     
+    @PostMapping
+    public Partido save(@RequestBody Partido partido) {
+        return ps.save(partido);
+    }
+    
     @GetMapping(path = "/detalle")
     public PartidoDetDTO getByPartidoIdFaseId(@RequestParam Long partidoId, @RequestParam Long equipoId){
         return ps.getByPartidoEquipoId(partidoId, equipoId);
