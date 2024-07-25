@@ -7,16 +7,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.gd_cip_be.entity.repository.AlineacionRepository;
+import com.example.gd_cip_be.service.AlineacionService;
 
 @RestController
 @RequestMapping(path = "/alineacion")
 public class AlineacionController {
     
     @Autowired
-    AlineacionRepository ar;
+    AlineacionService as;
     
     @DeleteMapping(path = "/{id}")
     public void deleteById(@PathVariable("id") Long id) {
-        ar.deleteById(id);
+        as.deleteById(id);
     }
 }
