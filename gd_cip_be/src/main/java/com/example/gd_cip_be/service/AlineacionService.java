@@ -33,4 +33,8 @@ public class AlineacionService {
     public List<Alineacion> saveAll(List<Alineacion> alineaciones){
         return ar.saveAll(alineaciones);
     }
+    
+    public void deleteById(Long id) {
+        ar.deleteById(id);
+    }
 }
