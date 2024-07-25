@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 
 declare var bootstrap: any;
@@ -19,6 +19,7 @@ interface MatchDate {
   partidos: Match[];
 }
 
+
 @Component({
   selector: 'app-tabla-partidos',
   templateUrl: './tabla-partidos.component.html',
@@ -27,7 +28,8 @@ interface MatchDate {
 export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
-
+  @Output() onVistaPartidoOpen = new EventEmitter <void> (); 
+  
   constructor(private partidosService: PartidosService) { }
 
   ngOnInit(): void {
@@ -135,4 +137,11 @@ export class TablaPartidosComponent implements OnInit {
     const modal = new bootstrap.Modal(modalElement);
     modal.show();
   }
+
+  onVistaPartido(){
+    this.onVistaPartidoOpen.emit();
+  }
+
+  
+
 }
