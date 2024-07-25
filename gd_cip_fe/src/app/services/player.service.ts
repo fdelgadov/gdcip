@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 
 export interface Player {
   id?: number;
+  email: string;
   name: string;
   shortName: string;
   position: string;
@@ -12,6 +13,7 @@ export interface Player {
   document: string;
   birthDate: Date;
   phone: string;
+  equipoID: number;
 }
 
 @Injectable({
