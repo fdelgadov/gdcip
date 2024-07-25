@@ -5,10 +5,13 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.gd_cip_be.dto.PartidoCabDTO;
 import com.example.gd_cip_be.dto.PartidoDetDTO;
 import com.example.gd_cip_be.entity.Partido;
 import com.example.gd_cip_be.service.PartidoService;
@@ -21,12 +24,17 @@ public class PartidoController {
     PartidoService ps;
     
     @GetMapping
-    public List<Partido> getByFaseId(@RequestParam Long faseId){
+    public List<PartidoCabDTO> getByFaseId(@RequestParam Long faseId){
         return ps.getByFaseId(faseId);
     }
     
     @GetMapping(path = "/detalle")
     public PartidoDetDTO getByPartidoIdFaseId(@RequestParam Long partidoId, @RequestParam Long equipoId){
         return ps.getByPartidoEquipoId(partidoId, equipoId);
+    }
+    
+    @PostMapping(path = "/detalle")
+    public PartidoDetDTO savePartidoEquipoId(@RequestBody PartidoDetDTO o) {
+        return ps.savePartidoEquipoId(o);
     }
 }

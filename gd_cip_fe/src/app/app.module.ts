@@ -56,6 +56,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ListaCampeonatosComponent } from './lista-campeonatos/lista-campeonatos.component';
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
+import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
+import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 
 @NgModule({
   declarations: [
@@ -89,7 +91,9 @@ import { ListaDeportesComponent } from './lista-deportes/lista-deportes.componen
     MenuCampeonatoComponent,
     GestionJugadoresComponent,
     ListaCampeonatosComponent,
-    ListaDeportesComponent
+    ListaDeportesComponent,
+    ClasificacionUsuarioComponent,
+    EquipoVistaUsuarioComponent
   ],
   imports: [
     BrowserModule,

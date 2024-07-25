@@ -2,6 +2,8 @@ package com.example.gd_cip_be.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 
@@ -10,23 +12,30 @@ import jakarta.persistence.Id;
 public class Partido {
     
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "parId", nullable = false)
     private Long Id;
     
     @Column(name = "parFaseId")
     private Long faseId;
-    
+      
     @Column(name = "parEquipoId1")
-    private Long equipoId1;
+    private Long equipo1Id;
     
     @Column(name = "parEquipoId2")
-    private Long equipoId2;
+    private Long equipo2Id;
     
     @Column(name = "parFecha")
     private String fecha;
     
     @Column(name = "parTipoResultado")
     private String tipoResultado;
+    
+    @Column(name = "parMarcador1")
+    private Integer marcadorEquipo1;
+
+    @Column(name = "parMarcador2")
+    private Integer marcadorEquipo2;
 
     public Long getId() {
         return Id;
@@ -44,20 +53,20 @@ public class Partido {
         this.faseId = faseId;
     }
 
-    public Long getEquipoId1() {
-        return equipoId1;
+    public Long getEquipo1Id() {
+        return equipo1Id;
     }
 
-    public void setEquipoId1(Long equipoId1) {
-        this.equipoId1 = equipoId1;
+    public void setEquipo1Id(Long equipo1Id) {
+        this.equipo1Id = equipo1Id;
     }
 
-    public Long getEquipoId2() {
-        return equipoId2;
+    public Long getEquipo2Id() {
+        return equipo2Id;
     }
 
-    public void setEquipoId2(Long equipoId2) {
-        this.equipoId2 = equipoId2;
+    public void setEquipo2Id(Long equipo2Id) {
+        this.equipo2Id = equipo2Id;
     }
 
     public String getFecha() {
@@ -74,5 +83,21 @@ public class Partido {
 
     public void setTipoResultado(String tipoResultado) {
         this.tipoResultado = tipoResultado;
+    }
+
+    public Integer getMarcadorEquipo1() {
+        return marcadorEquipo1;
+    }
+
+    public void setMarcadorEquipo1(Integer marcadorEquipo1) {
+        this.marcadorEquipo1 = marcadorEquipo1;
+    }
+
+    public Integer getMarcadorEquipo2() {
+        return marcadorEquipo2;
+    }
+
+    public void setMarcadorEquipo2(Integer marcadorEquipo2) {
+        this.marcadorEquipo2 = marcadorEquipo2;
     }
 }

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.example.gd_cip_be.dto.PartidoCabDTO;
 import com.example.gd_cip_be.dto.PartidoDetDTO;
 import com.example.gd_cip_be.entity.Gol;
 import com.example.gd_cip_be.entity.Partido;
@@ -37,12 +38,30 @@ public class PartidoService {
     @Autowired
     JugadaService js;
     
+    @Autowired
+    EquipoService es;
+    
     public Partido getById(Long id) {
         return pr.findById(id).orElseThrow(() -> new RuntimeException("Partido con id "+id+" no encontrado."));
     }
     
-    public ArrayList<Partido> getByFaseId(Long id) {
-        return (ArrayList<Partido>) pr.findByFaseId(id);
+    public ArrayList<PartidoCabDTO> getByFaseId(Long id) {
+        ArrayList<PartidoCabDTO> res = new ArrayList<PartidoCabDTO>();
+        ArrayList<Partido> aux = (ArrayList<Partido>) pr.findByFaseId(id);
+        
+        for(Partido o: aux) {
+            res.add(new PartidoCabDTO(
+                o.getId(),
+                o.getFaseId(), 
+                es.getById(o.getEquipo1Id()), 
+                es.getById(o.getEquipo2Id()), 
+                o.getFecha(), 
+                o.getTipoResultado(), 
+                o.getMarcadorEquipo1(), 
+                o.getMarcadorEquipo2()));
+        }
+        
+        return res;
     }
     
     public PartidoDetDTO getByPartidoEquipoId(Long partidoId , Long equipoId){
@@ -58,7 +77,25 @@ public class PartidoService {
                 ss.getByPartidoIdEquipoId(partidoId, equipoId),
                 gs.getByPartidoIdEquipoId(partidoId, equipoId, 1),
                 ps.getByPartidoIdEquipoId(partidoId, equipoId),
-                js.getByPartidoIdEquipoId(partidoId, equipoId));
+                js.getByPartidoIdEquipoId(partidoId, equipoId)
+        );
+        
+        return res;
+    }
+    
+    public PartidoDetDTO savePartidoEquipoId(PartidoDetDTO o) {
+        PartidoDetDTO res = new PartidoDetDTO(
+                gs.saveAll(o.getGoles()),
+                ts.saveAll(o.getTarjetasAmarillas()),
+                ts.saveAll(o.getTarjetasRojas()),
+                ts.saveAll(o.getTarjetasAzules()),
+                fs.saveAll(o.getFaltas()),
+                as.saveAll(o.getAlineacion()),
+                ss.saveAll(o.getSustituciones()),
+                gs.saveAll(o.getGolesContra()),
+                ps.saveAll(o.getPortero()),
+                js.saveAll(o.getJugadasPartido())
+        );
         
         return res;
     }

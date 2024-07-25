@@ -1,59 +1,20 @@
-<!--Este cosa es de los resultados del parrtido, que s emuestra en la parte inferior-->
+<div [ngClass]="{'disabled': viewMode === 'user'}" class="match-summary" (click)="viewMode === 'admin' && openModal()">
+  <div class="team-icon">
+    <img [src]="match.equipo1.icon1" alt="Team 1 Icon">
+    <div class="team-nam">{{ match.equipo1.nombre }}</div>
+  </div>
 
-<div [ngClass]="{'disabled': viewMode === 'user'}" class="match-summary" (click)="viewMode === 'admin' && openModal()" >
+  <div class="state" [ngClass]="getStateClass(match.tipoResultado)">
+    <div class="score">
+      <span>{{ match.marcadorEquipo1 }}</span>
+      <span>:</span>
+      <span>{{ match.marcadorEquipo2 }}</span>
+    </div>
+    {{ match.tipoResultado }}
+  </div>
 
-  <!--eL PRIMER DIV ES EL UNICO EN DONDE TIENE PARA EDITAR EL ESTADO-->
-      <div class="team-icon">
-        <img [src]="match.team1.icon" alt="Team 1 Icon"> <!--La imagen y los otros datos se llaman en Equipo-vista-compopnent.ts-->
-        <div class="team-nam">Equipo 4</div>
-      </div>
-    
-      <div class="state" [ngClass]="getStateClass(match.state)">
-        <div class="score">
-          <span>{{ match.team1.score }}</span>
-          <span>:</span>
-          <span>{{ match.team2.score }}</span>
-        </div>
-        {{ match.state }}
-      </div>
-
-      <div class="team-icon">
-        <img [src]="match.team2.icon" alt="Team 2 Icon">
-        <div class="team-nam"> Equipo 2</div>
-      </div>
+  <div class="team-icon">
+    <img [src]="match.equipo2.icon2" alt="Team 2 Icon">
+    <div class="team-nam">{{ match.equipo2.nombre }}</div>
+  </div>
 </div>
-
- <!--Estos dos no, soloestan de relleno-->
-  <div class="match-summary">
-    <div class="team-icon">
-      <img [src]="match.team1.icon" alt="Team 1 Icon">
-      <div class="team-nam">Equipo 4</div>
-    </div>
-    <div class="score">
-      <span>{{ match.team1.score }}</span>
-      <span>:</span>
-      <span>{{ match.team2.score }}</span>
-    </div>
-    
-    <div class="team-icon">
-      <img [src]="match.team2.icon" alt="Team 2 Icon">
-      <div class="team-nam"> Equipo 2</div>
-    </div>
-  </div>
-
-  <div class="match-summary">
-    <div class="team-icon">
-      <img [src]="match.team1.icon" alt="Team 1 Icon">
-      <div class="team-nam">Equipo 4</div>
-    </div>
-    <div class="score">
-      <span>{{ match.team1.score }}</span>
-      <span>:</span>
-      <span>{{ match.team2.score }}</span>
-    </div>
-    
-    <div class="team-icon">
-      <img [src]="match.team2.icon" alt="Team 2 Icon">
-      <div class="team-nam"> Equipo 2</div>
-    </div>
-  </div>
