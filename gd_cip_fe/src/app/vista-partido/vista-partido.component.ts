@@ -30,14 +30,14 @@ export class VistaPartidoComponent implements OnInit{
   playersEquip2: any = [];
 
 
-  constructor(private partidoService: PartidoVistaService) {}
+  constructor(private partidosService: PartidoVistaService) {}
 
   ngOnInit(): void {
     this.cargarPartido("1"); // Cambiar '1' por el ID real que necesitas
   }
 
   cargarPartido(id: string): void {
-    this.partidoService.getPartido(id).subscribe(
+    this.partidosService.getPartido(id).subscribe(
 
       (data) => {
         console.log(data)
