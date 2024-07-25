@@ -39,6 +39,9 @@ public class Jugador {
     
     @Column(name = "jugCreacion")
     private String number;
+    
+    @Column(name = "jugEquipoId")
+    private Long equipoID;
 
     public Long getId() {
         return id;
@@ -110,5 +113,13 @@ public class Jugador {
 
     public void setNumber(String number) {
         this.number = number;
+    }
+
+    public Long getEquipoID() {
+        return equipoID;
+    }
+
+    public void setEquipoID(Long equipoID) {
+        this.equipoID = equipoID;
     }
 }
