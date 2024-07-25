@@ -37,7 +37,7 @@ export class VistaPartidoComponent implements OnInit{
   }
 
   cargarPartido(id: string): void {
-    this.partidoService.getPartidos(id).subscribe(
+    this.partidoService.getPartidos().subscribe(
 
       (data) => {
         console.log(data)
