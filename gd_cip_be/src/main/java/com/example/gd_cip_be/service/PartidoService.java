@@ -73,7 +73,9 @@ public class PartidoService {
                 o.getFecha(), 
                 o.getTipoResultado(), 
                 o.getMarcadorEquipo1(), 
-                o.getMarcadorEquipo2()));
+                o.getMarcadorEquipo2(),
+                o.getMejorJugadorId()
+            ));
         }
         
         return res;
