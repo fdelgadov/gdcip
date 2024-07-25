@@ -45,6 +45,10 @@ public class PartidoService {
         return pr.findById(id).orElseThrow(() -> new RuntimeException("Partido con id "+id+" no encontrado."));
     }
     
+    public Partido save(Partido o) {
+        return pr.save(o);
+    }
+    
     public ArrayList<PartidoCabDTO> getByFaseId(Long id) {
         ArrayList<PartidoCabDTO> res = new ArrayList<PartidoCabDTO>();
         ArrayList<Partido> aux = (ArrayList<Partido>) pr.findByFaseId(id);
