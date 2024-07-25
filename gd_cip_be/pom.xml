@@ -14,7 +14,7 @@
 	<name>gd_cip_be</name>
 	<description>FrontEnd del proyecto de gestión deportiva</description>
 	<properties>
-		<java.version>22</java.version>
+		<java.version>21</java.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -52,3 +52,5 @@
 	</build>
 
 </project>
+
+

@@ -1,6 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
-
 
 declare var bootstrap: any;
 
@@ -29,7 +28,8 @@ interface MatchDate {
 export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
-
+  @Output() onVistaPartidoOpen = new EventEmitter <void> (); 
+  
   constructor(private partidosService: PartidosService) { }
 
   ngOnInit(): void {
@@ -79,22 +79,35 @@ export class TablaPartidosComponent implements OnInit {
   }
   addMatch(): void {
     const newMatch = {
-      equipo1: { id: 1, nombre: 'Equipo 1', email: 'equipo1@correo.com' },
-      equipo2: { id: 2, nombre: 'Equipo 2', email: 'equipo2@correo.com' },
-      fecha: this.selectedDate,
-      marcadorEquipo1: 0,
-      marcadorEquipo2: 0,
-      tipoResultado: 'NO REALIZADO'
+      equipo1: { 
+        id: 1, 
+        nombre: 'Equipo 1', 
+        email: 'equipo1@correo.com',
+        entrenador: 'Entrenador 1',
+        grupoId: 1,
+        campeonatoId: 1 
+      },
+      equipo2: { 
+        id: 2, 
+        nombre: 'Equipo 2', 
+        email: 'equipo2@correo.com',
+        entrenador: 'Entrenador 2',
+        grupoId: 1,
+        campeonatoId: 1 
+      },
+      fecha: this.selectedDate, // Asegúrate de que `this.selectedDate` esté en el formato correcto "dd/MM/yyyy"
+      tipoResultado: 'NO REALIZADO',
+      id: 1 // Asigna el ID según sea necesario
     };
   
     this.partidosService.addPartido(newMatch).subscribe(response => {
       const match: Match = {
         team1: newMatch.equipo1.nombre,
         team1Icon: '', // Coloca la URL del icono del equipo o déjalo vacío
-        score1: newMatch.marcadorEquipo1,
+        score1: 0, // Ajusta el marcador según sea necesario
         team2: newMatch.equipo2.nombre,
         team2Icon: '', // Coloca la URL del icono del equipo o déjalo vacío
-        score2: newMatch.marcadorEquipo2,
+        score2: 0, // Ajusta el marcador según sea necesario
         group: 'Grupo X', // Ajusta esto según los datos recibidos
         status: newMatch.tipoResultado
       };
@@ -124,4 +137,11 @@ export class TablaPartidosComponent implements OnInit {
     const modal = new bootstrap.Modal(modalElement);
     modal.show();
   }
+
+  onVistaPartido(){
+    this.onVistaPartidoOpen.emit();
+  }
+
+  
+
 }

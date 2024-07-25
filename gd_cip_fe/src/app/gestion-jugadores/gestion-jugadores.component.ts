@@ -1,6 +1,8 @@
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
+import { PlayerService } from '../services/player.service';
+import { EquipoService, Equipo } from '../services/equipo.service';
 
 interface Player {
   id?: number;
@@ -11,6 +13,8 @@ interface Player {
   document: string;
   birthDate: Date;
   phone: string;
+  email: string;  // Añadir email
+  equipoID: number;  // Añadir equipoID
 }
 
 @Component({
@@ -19,17 +23,23 @@ interface Player {
   styleUrls: ['./gestion-jugadores.component.css']
 })
 
-export class GestionJugadoresComponent {
+export class GestionJugadoresComponent implements OnInit {
   @ViewChild('playerDialog') playerDialog!: TemplateRef<any>;
 
   players: Player[] = [];
+  equipos: Equipo[] = [];
   filteredPlayers: Player[] = [];
   searchTerm: string = '';
   playerForm: FormGroup;
   isEditing: boolean = false;
   currentPlayerId?: number;
 
-  constructor(private fb: FormBuilder, private dialog: MatDialog) {
+  constructor(
+    private fb: FormBuilder,
+    private dialog: MatDialog,
+    private playerService: PlayerService,
+    private equipoService: EquipoService
+  ) {
     this.playerForm = this.fb.group({
       name: [''],
       shortName: [''],
@@ -37,7 +47,29 @@ export class GestionJugadoresComponent {
       number: [''],
       document: [''],
       birthDate: [''],
-      phone: ['']
+      phone: [''],
+      email: [''],  // Añadir email al formulario
+      equipoID: ['']  // Añadir equipoID al formulario
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadPlayers();
+    this.loadEquipos();
+  }
+
+  loadPlayers(): void {
+    this.playerService.getPlayers().subscribe(players => {
+      console.log(players);
+      this.players = players;
+      this.filterPlayers();
+    });
+  }
+  
+  loadEquipos(): void {
+    this.equipoService.getEquipos().subscribe(equipos => {
+      console.log(equipos);
+      this.equipos = equipos;
     });
   }
 
@@ -56,34 +88,37 @@ export class GestionJugadoresComponent {
 
   savePlayer(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
-      const index = this.players.findIndex(p => p.id === this.currentPlayerId);
-      this.players[index] = { id: this.currentPlayerId, ...this.playerForm.value };
+      const updatedPlayer: Player = { id: this.currentPlayerId, ...this.playerForm.value };
+      this.playerService.updatePlayer(updatedPlayer).subscribe(() => {
+        this.loadPlayers();
+        this.dialog.closeAll();
+      });
     } else {
-      const newPlayer: Player = {
-        id: Date.now(),
-        ...this.playerForm.value
-      };
-      this.players.push(newPlayer);
+      const newPlayer: Player = { ...this.playerForm.value };
+      this.playerService.addPlayer(newPlayer).subscribe(() => {
+        this.loadPlayers();
+        this.dialog.closeAll();
+      });
     }
-    this.filterPlayers();
-    this.dialog.closeAll();
   }
 
   closeDialog(): void {
     this.dialog.closeAll();
   }
+
   deletePlayer(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
-      this.players = this.players.filter(player => player.id !== this.currentPlayerId);
-      this.filterPlayers();
+      this.playerService.deletePlayer(this.currentPlayerId).subscribe(() => {
+        this.loadPlayers();
+        this.dialog.closeAll();
+      });
     }
-    this.dialog.closeAll();
   }
 
   filterPlayers(): void {
-    this.filteredPlayers = this.players.filter(player => 
+    this.filteredPlayers = this.players.filter(player =>
       player.name.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
-
 }
+
