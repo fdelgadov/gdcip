@@ -31,9 +31,9 @@ export class MatchSummaryComponent {
 //Tambien pertenece al cambio de estado, que pertenece  a gest-info-camp
   getStateClass(state: string) {
     return {
-      'no-realizado': state === 'No realizado',
-      'en-vivo': state === 'En vivo',
-      'finalizado': state === 'Finalizado'
+      'no-realizado': state === 'NO REALIZADO',
+      'en-vivo': state === 'EN VIVO',
+      'finalizado': state === 'REALIZADO'
     };
   }
 
