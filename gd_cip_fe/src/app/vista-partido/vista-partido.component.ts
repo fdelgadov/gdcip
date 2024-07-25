@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { PartidoVistaService } from '../partido-vista.service';
+// import { PartidoVistaService } from '../partido-vista.service'; // no sirve(?)
+import { EquipoVistaService } from '../services/equipo-vista.service';
+import { PartidosService } from 'src/app/services/partidos.service';
 
 @Component({
   selector: 'app-vista-partido',
@@ -13,10 +15,14 @@ export class VistaPartidoComponent implements OnInit{
   contadorGolesEquipo1 = 1;
   contadorGolesEquipo2 = 3;
 
+  nameTeam1= '';
+  nameTeam2 = '';
+  estadoPartido ="";
+/*
   nameTeam1: string = '';
   nameTeam2: string = '';
   estadoPartido: string = '';
-
+*/
   partido: any = [];
   equipo1: any = [];
   equipo2: any = [];
@@ -24,14 +30,14 @@ export class VistaPartidoComponent implements OnInit{
   playersEquip2: any = [];
 
 
-  constructor(private partidoService: PartidoVistaService) {}
+  constructor(private partidoService: PartidosService) {}
 
   ngOnInit(): void {
     this.cargarPartido("1"); // Cambiar '1' por el ID real que necesitas
   }
 
   cargarPartido(id: string): void {
-    this.partidoService.getPartido(id).subscribe(
+    this.partidoService.getPartidos(id).subscribe(
 
       (data) => {
         console.log(data)
