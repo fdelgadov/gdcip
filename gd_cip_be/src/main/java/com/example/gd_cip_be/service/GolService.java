@@ -34,4 +34,8 @@ public class GolService {
     public List<Gol> saveAll(List<Gol> g) {
         return gr.saveAll(g);
     }
+    
+    public void deleteById(Long id) {
+        gr.deleteById(id);
+    }
 }

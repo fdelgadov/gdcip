@@ -28,6 +28,7 @@ import { OAuthModule } from 'angular-oauth2-oidc';
 import { Menu1Component } from './menu1/menu1.component';
 import { Menu2Component } from './menu2/menu2.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { VistaPartidoComponent } from './vista-partido/vista-partido.component';  /*Jess*/
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
@@ -85,6 +86,7 @@ import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista
     GestInfoCampComponent,
     PlayerEditModalComponent,
     Menu2Component,
+    VistaPartidoComponent,
     OpcionesInfoCampeonatoComponent,
     MenuCampeonatoComponent,
     GestionJugadoresComponent,
