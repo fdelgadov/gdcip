@@ -4,7 +4,6 @@ import { PartidosService } from '../services/partidos.service';
 declare var bootstrap: any;
 
 interface Team {
-  id: number;
   email: string;
   nombre: string;
   entrenador: string;
@@ -14,18 +13,14 @@ interface Team {
 
 interface Match {
   faseId: number;
-  equipo1: Team;
-  equipo2: Team;
   fecha: string;
   tipoResultado: string;
-  id: number;
   team1: string;
   team1Icon?: string;
   score1: number;
   team2: string;
   team2Icon?: string;
   score2: number;
-  group: string;
   status: string;
 }
 
@@ -37,46 +32,49 @@ interface MatchDate {
 @Component({
   selector: 'app-tabla-partidos',
   templateUrl: './tabla-partidos.component.html',
-  styleUrls: ['./tabla-partidos.component.css']
+  styleUrls: ['./tabla-partidos.component.css'],
 })
 export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
-  constructor(private partidosService: PartidosService) { }
+  constructor(private partidosService: PartidosService) {}
 
   ngOnInit(): void {
     this.loadMatches();
   }
 
   loadMatches(): void {
-    this.partidosService.getPartidos().subscribe(data => {
+    this.partidosService.getPartidos().subscribe((data) => {
       console.log(data);
 
       const processedData = data.map((match: any) => {
-        if (!match.equipo1.id || !match.equipo2.id) {
+        if (
+          !match.equipo1 ||
+          !match.equipo1.id ||
+          !match.equipo2 ||
+          !match.equipo2.id
+        ) {
           return {
-            faseId: match.faseId,
+            faseId: match.faseId || 0,
             equipo1: {
-              id: 0,
               email: '',
               nombre: 'Equipo 1',
               entrenador: '',
               grupoId: 0,
-              campeonatoId: 0
+              campeonatoId: 0,
             },
             equipo2: {
-              id: 0,
               email: '',
               nombre: 'Equipo 2',
               entrenador: '',
               grupoId: 0,
-              campeonatoId: 0
+              campeonatoId: 0,
             },
-            fecha: match.fecha,
-            tipoResultado: 'No Finalizado',
-            id: match.id,
+            fecha: match.fecha || '',
+            tipoResultado: 'NO REALIZADO',
+            id: match.id || 0,
             team1: 'Equipo 1',
             team1Icon: '',
             score1: 0,
@@ -84,7 +82,7 @@ export class TablaPartidosComponent implements OnInit {
             team2Icon: '',
             score2: 0,
             group: 'Grupo X',
-            status: 'No Finalizado'
+            status: 'NO REALIZADO',
           };
         }
         return {
@@ -96,7 +94,7 @@ export class TablaPartidosComponent implements OnInit {
           team2Icon: '',
           score2: match.marcadorEquipo2,
           group: match.equipo1.grupoId,
-          status: match.tipoResultado
+          status: match.tipoResultado,
         };
       });
 
@@ -111,7 +109,7 @@ export class TablaPartidosComponent implements OnInit {
   groupMatchesByDate(data: Match[]): MatchDate[] {
     const matchesByDate: { [key: string]: Match[] } = {};
 
-    data.forEach(item => {
+    data.forEach((item) => {
       const fecha = item.fecha;
       if (!matchesByDate[fecha]) {
         matchesByDate[fecha] = [];
@@ -119,9 +117,9 @@ export class TablaPartidosComponent implements OnInit {
       matchesByDate[fecha].push(item);
     });
 
-    return Object.keys(matchesByDate).map(fecha => ({
+    return Object.keys(matchesByDate).map((fecha) => ({
       fecha,
-      partidos: matchesByDate[fecha]
+      partidos: matchesByDate[fecha],
     }));
   }
 
@@ -136,50 +134,39 @@ export class TablaPartidosComponent implements OnInit {
       tipoResultado: 'NO REALIZADO',
       marcadorEquipo1: 0,
       marcadorEquipo2: 0,
-      equipo1: {
-        id: 0,
-        email: '',
-        nombre: 'Equipo 1',
-        entrenador: '',
-        grupoId: 0,
-        campeonatoId: 0
-      },
-      equipo2: {
-        id: 0,
-        email: '',
-        nombre: 'Equipo 2',
-        entrenador: '',
-        grupoId: 0,
-        campeonatoId: 0
-      },
-      id: 0
+      equipo1: null,
+      equipo2: null,
     };
 
-    this.partidosService.addPartido(newMatch).subscribe(response => {
-      const match: Match = {
-        ...newMatch,
-        team1: newMatch.equipo1.nombre,
-        team1Icon: '',
-        score1: newMatch.marcadorEquipo1,
-        team2: newMatch.equipo2.nombre,
-        team2Icon: '',
-        score2: newMatch.marcadorEquipo2,
-        group: 'Grupo X',
-        status: newMatch.tipoResultado
-      };
+    this.partidosService.addPartido(newMatch).subscribe(
+      (response) => {
+        const match: Match = {
+          ...newMatch,
+          team1: 'Equipo 1',
+          team1Icon: '',
+          score1: newMatch.marcadorEquipo1,
+          team2: 'Equipo 2',
+          team2Icon: '',
+          score2: newMatch.marcadorEquipo2,
+          status: newMatch.tipoResultado,
+        };
 
-      const selectedDateMatches = this.matchDates.find(date => date.fecha === this.selectedDate);
-      if (selectedDateMatches) {
-        selectedDateMatches.partidos.push(match);
-      } else {
-        this.matchDates.push({
-          fecha: this.selectedDate,
-          partidos: [match]
-        });
+        const selectedDateMatches = this.matchDates.find(
+          (date) => date.fecha === this.selectedDate
+        );
+        if (selectedDateMatches) {
+          selectedDateMatches.partidos.push(match);
+        } else {
+          this.matchDates.push({
+            fecha: this.selectedDate,
+            partidos: [match],
+          });
+        }
+      },
+      (error) => {
+        console.error('Error al agregar partido:', error);
       }
-    }, error => {
-      console.error('Error al agregar partido:', error);
-    });
+    );
   }
 
   openOptions(match: Match): void {
