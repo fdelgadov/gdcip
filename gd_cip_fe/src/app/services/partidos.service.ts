@@ -8,7 +8,7 @@ import { GlobalService } from './global.service';
 })
 export class PartidosService {
   private apiUrl = `${this.gs.rootPath}/partido?faseId=1`; // Cambia esta URL según sea necesario
-  private urlApi = `${this.gs.rootPath}/partido`;
+  private urlApi = `${this.gs.rootPath}/partido`; //vista-partido usa esta
   constructor(
     private http: HttpClient,
     private gs: GlobalService,
