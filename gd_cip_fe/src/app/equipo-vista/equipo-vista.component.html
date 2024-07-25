@@ -1,28 +1,27 @@
 <!--Este solo se muestra los radio button para cambiar enrtre admin y usuario-->
 <div class="radio-container">
-    <label class="radio-label">
-      <input type="radio" name="option" value="admin" (change)="onRadioChange($event)" checked>
-      Vista admin
-    </label>
-    <label class="radio-label">
-      <input type="radio" name="option" value="user" (change)="onRadioChange($event)">
-      Vista usuario
-    </label>
-  </div>
-  <!--El componente que muestra la informacion del equipo-->
-  <div class="team-content" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
-    <!--Boton para regresar, ssirve para regresar a la tabla de clasificacion-->
-    <button class="back-button"><mat-icon>arrow_back</mat-icon></button>
-    <app-team-card [team]="team"></app-team-card>
-  </div>
-  
-  <!--Este solo se muestra los radio button para cambiar enrtre admin y usuario-->
-  <div class="players-content" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
-    <app-player-list [players]="players" [viewMode]="selectedView"></app-player-list> <!-- Pasar el modo de vista -->
-  </div>
+  <label class="radio-label">
+    <input type="radio" name="option" value="admin" (change)="onRadioChange($event)" checked>
+    Vista admin
+  </label>
+  <label class="radio-label">
+    <input type="radio" name="option" value="user" (change)="onRadioChange($event)">
+    Vista usuario
+  </label>
+</div>
+<!--El componente que muestra la informacion del equipo-->
+<div class="team-content" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
+  <!--Boton para regresar, ssirve para regresar a la tabla de clasificacion-->
+  <button class="back-button" (click)="goBack()"><mat-icon>arrow_back</mat-icon></button>
+  <app-team-card [team]="team"></app-team-card>
+</div>
 
-  <!--Este es el listado de partidos que se tiene-->
-  <div class="match-content" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
-    <app-match-summary [match]="match" [viewMode]="selectedView"></app-match-summary>
-  </div>
-  
+<!--Este solo se muestra los radio button para cambiar enrtre admin y usuario-->
+<div class="players-content" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
+  <app-player-list [players]="players" [viewMode]="selectedView"></app-player-list> <!-- Pasar el modo de vista -->
+</div>
+
+<!--Este es el listado de partidos que se tiene-->
+<div class="match-content" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
+  <app-match-summary *ngFor="let match of matches" [match]="match"  [viewMode]="selectedView"></app-match-summary>
+

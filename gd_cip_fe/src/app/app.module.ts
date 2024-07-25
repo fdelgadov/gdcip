@@ -28,6 +28,7 @@ import { OAuthModule } from 'angular-oauth2-oidc';
 import { Menu1Component } from './menu1/menu1.component';
 import { Menu2Component } from './menu2/menu2.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { VistaPartidoComponent } from './vista-partido/vista-partido.component';  /*Jess*/
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CrCampCatComponent } from './cr-camp-cat/cr-camp-cat.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
@@ -55,6 +56,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ListaCampeonatosComponent } from './lista-campeonatos/lista-campeonatos.component';
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
+import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
+import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 
 @NgModule({
   declarations: [
@@ -83,11 +86,14 @@ import { ListaDeportesComponent } from './lista-deportes/lista-deportes.componen
     GestInfoCampComponent,
     PlayerEditModalComponent,
     Menu2Component,
+    VistaPartidoComponent,
     OpcionesInfoCampeonatoComponent,
     MenuCampeonatoComponent,
     GestionJugadoresComponent,
     ListaCampeonatosComponent,
-    ListaDeportesComponent
+    ListaDeportesComponent,
+    ClasificacionUsuarioComponent,
+    EquipoVistaUsuarioComponent
   ],
   imports: [
     BrowserModule,

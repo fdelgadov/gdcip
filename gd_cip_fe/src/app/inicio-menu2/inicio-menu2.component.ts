@@ -1,4 +1,14 @@
 import { Component } from '@angular/core';
+import { EquipoService } from '../services/equipo.service';
+
+interface Equipo {
+  id?: number,
+  email: string,
+  nombre: string,
+  entrenador: string,
+  grupoId: number,
+  campeonatoId: number
+}
 
 export class Comentario {
   constructor(
@@ -14,6 +24,9 @@ export class Comentario {
   styleUrls: ['./inicio-menu2.component.css']
 })
 export class InicioMenu2Component {
+
+  equipos: Equipo[] = [];
+  
   nombreOlimpiada = "XII OLIMPIADA INTERNA 2024";
   organizador = "ING. HUGO MURILLO ZEGARRA";
   fechaInicio = "17/06/2023"
@@ -22,14 +35,22 @@ export class InicioMenu2Component {
   privacidadTorneo = "Publico";
   emailOrganizador = "renatobegazo@gmail.com";
   phoneNumberOrganizador = "981041701";
-  equipos = [
-    { nombre: 'Equipo 1' },
-    { nombre: 'Equipo 2' },
-    { nombre: 'Equipo 3' },
-    { nombre: 'Equipo 4' },
-    { nombre: 'Equipo 5' },
-    { nombre: 'Equipo 6' }, 
-  ];
+
+  constructor(
+    private equipoService: EquipoService
+  ) {  }
+
+  ngOnInit(): void {
+    this.loadEquipos();
+  }
+
+  loadEquipos(): void {
+    this.equipoService.getEquipos().subscribe(equipos => {
+      console.log(equipos);
+      this.equipos = equipos;
+    });
+  }
+  
   comentarios: Comentario[] = [
     new Comentario('Usuario 1', 'Este es un gran producto.', "17/06/2023"),
     new Comentario('Usuario 2', 'Me encanta su servicio al cliente.', "17/06/2023"),

@@ -1,0 +1,308 @@
+<div class="container my-0 text-center text-white rounded-2 bg-success">
+    <p class="p-3 h2">{{nameCampeonato}}</p>
+</div>
+<div class="container my-4 mt-0 text-center bg-body-tertiary rounded-3">
+    <div class="d-flex justify-content-center align-items-center mb-3">
+        <div class="p-2">
+            <img src="https://img.freepik.com/vector-premium/icono-vector-trofeo-vector-copa-oro-mejor-ilustracion-logotipo-torneo-o-campeonato_289688-374.jpg" alt="Equipo1" class="icon rounded-circle">
+            <p class="my-2">{{nameTeam1}}</p>
+        </div>
+        <div class="p-2 pt-0 border border-success border-2 rounded-3 my-3 mx-5">
+            <h1 class="display-4 my-2">{{contadorGolesEquipo1}} : {{contadorGolesEquipo2}}</h1>
+            <strong class="text-success-emphasis ">{{estadoPartido}}</strong>
+        </div>
+        <div class="p-2">
+            <img src="https://img.freepik.com/vector-premium/icono-vector-trofeo-vector-copa-oro-mejor-ilustracion-logotipo-torneo-o-campeonato_289688-374.jpg" alt="Equipo2" class="icon rounded-circle">
+            <p class="my-2">{{nameTeam2}}</p>
+        </div>
+    </div>
+</div>
+  
+    <div class="container bg-body-tertiary rounded-2">
+        <p class="pt-3 h5">Jugadores</p>
+        <hr> <!--Linea separadora-->
+        <div class="row justify-content-evenly" >
+            <div class="col-md-6 mb-3">
+                <!--inicio Card jugadores Equipo 1-->
+                <div class="card m-1" *ngFor="let player of playersEquip1">
+                    <div class="row px-2 py-0" *ngIf="player.goles !== 0 || player.golesContra !== 0 || player.tarj_red !== 0 || player.tarj_yellow !==0 || player.tarj_blue !==0 || player.cambios !== null ">
+                        <div class="col-md-2 g-0 m-1" style="max-width: 70px">
+                            <img src="https://static.vecteezy.com/system/resources/previews/014/165/698/non_2x/soccer-player-flat-icon-vector.jpg" class="card-img-top img-thumbnail icon" alt="jugador">
+                        </div>
+                        <div class="col-md-9 g-0 align-self-center">
+                            <div class="card-body g-0 px-0">
+                                <div class="container g-0">
+                                    <div class="row">
+                                      <div class="col-md-auto align-self-center">
+                                        {{ player.numero }}
+                                      </div>
+                                      <div class="col-md-auto align-self-center">
+                                        {{ player.nombre }}
+                                      </div>
+                                      <div class="col-md-auto align-self-center">
+                                        <ng-container *ngFor="let i of getArray(player.goles)">
+                                            <i class="icon-gol" title="Gol"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.golesContra)">
+                                            <i class="icon-gol-contra" title="Gol en contra"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.faltas)">
+                                            <i class="icon-falta" title="Falta"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.tarj_red)">
+                                            <i class="icon-tarjeta-roja" title="Tarjeta roja"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.tarj_yellow)">
+                                            <i class="icon-tarjeta-amarilla" title="Tarjeta amarilla"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.tarj_blue)">
+                                            <i class="icon-tarjeta-azul" title="Tarjeta azul"></i>
+                                        </ng-container>
+                                        <ng-container *ngIf="player.cambios == 'entrada'">
+                                            <i class="icon-cambio-entrada" title="Entrada a cancha"></i>
+                                        </ng-container>
+                                        <ng-container *ngIf="player.cambios == 'salida'">
+                                            <i class="icon-cambio-salida" title="Salida de cancha"></i>
+                                        </ng-container>
+                                    </div>
+                                    
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--fin Card jugador-->
+            </div>
+            <div class="col-md-6 mb-3">
+                <!--inicio Card jugadors Equipo 2-->
+                <div class="card m-1" *ngFor="let player of playersEquip2">
+                    <div class="row px-2 py-0" *ngIf="player.goles !== 0 || player.golesContra !== 0 || player.tarj_red !== 0 || player.tarj_yellow !==0 || player.tarj_blue !==0 || player.cambios !== null ">
+                        <div class="col-md-2 g-0 m-1">
+                            <img src="https://static.vecteezy.com/system/resources/previews/014/165/698/non_2x/soccer-player-flat-icon-vector.jpg" class="card-img-top img-thumbnail icon" alt="jugador">
+                        </div>
+                        <div class="col-md-9 g-0 align-self-center">
+                            <div class="card-body g-0 px-0">
+                                <div class="container g-0">
+                                    <div class="row">
+                                      <div class="col-md-auto align-self-center">
+                                        {{ player.numero }}
+                                      </div>
+                                      <div class="col-md-auto align-self-center">
+                                        {{ player.nombre }}
+                                      </div>
+                                      <div class="col-md-auto align-self-center">
+                                        <ng-container *ngFor="let i of getArray(player.goles)">
+                                            <i class="icon-gol" title="Gol"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.golesContra)">
+                                            <i class="icon-gol-contra" title="Gol en contra"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.faltas)">
+                                            <i class="icon-falta" title="Falta"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.tarj_red)">
+                                            <i class="icon-tarjeta-roja" title="Tarjeta roja"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.tarj_yellow)">
+                                            <i class="icon-tarjeta-amarilla" title="Tarjeta amarilla"></i>
+                                        </ng-container>
+                                        <ng-container *ngFor="let i of getArray(player.tarj_blue)">
+                                            <i class="icon-tarjeta-azul" title="Tarjeta azul"></i>
+                                        </ng-container>
+                                        <ng-container *ngIf="player.cambios == 'entrada'">
+                                            <i class="icon-cambio-entrada" title="Entrada a cancha"></i>
+                                        </ng-container>
+                                        <ng-container *ngIf="player.cambios == 'salida'">
+                                            <i class="icon-cambio-salida" title="Salida de cancha"></i>
+                                        </ng-container>
+                                    </div>
+                                    
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--fin Card jugador-->      
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-4 bg-body-tertiary rounded-2">
+        <p class="pt-3 h5">Jugadas del partido</p>
+        
+        <hr>
+
+        <div class="row">
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-futbol fa-4x me-4 text-black" style="font-weight: 400;"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Goles</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-futbol fa-4x me-4 text-danger" style="font-weight: 400;"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Goles en contra</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-exclamation-triangle fa-4x me-4 text-black"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Faltas</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-square fa-4x me-4 text-danger"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Tarjetas rojas</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-square fa-4x me-4 text-warning"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Tarjetas amarillas</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-square fa-4x me-4" style="color: blue;"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Tarjetas azules</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-arrow-right fa-4x me-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Cambios de entrada/p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-md-12 w-100">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between p-md-1">
+                            <div class="d-flex flex-row">
+                                <div class="align-self-center">
+                                    <i class="fas fa-arrow-left fa-4x me-4 text-danger"></i>
+                                </div>
+                                <div>
+                                    <p class="h5">Cambios de salida</p>
+                                    <p class="mb-0">Listado de jugadores</p>
+                                </div>
+                            </div>
+                            <div class="align-self-center">
+                                <h2 class="h2 mb-0">Cantidad ##</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+          
+    </div>
+  
