@@ -11,7 +11,7 @@ export class PartidoVistaService {
 
   constructor(
     private http: HttpClient, 
-    private gs:GlobalService
+    private gs: GlobalService
   ) { }
 
   getPartido(id: string): Observable<any> {
