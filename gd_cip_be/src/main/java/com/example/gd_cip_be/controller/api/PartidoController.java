@@ -48,4 +48,9 @@ public class PartidoController {
     public void deleteById(Long id) {
         ps.deleteById(id);
     }
+    
+    @GetMapping(path = "/{id}")
+    public Partido getById(@PathVariable("id") Long id) {
+        return ps.getById(id);
+    }
 }
