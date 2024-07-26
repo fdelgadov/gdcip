@@ -120,6 +120,7 @@ export interface Jugador {
   phone: string;
   birthDate: string;
   number: string;
+  equipoID: number;
 }
 
 
@@ -150,6 +151,7 @@ export class EquipoVistaService {
   private clasUrl = 'http://localhost:8080/clasificacion/1';
   private partUrl = 'http://localhost:8080/partido/detalle';
   private jugaUrl = 'http://localhost:8080/jugador';
+
   private pUrl = `${this.gs.rootPath}/partido?faseId=1`;
 
 
@@ -162,17 +164,17 @@ export class EquipoVistaService {
     return this.http.get<ClasificacionData>(this.clasUrl);
   }
 
-
   getPartidoData(partidoId: number, equipoId: number): Observable<DatosEquipo> {
     const url = `${this.partUrl}?partidoId=${partidoId}&equipoId=${equipoId}`;
     return this.http.get<DatosEquipo>(url);
   }
 
-  //obtener todos los jugadores
-  getJugadoresData(): Observable<Jugador> {
-    return this.http.get<Jugador>(this.jugaUrl);
+  // Obtener todos los jugadores
+  getJugadoresData(): Observable<Jugador[]> {
+    return this.http.get<Jugador[]>(this.jugaUrl);
   }
-  //Obtener jugador por id
+
+  // Obtener jugador por id
   getJugadorById(jugadorId: number): Observable<Jugador> {
     const url = `${this.jugaUrl}/${jugadorId}`;
     return this.http.get<Jugador>(url);

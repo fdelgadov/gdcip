@@ -23,6 +23,6 @@ export class PartidosService {
   }
   
   addPartido(partido: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/add`, partido);
+    return this.http.post<any>(`${this.apiUrl}`, partido);
   }
 }
