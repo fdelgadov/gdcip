@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { EquipoVistaService, DatosEquipo, Partido, Jugador, Gol } from '../services/equipo-vista.service';
-//import { DatosEquipo, Partido, Jugador, Gol } from "../services/equipo-vista.service";
 import { PartidosService } from "../services/partidos.service";
-//import { PartidosService } from 'src/app/services/partidos.service';
 
 @Component({
   selector: 'app-vista-partido',
@@ -24,8 +22,6 @@ export class VistaPartidoComponent implements OnInit{
   
   golesE1: Gol[] = [];  // Variable para almacenar los goles obtenidos
   golesE2: Gol[] = [];
-  //golesContraE1: contra[] = [];
-  //golesContraE2: DatosEquipo[] = [];
 
   datosEquipo1: DatosEquipo | null = null;
   datosEquipo2: DatosEquipo | null = null;
@@ -36,16 +32,12 @@ export class VistaPartidoComponent implements OnInit{
     private equipoVistaService: EquipoVistaService
   ) {}
 
-  //selectedView: string = 'admin';
-
   ngOnInit(): void {
     this.loadMatchDetails();
   }
 
   loadMatchDetails(): void {
-    
-    // Cambiar de donde se obtenga !!!!!!
-    const partidoId = 1; 
+    const partidoId = 1;  // Cambiar de donde se obtenga !!!!!!
     const equipo1Id = 1;
     const equipo2Id = 2;
 
@@ -77,7 +69,6 @@ export class VistaPartidoComponent implements OnInit{
 
       this.equipoVistaService.getPartidoData(partidoId, equipo1Id).subscribe(data => {
         this.golesE1 = data.goles;  // Almacena los goles obtenidos del equipo 1
-        //this.golesContraE2 = data.golesContra;
       });
 
       this.equipoVistaService.getPartidoData(partidoId, equipo2Id).subscribe(data => {
