@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { PartidosService } from '../services/partidos.service';
+import { PartidosService, Partido, PartidoEquipo} from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -41,7 +42,8 @@ export class EditarResultadoComponent implements OnInit {
 
   constructor(
     private partidoService: PartidosService,
-    private playerService: PlayerService
+    private playerService: PlayerService,
+    private router: Router
   ) { }
 
   ngOnInit() {
@@ -84,8 +86,8 @@ export class EditarResultadoComponent implements OnInit {
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
-    equipo.asistencias = response.jugadasPartido || [];
-    equipo.nombre = response.nombre || equipo.nombre; // Puedes cambiar esto si tienes el nombre del equipo en la respuesta
+    equipo.asistencias = response.asistencias || [];
+    equipo.nombre = response.nombre || equipo.nombre;
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
@@ -118,13 +120,25 @@ export class EditarResultadoComponent implements OnInit {
 
   guardar() {
     const partido = {
+      faseId: 1,
       equipo1: this.equipo1,
       equipo2: this.equipo2,
+      fecha: new Date().toISOString().split('T')[0], // Reemplazar con la fecha correcta
       tipoResultado: this.selectedStatus,
-      marcador: this.marcador
+      marcadorEquipo1: this.marcador.equipo1,
+      marcadorEquipo2: this.marcador.equipo2,
+      mejorJugadorId: this.mejorJugador,
+      id: 1 // Reemplazar con el ID correcto del partido
     };
-    this.partidoService.updatePartido(1, partido).subscribe(response => {
+    this.partidoService.updatePartido(partido.id, partido).subscribe(response => {
       console.log('Marcador guardado:', response);
+    });
+  }
+  
+  eliminar() {
+    this.partidoService.deletePartido(1).subscribe(response => {
+      console.log('Partido eliminado:', response);
+      this.router.navigate(['/path-to-navigate']); // Navegar a otra ruta después de eliminar
     });
   }
 }

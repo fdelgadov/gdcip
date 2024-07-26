@@ -30,7 +30,13 @@ export class EditableBoxComponent implements OnInit {
     if (this.isOpen == true) {
       this.toggle();
     }
-    this.items.push(this.isCardBox ? { type: 'amarilla', description: '' } : { jugadorId: null, description: '' });
+    this.items.push(
+      this.isCardBox
+        ? { type: 'amarilla', description: '' }
+        : this.title === 'Sustituciones'
+        ? { jugadorEntranteId: null, jugadorSalienteId: null }
+        : { jugadorId: null, description: '' }
+    );
     this.updateItems();
   }
 

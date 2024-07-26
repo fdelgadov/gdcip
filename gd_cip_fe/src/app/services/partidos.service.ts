@@ -3,6 +3,43 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { GlobalService } from './global.service';
 
+export interface Partido {
+  faseId : number;
+  equipo1 : {
+    id: number,
+    email: string,
+    nombre: string,
+    entrenador: string,
+    grupoId: number,
+    campeonatoId: number
+  };
+  equipo2 : {
+    id: number,
+    email: string,
+    nombre: string,
+    entrenador: string,
+    grupoId: number,
+    campeonatoId: number
+  };
+  fecha : string;
+  tipoResultado : string;
+  marcadorEquipo1 : number;
+  marcadorEquipo2 : number;
+  mejorJugadorId : number;
+  id : number;
+};
+
+export interface PartidoEquipo {
+  goles: any[];
+  tarjetasAmarillas: any[];
+  tarjetasRojas: any[];
+  tarjetasAzules: any[];
+  faltas: any[];
+  alineacion: any[];
+  sustituciones: any[];
+  golesContra: any[];
+  asistencias: any[];
+};
 @Injectable({
   providedIn: 'root'
 })
@@ -32,6 +69,10 @@ export class PartidosService {
   }
 
   updatePartido(id: number, partido: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/partidos/detalle?partidoId=${id}`, partido);
+    return this.http.post(`${this.apiUrl}/partido/detalle`, partido);
   }
+
+  deletePartido(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/partido/${id}`);
+  } 
 }

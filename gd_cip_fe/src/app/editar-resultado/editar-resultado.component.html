@@ -5,8 +5,11 @@
     </button>
     <h1 class="text-center text-white m-0" style="position: absolute; left: 50%; transform: translateX(-50%);">EDITAR RESULTADO</h1>
     <div class="col-auto">
-      <button class="btn btn-primary">
-        <i class="bi bi-three-dots-vertical"></i>
+      <button class="btn btn-primary me-2" (click)="guardar()">
+        <i class="bi bi-save"></i> Guardar
+      </button>
+      <button class="btn btn-danger" (click)="eliminar()">
+        <i class="bi bi-trash"></i> Eliminar
       </button>
     </div>
   </header>
