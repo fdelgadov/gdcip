@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
+import { GlobalService } from '../services/global.service';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -41,11 +42,12 @@ export class EditarResultadoComponent implements OnInit {
 
   constructor(
     private partidoService: PartidosService,
-    private playerService: PlayerService
+    private playerService: PlayerService,
+    private gs: GlobalService,
   ) { }
 
   ngOnInit() {
-    this.loadPartido(1);
+    this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
   }
 
@@ -60,6 +62,7 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   loadPartido(partidoId: number) {
+    console.log(partidoId)
     this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(response1 => {
       console.log('Respuesta del equipo 1:', response1);
       this.mapResponseToTeam(response1, this.equipo1);
@@ -118,13 +121,33 @@ export class EditarResultadoComponent implements OnInit {
 
   guardar() {
     const partido = {
+      id: this.gs.partidoId,
       equipo1: this.equipo1,
       equipo2: this.equipo2,
       tipoResultado: this.selectedStatus,
-      marcador: this.marcador
+      marcadorEquipo1: this.marcador.equipo1,
+      marcadorEquipo2: this.marcador.equipo2,
     };
+
     this.partidoService.updatePartido(1, partido).subscribe(response => {
       console.log('Marcador guardado:', response);
     });
+
+    const detallePartido = {
+      goles: [],
+      tarjetasAmarillas: [],
+      tarjetasRojas: [],
+      tarjetasAzules: [],
+      faltas: [],
+      alineacion: [],
+      sustituciones: [],
+      golesContra: [],
+      portero: [],
+      jugadasPartido: []
+    }
+
+    this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
+      console.log(data)
+    })
   }
 }
