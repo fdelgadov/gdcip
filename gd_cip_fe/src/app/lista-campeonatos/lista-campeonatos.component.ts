@@ -3,9 +3,17 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 
 export interface Campeonato {
-  idCamp: number;
+  id: number;
+  tituloCampeonato: string;
+  tipoCampeonato: string;
+  fechaInicio: string;
+  fechaFin: string;
+  campeonatoId: number;
+  organizadorNombre: string;
+  organizadorEmail: string;
+  organizadorNumero: string;
   nombreCamp: string;
-  tipoCampeonato: number;
+  idCamp: number;
 }
 
 @Component({
@@ -14,6 +22,7 @@ export interface Campeonato {
   styleUrls: ['./lista-campeonatos.component.css']
 })
 export class ListaCampeonatosComponent implements OnInit{
+  nombreCamp= "Vacio";
 
   @Input() esAdministrador: boolean = true;
 
