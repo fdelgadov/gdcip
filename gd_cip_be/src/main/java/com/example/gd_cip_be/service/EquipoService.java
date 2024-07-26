@@ -15,7 +15,9 @@ public class EquipoService {
     EquipoRepository er;
     
     public Equipo getById(Long id) {
-        return er.findById(id).orElseThrow(() -> new RuntimeException());
+        return er.findById(id)
+            .map(equipo -> equipo)
+            .orElse(null);
     }
     
     public List<Equipo> getAll(){

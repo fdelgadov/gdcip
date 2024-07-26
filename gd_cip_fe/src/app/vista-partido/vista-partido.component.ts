@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { PartidoVistaService } from '../partido-vista.service'; // no sirve(?)
 import { EquipoVistaService } from '../services/equipo-vista.service';
-import { PartidosService } from 'src/app/services/partidos.service';
+import { DatosEquipo, Partido, Jugador, Gol } from "../services/equipo-vista.service";
+import { PartidosService } from "../services/partidos.service";
+//import { PartidosService } from 'src/app/services/partidos.service';
 
 @Component({
   selector: 'app-vista-partido',
@@ -10,96 +11,84 @@ import { PartidosService } from 'src/app/services/partidos.service';
 })
 
 export class VistaPartidoComponent implements OnInit{
-  
-  nameCampeonato= "Campeonato Nuevo";
-  contadorGolesEquipo1 = 1;
-  contadorGolesEquipo2 = 3;
 
-  nameTeam1= '';
-  nameTeam2 = '';
-  estadoPartido ="";
-/*
+  numPartido: number = 0; //Id partido, se muestra en el titulo
   nameTeam1: string = '';
   nameTeam2: string = '';
   estadoPartido: string = '';
-*/
-  partido: any = [];
+  contadorGolesEquipo1: number = 0;
+  contadorGolesEquipo2: number = 0;
+  partido: any;
   equipo1: any = [];
   equipo2: any = [];
   playersEquip1: any = [];
   playersEquip2: any = [];
+  
+  faseId: number = 1; //Modificar de acuerdo a la fase a presentar
+
+  goles: Gol[] = [];  // Variable para almacenar los goles obtenidos
+  partidoId = 1;// Reemplaza con el ID del partido que necesitas
+
+  //partido: any;
+  datosEquipo1: DatosEquipo | null = null;
+  datosEquipo2: DatosEquipo | null = null;
 
 
-  constructor(private partidosService: PartidoVistaService) {}
+  constructor(
+    private partidosService: PartidosService,
+    private equipoVistaService: EquipoVistaService
+  ) {}
+
+  //selectedView: string = 'admin';
 
   ngOnInit(): void {
-    this.cargarPartido("1"); // Cambiar '1' por el ID real que necesitas
+    this.loadMatchDetails();
+
   }
 
-  cargarPartido(id: string): void {
-    this.partidosService.getPartido(id).subscribe(
+  loadMatchDetails(): void {
+    
+    // Cambiar de donde se obtenga
+    const partidoId = 1; 
+    const equipo1Id = 1;
+    const equipo2Id = 2;
 
-      (data) => {
-        console.log(data)
-        if (data && data.length > 0) {
-          const partido = data[0];
-          this.estadoPartido = partido.tipoResultado;
-          this.nameTeam1 = partido.equipo1.id;
-          this.nameTeam2 = partido.equipo2.nombre;
-        }
-        // Aquí debes adaptar los datos recibidos a tus variables
-        /*
-        this.partido = data;
-        this.equipo1 = data.equipo1;
-        this.equipo2 = data.equipo2;
-        this.playersEquip1 = data.playersEquip1;
-        this.playersEquip2 = data.playersEquip2;
-        */
-      },
-      error => {
-        console.error('Error al cargar los partidos', error);
+    this.partidosService.getPartido(partidoId).subscribe(data => {
+      this.partido = data;
+      this.loadTeamsDetails(partidoId, equipo1Id, equipo2Id);
+    });
+  }
+
+  loadTeamsDetails(partidoId: number, equipo1Id: number, equipo2Id: number): void {
+    this.partidosService.getPartido(this.faseId).subscribe((data: any) => {
+      if (data && data.length > 0) {
+        const partido = data[0]; // Ajusta esto según cómo recibas los datos
+        this.numPartido = partido.id;
+        this.nameTeam1 = partido.equipo1.nombre; 
+        this.nameTeam2 = partido.equipo2.nombre;
+        this.contadorGolesEquipo1 = partido.contadorGolesEquipo1;  //sacar de partido-detalle
+        this.contadorGolesEquipo2 = partido.contadorGolesEquipo2;  //sacar de partido-detalle
+        this.estadoPartido = partido.tipoResultado;
+        this.playersEquip1 = partido.playersEquip1; //obtener de equipos
+        this.playersEquip2 = partido.playersEquip2; //obtener de equipos
+        this.equipoVistaService.getPartidoData(partidoId, equipo1Id).subscribe(data => {
+          this.datosEquipo1 = data;
+        });
+
+        this.equipoVistaService.getPartidoData(partidoId, equipo2Id).subscribe(data => {
+          this.datosEquipo2 = data;
+        });
+
+        this.equipoVistaService.getPartidoData(partidoId, equipo1Id).subscribe(data => {
+          this.goles = data.goles;  // Almacena los goles obtenidos
+        });
       }
-    );
+    }, error => {
+      console.error('Error al obtener los datos del partido:', error);
+    });
+
+    
   }
-
-  /*
-  playersEquip1 = [
-    { nombre: 'Jugador1 Equipo1', 
-      numero: 10,
-      goles: 1, 
-      golesContra:2,
-      faltas:0,
-      tarj_red: 1,
-      tarj_yellow: 1,
-      tarj_blue: 1, 
-      cambios: "salida"
-    },
-    { nombre: 'Jugador2 Equipo1', 
-      numero: 123,
-      goles: 0, 
-      golesContra: 0,
-      faltas:2,
-      tarj_red: 0,
-      tarj_yellow: 0,
-      tarj_blue: 0, 
-      cambios: "entrada"
-    },
-
-  ];
-
-  playersEquip2 = [
-    { nombre: 'Player1 Equipo2', 
-      numero: 10,
-      goles: 5, 
-      faltas: 2,
-      golesContra:8,
-      tarj_red: 1,
-      tarj_yellow: 1,
-      tarj_blue: 1, 
-      cambios: "salida"
-    },
-  ];
-  */
   
   getArray(count: number): any[] {
     return new Array(count);

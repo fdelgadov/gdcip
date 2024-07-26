@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { PartidoVistaService } from './partido-vista.service';
+import { SharedDataService } from './shared-data.service';
 
-describe('PartidoVistaService', () => {
-  let service: PartidoVistaService;
+describe('SharedDataService', () => {
+  let service: SharedDataService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(PartidoVistaService);
+    service = TestBed.inject(SharedDataService);
   });
 
   it('should be created', () => {
