@@ -7,7 +7,7 @@ import { GlobalService } from '../services/global.service';
   styleUrls: ['./menu1.component.css']
 })
 export class Menu1Component {
-  username= "juampe";
+  username= this.gs.nombreUsuario;
   nuevoCampeonatoOpen= false;
   isLoggedIn= false;
 

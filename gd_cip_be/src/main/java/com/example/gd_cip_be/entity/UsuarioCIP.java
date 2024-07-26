@@ -13,6 +13,9 @@ public class UsuarioCIP {
     @Id
     @Column(name = "usuCipCIP", nullable = false)
     private String CIP;
+    
+    @Column(name = "usuCipNombre")
+    private String nombre;
 
     public String getCIP() {
         return CIP;
@@ -21,4 +24,13 @@ public class UsuarioCIP {
     public void setCIP(String cIP) {
         CIP = cIP;
     }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+    
 }
