@@ -102,38 +102,62 @@ export class EquipoVistaComponent {
   }
 
   loadJugadorData(): void {
-    const selectedTeam = this.clasificacionService.getSelectedTeam(); // Obtiene el id del equipo
+    const selectedTeam = this.clasificacionService.getSelectedTeam();
     if (selectedTeam) {
-      const partidoId = 1; // Suponemos esto, es decir, que solo va a aparecer este partido
+      const faseId=1;
       const equipoId = selectedTeam.id; // Id del equipo con el que está relacionado
   
-      this.equipoVistaService.getPartidoData(partidoId, equipoId).subscribe((data) => {
-        // Recibimos los datos del partido
-        const jugadores = data.alineacion.map(jugador => jugador.jugadorId);
+      // Obtener todos los jugadores
+      this.equipoVistaService.getJugadoresData().subscribe((allJugadores) => {
+        // Filtrar los jugadores que pertenecen al equipo seleccionado
+        console.log('Todos los jugadores:', allJugadores);
+        const jugadoresEquipo = allJugadores.filter(jugador => jugador.equipoID === equipoId);
+        console.log('Jugadores del equipo seleccionado:', jugadoresEquipo);
+        if (jugadoresEquipo.length === 0) {
+          this.players = [];
+          return;
+        }
   
         // Hacemos las solicitudes para obtener los nombres de los jugadores
-        const jugadorObservables = jugadores.map(id => this.equipoVistaService.getJugadorById(id));
+        const jugadorObservables = jugadoresEquipo.map(jugador => this.equipoVistaService.getJugadorById(jugador.id));
   
-        //conforjoing espero a las solicitudes que terminen
+        // Con forkJoin esperamos a que todas las solicitudes terminen
         forkJoin(jugadorObservables).subscribe(jugadoresData => {
-          this.players = data.alineacion.map((jugador, index) => ({
-            icon: '/assets/perfil.jpg',
-            name: jugadoresData[index].name, // Aquí utilizamos el nombre del jugador
-            nrocamiseta: jugadoresData[index].number,
-            posicion: `| ${jugadoresData[index].position}`,
+          this.players = jugadoresEquipo.map((jugadorEquipo, index) => {
+            const jugadorData = jugadoresData.find(j => j.id === jugadorEquipo.id);
+            return {
+              id: jugadorEquipo.id,
+              icon: '/assets/perfil.jpg',
+              name: jugadorData ? jugadorData.name : 'Desconocido',
+              nrocamiseta: jugadorData ? jugadorData.number : '',
+              posicion: jugadorData ? `| ${jugadorData.position}` : '',
+              goals: 0,
+              matches: 0,
+              yellowCards: 0,
+              redCards: 0,
+              blueCards: 0,
+              fouls: 0,
+              assists: 0
+            };
+          });
   
-            goals: data.goles.filter(gol => gol.jugadorId === jugador.jugadorId).length,
-            matches: data.jugadasPartido.filter(jugadas => jugadas.jugadorId === jugador.jugadorId).length,
-            yellowCards: data.tarjetasAmarillas.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
-            redCards: data.tarjetasRojas.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
-            blueCards: data.tarjetasAzules.filter(tarjeta => tarjeta.jugadorId === jugador.jugadorId).length,
-            fouls: data.faltas.filter(falta => falta.jugadorId === jugador.jugadorId).length,
-            assists: data.goles.filter(gol => gol.asistenciaId === jugador.jugadorId).length
-          }));
+          // Obtener los datos del partido para actualizar los datos adicionales de cada jugador
+          this.equipoVistaService.getPartidoData(faseId, equipoId).subscribe((data) => {
+            this.players.forEach(player => {
+              player.goals = data.goles.filter(gol => gol.jugadorId === player.id).length;
+              player.matches = data.jugadasPartido.filter(jugadas => jugadas.jugadorId === player.id).length;
+              player.yellowCards = data.tarjetasAmarillas.filter(tarjeta => tarjeta.jugadorId === player.id).length;
+              player.redCards = data.tarjetasRojas.filter(tarjeta => tarjeta.jugadorId === player.id).length;
+              player.blueCards = data.tarjetasAzules.filter(tarjeta => tarjeta.jugadorId === player.id).length;
+              player.fouls = data.faltas.filter(falta => falta.jugadorId === player.id).length;
+              player.assists = data.goles.filter(gol => gol.asistenciaId === player.id).length;
+            });
+          });
         });
       });
     }
   }
+  
   
   //Filtramos los partidos en relacion al nombre del equipo
 loadPartidoData(): void {
