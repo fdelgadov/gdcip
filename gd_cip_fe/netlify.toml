@@ -4,7 +4,7 @@
   # Configura el comando de construcción para el frontend
   command = "npm install && ng build --configuration production"
   # Configura el directorio donde se almacenan los archivos construidos
-  publish = "dist"
+  publish = "dist/gd_cip_fe"
 
 # Opcional: Configuración del entorno de despliegue (variables de entorno)
 [build.environment]
@@ -13,6 +13,6 @@
 # Configuración de redirecciones y reglas de reescritura
 [[redirects]]
   from = "/api/*"
-  to   = "https://your-backend-url/api/:splat"
+  to   = "https://springboot-2-0.onrender.com/api/:splat"
   status = 200
   force = true
