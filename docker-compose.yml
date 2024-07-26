@@ -15,13 +15,13 @@ services:
 #      gestioncip:
 #          condition: service_healthy
 
-  angular:
+#  angular:
 #    image: gestiondeportivacip/angular
-    build:
-      context: ./gd_cip_fe
-      dockerfile: Dockerfile
-    ports:
-      - "80:80"
+#    build:
+#      context: ./gd_cip_fe
+#      dockerfile: Dockerfile
+#    ports:
+#      - "80:80"
  
 #  gestioncip:
 #    image: mysql:8
