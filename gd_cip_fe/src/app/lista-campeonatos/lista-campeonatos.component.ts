@@ -15,7 +15,7 @@ export interface Campeonato {
 })
 export class ListaCampeonatosComponent implements OnInit{
 
-  @Input() esAdministrador: boolean = true;
+  //@Input() esAdministrador: boolean = true;
 
   campeonatos: Campeonato[] = [];
 
@@ -31,8 +31,8 @@ export class ListaCampeonatosComponent implements OnInit{
   }
 
   navigateToMenu2() {
-    const esAdministrador = this.esAdministrador; // Asegúrate de que esta variable esté disponible en tu componente
-    this.router.navigate(['/menu2'], { queryParams: { esAdministrador: esAdministrador.toString() } });
+    //const esAdministrador = this.esAdministrador; // Asegúrate de que esta variable esté disponible en tu componente
+    this.router.navigate(['/menu2']);
   }
   
   cargarCampeonatos(): void {

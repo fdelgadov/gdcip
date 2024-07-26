@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { GlobalService } from '../services/global.service';
 
 @Component({
   selector: 'app-menu1',
@@ -10,13 +11,17 @@ export class Menu1Component {
   nuevoCampeonatoOpen= false;
   isLoggedIn= false;
 
-  esAdministrador = true;
+  esAdministrador = this.gs.adminView;
 
   menuItems = {
     misCampeonatosMenu: true,
     registroEquiposMenu: false,
     registroJugadoresMenu: false,
   };
+
+  constructor(
+    private gs: GlobalService,
+  ){}
 
   resetMenuItems() {
     Object.keys(this.menuItems).forEach((key: string) => {

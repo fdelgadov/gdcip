@@ -2,6 +2,7 @@ import { Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { GlobalService } from '../services/global.service';
 
 @Component({
   selector: 'app-menu2',
@@ -14,7 +15,7 @@ export class Menu2Component {
   username= "juampe";
   nuevoCampeonatoOpen= true;
   isLoggedIn= true;
-  esAdministrador = true;
+  esAdministrador = this.gs.adminView;
   vistapartidoisopen = false;
   menuItems = {
     inicioMenu: true,
@@ -28,13 +29,18 @@ export class Menu2Component {
   };
 
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private gs: GlobalService,
+  ) {}
 
+  /*
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.esAdministrador = params['esAdministrador'] === 'true';
     });
   }
+  */
 
   resetMenuItems() {
     Object.keys(this.menuItems).forEach((key: string) => {
