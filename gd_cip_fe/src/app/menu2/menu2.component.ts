@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
+import { RolUsuarioService } from '../rol-usuario.service';
 
 @Component({
   selector: 'app-menu2',
@@ -13,17 +15,24 @@ export class Menu2Component {
   username= "juampe";
   nuevoCampeonatoOpen= true;
   isLoggedIn= true;
-  esAdministrador = true;
+  esAdministrador = false;
+
+  private subscription!: Subscription;
+
+
   menuItems = {
     inicioMenu: true,
     clasificacionMenu: false,
   };
-
-  constructor(private route: ActivatedRoute) {}
+  
+  constructor(private route: ActivatedRoute, private rolUsuarioService: RolUsuarioService) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
       this.esAdministrador = params['esAdministrador'] === 'true';
+    });
+    this.subscription = this.rolUsuarioService.esAdministrador$.subscribe(esAdministrador => {
+      this.esAdministrador = esAdministrador;
     });
   }
 
@@ -32,5 +41,8 @@ export class Menu2Component {
       // Afirmación de tipo como índice del objeto menuItems
       (this.menuItems as {[key: string]: boolean})[key] = false;
     });
+  }
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }
