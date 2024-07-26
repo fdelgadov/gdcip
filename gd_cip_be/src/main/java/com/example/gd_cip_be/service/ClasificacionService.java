@@ -114,7 +114,7 @@ public class ClasificacionService {
             res.setClaDetEmpates(res.getClaDetEmpates()+e);
             res.setClaDetPerdidos(res.getClaDetPerdidos()+pe);
             res.setClaDetGolesFavor(res.getClaDetGolesFavor()+partidoDetalle.getGoles().size());
-            res.setClaDetGolesContra(res.getClaDetGolesFavor()+partidoDetalle.getGoles().size());
+            res.setClaDetGolesContra(res.getClaDetGolesContra()+partidoDetalle.getGolesContra().size());
             res.setClaDetDiferenciaPuntos(res.getClaDetGolesFavor()-res.getClaDetGolesContra());
         }
         
