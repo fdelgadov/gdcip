@@ -104,6 +104,7 @@ export class EquipoVistaComponent {
   loadJugadorData(): void {
     const selectedTeam = this.clasificacionService.getSelectedTeam();
     if (selectedTeam) {
+      const faseId=1;
       const equipoId = selectedTeam.id; // Id del equipo con el que está relacionado
   
       // Obtener todos los jugadores
@@ -141,7 +142,7 @@ export class EquipoVistaComponent {
           });
   
           // Obtener los datos del partido para actualizar los datos adicionales de cada jugador
-          this.equipoVistaService.getPartidoData(1, equipoId).subscribe((data) => {
+          this.equipoVistaService.getPartidoData(faseId, equipoId).subscribe((data) => {
             this.players.forEach(player => {
               player.goals = data.goles.filter(gol => gol.jugadorId === player.id).length;
               player.matches = data.jugadasPartido.filter(jugadas => jugadas.jugadorId === player.id).length;
