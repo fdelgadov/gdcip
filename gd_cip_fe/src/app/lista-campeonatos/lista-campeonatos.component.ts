@@ -3,9 +3,15 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 
 export interface Campeonato {
-  idCamp: number;
-  nombreCamp: string;
-  tipoCampeonato: number;
+  id: number;
+  tituloCampeonato: string;
+  tipoCampeonato: string;
+  fechaInicio: string;
+  fechaFin: string;
+  campeonatoId: number;
+  organizadorNombre: string;
+  organizadorEmail: string;
+  organizadorNumero: string;
 }
 
 @Component({
@@ -14,8 +20,9 @@ export interface Campeonato {
   styleUrls: ['./lista-campeonatos.component.css']
 })
 export class ListaCampeonatosComponent implements OnInit{
+  nombreCamp= "Vacio";
 
-  @Input() esAdministrador: boolean = true;
+  //@Input() esAdministrador: boolean = true;
 
   campeonatos: Campeonato[] = [];
 
@@ -30,9 +37,9 @@ export class ListaCampeonatosComponent implements OnInit{
 
   }
 
-  navigateToMenu2() {
-    const esAdministrador = this.esAdministrador; // Asegúrate de que esta variable esté disponible en tu componente
-    this.router.navigate(['/menu2'], { queryParams: { esAdministrador: esAdministrador.toString() } });
+  navigateToMenu2(id: number) {
+    console.log(id);
+    this.router.navigate(['/menu2'], { queryParams: { id: id.toString() }});
   }
   
   cargarCampeonatos(): void {
