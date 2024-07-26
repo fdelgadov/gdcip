@@ -1,4 +1,4 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, Input} from '@angular/core';
 import { Router } from '@angular/router';
 import { PlayerService } from '../services/player.service';
 import { EquipoService } from '../services/equipo.service';
@@ -29,6 +29,8 @@ interface Equipo {
   styleUrls: ['./lista-equipos.component.css']
 })
 export class ListaEquiposComponent implements OnInit {
+
+  @Input() esAdministrador: boolean = true;
 
   players: Player[] = [];
   equipos: Equipo[] = [];

@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
@@ -25,6 +25,8 @@ interface Player {
 
 export class GestionJugadoresComponent implements OnInit {
   @ViewChild('playerDialog') playerDialog!: TemplateRef<any>;
+
+  @Input() esAdministrador: boolean = true;
 
   players: Player[] = [];
   equipos: Equipo[] = [];
