@@ -38,17 +38,15 @@
 
 .state.no-realizado {
   color: rgb(2, 2, 2);
-  background-color: #bdbcbc;
+  /*background-color: #bdbcbc;*/
 }
 
 .state.en-vivo {
-  color: rgb(0, 0, 0);
-  background-color: red;
+  color: red;
 }
 
 .state.finalizado {
-  color: rgb(0, 0, 0);
-  background-color: green;
+  color: green;
 }
 
 .team-icon img {
@@ -66,6 +64,7 @@
   border: 1px solid #bdbcbc;
   background-color: #eee;
   color: black;
+  justify-content: space-evenly;
 }
 
 .score span {
@@ -116,6 +115,7 @@
   .state {
     font-size: 10px;
     padding: 5px;
+    
   }
 }
 

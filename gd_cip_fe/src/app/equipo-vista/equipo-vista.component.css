@@ -6,7 +6,7 @@
     padding: 0px;
     
     width: 100%;
-    max-width: 800px; /*1020px user mode*/
+    /*max-width: 800px;*/ /*1020px user mode*/
     border-radius: 8px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     position: relative; /* Importante para controlar la posición */ 
@@ -19,7 +19,7 @@
     padding: 0px;
     
     width: 100%;
-    max-width: 1300px; /*1020px user mode*/
+    /*max-width: 1300px;*/ /*1020px user mode*/
     border-radius: 8px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     position: relative; /* Importante para controlar la posición */
@@ -47,8 +47,8 @@
     background: rgba(243, 243, 243, 0.7);
     margin: 2% auto;
     padding: 0px;
-    width: 110%;
-    max-width: 800px;
+    width: 100%;
+    /*max-width: 800px;*/
     border-radius: 8px;
     animation: slideIn 0.5s;
 }
@@ -71,8 +71,8 @@
     background: rgba(255, 255, 255, 0.7);
     margin: 2% auto;
     padding: 0px;
-    width: 110%;
-    max-width: 800px;
+    width: 100%;
+    /*max-width: 800px;*/
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agrega una sombra */
     

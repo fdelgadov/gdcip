@@ -1,7 +1,6 @@
 <div class="Clasificación-content">
       <div class="header">
-
-        <div class="dropdown">
+      <div class="left">
           <div class="styled-select">
             <select (change)="onPhaseChange($event)">
               <option value="1">1ra Fase</option>
@@ -15,10 +14,11 @@
           <mat-icon>add</mat-icon>
         </button>
         Se va a editar el boton temporalmente -->
-
-        <button mat-icon-button  data-bs-toggle="modal" data-bs-target="#exampleModal">
-          <mat-icon>add</mat-icon>
-        </button>
+      <div class="center custom-div">
+          <button mat-icon-button  data-bs-toggle="modal" data-bs-target="#exampleModal">
+            <mat-icon>add</mat-icon>
+          </button>
+      </div>
          <!-- Modal boton-->
          <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
           <div class="modal-dialog">
@@ -35,11 +35,11 @@
       </div>
       <!--Se agregaron modificaciones temporales para mostra datos-->
         
-          <div *ngIf="selectedPhase === '1'" class="toggle-container">
+      <div *ngIf="selectedPhase === '1'" class="right toggle-container">
             <div class="toggle-text">Clasificación por grupos</div>
             <mat-slide-toggle (change)="toggleGroup($event)"></mat-slide-toggle>
-          </div>
       </div>
+    </div>
   
       <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
         <div *ngIf="isGrouped; else allTeams">
@@ -112,8 +112,8 @@
             <table mat-table [dataSource]="allTeamsDataSource">
               <!-- Columnas de la tabla CLASIFICACION -->
               <ng-container matColumnDef="position">
-                <mat-header-cell *matHeaderCellDef class="mat-sticky pos-header header-cell">Pos</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="mat-sticky pos-column header-cell" matRipple>{{ element.position }}</mat-cell>
+                <mat-header-cell *matHeaderCellDef class="mat-sticky pos-column color-letra-Pos">Pos</mat-header-cell>
+                <mat-cell *matCellDef="let element" class="mat-sticky pos-column" matRipple>{{ element.position }}</mat-cell>
               </ng-container>
   
               <ng-container matColumnDef="team">
