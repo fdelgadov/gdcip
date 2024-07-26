@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { EditarResultadoService } from '../services/edit-result.service';
+import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 
 @Component({
@@ -40,7 +40,7 @@ export class EditarResultadoComponent implements OnInit {
   };
 
   constructor(
-    private editarResultadoService: EditarResultadoService,
+    private partidoService: PartidosService,
     private playerService: PlayerService
   ) { }
 
@@ -60,13 +60,13 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   loadPartido(partidoId: number) {
-    this.editarResultadoService.getPartido(partidoId, 1).subscribe(response1 => {
+    this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(response1 => {
       console.log('Respuesta del equipo 1:', response1);
       this.mapResponseToTeam(response1, this.equipo1);
       this.marcador.equipo1 = this.equipo1.goles.length;
     });
 
-    this.editarResultadoService.getPartido(partidoId, 2).subscribe(response2 => {
+    this.partidoService.getPartidoEquipo(partidoId, 2).subscribe(response2 => {
       console.log('Respuesta del equipo 2:', response2);
       this.mapResponseToTeam(response2, this.equipo2);
       this.marcador.equipo2 = this.equipo2.goles.length;
@@ -123,7 +123,7 @@ export class EditarResultadoComponent implements OnInit {
       tipoResultado: this.selectedStatus,
       marcador: this.marcador
     };
-    this.editarResultadoService.updatePartido(1, partido).subscribe(response => {
+    this.partidoService.updatePartido(1, partido).subscribe(response => {
       console.log('Marcador guardado:', response);
     });
   }
