@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UsuarioService } from '../services/usuario.service';
+import { GlobalService } from '../services/global.service';
 
 @Component({
   selector: 'app-user-login',
@@ -15,6 +16,7 @@ export class UserLoginComponent implements OnInit {
     private fb: FormBuilder,
     private router: Router,
     private service: UsuarioService,
+    private gs: GlobalService,
   ) {}
 
   ngOnInit(): void {
@@ -37,6 +39,8 @@ export class UserLoginComponent implements OnInit {
 
         if(data != null){
           this.router.navigate(['/menu1'])
+          this.gs.adminView = false
+          this.gs.nombreUsuario = data.nombre
         }
       })
     } else {

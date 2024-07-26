@@ -1,21 +1,40 @@
 import { Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Route, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
+import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
+import { RolUsuarioService } from '../rol-usuario.service';
+import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
+
+export interface Campeonato {
+  id: number;
+  tituloCampeonato: string;
+  tipoCampeonato: string;
+  fechaInicio: string;
+  fechaFin: string;
+  campeonatoId: number;
+  organizadorNombre: string;
+  organizadorEmail: string;
+  organizadorNumero: string;
+}
 
 @Component({
   selector: 'app-menu2',
   templateUrl: './menu2.component.html',
   styleUrls: ['./menu2.component.css']
 })
-export class Menu2Component {
+export class Menu2Component implements OnInit {
 
-  nameCampeonato= "Cachimbo"
-  username= "juampe";
+  idCampeonato: number = -1;
+
+  campeonato!: Campeonato;
   nuevoCampeonatoOpen= true;
   isLoggedIn= true;
-  esAdministrador = this.gs.adminView;
+  esAdministrador = false;
+
+  private subscription!: Subscription;
+
   vistapartidoisopen = false;
   menuItems = {
     inicioMenu: true,
@@ -23,24 +42,42 @@ export class Menu2Component {
 
   };
   
+  constructor(
+    private route: ActivatedRoute,
+    private rolUsuarioService: RolUsuarioService,
+    private listaCampeonatosService: ListaCampeonatosService,
+    private router: Router,
+    private gs: GlobalService,
+  ) {}
   menuItemsCenter = {
     vistaPartido: false,
     vistaClasificacion: true,
   };
 
-
-  constructor(
-    private route: ActivatedRoute,
-    private gs: GlobalService,
-  ) {}
-
-  /*
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
-      this.esAdministrador = params['esAdministrador'] === 'true';
+    
+    this.subscription = this.rolUsuarioService.esAdministrador$.subscribe(esAdministrador => {
+      this.esAdministrador = esAdministrador;
+    });
+    
+    this.route.queryParamMap.subscribe(paramMap => {
+      const id = paramMap.get('id');
+      console.log('ID recibido:', id);
+      this.idCampeonato = Number(id);
+      this.cargarCampeonatos(this.idCampeonato);
+    });
+    
+
+  }
+
+  cargarCampeonatos(idCampeonato: number): void {
+    this.listaCampeonatosService.getCampeonato(idCampeonato).subscribe((campeonato) => {
+      this.campeonato = campeonato;
+      console.log(this.campeonato); // Verifica los datos recibidos en la consola
+    }, error => {
+      console.error('Error al cargar campeonatos:', error);
     });
   }
-  */
 
   resetMenuItems() {
     Object.keys(this.menuItems).forEach((key: string) => {
@@ -59,5 +96,13 @@ export class Menu2Component {
   onVistaPartidoOpen() {
     this.resetMenuItemCenter();
     this.menuItemsCenter.vistaPartido = true;
+
+  }
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
+  toMenu1(){
+    this.router.navigate(["/menu1"])
   }
 }

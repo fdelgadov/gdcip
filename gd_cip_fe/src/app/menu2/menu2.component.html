@@ -17,11 +17,11 @@
                                     <!-- Área de Login -->
                                     <div class="row m-1 text-white">
                                         <div *ngIf="nuevoCampeonatoOpen">
-                                            <h1>
+                                            <h1 (click)="toMenu1()">
                                                 <img class="rounded-circle" alt="photo"
                                                     src="https://img.freepik.com/vector-premium/icono-vector-trofeo-vector-copa-oro-mejor-ilustracion-logotipo-torneo-o-campeonato_289688-374.jpg"
                                                     width="35" height="35" />
-                                                Campeonato {{ nameCampeonato }}
+                                                Campeonato {{ campeonato.tituloCampeonato }}
                                             </h1>
                                         </div>
                                     </div>
@@ -83,7 +83,7 @@
                                             <button type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                                                 <img src="https://github.com/mdo.png" alt="iconUser" width="30"
                                                     height="30" class="rounded-circle">
-                                                <span class=" d-sm-inline mx-2">{{username}}</span>
+                                                <span class=" d-sm-inline mx-2">{{campeonato.organizadorNombre}}</span>
                                             </button>
                                             <ul class="dropdown-menu text-small">
                                                 <li class="p-1">
@@ -114,7 +114,7 @@
         </div>
         <div class="col-9 mt-5">
             <div *ngIf="menuItems.inicioMenu">
-                <app-inicio-menu2/>
+                <app-inicio-menu2 [idCampeonato]=idCampeonato/>
             </div>
             <div *ngIf="menuItems.clasificacionMenu">
                 <div *ngIf="!esAdministrador">
