@@ -26,8 +26,7 @@
         <select [(ngModel)]="items[i].jugadorId" (ngModelChange)="updateItems()" class="form-select mr-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
-        <select *ngIf="title === 'Alineación'" [(ngModel)]="items[i].position" (ngModelChange)="updateItems()" class="form-select w-auto">
-          <option selected disabled hidden>Posición</option>
+        <select *ngIf="title === 'Alineación'" [(ngModel)]="items[i].posicion" (ngModelChange)="updateItems()" class="form-select w-auto">
           <option value="portero">Portero</option>
           <option value="defensa">Defensa</option>
           <option value="centrocampista">Centrocampista</option>

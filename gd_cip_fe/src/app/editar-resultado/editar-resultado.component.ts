@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { EditarResultadoService } from '../services/edit-result.service';
+import { PlayerService } from '../services/player.service';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -29,7 +30,7 @@ export class EditarResultadoComponent implements OnInit {
     asistencias: []
   };
 
-  mejorJugador: number | null = null;
+  mejorJugador: string | null = null;
   allPlayers: any[] = [];
 
   selectedStatus = 'no-finalizado';
@@ -38,7 +39,10 @@ export class EditarResultadoComponent implements OnInit {
     equipo2: 0
   };
 
-  constructor(private editarResultadoService: EditarResultadoService) { }
+  constructor(
+    private editarResultadoService: EditarResultadoService,
+    private playerService: PlayerService
+  ) { }
 
   ngOnInit() {
     this.loadPartido(1);
@@ -50,6 +54,9 @@ export class EditarResultadoComponent implements OnInit {
       ...this.equipo1.alineacion,
       ...this.equipo2.alineacion
     ];
+    this.playerService.getPlayers().subscribe(players => {
+      this.allPlayers = players;
+    });
   }
 
   loadPartido(partidoId: number) {
@@ -78,7 +85,7 @@ export class EditarResultadoComponent implements OnInit {
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
     equipo.asistencias = response.jugadasPartido || [];
-    equipo.nombre = 'Equipo 1'; // Puedes cambiar esto si tienes el nombre del equipo en la respuesta
+    equipo.nombre = response.nombre || equipo.nombre; // Puedes cambiar esto si tienes el nombre del equipo en la respuesta
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
