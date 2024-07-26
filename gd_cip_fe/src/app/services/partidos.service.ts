@@ -7,7 +7,7 @@ import { GlobalService } from './global.service';
   providedIn: 'root'
 })
 export class PartidosService {
-  private apiUrl = `${this.gs.rootPath}/partido?faseId=1`; // Cambia esta URL según sea necesario
+  private apiUrl = `${this.gs.rootPath}`; // Cambia esta URL según sea necesario
 
   constructor(
     private http: HttpClient,
@@ -15,10 +15,19 @@ export class PartidosService {
   ) { }
 
   getPartidos(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+    return this.http.get<any[]>(`${this.apiUrl}/partido?faseId=1`);
   }
   
   addPartido(partido: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}`, partido);
+    return this.http.post<any>(`${this.apiUrl}/partido?faseId=1`, partido);
+  }
+
+  getPartidoEquipo(partidoId: number, equipoId: number): Observable<any> {
+    const url = `${this.apiUrl}/partido/detalle?partidoId=${partidoId}&equipoId=${equipoId}`;
+    return this.http.get(url);
+  }
+
+  updatePartido(id: number, partido: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/partidos/detalle?partidoId=${id}`, partido);
   }
 }
