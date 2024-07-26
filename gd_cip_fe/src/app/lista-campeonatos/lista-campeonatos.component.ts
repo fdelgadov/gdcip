@@ -12,8 +12,6 @@ export interface Campeonato {
   organizadorNombre: string;
   organizadorEmail: string;
   organizadorNumero: string;
-  nombreCamp: string;
-  idCamp: number;
 }
 
 @Component({
@@ -39,9 +37,9 @@ export class ListaCampeonatosComponent implements OnInit{
 
   }
 
-  navigateToMenu2() {
-    const esAdministrador = this.esAdministrador; // Asegúrate de que esta variable esté disponible en tu componente
-    this.router.navigate(['/menu2']);
+  navigateToMenu2(id: number) {
+    console.log(id);
+    this.router.navigate(['/menu2'], { queryParams: { id: id.toString() }});
   }
   
   cargarCampeonatos(): void {

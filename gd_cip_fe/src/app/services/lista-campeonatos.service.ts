@@ -13,8 +13,6 @@ export interface Campeonato {
   organizadorNombre: string;
   organizadorEmail: string;
   organizadorNumero: string;
-  nombreCamp: string;
-  idCamp: number;
 }
 
 @Injectable({
@@ -30,6 +28,10 @@ export class ListaCampeonatosService {
     return this.http.get<Campeonato[]>(this.campeonatoUrl);
   }
 
+  getCampeonato(id: number): Observable<Campeonato> {
+    return this.http.get<Campeonato>(`${this.campeonatoUrl}/${id}`);
+  }
+
   addCampeonato(campeonato: Campeonato): Observable<Campeonato> {
     return this.http.post<Campeonato>(this.campeonatoUrl, campeonato);
   } 
@@ -41,4 +43,5 @@ export class ListaCampeonatosService {
   deletePlayer(idCamp: number): Observable<void> {
     return this.http.delete<void>(`${this.campeonatoUrl}/${idCamp}`);
   }
+
 }
