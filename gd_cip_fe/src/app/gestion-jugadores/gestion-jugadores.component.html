@@ -8,20 +8,26 @@
                         <i class="bi bi-search"></i>
                     </span>
                 </div>
-                <input type="text" class="form-control" placeholder="Buscar jugador" [(ngModel)]="searchTerm" (ngModelChange)="filterPlayers()">
+                <input type="text" class="form-control" placeholder="Buscar jugador" [(ngModel)]="searchTerm"
+                    (ngModelChange)="filterPlayers()">
             </div>
         </div>
+
         <div class="col-md-3 mb-3">
-            <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
-                <i class="bi bi-plus"></i> Añadir un jugador
-            </button>
+            <div *ngIf="esAdministrador">
+                <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
+                    <i class="bi bi-plus"></i> Añadir un jugador
+                </button>
+            </div>
+
         </div>
     </div>
     <div class="row">
         <div class="col-md-6">
             <p>Total: {{ filteredPlayers.length }}</p>
             <ul class="list-group">
-                <li class="list-group-item" *ngFor="let player of filteredPlayers" (click)="openEditPlayerDialog(player)">
+                <li class="list-group-item" *ngFor="let player of filteredPlayers"
+                    (click)="openEditPlayerDialog(player)">
                     <span>{{ player.name }}</span>
                 </li>
             </ul>
@@ -90,12 +96,14 @@
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" (click)="deletePlayer()">Quitar</button>
-                    <button type="button" class="btn btn-success" (click)="savePlayer()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
+                <div *ngIf="esAdministrador">
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" (click)="deletePlayer()">Quitar</button>
+                        <button type="button" class="btn btn-success" (click)="savePlayer()">{{ isEditing ? 'Actualizar' :
+                            'Guardar' }}</button>
+                    </div>
                 </div>
             </div>
         </div>
     </ng-template>
 </div>
-

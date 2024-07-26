@@ -10,6 +10,8 @@ export class Menu1Component {
   nuevoCampeonatoOpen= false;
   isLoggedIn= false;
 
+  esAdministrador = true;
+
   menuItems = {
     misCampeonatosMenu: true,
     registroEquiposMenu: false,
