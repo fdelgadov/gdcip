@@ -112,8 +112,8 @@
             <table mat-table [dataSource]="allTeamsDataSource">
               <!-- Columnas de la tabla CLASIFICACION -->
               <ng-container matColumnDef="position">
-                <mat-header-cell *matHeaderCellDef class="mat-sticky pos-header header-cell">Pos</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="mat-sticky pos-column header-cell" matRipple>{{ element.position }}</mat-cell>
+                <mat-header-cell *matHeaderCellDef class="mat-sticky pos-column color-letra-Pos">Pos</mat-header-cell>
+                <mat-cell *matCellDef="let element" class="mat-sticky pos-column" matRipple>{{ element.position }}</mat-cell>
               </ng-container>
   
               <ng-container matColumnDef="team">

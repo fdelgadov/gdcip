@@ -36,6 +36,8 @@
   background-color: #ffffff;
   color: rgb(7, 7, 7);
   left: 0px;
+  display: flex;
+  justify-content: space-evenly;
 }
 
 /* Estilos para las filas de la tabla */
@@ -303,4 +305,8 @@ table {
     font-size: 12px;
     margin-right: 8px;
   }
+}
+
+.color-letra-Pos{
+  color: #000000;
 }
