@@ -4,7 +4,7 @@ import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
 export interface Equipo {
-  id: number,
+  id?: number,
   email: string,
   nombre: string,
   entrenador: string,
@@ -24,4 +24,22 @@ export class EquipoService {
   getEquipos(): Observable<Equipo[]> {
     return this.http.get<Equipo[]>(this.equipoUrl);
   }
+
+
+  getEquipo(id: number): Observable<Equipo> {
+    return this.http.get<Equipo>(`${this.equipoUrl}/${id}`);
+  }
+
+  addEquipo(equipo: Equipo): Observable<Equipo> {
+    return this.http.post<Equipo>(this.equipoUrl, equipo);
+  }
+
+  updateEquipo(equipo: Equipo): Observable<Equipo> {
+    return this.http.post<Equipo>(`${this.equipoUrl}`, equipo);
+  }
+
+  deleteEquipo(equipoId: number): Observable<void> {
+    return this.http.delete<void>(`${this.equipoUrl}/${equipoId}`);
+  }
+
 }

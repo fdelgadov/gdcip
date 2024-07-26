@@ -4,9 +4,15 @@ import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
 export interface Campeonato {
-  idCamp: number;
-  nombreCamp: string;
-  tipoCampeonato: number;
+  id: number;
+  tituloCampeonato: string;
+  tipoCampeonato: string;
+  fechaInicio: string;
+  fechaFin: string;
+  campeonatoId: number;
+  organizadorNombre: string;
+  organizadorEmail: string;
+  organizadorNumero: string;
 }
 
 @Injectable({
@@ -21,4 +27,21 @@ export class ListaCampeonatosService {
   getCampeonatos(): Observable<Campeonato[]> {
     return this.http.get<Campeonato[]>(this.campeonatoUrl);
   }
+
+  getCampeonato(id: number): Observable<Campeonato> {
+    return this.http.get<Campeonato>(`${this.campeonatoUrl}/${id}`);
+  }
+
+  addCampeonato(campeonato: Campeonato): Observable<Campeonato> {
+    return this.http.post<Campeonato>(this.campeonatoUrl, campeonato);
+  } 
+
+  updatePlayer(campeonato: Campeonato): Observable<Campeonato> {
+    return this.http.post<Campeonato>(`${this.campeonatoUrl}`, campeonato);
+  }
+
+  deletePlayer(idCamp: number): Observable<void> {
+    return this.http.delete<void>(`${this.campeonatoUrl}/${idCamp}`);
+  }
+
 }

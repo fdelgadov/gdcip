@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
 import { GlobalService } from '../services/global.service';
+import { Component, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
+import { RolUsuarioService } from '../rol-usuario.service';
 
 @Component({
   selector: 'app-menu1',
@@ -11,23 +13,37 @@ export class Menu1Component {
   nuevoCampeonatoOpen= false;
   isLoggedIn= false;
 
-  esAdministrador = this.gs.adminView;
+  esAdministrador= false;
+
+  private subscription!: Subscription;
 
   menuItems = {
     misCampeonatosMenu: true,
     registroEquiposMenu: false,
     registroJugadoresMenu: false,
   };
-
   constructor(
+    private rolUsuarioService: RolUsuarioService,
     private gs: GlobalService,
-  ){}
+  ) {}
 
   resetMenuItems() {
     Object.keys(this.menuItems).forEach((key: string) => {
       // Afirmación de tipo como índice del objeto menuItems
       (this.menuItems as {[key: string]: boolean})[key] = false;
     });
+  }
+  ngOnInit(): void {
+    this.subscription = this.rolUsuarioService.esAdministrador$.subscribe(esAdministrador => {
+      this.esAdministrador = esAdministrador;
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+  hacerAdministrador(): void {
+    this.rolUsuarioService.cambiarEsAdministrador(true);
   }
 
 }
