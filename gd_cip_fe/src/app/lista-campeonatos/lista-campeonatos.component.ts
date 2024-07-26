@@ -1,5 +1,5 @@
-import { Component, OnInit} from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, Input} from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 
 export interface Campeonato {
@@ -15,11 +15,14 @@ export interface Campeonato {
 })
 export class ListaCampeonatosComponent implements OnInit{
 
+  @Input() esAdministrador: boolean = true;
+
   campeonatos: Campeonato[] = [];
 
   constructor(
     private router: Router,
-    private listaCampeonatosService: ListaCampeonatosService
+    private listaCampeonatosService: ListaCampeonatosService,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
@@ -28,7 +31,8 @@ export class ListaCampeonatosComponent implements OnInit{
   }
 
   navigateToMenu2() {
-    this.router.navigate(['/menu2']);
+    const esAdministrador = this.esAdministrador; // Asegúrate de que esta variable esté disponible en tu componente
+    this.router.navigate(['/menu2'], { queryParams: { esAdministrador: esAdministrador.toString() } });
   }
   
   cargarCampeonatos(): void {
