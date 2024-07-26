@@ -56,6 +56,17 @@ public class ClasificacionDet implements Comparable<ClasificacionDet> {
     
     @Column
     private Long claDetCabeceraId;
+    
+    public ClasificacionDet() {
+        this.claDetPuntos = 0;
+        this.claDetJuegos = 0;
+        this.claDetGanados = 0;
+        this.claDetEmpates = 0;
+        this.claDetPerdidos = 0;
+        this.claDetGolesFavor = 0;
+        this.claDetGolesContra = 0;
+        this.claDetDiferenciaPuntos = 0;
+    }
 
     public Long getClaDetId() {
         return claDetId;
