@@ -34,6 +34,10 @@ export class UserLoginComponent implements OnInit {
       request = this.service.loginCip(v.cip)
       request.subscribe((data) => {
         console.log(data);
+
+        if(data != null){
+          this.router.navigate(['/menu1'])
+        }
       })
     } else {
       console.log('Formulario de usuario inválido');
