@@ -3,6 +3,19 @@ import { EquipoVistaService, DatosEquipo, Partido, Jugador, Gol } from '../servi
 import { PartidosService } from "../services/partidos.service";
 import { PlayerService, Player } from "../services/player.service";
 
+// Definición de la interfaz PlayerData
+interface PlayerData {
+  numero: string;
+  nombre: string;
+  goles: number;
+  golesContra: number;
+  faltas: number;
+  tarj_red: number;
+  tarj_yellow: number;
+  tarj_blue: number;
+  cambios: 'entrada' | 'salida' | null;
+}
+
 @Component({
   selector: 'app-vista-partido',
   templateUrl: './vista-partido.component.html',
@@ -11,6 +24,10 @@ import { PlayerService, Player } from "../services/player.service";
 
 export class VistaPartidoComponent implements OnInit{
 
+  // Propiedades para almacenar datos de jugadores
+  playersEquip1: PlayerData[] = [];
+  playersEquip2: PlayerData[] = [];
+
   numPartido: number = 0; //titulo, se saca del ID partido
   nameTeam1: string = '';
   nameTeam2: string = '';
@@ -18,8 +35,6 @@ export class VistaPartidoComponent implements OnInit{
   partido: any;
   equipo1: any = [];
   equipo2: any = [];
-  playersEquip1: any = [];
-  playersEquip2: any = [];
   
   golesE1: Gol[] = []; 
   jugadoresE1: { [key: number]: string } = {};
@@ -30,7 +45,6 @@ export class VistaPartidoComponent implements OnInit{
   tarjetasAzulesE1: any[] = [];
   sustitucionesEntraE1: any[] = [];
   sustitucionesSaleE1: any[] = [];
-  
   
   golesE2: Gol[] = [];
   jugadoresE2: { [key: number]: string } = {};
@@ -49,10 +63,6 @@ export class VistaPartidoComponent implements OnInit{
   ) {}
 
   ngOnInit(): void {
-    this.loadMatchDetails();
-  }
-
-  loadMatchDetails(): void {
     const partidoId = 1;  // Cambiar de donde se obtenga !!!!!!
     const equipo1Id = 1;
     const equipo2Id = 2;
@@ -61,6 +71,23 @@ export class VistaPartidoComponent implements OnInit{
       this.partido = data;
       this.loadTeamsDetails(partidoId, equipo1Id, equipo2Id);
     });
+
+    // Obtener datos del equipo 1
+    this.equipoVistaService.getPartidoData(partidoId, equipo1Id).subscribe(data => {
+      if (data) {
+        console.log('Datos equipo 1:', data);
+        this.processPlayerData(data, this.playersEquip1);
+      }
+    });
+    
+    // Obtener datos del equipo 2
+    this.equipoVistaService.getPartidoData(partidoId, equipo2Id).subscribe(data => {
+      if (data) {
+        console.log('Datos equipo 2:', data);
+        this.processPlayerData(data, this.playersEquip2);
+      }
+    });
+
   }
 
   loadTeamsDetails(partidoId: number, equipo1Id: number, equipo2Id: number): void {
@@ -71,8 +98,6 @@ export class VistaPartidoComponent implements OnInit{
         this.nameTeam1 = partido.equipo1.nombre; 
         this.nameTeam2 = partido.equipo2.nombre;
         this.estadoPartido = partido.tipoResultado;
-        this.playersEquip1 = partido.playersEquip1; //obtener de equipos
-        this.playersEquip2 = partido.playersEquip2; //obtener de equipos
       }
 
       // Obtener datos del equipo 1
@@ -250,6 +275,186 @@ export class VistaPartidoComponent implements OnInit{
     });
     
   }
+
+  // Método para procesar los datos de los jugadores
+  private processPlayerData(data: DatosEquipo, playersArray: PlayerData[]): void {
+    // Procesar goles
+    data.goles.forEach(gol => {
+      this.playerService.getPlayer(gol.jugadorId).subscribe(player => {
+        console.log('Jugador de goles:', player);  // Verifica el jugador
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: null
+          };
+          playersArray.push(playerData);
+        }
+        playerData.goles += 1;
+        console.log('Jugador con goles actualizados:', playerData);  // Verifica el jugador con goles actualizados
+      });
+    });
+
+    // Procesar goles en contra
+    data.golesContra.forEach(gol => {
+      this.playerService.getPlayer(gol.jugadorId).subscribe(player => {
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: null
+          };
+          playersArray.push(playerData);
+        }
+        playerData.golesContra += 1;
+      });
+    });
+
+    // Procesar faltas
+    data.faltas.forEach(falta => {
+      this.playerService.getPlayer(falta.jugadorId).subscribe(player => {
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: null
+          };
+          playersArray.push(playerData);
+        }
+        playerData.faltas += 1;
+      });
+    });
+
+    // Procesar tarjetas amarillas
+    data.tarjetasAmarillas.forEach(tarjeta => {
+      this.playerService.getPlayer(tarjeta.jugadorId).subscribe(player => {
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: null
+          };
+          playersArray.push(playerData);
+        }
+        playerData.tarj_yellow += 1;
+      });
+    });
+
+    // Procesar tarjetas rojas
+    data.tarjetasRojas.forEach(tarjeta => {
+      this.playerService.getPlayer(tarjeta.jugadorId).subscribe(player => {
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: null
+          };
+          playersArray.push(playerData);
+        }
+        playerData.tarj_red += 1;
+      });
+    });
+
+    // Procesar tarjetas azules
+    data.tarjetasAzules.forEach(tarjeta => {
+      this.playerService.getPlayer(tarjeta.jugadorId).subscribe(player => {
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: null
+          };
+          playersArray.push(playerData);
+        }
+        playerData.tarj_blue += 1;
+      });
+    });
+
+    // Procesar sustituciones
+    data.sustituciones.forEach(sustitucion => {
+      this.playerService.getPlayer(sustitucion.jugadorEntraId).subscribe(player => {
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: 'entrada'
+          };
+          playersArray.push(playerData);
+        } else {
+          playerData.cambios = 'entrada';
+        }
+      });
+
+      this.playerService.getPlayer(sustitucion.jugadorSaleId).subscribe(player => {
+        let playerData = playersArray.find(p => p.numero === player.number);
+        if (!playerData) {
+          playerData = {
+            numero: player.number,
+            nombre: player.name,
+            goles: 0,
+            golesContra: 0,
+            faltas: 0,
+            tarj_red: 0,
+            tarj_yellow: 0,
+            tarj_blue: 0,
+            cambios: 'salida'
+          };
+          playersArray.push(playerData);
+        } else {
+          playerData.cambios = 'salida';
+        }
+      });
+    });
+  }  
   
   getArray(count: number): any[] {
     return new Array(count);
