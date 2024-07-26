@@ -14,7 +14,7 @@ public class Partido {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "parId", nullable = false)
-    private Long Id;
+    private Long id;
     
     @Column(name = "parFaseId")
     private Long faseId;
@@ -36,13 +36,16 @@ public class Partido {
 
     @Column(name = "parMarcador2")
     private Integer marcadorEquipo2;
+    
+    @Column(name = "parMejorJugadorId")
+    private Long mejorJugadorId;
 
     public Long getId() {
-        return Id;
+        return id;
     }
 
     public void setId(Long id) {
-        Id = id;
+        this.id = id;
     }
 
     public Long getFaseId() {
@@ -100,4 +103,13 @@ public class Partido {
     public void setMarcadorEquipo2(Integer marcadorEquipo2) {
         this.marcadorEquipo2 = marcadorEquipo2;
     }
+
+    public Long getMejorJugadorId() {
+        return mejorJugadorId;
+    }
+
+    public void setMejorJugadorId(Long mejorJugadorId) {
+        this.mejorJugadorId = mejorJugadorId;
+    }
+    
 }

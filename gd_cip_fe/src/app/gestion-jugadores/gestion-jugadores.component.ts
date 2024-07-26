@@ -2,6 +2,7 @@ import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core'
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
+import { EquipoService, Equipo } from '../services/equipo.service';
 
 interface Player {
   id?: number;
@@ -12,6 +13,8 @@ interface Player {
   document: string;
   birthDate: Date;
   phone: string;
+  email: string;  // Añadir email
+  equipoID: number;  // Añadir equipoID
 }
 
 @Component({
@@ -26,6 +29,7 @@ export class GestionJugadoresComponent implements OnInit {
   @Input() esAdministrador: boolean = true;
 
   players: Player[] = [];
+  equipos: Equipo[] = [];
   filteredPlayers: Player[] = [];
   searchTerm: string = '';
   playerForm: FormGroup;
@@ -35,7 +39,8 @@ export class GestionJugadoresComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
-    private playerService: PlayerService
+    private playerService: PlayerService,
+    private equipoService: EquipoService
   ) {
     this.playerForm = this.fb.group({
       name: [''],
@@ -44,12 +49,15 @@ export class GestionJugadoresComponent implements OnInit {
       number: [''],
       document: [''],
       birthDate: [''],
-      phone: ['']
+      phone: [''],
+      email: [''],  // Añadir email al formulario
+      equipoID: ['']  // Añadir equipoID al formulario
     });
   }
 
   ngOnInit(): void {
     this.loadPlayers();
+    this.loadEquipos();
   }
 
   loadPlayers(): void {
@@ -57,6 +65,13 @@ export class GestionJugadoresComponent implements OnInit {
       console.log(players);
       this.players = players;
       this.filterPlayers();
+    });
+  }
+  
+  loadEquipos(): void {
+    this.equipoService.getEquipos().subscribe(equipos => {
+      console.log(equipos);
+      this.equipos = equipos;
     });
   }
 

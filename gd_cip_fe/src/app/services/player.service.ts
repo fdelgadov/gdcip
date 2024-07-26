@@ -3,8 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
-interface Player {
+export interface Player {
   id?: number;
+  email: string;
   name: string;
   shortName: string;
   position: string;
@@ -12,6 +13,7 @@ interface Player {
   document: string;
   birthDate: Date;
   phone: string;
+  equipoID: number;
 }
 
 @Injectable({
@@ -27,6 +29,10 @@ export class PlayerService {
 
   getPlayers(): Observable<Player[]> {
     return this.http.get<Player[]>(this.urlApi);
+  }
+
+  getPlayer(id: number): Observable<Player> {
+    return this.http.get<Player>(`${this.urlApi}/${id}`);
   }
 
   addPlayer(player: Player): Observable<Player> {

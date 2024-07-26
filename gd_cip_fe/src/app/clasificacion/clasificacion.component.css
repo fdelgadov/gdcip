@@ -1,8 +1,3 @@
-/* Estilos generales */
-.dropdown {
-  text-align: center;
-}
-
 /* Estilo del select */
 .styled-select select {
   width: 100%;
@@ -14,21 +9,15 @@
   color: #333;
   cursor: pointer;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  display: inline-block;
 }
 
 /* Estilos para contenido de clasificación */
 .Clasificación-content {
   background-color: rgba(255, 255, 255, 0.7);
-  margin: 2% auto;
   padding: 40px;
-  width: 100%;
-  max-width: 100%;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.Clasificación-content{
-  max-width: 700px;
 }
 
 /* Estilos para eliminar estilos por defecto de Angular Material en las celdas del encabezado */
@@ -47,6 +36,8 @@
   background-color: #ffffff;
   color: rgb(7, 7, 7);
   left: 0px;
+  display: flex;
+  justify-content: space-evenly;
 }
 
 /* Estilos para las filas de la tabla */
@@ -67,15 +58,30 @@
 .header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   background-color: rgb(255, 255, 255);
-  border-radius: 20px;
-  padding: 0px;
+  padding: 10px;
 }
+
+.header .left,
+.header .center,
+.header .right {
+    flex: 1;
+}
+
+.header .center {
+  text-align: center;
+}
+
+.header .right {
+  text-align: right;
+}
+
 
 /* Estilo del toggle personalizado */
 .custom-slide-toggle {
   color: #090b0e;
-  font-size: 16px;
+  font-size: 0px;
 }
 
 .custom-slide-toggle .mat-slide-toggle-bar,
@@ -85,12 +91,19 @@
   background-color: #000000;
 }
 
+
 /* Estilo para botón "add" */
+
+.custom-div{
+  
+  
+ 
+  text-align: center;
+}
+
 button {
   background-color: #04167a;
   color: white;
-  margin-left: 170px;
-  display: block;
 }
 
 button mat-icon {
@@ -130,6 +143,7 @@ table {
   background-color: #04167a; /* Color de fondo */
   color: rgb(255, 255, 255); /* Color del texto */
   max-width: 60px;
+  position: sticky;
 }
 
 /* Estilo de columna de equipo */
@@ -140,12 +154,12 @@ table {
   color: #04167a; /* Color del texto */
   min-width: 200px; /* Ancho mínimo de la columna */
   white-space: nowrap; /* Evita el wrap de contenido */
+  position: sticky;
 }
 
 .mat-sticky.team-column img {
   width: 45px; /* Ajusta el ancho según tus necesidades */
   margin-right: 10px; /* Espacio entre la imagen y el texto */
-  
 }
 
 /* Estilo de celdas "sticky" en el encabezado */
@@ -156,14 +170,14 @@ table {
 /* Estilo para el toggle de clasificación por grupo */
 .toggle-container {
   display: flex;
-  align-items: center;
-  margin-left: auto;
-  border-color: #04167a;
+  justify-content: flex-end;
+  
+  border-color: #000000;
 }
 
 .toggle-text {
   font-weight: bold;
-  margin-right: 11px;
+  margin-right: 11px; /*10px*/
   font-size: 14px;
   color: #333;
 }
@@ -254,11 +268,6 @@ table {
   bottom: -2px;
 }
 
-.mat-sticky.team-column img {
-  width: 45px;
-  margin-right: 10px;
-}
-
 /* Media queries para responsividad */
 @media (max-width: 1200px) {
   .Clasificación-content.user-mode {
@@ -298,4 +307,6 @@ table {
   }
 }
 
-  
+.color-letra-Pos{
+  color: #000000;
+}
