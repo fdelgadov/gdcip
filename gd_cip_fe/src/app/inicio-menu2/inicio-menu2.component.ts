@@ -59,8 +59,8 @@ export class InicioMenu2Component {
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
-      console.log(equipos);
       this.equipos = equipos;
+      console.log(this.equipos);
     });
   }
 
