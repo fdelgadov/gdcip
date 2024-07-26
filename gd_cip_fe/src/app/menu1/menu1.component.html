@@ -130,9 +130,12 @@
 
             <div class="row">
                 <div *ngIf="menuItems.misCampeonatosMenu">
-                    <button type="button" class=" btn-lg ml-3 text-white px-5 rounded-5"
-                        (click)="nuevoCampeonatoOpen = !nuevoCampeonatoOpen" style="background-color: #4CAF50;">Nuevo
-                        Campeonato</button>
+                    <div *ngIf="esAdministrador">
+                        <button type="button" class=" btn-lg ml-3 text-white px-5 rounded-5"
+                            (click)="nuevoCampeonatoOpen = !nuevoCampeonatoOpen" style="background-color: #4CAF50;">Nuevo
+                            Campeonato
+                        </button>
+                    </div>
                     <div *ngIf="nuevoCampeonatoOpen">
                         <div class="row mt-4">
                             <div class="col-6 mb-3 mb-sm-0">
@@ -206,13 +209,13 @@
                             </div>
                         </div>
                     </div>
-                    <app-lista-campeonatos />
+                    <app-lista-campeonatos [esAdministrador]="esAdministrador"/>
                 </div>
                 <div *ngIf="menuItems.registroEquiposMenu">
-                    <app-lista-equipos/>
+                    <app-lista-equipos [esAdministrador]="esAdministrador"/>
                 </div>
                 <div *ngIf="menuItems.registroJugadoresMenu">
-                    <app-gestion-jugadores/>
+                    <app-gestion-jugadores [esAdministrador]="esAdministrador"/>
                 </div>     
             </div>
         </div>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-menu2',
@@ -17,6 +18,14 @@ export class Menu2Component {
     inicioMenu: true,
     clasificacionMenu: false,
   };
+
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      this.esAdministrador = params['esAdministrador'] === 'true';
+    });
+  }
 
   resetMenuItems() {
     Object.keys(this.menuItems).forEach((key: string) => {
