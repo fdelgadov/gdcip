@@ -1,5 +1,5 @@
 import { Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Route, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
@@ -30,7 +30,7 @@ export class Menu2Component {
 
 
   constructor(
-    private route: ActivatedRoute,
+    private router: Router,
     private gs: GlobalService,
   ) {}
 
@@ -59,5 +59,9 @@ export class Menu2Component {
   onVistaPartidoOpen() {
     this.resetMenuItemCenter();
     this.menuItemsCenter.vistaPartido = true;
+  }
+
+  toMenu1(){
+    this.router.navigate(["/menu1"])
   }
 }
