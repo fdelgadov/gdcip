@@ -10,7 +10,7 @@ import { PartidosService } from "../services/partidos.service";
 
 export class VistaPartidoComponent implements OnInit{
 
-  numPartido: number = 0; //Id partido, se muestra en el titulo
+  numPartido: number = 0; //titulo, se saca del ID partido
   nameTeam1: string = '';
   nameTeam2: string = '';
   estadoPartido: string = '';
