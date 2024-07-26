@@ -24,6 +24,8 @@ export interface Campeonato {
 export class ListaCampeonatosComponent implements OnInit{
   @ViewChild('campeonatoDialog') campeonatoDialog!: TemplateRef<any>;
 
+  nuevoCampeonatoOpen = false;
+
   nombreCamp= "Vacio";
 
   @Input() esAdministrador: boolean = true;

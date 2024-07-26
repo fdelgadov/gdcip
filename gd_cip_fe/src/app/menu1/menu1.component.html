@@ -130,15 +130,7 @@
 
             <div class="row">
                 <div *ngIf="menuItems.misCampeonatosMenu">
-                    <div *ngIf="esAdministrador">
-                        <button type="button" class=" btn-lg ml-3 text-white px-5 rounded-5"
-                            (click)="nuevoCampeonatoOpen = !nuevoCampeonatoOpen" style="background-color: #4CAF50;">Nuevo
-                            Campeonato
-                        </button>
-                    </div>
-                    <div *ngIf="nuevoCampeonatoOpen">
-                        <app-boton-nuevo-campeonato/>
-                    </div>
+                    
                     <app-lista-campeonatos [esAdministrador]="esAdministrador"/>
                 </div>
                 <div *ngIf="menuItems.registroEquiposMenu">
