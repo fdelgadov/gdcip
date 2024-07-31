@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PartidosService, Partido, PartidoEquipo} from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
-import { Router } from '@angular/router';
+import { GlobalService } from '../services/global.service';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -43,11 +43,11 @@ export class EditarResultadoComponent implements OnInit {
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
-    private router: Router
+    private gs: GlobalService,
   ) { }
 
   ngOnInit() {
-    this.loadPartido(1);
+    this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
   }
 
@@ -62,6 +62,7 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   loadPartido(partidoId: number) {
+    console.log(partidoId)
     this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(response1 => {
       console.log('Respuesta del equipo 1:', response1);
       this.mapResponseToTeam(response1, this.equipo1);
@@ -120,25 +121,34 @@ export class EditarResultadoComponent implements OnInit {
 
   guardar() {
     const partido = {
-      faseId: 1,
+      id: this.gs.partidoId,
       equipo1: this.equipo1,
       equipo2: this.equipo2,
       fecha: new Date().toISOString().split('T')[0], // Reemplazar con la fecha correcta
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
-      mejorJugadorId: this.mejorJugador,
-      id: 1 // Reemplazar con el ID correcto del partido
     };
-    this.partidoService.updatePartido(partido.id, partido).subscribe(response => {
+
+    this.partidoService.updatePartido(1, partido).subscribe(response => {
       console.log('Marcador guardado:', response);
     });
-  }
-  
-  eliminar() {
-    this.partidoService.deletePartido(1).subscribe(response => {
-      console.log('Partido eliminado:', response);
-      this.router.navigate(['/path-to-navigate']); // Navegar a otra ruta después de eliminar
-    });
+
+    const detallePartido = {
+      goles: [],
+      tarjetasAmarillas: [],
+      tarjetasRojas: [],
+      tarjetasAzules: [],
+      faltas: [],
+      alineacion: [],
+      sustituciones: [],
+      golesContra: [],
+      portero: [],
+      jugadasPartido: []
+    }
+
+    this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
+      console.log(data)
+    })
   }
 }

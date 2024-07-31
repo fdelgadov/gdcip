@@ -134,7 +134,12 @@ export class ListaEquiposComponent implements OnInit {
       equipo.nombre.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
-
+  filterPlayersByEquipo(equipoID: number): Player[] {
+    return this.players.filter(player => player.equipoID === equipoID);
+  }
+  toggleDesplegable(index: number): void {
+    this.desplegablesEquipos[index] = !this.desplegablesEquipos[index];
+  }
   //Barra que se despliega al hacer click a un equipo ya sea para ver sus jugadores o editar caracteristicas de equipo
   desplegableEquipos = {
     edicion: false,
