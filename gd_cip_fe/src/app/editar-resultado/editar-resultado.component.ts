@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { PartidosService } from '../services/partidos.service';
+import { PlayerService } from '../services/player.service';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -6,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./editar-resultado.component.css']
 })
 export class EditarResultadoComponent implements OnInit {
-  equipo1 = {
+  equipo1: any = {
     nombre: 'Equipo 1',
     goles: [],
     tarjetas: [],
@@ -17,7 +19,7 @@ export class EditarResultadoComponent implements OnInit {
     asistencias: []
   };
 
-  equipo2 = {
+  equipo2: any = {
     nombre: 'Equipo 2',
     goles: [],
     tarjetas: [],
@@ -28,35 +30,101 @@ export class EditarResultadoComponent implements OnInit {
     asistencias: []
   };
 
+  mejorJugador: string | null = null;
+  allPlayers: any[] = [];
+
   selectedStatus = 'no-finalizado';
   marcador = {
     equipo1: 0,
     equipo2: 0
   };
 
+  constructor(
+    private partidoService: PartidosService,
+    private playerService: PlayerService
+  ) { }
+
   ngOnInit() {
-    this.initializeStatus();
+    this.loadPartido(1);
+    this.loadAllPlayers();
   }
 
-  initializeStatus() {
-    // Aquí puedes inicializar el estado del partido según sea necesario
+  loadAllPlayers() {
+    this.allPlayers = [
+      ...this.equipo1.alineacion,
+      ...this.equipo2.alineacion
+    ];
+    this.playerService.getPlayers().subscribe(players => {
+      this.allPlayers = players;
+    });
+  }
+
+  loadPartido(partidoId: number) {
+    this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(response1 => {
+      console.log('Respuesta del equipo 1:', response1);
+      this.mapResponseToTeam(response1, this.equipo1);
+      this.marcador.equipo1 = this.equipo1.goles.length;
+    });
+
+    this.partidoService.getPartidoEquipo(partidoId, 2).subscribe(response2 => {
+      console.log('Respuesta del equipo 2:', response2);
+      this.mapResponseToTeam(response2, this.equipo2);
+      this.marcador.equipo2 = this.equipo2.goles.length;
+    });
+  }
+
+  mapResponseToTeam(response: any, equipo: any) {
+    equipo.goles = response.goles || [];
+    equipo.tarjetas = [
+      ...response.tarjetasAmarillas,
+      ...response.tarjetasRojas,
+      ...response.tarjetasAzules
+    ] || [];
+    equipo.faltas = response.faltas || [];
+    equipo.alineacion = response.alineacion || [];
+    equipo.sustituciones = response.sustituciones || [];
+    equipo.golEnContra = response.golesContra || [];
+    equipo.asistencias = response.jugadasPartido || [];
+    equipo.nombre = response.nombre || equipo.nombre; // Puedes cambiar esto si tienes el nombre del equipo en la respuesta
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
+    this.updateGoles(equipo);
   }
 
   decrementScore(equipo: 'equipo1' | 'equipo2') {
     if (this.marcador[equipo] > 0) {
       this.marcador[equipo]--;
+      this.updateGoles(equipo);
+    }
+  }
+
+  updateGoles(equipo: 'equipo1' | 'equipo2') {
+    const golesDiff = this.marcador[equipo] - this[equipo].goles.length;
+    if (golesDiff > 0) {
+      for (let i = 0; i < golesDiff; i++) {
+        this[equipo].goles.push({ jugador: null }); // Añade un gol
+      }
+    } else {
+      this[equipo].goles.splice(golesDiff); // Remueve goles
     }
   }
 
   onStatusChange(newStatus: string) {
+    this.selectedStatus = newStatus;
     console.log('Estado del partido cambiado a:', newStatus);
   }
 
   guardar() {
-    console.log('Marcador guardado:', this.marcador);
+    const partido = {
+      equipo1: this.equipo1,
+      equipo2: this.equipo2,
+      tipoResultado: this.selectedStatus,
+      marcador: this.marcador
+    };
+    this.partidoService.updatePartido(1, partido).subscribe(response => {
+      console.log('Marcador guardado:', response);
+    });
   }
 }

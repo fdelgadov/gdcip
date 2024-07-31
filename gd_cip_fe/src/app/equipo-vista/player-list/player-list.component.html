@@ -12,7 +12,6 @@
           <th>T.AZ</th>
           <th>FAL</th>
           <th>ASS</th>
-          <th *ngIf="viewMode === 'admin'">Editar</th><!--Condicional para habilitar editar solo en admin-->
         </tr>
       </thead>
       <tbody>
@@ -33,9 +32,6 @@
           <td>🟦{{ player.blueCards }}</td>
           <td>{{ player.fouls }}</td>
           <td>{{ player.assists }}</td>
-          <td *ngIf="viewMode === 'admin'">
-            <button (click)="openEditModal()"><mat-icon>edit</mat-icon></button><!--Solo abre el modal de editar-->
-          </td>
         </tr>
       </tbody>
     </table>

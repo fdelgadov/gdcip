@@ -1,45 +1,187 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { PartidosService } from '../services/partidos.service';
+
+declare var bootstrap: any;
+
+interface Team {
+  email: string;
+  nombre: string;
+  entrenador: string;
+  grupoId: number;
+  campeonatoId: number;
+}
 
 interface Match {
+  faseId: number;
+  fecha: string;
+  tipoResultado: string;
   team1: string;
   team1Icon?: string;
   score1: number;
   team2: string;
   team2Icon?: string;
   score2: number;
-  group: string;
   status: string;
+}
+
+interface MatchDate {
+  fecha: string;
+  partidos: Match[];
 }
 
 @Component({
   selector: 'app-tabla-partidos',
   templateUrl: './tabla-partidos.component.html',
-  styleUrls: ['./tabla-partidos.component.css']
+  styleUrls: ['./tabla-partidos.component.css'],
 })
+export class TablaPartidosComponent implements OnInit {
+  matchDates: MatchDate[] = [];
+  selectedDate: string = '';
+  @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
-export class TablaPartidosComponent {
-  matches: Match[] = [];
-  phaseSelected = false;
+  constructor(private partidosService: PartidosService) {}
 
-  constructor() { }
-
-  ngOnInit(): void { }
-
-  generateMatches(): void {
-    const newMatch: Match = {
-      team1: 'Equipo 1',
-      team1Icon: '', // Coloca la URL del icono del equipo o déjalo vacío
-      score1: 0,
-      team2: 'Equipo 2',
-      team2Icon: '', // Coloca la URL del icono del equipo o déjalo vacío
-      score2: 0,
-      group: 'Grupo X',
-      status: 'No Finalizado'
-    };
-    this.matches.push(newMatch);
+  ngOnInit(): void {
+    this.loadMatches();
   }
-  
-  addDate(): void {
-    this.phaseSelected = true;
+
+  loadMatches(): void {
+    this.partidosService.getPartidos().subscribe((data) => {
+      console.log(data);
+
+      const processedData = data.map((match: any) => {
+        if (
+          !match.equipo1 ||
+          !match.equipo1.id ||
+          !match.equipo2 ||
+          !match.equipo2.id
+        ) {
+          return {
+            faseId: match.faseId || 0,
+            equipo1: {
+              email: '',
+              nombre: 'Equipo 1',
+              entrenador: '',
+              grupoId: 0,
+              campeonatoId: 0,
+            },
+            equipo2: {
+              email: '',
+              nombre: 'Equipo 2',
+              entrenador: '',
+              grupoId: 0,
+              campeonatoId: 0,
+            },
+            fecha: match.fecha || '',
+            tipoResultado: 'NO REALIZADO',
+            id: match.id || 0,
+            team1: 'Equipo 1',
+            team1Icon: '',
+            score1: 0,
+            team2: 'Equipo 2',
+            team2Icon: '',
+            score2: 0,
+            group: 'Grupo X',
+            status: 'NO REALIZADO',
+          };
+        }
+        return {
+          ...match,
+          team1: match.equipo1.nombre,
+          team1Icon: '',
+          score1: match.marcadorEquipo1,
+          team2: match.equipo2.nombre,
+          team2Icon: '',
+          score2: match.marcadorEquipo2,
+          group: match.equipo1.grupoId,
+          status: match.tipoResultado,
+        };
+      });
+
+      const groupedMatches = this.groupMatchesByDate(processedData);
+      this.matchDates = groupedMatches;
+      if (this.matchDates.length > 0) {
+        this.selectedDate = this.matchDates[0].fecha;
+      }
+    });
+  }
+
+  groupMatchesByDate(data: Match[]): MatchDate[] {
+    const matchesByDate: { [key: string]: Match[] } = {};
+
+    data.forEach((item) => {
+      const fecha = item.fecha;
+      if (!matchesByDate[fecha]) {
+        matchesByDate[fecha] = [];
+      }
+      matchesByDate[fecha].push(item);
+    });
+
+    return Object.keys(matchesByDate).map((fecha) => ({
+      fecha,
+      partidos: matchesByDate[fecha],
+    }));
+  }
+
+  onDateChange(event: any): void {
+    this.selectedDate = event.target.value;
+  }
+
+  addMatch(): void {
+    const newMatch = {
+      faseId: 1,
+      fecha: this.selectedDate,
+      tipoResultado: 'NO REALIZADO',
+      marcadorEquipo1: 0,
+      marcadorEquipo2: 0,
+      equipo1: null,
+      equipo2: null,
+    };
+
+    this.partidosService.addPartido(newMatch).subscribe(
+      (response) => {
+        const match: Match = {
+          ...newMatch,
+          team1: 'Equipo 1',
+          team1Icon: '',
+          score1: newMatch.marcadorEquipo1,
+          team2: 'Equipo 2',
+          team2Icon: '',
+          score2: newMatch.marcadorEquipo2,
+          status: newMatch.tipoResultado,
+        };
+
+        const selectedDateMatches = this.matchDates.find(
+          (date) => date.fecha === this.selectedDate
+        );
+        if (selectedDateMatches) {
+          selectedDateMatches.partidos.push(match);
+        } else {
+          this.matchDates.push({
+            fecha: this.selectedDate,
+            partidos: [match],
+          });
+        }
+      },
+      (error) => {
+        console.error('Error al agregar partido:', error);
+      }
+    );
+  }
+
+  openOptions(match: Match): void {
+    const modalElement = document.getElementById('matchModal');
+    const modal = new bootstrap.Modal(modalElement);
+    modal.show();
+  }
+
+  openTeamModal(): void {
+    const modalElement = document.getElementById('teamModal');
+    const modal = new bootstrap.Modal(modalElement);
+    modal.show();
+  }
+
+  onVistaPartido(): void {
+    this.onVistaPartidoOpen.emit();
   }
 }

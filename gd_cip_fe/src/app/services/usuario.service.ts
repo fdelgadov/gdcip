@@ -2,6 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http'
 import { GlobalService } from './global.service';
 
+export interface UsuarioCIP{
+  CIP?: string,
+  nombre: string
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -13,6 +18,6 @@ export class UsuarioService {
   ) { }
 
   loginCip(cip: any){
-    return this.http.get(`${this.urlApi}/${cip}`)
+    return this.http.get<UsuarioCIP>(`${this.urlApi}/${cip}`)
   }
 }

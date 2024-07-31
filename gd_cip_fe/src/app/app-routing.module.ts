@@ -15,11 +15,14 @@ import { EditarResultadoComponent } from './editar-resultado/editar-resultado.co
 import { ClasificacionComponent } from './clasificacion/clasificacion.component';
 import { EquipoVistaComponent } from './equipo-vista/equipo-vista.component';
 import { Menu2Component } from './menu2/menu2.component';
+import { VistaPartidoComponent } from "./vista-partido/vista-partido.component";
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { MenuCampeonatoComponent } from './menu-campeonato/menu-campeonato.component';
 import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
 import { ListaEquiposComponent } from './lista-equipos/lista-equipos.component';
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
+import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
+import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summary.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -36,13 +39,16 @@ const routes: Routes = [
   { path: 'partidos', component: TablaPartidosComponent},
   { path: 'editar-resultado', component: EditarResultadoComponent},
   { path: 'clasificacion', component: ClasificacionComponent},
+  { path: 'clasificacion-user', component: ClasificacionUsuarioComponent}, 
   { path: 'equipo-vista', component: EquipoVistaComponent},
   { path: 'menu2', component: Menu2Component},
+  { path: 'vista-partido', component: VistaPartidoComponent},
   { path: 'opciones-info-campeonato', component: OpcionesInfoCampeonatoComponent },
   { path: 'menu-campeonato', component: MenuCampeonatoComponent },
   { path: 'gestion-jugadores', component: GestionJugadoresComponent },
   { path: 'lista-equipos', component: ListaEquiposComponent},
   { path: 'lista-deportes', component: ListaDeportesComponent},
+  { path: 'partidosvistaequipos', component: MatchSummaryComponent},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 

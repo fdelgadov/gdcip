@@ -1,67 +1,92 @@
-<div class="col-12">
-    <form class="d-flex mt-5 " role="search">
-        <input class="form-control me-2" type="search" placeholder="Nombre del Equipo" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Buscar</button>
-        <button type="button" class="btn btn-outline-success ml-2" data-bs-toggle="modal"
-            data-bs-target="#exampleModal">
-            Añadir
-        </button>
-        <!-- Modal boton-->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Creacion de
-                            Equipo</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <app-agregar-equipo/>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary">Crear
-                            Equipo</button>
-                    </div>
+<div class="container player-management">
+    <div class="container bg-success rounded-4 m-3">
+        <h1 class="title bg-success text-white p-2">Equipos</h1>
+    </div>
+
+    <div class="row justify-content-center search-add-container">
+        <div class="col-md-6 d-flex align-items-center mb-3">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="search-icon">
+                        <i class="bi bi-search"></i>
+                    </span>
                 </div>
+                <input type="text" class="form-control" placeholder="Buscar equipo" [(ngModel)]="searchTerm" (ngModelChange)="filterEquipos()">
             </div>
         </div>
-        <!--Se agregaron modificaciones temporales para mostra datos-->
-    </form>
-</div>
 
-<div class="row mt-3 ml-3   ">
-    <h3>Equipos:</h3>
-    <ul class="list-group list-group-flush list-group-item-action m-3">
-        <div *ngFor="let equipo of equipos">
-            <div class="row">
-                <div class="col-11">
-                    <button type="button" class="list-group-item list-group-item-action " (click)="editarEquipo1 = !editarEquipo1">
-                        <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
-                        {{equipo.nombre}}
-                    </button>
+        <div class="col-md-3 mb-3">
+            <div *ngIf="esAdministrador">
+                <button class="btn btn-success w-100" type="button" (click)="openAddEquipoDialog()">
+                    <i class="bi bi-plus"></i> Añadir un Equipo
+                </button>
+            </div>
+        </div>
+    </div>
 
-
-                    <div *ngIf="editarEquipo1">
-                        <div class="container-4 m-5 ">
-                        <app-agregar-equipo/>
+    <div class="row">
+        <div class="col-md">
+            <p>Total: {{ filteredEquipos.length }}</p>
+            <ul class="list-group">
+                <li class="list-group-item mt-2" *ngFor="let equipo of filteredEquipos; let i = index">
+                    <div class="justify-content-between align-items-center" (click)="toggleDesplegable(i)">
+                        <div class="col-10 ml-1">
+                            <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
+                            <span>{{ equipo.nombre }}</span>
+                        </div>
+                        <div class="col-2 mt-2">
+                            <button class="btn btn-sm btn-success" (click)="openEditEquipoDialog(equipo); $event.stopPropagation()">Editar</button>
                         </div>
                     </div>
 
+                    <div *ngIf="desplegablesEquipos[i]">
+                        <ul class="list-group mt-2" *ngIf="equipo.id !== undefined">
+                            <li class="list-group-item" *ngFor="let player of filterPlayersByEquipo(equipo.id!)">
+                                {{ player.name }} - {{ player.position }} - {{ player.number }}
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
 
-
-                </div>
-                <div class="col-1">
-                    <button>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
-                            class="bi bi-person-plus-fill" viewBox="0 0 16 16">
-                            <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
-                            <path fill-rule="evenodd"
-                                d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5" />
-                        </svg>
+    <!-- Dialog Template -->
+    <ng-template #equipoDialog class="modal bg-white" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title">{{ isEditing ? 'Editar Equipo' : 'Añadir Equipo' }}</h1>
+                    <button type="button" class="close" (click)="closeDialog()">
+                        <span>&times;</span>
                     </button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="equipoForm" class="form-horizontal">
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="nombre">Nombre del equipo</label>
+                                <input id="nombre" type="text" class="form-control" formControlName="nombre">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" class="form-control" formControlName="email">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="entrenador">Entrenador</label>
+                                <input id="entrenador" type="text" class="form-control" formControlName="entrenador">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div *ngIf="esAdministrador">
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" (click)="deleteEquipo()">Quitar</button>
+                        <button type="button" class="btn btn-success" (click)="saveEquipo()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </ul>
+    </ng-template>
 </div>
+

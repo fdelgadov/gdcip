@@ -2,6 +2,8 @@ package com.example.gd_cip_be.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -10,14 +12,15 @@ import jakarta.persistence.Table;
 public class Alineacion {
     
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "aliId")
     private Long id;
     
     @Column(name = "aliJugadorId")
     private Long jugadorId;
     
-    @Column(name = "aliNumero")
-    private Integer numero;
+    @Column(name = "aliPosicion")
+    private String posicion;
     
     @Column(name = "aliPartidoId")
     private Long partidoId;
@@ -41,12 +44,12 @@ public class Alineacion {
         this.jugadorId = jugadorId;
     }
 
-    public Integer getNumero() {
-        return numero;
+    public String getPosicion() {
+        return posicion;
     }
 
-    public void setNumero(Integer numero) {
-        this.numero = numero;
+    public void setPosicion(String posicion) {
+        this.posicion = posicion;
     }
 
     public Long getPartidoId() {
@@ -64,4 +67,5 @@ public class Alineacion {
     public void setEquipoId(Long equipoId) {
         this.equipoId = equipoId;
     }
+
 }

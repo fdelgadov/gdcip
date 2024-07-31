@@ -14,6 +14,8 @@
 
 .dropdowns select {
   margin-right: 5px;
+  display: inline;
+  width: auto;
 }
 
 .no-matches {
@@ -32,6 +34,10 @@
   border-bottom: none;
 }
 
+.team {
+  cursor: pointer;
+}
+
 .team img {
   width: 50px;
   height: 50px;
@@ -45,6 +51,7 @@
 .score {
   font-size: 1.25rem;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .group {
