@@ -10,19 +10,12 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 -- Schema gd-cip
 -- -----------------------------------------------------
-DROP SCHEMA IF EXISTS `gd-cip` ;
-
--- -----------------------------------------------------
--- Schema gd-cip
--- -----------------------------------------------------
 CREATE SCHEMA IF NOT EXISTS `gd-cip` DEFAULT CHARACTER SET utf8 ;
 USE `gd-cip` ;
 
 -- -----------------------------------------------------
 -- Table `gd-cip`.`usuario`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`usuario` ;
-
 CREATE TABLE IF NOT EXISTS `gd-cip`.`usuario` (
   `usuId` BIGINT NOT NULL AUTO_INCREMENT,
   `usuContraseña` VARCHAR(45) NULL,
@@ -36,7 +29,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`campeonato`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`campeonato` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`campeonato` (
   `camId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -54,7 +46,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`arbitro`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`arbitro` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`arbitro` (
   `arbId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -74,7 +65,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`campeonato_unico`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`campeonato_unico` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`campeonato_unico` (
   `camUniId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -114,7 +104,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`grupo`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`grupo` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`grupo` (
   `gruId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -133,7 +122,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`equipo`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`equipo` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`equipo` (
   `equId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -167,7 +155,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`jugador`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`jugador` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`jugador` (
   `jugId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -199,7 +186,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`usuario_cip`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`usuario_cip` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`usuario_cip` (
   `usuCipCIP` VARCHAR(254) NOT NULL,
@@ -211,7 +197,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`campeonatos_seguidos`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`campeonatos_seguidos` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`campeonatos_seguidos` (
   `camSegUsuEstCIP` VARCHAR(254) NOT NULL,
@@ -234,7 +219,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`fases`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`fases` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`fases` (
   `idfases` BIGINT NOT NULL AUTO_INCREMENT,
@@ -246,7 +230,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`fase`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`fase` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`fase` (
   `fasId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -265,7 +248,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`equipo_jugador`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`equipo_jugador` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`equipo_jugador` (
   `equJugJugId` BIGINT NOT NULL,
@@ -288,7 +270,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`equipo_campeonato_unico`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`equipo_campeonato_unico` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`equipo_campeonato_unico` (
   `equCamEquId` BIGINT NOT NULL,
@@ -311,7 +292,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`fase_campeonato_unico`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`fase_campeonato_unico` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`fase_campeonato_unico` (
   `fasCamUniFasId` BIGINT NOT NULL,
@@ -334,7 +314,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`partido`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`partido` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`partido` (
   `parId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -377,7 +356,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`gol`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`gol` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`gol` (
   `golId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -421,7 +399,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`color`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`color` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`color` (
   `colId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -433,7 +410,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`tarjeta`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`tarjeta` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`tarjeta` (
   `tarId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -476,7 +452,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`falta`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`falta` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`falta` (
   `falId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -511,7 +486,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`alineacion`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`alineacion` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`alineacion` (
   `aliId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -544,7 +518,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`sustitucion`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`sustitucion` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`sustitucion` (
   `susId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -587,7 +560,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`portero`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`portero` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`portero` (
   `porId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -620,7 +592,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`jugada`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`jugada` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`jugada` (
   `jugaId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -656,7 +627,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`clasificacion_cab`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`clasificacion_cab` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`clasificacion_cab` (
   `claCabId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -674,7 +644,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`clasificacion_det`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`clasificacion_det` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`clasificacion_det` (
   `claDetId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -709,7 +678,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`deporte`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`deporte` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`deporte` (
   `depId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -721,7 +689,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`tipo_campeonato`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`tipo_campeonato` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`tipo_campeonato` (
   `idTc` BIGINT NOT NULL AUTO_INCREMENT,
@@ -733,7 +700,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`campeonato_`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`campeonato_` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`campeonato_` (
   `camId` BIGINT NOT NULL AUTO_INCREMENT,
@@ -752,7 +718,6 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 -- Table `gd-cip`.`categorias_`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `gd-cip`.`categorias_` ;
 
 CREATE TABLE IF NOT EXISTS `gd-cip`.`categorias_` (
   `idCat` BIGINT NOT NULL AUTO_INCREMENT,
