@@ -18,19 +18,35 @@
             <!-- Otras opciones -->
           </select>
           <select class="form-select me-2" (change)="onDateChange($event)">
-            <option *ngFor="let date of matchDates" [value]="date.fecha">{{ date.fecha }}</option>
+            <option *ngFor="let date of matchDates" [value]="date.fecha">
+              {{ date.fecha }}
+            </option>
           </select>
         </div>
       </div>
     </div>
   </div>
-  <button *ngIf="selectedDate" class="btn btn-success w-100 mb-2" (click)="addMatch()">AGREGAR PARTIDO</button>
+  <button
+    *ngIf="selectedDate"
+    class="btn btn-success w-100 mb-2"
+    (click)="addMatch()"
+  >
+    AGREGAR PARTIDO
+  </button>
   <div *ngIf="matchDates.length === 0" class="no-matches">No hay partidos</div>
   <div *ngFor="let date of matchDates">
     <div *ngIf="date.fecha === selectedDate">
-      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
+      <div
+        *ngFor="let match of date.partidos"
+        class="match row align-items-center mb-3"
+      >
         <div class="team col text-center" (click)="openTeamModal()">
-          <img *ngIf="match.team1Icon" [src]="match.team1Icon" alt="Team Icon" class="img-fluid">
+          <img
+            *ngIf="match.team1Icon"
+            [src]="match.team1Icon"
+            alt="Team Icon"
+            class="img-fluid"
+          />
           <i *ngIf="!match.team1Icon" class="bi bi-trophy-fill"></i>
           <span>{{ match.team1 }}</span>
         </div>
@@ -38,17 +54,25 @@
           {{ match.score1 }} : {{ match.score2 }}
         </div>
         <div class="team col text-center" (click)="openTeamModal()">
-          <img *ngIf="match.team2Icon" [src]="match.team2Icon" alt="Team Icon" class="img-fluid">
+          <img
+            *ngIf="match.team2Icon"
+            [src]="match.team2Icon"
+            alt="Team Icon"
+            class="img-fluid"
+          />
           <i *ngIf="!match.team2Icon" class="bi bi-trophy-fill"></i>
           <span>{{ match.team2 }}</span>
         </div>
-        <div class="group col-12 text-center mt-2">
+        <!-- <div class="group col-12 text-center mt-2">
           {{ match.group }}
-        </div>
-        <div class="status col-12 text-center mt-2" [ngClass]="{
-          'finalized': match.status === 'REALIZADO',
-          'not-started': match.status === 'NO REALIZADO'
-        }">
+        </div> -->
+        <div
+          class="status col-12 text-center mt-2"
+          [ngClass]="{
+            finalized: match.status === 'REALIZADO',
+            'not-started': match.status === 'NO REALIZADO'
+          }"
+        >
           {{ match.status }}
         </div>
       </div>
@@ -56,22 +80,34 @@
   </div>
 
   <!-- Modal para opciones-->
-  <div class="modal fade" id="matchModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-sm">
+  <div
+    class="modal fade"
+    id="matchModal"
+    tabindex="-1"
+    aria-labelledby="modalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-body">
-          <app-opciones-info-campeonato (onVistaPartido) = onVistaPartido()/>
+          <app-editar-resultado></app-editar-resultado>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Modal para elegir equipo-->
-  <div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-sm">
+  <div
+    class="modal fade"
+    id="teamModal"
+    tabindex="-1"
+    aria-labelledby="modalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-body">
-          <!-- <app-elegir-equipo></app-elegir-equipo> -->
+          <app-vista-partido></app-vista-partido>
         </div>
       </div>
     </div>

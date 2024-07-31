@@ -1,5 +1,7 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, Input} from '@angular/core';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
 import { EquipoService } from '../services/equipo.service';
 
@@ -12,6 +14,8 @@ interface Player {
   document: string;
   birthDate: Date;
   phone: string;
+  email: string;
+  equipoID: number;
 }
 
 interface Equipo {
@@ -30,14 +34,33 @@ interface Equipo {
 })
 export class ListaEquiposComponent implements OnInit {
 
+  @ViewChild('equipoDialog') equipoDialog!: TemplateRef<any>;
+  @Input() esAdministrador: boolean = true;
+  
+
   players: Player[] = [];
   equipos: Equipo[] = [];
+  filteredEquipos: Equipo[] = [];
+  searchTerm: string = '';
+  equipoForm: FormGroup;
+  isEditing: boolean = false;
+  currentEquipoId?: number;
+
+
   desplegablesEquipos: boolean[] = [];
 
   constructor(
+    private fb: FormBuilder,
+    private dialog: MatDialog,
     private playerService: PlayerService,
     private equipoService: EquipoService
-  ) {  }
+  ) { 
+    this.equipoForm = this.fb.group({
+      email: [''],
+      nombre: [''],
+      entrenador: [''],
+    });
+   }
   
   ngOnInit(): void {
     this.loadPlayers();
@@ -57,11 +80,66 @@ export class ListaEquiposComponent implements OnInit {
     this.equipoService.getEquipos().subscribe(equipos => {
       console.log(equipos);
       this.equipos = equipos;
+      this.filteredEquipos = equipos
       this.desplegablesEquipos = new Array(this.equipos.length).fill(false);
       console.log(this.desplegablesEquipos);
     });
   }
+  //Metodos de Dialogo
+  openAddEquipoDialog(): void {
+    this.isEditing = false;
+    this.equipoForm.reset();
+    this.dialog.open(this.equipoDialog);
+  }
+  
+  openEditEquipoDialog(equipo: Equipo): void {
+    this.isEditing = true;
+    this.currentEquipoId = equipo.id;
+    this.equipoForm.patchValue(equipo);
+    this.dialog.open(this.equipoDialog);
+  }
+  
+  closeDialog(): void {
+    this.dialog.closeAll();
+  }
 
+  //Manipulacion de Equipos
+  saveEquipo(): void {
+    if (this.isEditing && this.currentEquipoId !== undefined) {
+      const updateEquipo: Equipo = { id: this.currentEquipoId, ...this.equipoForm.value };
+      this.equipoService.updateEquipo(updateEquipo).subscribe(() => {
+        this.loadEquipos();
+        this.dialog.closeAll();
+      });
+    } else {
+      const newEquipo: Equipo = { ...this.equipoForm.value };
+      this.equipoService.addEquipo(newEquipo).subscribe(() => {
+        this.loadEquipos();
+        this.dialog.closeAll();
+      });
+    }
+  }
+  
+  deleteEquipo(): void {
+    if (this.isEditing && this.currentEquipoId !== undefined) {
+      this.equipoService.deleteEquipo(this.currentEquipoId).subscribe(() => {
+        this.loadEquipos();
+        this.dialog.closeAll();
+      });
+    }
+  }
+
+  filterEquipos(): void {
+    this.filteredEquipos = this.equipos.filter(equipo =>
+      equipo.nombre.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+  filterPlayersByEquipo(equipoID: number): Player[] {
+    return this.players.filter(player => player.equipoID === equipoID);
+  }
+  toggleDesplegable(index: number): void {
+    this.desplegablesEquipos[index] = !this.desplegablesEquipos[index];
+  }
   //Barra que se despliega al hacer click a un equipo ya sea para ver sus jugadores o editar caracteristicas de equipo
   desplegableEquipos = {
     edicion: false,

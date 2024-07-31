@@ -58,6 +58,7 @@ import { ListaCampeonatosComponent } from './lista-campeonatos/lista-campeonatos
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
 import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
+import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
 
 @NgModule({
   declarations: [
@@ -93,7 +94,8 @@ import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista
     ListaCampeonatosComponent,
     ListaDeportesComponent,
     ClasificacionUsuarioComponent,
-    EquipoVistaUsuarioComponent
+    EquipoVistaUsuarioComponent,
+    BotonNuevoCampeonatoComponent
   ],
   imports: [
     BrowserModule,

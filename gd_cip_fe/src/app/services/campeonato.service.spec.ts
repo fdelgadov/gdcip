@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { EditResultService } from './edit-result.service';
+import { CampeonatoService } from './campeonato.service';
 
-describe('EditResultService', () => {
-  let service: EditResultService;
+describe('CampeonatoService', () => {
+  let service: CampeonatoService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(EditResultService);
+    service = TestBed.inject(CampeonatoService);
   });
 
   it('should be created', () => {

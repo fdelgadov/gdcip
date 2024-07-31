@@ -1,83 +1,92 @@
-<div class="col-12">
-    <form class="d-flex mt-5 " role="search">
-        <input class="form-control me-2" type="search" placeholder="Nombre del Equipo" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Buscar</button>
-        <button type="button" class="btn btn-outline-success ml-2" data-bs-toggle="modal"
-            data-bs-target="#exampleModal">
-            Añadir
-        </button>
-        <!-- Modal boton-->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLabel">Creacion de
-                            Equipo</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="container player-management">
+    <div class="container bg-success rounded-4 m-3">
+        <h1 class="title bg-success text-white p-2">Equipos</h1>
+    </div>
+
+    <div class="row justify-content-center search-add-container">
+        <div class="col-md-6 d-flex align-items-center mb-3">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="search-icon">
+                        <i class="bi bi-search"></i>
+                    </span>
+                </div>
+                <input type="text" class="form-control" placeholder="Buscar equipo" [(ngModel)]="searchTerm" (ngModelChange)="filterEquipos()">
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div *ngIf="esAdministrador">
+                <button class="btn btn-success w-100" type="button" (click)="openAddEquipoDialog()">
+                    <i class="bi bi-plus"></i> Añadir un Equipo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md">
+            <p>Total: {{ filteredEquipos.length }}</p>
+            <ul class="list-group">
+                <li class="list-group-item mt-2" *ngFor="let equipo of filteredEquipos; let i = index">
+                    <div class="justify-content-between align-items-center" (click)="toggleDesplegable(i)">
+                        <div class="col-10 ml-1">
+                            <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
+                            <span>{{ equipo.nombre }}</span>
+                        </div>
+                        <div class="col-2 mt-2">
+                            <button class="btn btn-sm btn-success" (click)="openEditEquipoDialog(equipo); $event.stopPropagation()">Editar</button>
+                        </div>
                     </div>
-                    <div class="modal-body">
-                        <app-agregar-equipo/>
+
+                    <div *ngIf="desplegablesEquipos[i]">
+                        <ul class="list-group mt-2" *ngIf="equipo.id !== undefined">
+                            <li class="list-group-item" *ngFor="let player of filterPlayersByEquipo(equipo.id!)">
+                                {{ player.name }} - {{ player.position }} - {{ player.number }}
+                            </li>
+                        </ul>
                     </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Dialog Template -->
+    <ng-template #equipoDialog class="modal bg-white" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title">{{ isEditing ? 'Editar Equipo' : 'Añadir Equipo' }}</h1>
+                    <button type="button" class="close" (click)="closeDialog()">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="equipoForm" class="form-horizontal">
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="nombre">Nombre del equipo</label>
+                                <input id="nombre" type="text" class="form-control" formControlName="nombre">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" class="form-control" formControlName="email">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="entrenador">Entrenador</label>
+                                <input id="entrenador" type="text" class="form-control" formControlName="entrenador">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div *ngIf="esAdministrador">
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-primary">Crear
-                            Equipo</button>
+                        <button type="button" class="btn btn-secondary" (click)="deleteEquipo()">Quitar</button>
+                        <button type="button" class="btn btn-success" (click)="saveEquipo()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
                     </div>
                 </div>
             </div>
         </div>
-        <!--Se agregaron modificaciones temporales para mostra datos-->
-    </form>
+    </ng-template>
 </div>
 
-<div class="row mt-3 ml-3   ">
-    <h3>Equipos:</h3>
-    <ul class="list-group list-group-flush list-group-item-action m-3">
-        <div *ngFor="let equipo of equipos">
-            <div class="row">
-                <div class="col-11">
-                    <button type="button" class="list-group-item list-group-item-action " (click)="clickNombreEquipo() ">
-                        <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
-                        {{equipo.nombre}}
-                    </button>
-
-
-                    <div *ngIf="desplegableEquipos.edicion">
-                        <div class="container-4 m-5 ">
-                        <app-agregar-equipo/>
-                        </div>
-                    </div>
-                    <div *ngIf="desplegableEquipos.listadoJugadores">
-                        <div class="container-4 m-1 ">
-                            <!--Listado de los jugadores del equipo-->
-                            <ul class="list-group list-group-flush list-group-item-action m-3">
-                                <div *ngFor="let player of players">
-                                    <div class="row">
-                                        <div class="col">
-                                            <button type="button" class="list-group-item list-group-item-action ">
-                                                {{player.name}}
-                                            </button>
-                                        </div>  
-                                    </div>
-                                </div>
-                            </ul>
-
-                            <!--Fin de listado de los jugadores del equipo-->
-
-                        </div>
-                    </div>
-
-
-
-                </div>
-                <div class="col-1">
-                    <button type="button" (click)="clickBotonEdicion()">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
-                            <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
-                          </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </ul>
-</div>

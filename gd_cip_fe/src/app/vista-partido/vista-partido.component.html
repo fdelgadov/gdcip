@@ -8,7 +8,7 @@
             <p class="my-2">{{nameTeam1}}</p>
         </div>
         <div class="p-2 pt-0 border border-success border-2 rounded-3 my-3 mx-5">
-            <h1 class="display-4 my-2">{{partido.marcadorEquipo1}} : {{partido.marcadorEquipo2}}</h1>
+            <h1 class="display-4 my-2">{{golesE1.length}} : {{golesE2.length}}</h1>
             <strong class="text-success-emphasis ">{{estadoPartido}}</strong>
         </div>
         <div class="p-2">
@@ -135,7 +135,7 @@
         <hr>
 
         <div class="row">
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="golesE1.length > 0 || golesE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -145,18 +145,27 @@
                                 </div>
                                 <div>
                                     <p class="h6">Goles</p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <ul class="list-group list-group-flush" *ngIf="golesE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let gol of golesE1">
+                                          Jugador: {{jugadoresE1[gol.jugadorId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="golesE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let gol of golesE2">
+                                          Jugador: {{jugadoresE2[gol.jugadorId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{golesE1.length+golesE2.length}}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="golesContraE1.length > 0 || golesContraE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -166,18 +175,27 @@
                                 </div>
                                 <div>
                                     <p class="h6">Goles en contra</p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <ul class="list-group list-group-flush" *ngIf="golesContraE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let gol of golesContraE1">
+                                          Jugador: {{jugadoresE1[gol.jugadorId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="golesContraE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let gol of golesContraE2">
+                                          Jugador: {{jugadoresE2[gol.jugadorId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{golesContraE1.length+golesContraE2.length}}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="faltasE1.length > 0 || faltasE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -187,18 +205,27 @@
                                 </div>
                                 <div>
                                     <p class="h6">Faltas</p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <ul class="list-group list-group-flush" *ngIf="faltasE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let falta of faltasE1">
+                                          Jugador: {{jugadoresE1[falta.jugadorId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="faltasE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let falta of faltasE2">
+                                          Jugador: {{jugadoresE2[falta.jugadorId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{faltasE1.length+faltasE2.length}}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="tarjetasRojasE1.length > 0 || tarjetasRojasE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -208,18 +235,27 @@
                                 </div>
                                 <div>
                                     <p class="h6">Tarjetas rojas</p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <ul class="list-group list-group-flush" *ngIf="tarjetasRojasE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let tarjeta of tarjetasRojasE1">
+                                          Jugador: {{jugadoresE1[tarjeta.jugadorId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="tarjetasRojasE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let tarjeta of tarjetasRojasE2">
+                                          Jugador: {{jugadoresE2[tarjeta.jugadorId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{tarjetasRojasE1.length + tarjetasRojasE2.length}}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="tarjetasAmarillasE1.length > 0 || tarjetasAmarillasE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -229,18 +265,27 @@
                                 </div>
                                 <div>
                                     <p class="h6">Tarjetas amarillas</p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <ul class="list-group list-group-flush" *ngIf="tarjetasAmarillasE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let tarjeta of tarjetasAmarillasE1">
+                                          Jugador: {{jugadoresE1[tarjeta.jugadorId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="tarjetasAmarillasE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let tarjeta of tarjetasAmarillasE2">
+                                          Jugador: {{jugadoresE2[tarjeta.jugadorId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{tarjetasAmarillasE1.length + tarjetasAmarillasE2.length}}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="tarjetasAzulesE1.length > 0 || tarjetasAzulesE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -250,18 +295,27 @@
                                 </div>
                                 <div>
                                     <p class="h6">Tarjetas azules</p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <ul class="list-group list-group-flush" *ngIf="tarjetasAzulesE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let tarjeta of tarjetasAzulesE1">
+                                          Jugador: {{jugadoresE1[tarjeta.jugadorId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="tarjetasAzulesE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let tarjeta of tarjetasAzulesE2">
+                                          Jugador: {{jugadoresE2[tarjeta.jugadorId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{tarjetasAzulesE1.length + tarjetasAzulesE2.length}}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="sustitucionesEntraE1.length > 0 || sustitucionesEntraE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -270,19 +324,28 @@
                                     <i class="fas fa-arrow-right fa-4x me-4 text-success"></i>
                                 </div>
                                 <div>
-                                    <p class="h6">Cambios de entrada/p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <p class="h6">Cambios de entrada</p>
+                                    <ul class="list-group list-group-flush" *ngIf="sustitucionesEntraE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let susti of sustitucionesEntraE1">
+                                          Jugador: {{jugadoresE1[susti.jugadorEntraId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="sustitucionesEntraE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let susti of sustitucionesEntraE2">
+                                          Jugador: {{jugadoresE2[susti.jugadorEntraId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{sustitucionesEntraE1.length + sustitucionesEntraE2.length}}</h2>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-xl-6 col-md-12 w-100">
+            <div class="col-xl-6 col-md-12 w-100" *ngIf="sustitucionesSaleE1.length > 0 || sustitucionesSaleE2.length > 0">
                 <div class="card">
                     <div class="card-body">
                         <div class="d-flex justify-content-between p-md-1">
@@ -292,11 +355,20 @@
                                 </div>
                                 <div>
                                     <p class="h6">Cambios de salida</p>
-                                    <p class="mb-0">Listado de jugadores</p>
+                                    <ul class="list-group list-group-flush" *ngIf="sustitucionesSaleE1.length > 0">
+                                        <li class="list-group-item" *ngFor="let susti of sustitucionesSaleE1">
+                                          Jugador: {{jugadoresE1[susti.jugadorSaleId]}} - Equipo: {{nameTeam1}}
+                                        </li>
+                                    </ul>
+                                    <ul class="list-group list-group-flush" *ngIf="sustitucionesSaleE2.length > 0">
+                                        <li class="list-group-item" *ngFor="let susti of sustitucionesSaleE2">
+                                          Jugador: {{jugadoresE2[susti.jugadorSaleId]}} - Equipo: {{nameTeam2}}
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <div class="align-self-center">
-                                <h2 class="h3 mb-0">Cantidad ##</h2>
+                                <h2 class="h3 mb-0">{{sustitucionesSaleE1.length + sustitucionesSaleE2.length}}</h2>
                             </div>
                         </div>
                     </div>
