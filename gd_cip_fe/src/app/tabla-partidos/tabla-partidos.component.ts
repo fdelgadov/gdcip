@@ -1,5 +1,7 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
+import { GlobalService } from '../services/global.service';
+import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
 
 declare var bootstrap: any;
 
@@ -22,6 +24,7 @@ interface Match {
   team2Icon?: string;
   score2: number;
   status: string;
+  id?: number;
 }
 
 interface MatchDate {
@@ -38,8 +41,12 @@ export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
+  @ViewChild(EditarResultadoComponent) editarResultadoComponent: EditarResultadoComponent | undefined;
 
-  constructor(private partidosService: PartidosService) {}
+  constructor(
+    private partidosService: PartidosService,
+    private gs: GlobalService,
+  ) {}
 
   ngOnInit(): void {
     this.loadMatches();
@@ -148,7 +155,7 @@ export class TablaPartidosComponent implements OnInit {
           team2: 'Equipo 2',
           team2Icon: '',
           score2: newMatch.marcadorEquipo2,
-          status: newMatch.tipoResultado,
+          status: newMatch.tipoResultado
         };
 
         const selectedDateMatches = this.matchDates.find(
@@ -172,6 +179,9 @@ export class TablaPartidosComponent implements OnInit {
   openOptions(match: Match): void {
     const modalElement = document.getElementById('matchModal');
     const modal = new bootstrap.Modal(modalElement);
+    console.log(match.id)
+    this.gs.partidoId = match.id || 0 
+    this.editarResultadoComponent?.ngOnInit()
     modal.show();
   }
 
