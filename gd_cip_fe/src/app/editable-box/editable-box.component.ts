@@ -32,9 +32,9 @@ export class EditableBoxComponent implements OnInit {
     }
     this.items.push(
       this.isCardBox
-        ? { type: 'amarilla', description: '' }
+        ? { color: 1, description: '' } 
         : this.title === 'Sustituciones'
-        ? { jugadorEntranteId: null, jugadorSalienteId: null }
+        ? { jugadorEntraId: null, jugadorSaleId: null }
         : { jugadorId: null, description: '' }
     );
     this.updateItems();
@@ -48,29 +48,29 @@ export class EditableBoxComponent implements OnInit {
     this.isOpen = !this.isOpen;
   }
 
-  getCardClass(type: string): string {
-    switch (type) {
-      case 'amarilla':
+  getCardClass(color: number): string {
+    switch (color) {
+      case 1: // Amarilla
         return 'card-icon-yellow';
-      case 'roja':
+      case 2: // Roja
         return 'card-icon-red';
-      case 'dobleAmarilla':
-        return 'card-icon-double-yellow';
+      case 3: // Azul
+        return 'card-icon-blue'; // Si estás usando el color azul
       default:
-        return '';
+        return 'card-icon-yellow';
     }
   }
 
   changeCardType(index: number, increment: number) {
-    const cardTypes = ['amarilla', 'dobleAmarilla', 'roja'];
-    const currentType = this.items[index].type;
-    let newIndex = cardTypes.indexOf(currentType) + increment;
+    const cardColors = [1, 2, 3]; // 1: Amarilla, 2: Roja, 3: Azul (si es aplicable)
+    const currentColor = this.items[index].color;
+    let newIndex = cardColors.indexOf(currentColor) + increment;
     if (newIndex < 0) {
-      newIndex = cardTypes.length - 1;
-    } else if (newIndex >= cardTypes.length) {
+      newIndex = cardColors.length - 1;
+    } else if (newIndex >= cardColors.length) {
       newIndex = 0;
     }
-    this.items[index].type = cardTypes[newIndex];
+    this.items[index].color = cardColors[newIndex];
     this.updateItems();
-  }
+  }  
 }

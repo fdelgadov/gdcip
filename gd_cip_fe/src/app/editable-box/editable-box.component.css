@@ -11,5 +11,22 @@
   box-shadow: 0 0 10px #4caf50;
 }
 .card-icon {
-  font-size: 1.5rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 15%;
+}
+
+.card-icon-yellow {
+  background-color: yellow;
+}
+
+.card-icon-red {
+  background-color: red;
+}
+.card-icon-blue {
+  background-color: blue;
+}
+
+.card-icon-double-yellow {
+  background-image: linear-gradient(to right, yellow 50%, red 50%);
 }
