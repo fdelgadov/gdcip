@@ -46,8 +46,14 @@
 
   <div class="teams row mt-4 justify-content-center">
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light mb-4 mb-md-0 me-md-4">
-      <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
-      <h2>{{ equipo1.nombre }}</h2>
+      <div>
+        <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
+        <h2 style="
+        justify-content: center;
+        align-items: center;
+        display: flex;">{{ equipo1.nombre }}</h2>
+      </div>
+
       <div class="details w-100">
         <app-editable-box title="Goles" [items]="equipo1.goles"></app-editable-box>
         <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true"></app-editable-box>
@@ -60,8 +66,14 @@
     </div>
   
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
-      <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
-      <h2>{{ equipo2.nombre }}</h2>
+      <div>
+        <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
+        <h2 style="
+        justify-content: center;
+        align-items: center;
+        display: flex;">{{ equipo2.nombre }}</h2>
+      </div>
+      
       <div class="details w-100">
         <app-editable-box title="Goles" [items]="equipo2.goles"></app-editable-box>
         <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [isCardBox]="true"></app-editable-box>
