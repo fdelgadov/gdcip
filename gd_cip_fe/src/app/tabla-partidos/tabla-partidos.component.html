@@ -69,8 +69,8 @@
         <div
           class="status col-12 text-center mt-2"
           [ngClass]="{
-            finalized: match.status === 'REALIZADO',
-            'not-started': match.status === 'NO REALIZADO'
+            finalized: match.status === partidoFutbolEstado.REALIZADO,
+            'not-started': match.status === partidoFutbolEstado.NO_REALIZADO
           }"
         >
           {{ match.status }}

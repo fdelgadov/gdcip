@@ -31,14 +31,17 @@ export class EditarResultadoComponent implements OnInit {
     asistencias: []
   };
 
-  mejorJugador: string | null = null;
+  //mejorJugador: string | null = null;
+  mejorJugadorId: number | null = null;
   allPlayers: any[] = [];
 
-  selectedStatus = 'no-finalizado';
+  selectedStatus = ""
   marcador = {
     equipo1: 0,
     equipo2: 0
   };
+
+  estado = this.gs.partidoFutbolEstado
 
   constructor(
     private partidoService: PartidosService,
@@ -62,6 +65,8 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   loadPartido(partidoId: number) {
+    this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado
+
     console.log(partidoId)
     this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(response1 => {
       console.log('Respuesta del equipo 1:', response1);
@@ -122,16 +127,22 @@ export class EditarResultadoComponent implements OnInit {
   guardar() {
     const partido = {
       id: this.gs.partidoId,
-      equipo1: this.equipo1,
-      equipo2: this.equipo2,
+      faseId: 1,
+      equipo1Id: this.gs.partidoFutbolDTO.equipo1Id,
+      equipo2Id: this.gs.partidoFutbolDTO.equipo2Id,
+      fecha: this.gs.partidoFutbolDTO.fecha,
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
+      mejorJugadorId: this.mejorJugadorId
     };
 
-    this.partidoService.updatePartido(1, partido).subscribe(response => {
+    this.partidoService.savePartido(1, partido).subscribe(response => {
       console.log('Marcador guardado:', response);
     });
+
+    const nuevos_goles = this.equipo1.goles
+    console.log(nuevos_goles)
 
     const detallePartido = {
       goles: [],

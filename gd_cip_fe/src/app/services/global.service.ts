@@ -8,6 +8,12 @@ export class GlobalService {
   public adminView = false
   public nombreUsuario = "Usuario"
   public partidoId = 0
+  public partidoFutbolDTO: any
+  public partidoFutbolEstado = {
+    REALIZADO: "REALIZADO",
+    NO_REALIZADO: "NO REALIZADO",
+    EN_VIVO: "EN VIVO"
+  }
 
   constructor() { }
 }
