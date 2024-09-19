@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { PartidosService } from '../services/partidos.service';
+import { PartidosService, Partido, PartidoEquipo} from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 
@@ -87,8 +87,8 @@ export class EditarResultadoComponent implements OnInit {
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
-    equipo.asistencias = response.jugadasPartido || [];
-    equipo.nombre = response.nombre || equipo.nombre; // Puedes cambiar esto si tienes el nombre del equipo en la respuesta
+    equipo.asistencias = response.asistencias || [];
+    equipo.nombre = response.nombre || equipo.nombre;
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
@@ -124,6 +124,7 @@ export class EditarResultadoComponent implements OnInit {
       id: this.gs.partidoId,
       equipo1: this.equipo1,
       equipo2: this.equipo2,
+      fecha: new Date().toISOString().split('T')[0], // Reemplazar con la fecha correcta
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
