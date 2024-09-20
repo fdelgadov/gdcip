@@ -68,6 +68,8 @@ export class PartidosService {
     return this.http.get(url);
   }
 
+  
+
   updatePartido(id: number, partido: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/partidos/detalle?partidoId=${id}`, partido);
   }
