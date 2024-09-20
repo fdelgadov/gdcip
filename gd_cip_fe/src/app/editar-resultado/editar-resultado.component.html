@@ -19,14 +19,14 @@
       <div class="w-50 pe-2">
         <label for="form-select" class="form-label">Estado del partido:</label>
         <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange($event)" id="form-select">
-          <option value="finalizado">Finalizado</option>
-          <option value="no-finalizado">No Finalizado</option>
-          <option value="en-vivo">En Vivo</option>
+          <option [value]="estado.REALIZADO">Finalizado</option>
+          <option [value]="estado.NO_REALIZADO">No Finalizado</option>
+          <option [value]="estado.EN_VIVO">En Vivo</option>
         </select>
       </div>
       <div class="w-50 ps-2">
         <label for="bestPlayer" class="form-label">Mejor Jugador:</label>
-        <select id="bestPlayer" [(ngModel)]="mejorJugador" class="form-select">
+        <select id="bestPlayer" [(ngModel)]="mejorJugadorId" class="form-select">
           <option *ngFor="let player of allPlayers" [value]="player.id">{{ player.name }}</option>
         </select>
       </div>

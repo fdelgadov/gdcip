@@ -71,7 +71,11 @@ export class PartidosService {
   
 
   updatePartido(id: number, partido: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/partidos/detalle?partidoId=${id}`, partido);
+    return this.http.post(`${this.apiUrl}/partido/detalle?partidoId=${id}`, partido);
+  }
+
+  savePartido(id: number, partido: any) {
+    return this.http.post(`${this.apiUrl}/partido`, partido)
   }
 
   savePartidoDet(partidoDetalle: any){
