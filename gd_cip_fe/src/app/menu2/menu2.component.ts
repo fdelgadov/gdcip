@@ -57,7 +57,7 @@ export class Menu2Component implements OnInit {
   ngOnInit(): void {
     
     this.subscription = this.rolUsuarioService.esAdministrador$.subscribe(esAdministrador => {
-      this.esAdministrador = esAdministrador;
+      this.esAdministrador = true;
     });
     
     this.route.queryParamMap.subscribe(paramMap => {

@@ -43,7 +43,7 @@ export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
-  @ViewChild(EditarResultadoComponent) editarResultadoComponent: EditarResultadoComponent | undefined;
+  @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
   
   partidoFutbolEstado = this.gs.partidoFutbolEstado
 

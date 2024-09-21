@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { PartidosService, Partido, PartidoEquipo} from '../services/partidos.service';
+import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 
@@ -55,6 +55,7 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   loadAllPlayers() {
+    /* Julio
     this.allPlayers = [
       ...this.equipo1.alineacion,
       ...this.equipo2.alineacion
@@ -62,6 +63,11 @@ export class EditarResultadoComponent implements OnInit {
     this.playerService.getPlayers().subscribe(players => {
       this.allPlayers = players;
     });
+    */
+    this.playerService.getPlayers().subscribe(players => {
+      this.gs.updateJugadores(players)
+      console.log("GS jugadores", players)
+    })
   }
 
   loadPartido(partidoId: number) {
