@@ -1,44 +1,48 @@
 <!-- editable-box.component.html -->
 <div class="editable-box">
+  <!--  Título de la caja -->
   <div class="title-container d-flex justify-content-between align-items-center" (click)="toggle()">
     <h3 class="m-0">{{ title }}</h3>
     <button class="btn btn-success btn-sm" (click)="addItem()">+</button>
   </div>
+
+  <!--  Contenido de la caja -->
   <ul *ngIf="isOpen" class="list-unstyled mt-3" style="max-height: 150px; overflow-y: auto;">
     <li *ngFor="let item of items; let i = index" class="align-items-center mb-2">
+      <!-- Caja de tarjetas -->
       <div *ngIf="isCardBox" class="d-flex align-items-center">
-        <span class="card-icon" [ngClass]="getCardClass(item.type)"></span>
         <button class="btn btn-link text-secondary p-0 mx-1" (click)="changeCardType(i, -1)">
           <i class="bi bi-chevron-left"></i>
         </button>
+        <span class="card-icon" [ngClass]="getCardClass(item.color)"></span>
         <button class="btn btn-link text-secondary p-0 mx-1" (click)="changeCardType(i, 1)">
           <i class="bi bi-chevron-right"></i>
         </button>
-        <input
-          #itemInput
-          [(ngModel)]="items[i].description"
-          (ngModelChange)="updateItems()"
-          class="form-control ml-2"
-          placeholder="Añadir jugador"
-        />
+        <select [(ngModel)]="items[i].jugadorId" (ngModelChange)="updateItems()" class="form-select mr-2">
+          <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
+        </select>
       </div>
+
+      <!-- Caja de Alineación -->
       <div *ngIf="!isCardBox && title !== 'Sustituciones'" class="d-flex align-items-center">
         <select [(ngModel)]="items[i].jugadorId" (ngModelChange)="updateItems()" class="form-select mr-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
-        <select *ngIf="title === 'Alineación'" [(ngModel)]="items[i].posicion" (ngModelChange)="updateItems()" class="form-select w-auto">
-          <option value="portero">Portero</option>
-          <option value="defensa">Defensa</option>
-          <option value="centrocampista">Centrocampista</option>
-          <option value="delantero">Delantero</option>
+        <select *ngIf="title === 'Alineación'" [(ngModel)]="items[i].posicion" [value]="items[i].posicion"(ngModelChange)="updateItems()" class="form-select w-auto">
+          <option value="Portero" [selected]="items[i].posicion === 'Portero'">Portero</option>
+          <option value="Defensa" [selected]="items[i].posicion === 'Defensa'">Defensa</option>
+          <option value="Centrocampista" [selected]="items[i].posicion === 'Centrocampista'">Centrocampista</option>
+          <option value="Delantero" [selected]="items[i].posicion === 'Delantero'">Delantero</option>
         </select>
       </div>
+
+      <!-- Caja de Sustituciones -->
       <div *ngIf="title === 'Sustituciones'" class="d-flex align-items-center">
-        <select [(ngModel)]="items[i].jugadorEntranteId" (ngModelChange)="updateItems()" class="form-select mr-2">
+        <select [(ngModel)]="items[i].jugadorEntraId" (ngModelChange)="updateItems()" class="form-select mr-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
         <span class="mx-2">por</span>
-        <select [(ngModel)]="items[i].jugadorSalienteId" (ngModelChange)="updateItems()" class="form-select mr-2">
+        <select [(ngModel)]="items[i].jugadorSaleId" (ngModelChange)="updateItems()" class="form-select mr-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
       </div>
