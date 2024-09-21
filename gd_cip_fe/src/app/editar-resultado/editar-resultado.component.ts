@@ -42,6 +42,8 @@ export class EditarResultadoComponent implements OnInit {
   };
 
   estado = this.gs.partidoFutbolEstado
+  equipo1Id = -1
+  equipo2Id = -1
 
   constructor(
     private partidoService: PartidosService,
@@ -55,6 +57,7 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   loadAllPlayers() {
+    /* Julio
     this.allPlayers = [
       ...this.equipo1.alineacion,
       ...this.equipo2.alineacion
@@ -62,10 +65,17 @@ export class EditarResultadoComponent implements OnInit {
     this.playerService.getPlayers().subscribe(players => {
       this.allPlayers = players;
     });
+    */
+    this.playerService.getPlayers().subscribe(players => {
+      this.gs.updateJugadores(players)
+      console.log("GS jugadores", players)
+    })
   }
 
   loadPartido(partidoId: number) {
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado
+    this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id
+    this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id
 
     console.log(partidoId)
     this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(response1 => {
@@ -131,6 +141,7 @@ export class EditarResultadoComponent implements OnInit {
       equipo1Id: this.gs.partidoFutbolDTO.equipo1Id,
       equipo2Id: this.gs.partidoFutbolDTO.equipo2Id,
       fecha: this.gs.partidoFutbolDTO.fecha,
+>>>>>>>>> Temporary merge branch 2
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
@@ -141,11 +152,8 @@ export class EditarResultadoComponent implements OnInit {
       console.log('Marcador guardado:', response);
     });
 
-    const nuevos_goles = this.equipo1.goles
-    console.log(nuevos_goles)
-
     const detallePartido = {
-      goles: [],
+      goles: this.getNuevosGoles(),
       tarjetasAmarillas: [],
       tarjetasRojas: [],
       tarjetasAzules: [],
@@ -158,7 +166,17 @@ export class EditarResultadoComponent implements OnInit {
     }
 
     this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
-      console.log(data)
+      console.log("Detalles guardados", data)
     })
+  }
+
+  getNuevosGoles() {
+    const nuevos_goles = [
+      ...this.equipo1.goles,
+      ...this.equipo2.goles
+    ]
+    console.log("Nuevos goles", nuevos_goles)
+
+    return nuevos_goles
   }
 }

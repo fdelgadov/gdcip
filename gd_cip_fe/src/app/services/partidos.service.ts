@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { GlobalService } from './global.service';
 
-export interface Partido {
+export interface PartidoResponseDTO {
   faseId : number;
   equipo1 : {
     id: number,
@@ -29,7 +29,7 @@ export interface Partido {
   id : number;
 };
 
-export interface PartidoEquipo {
+export interface PartidoDetalleRequestDTO {
   goles: any[];
   tarjetasAmarillas: any[];
   tarjetasRojas: any[];
@@ -40,6 +40,19 @@ export interface PartidoEquipo {
   golesContra: any[];
   asistencias: any[];
 };
+
+export interface PartidoDTO {
+  id: number,
+  faseId: number,
+  equipo1Id: number,
+  equipo2Id: number,
+  fecha: string,
+  tipoResultado: string,
+  marcadorEquipo1: number,
+  marcadorEquipo2: number,
+  mejorJugadorId: number
+}
+
 @Injectable({
   providedIn: 'root'
 })

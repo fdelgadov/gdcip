@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { PlayerService, Player } from '../services/player.service';
+import { GlobalService } from '../services/global.service';
 
 @Component({
   selector: 'app-editable-box',
@@ -10,26 +11,38 @@ export class EditableBoxComponent implements OnInit {
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() isCardBox: boolean = false;
+  @Input() equipoId = -1
   @Output() itemsChange = new EventEmitter<any[]>();
   isOpen: boolean = false;
-  players: Player[] = [];
+  players: any[] = [];
 
-  constructor(private playerService: PlayerService) {}
+  constructor(
+    private playerService: PlayerService,
+    private gs: GlobalService
+  ) {}
 
   ngOnInit() {
     this.loadPlayers();
   }
 
   loadPlayers() {
+    /*
     this.playerService.getPlayers().subscribe(players => {
       this.players = players;
     });
+    */
+    this.gs.jugadores$.subscribe(data => {
+      this.players = data
+    })
+    console.log("editable-box", this.players)
   }
 
-  addItem() {
+  addItem(equipoId: number) {
     if (this.isOpen == true) {
       this.toggle();
     }
+
+    /* JULIO
     this.items.push(
       this.isCardBox
         ? { color: 1, description: '' } 
@@ -37,6 +50,14 @@ export class EditableBoxComponent implements OnInit {
         ? { jugadorEntraId: null, jugadorSaleId: null }
         : { jugadorId: null, description: '' }
     );
+    */
+
+    this.items.push({
+      partidoId: this.gs.partidoFutbolDTO.id,
+      equipoId: equipoId,
+      enContra: 0
+    })
+
     this.updateItems();
   }
 
