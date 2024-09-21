@@ -102,8 +102,8 @@ export class EditarResultadoComponent implements OnInit {
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
-    equipo.asistencias = response.jugadasPartido || [];
-    equipo.nombre = response.nombre || equipo.nombre; // Puedes cambiar esto si tienes el nombre del equipo en la respuesta
+    equipo.asistencias = response.asistencias || [];
+    equipo.nombre = response.nombre || equipo.nombre;
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
@@ -141,7 +141,11 @@ export class EditarResultadoComponent implements OnInit {
       equipo1Id: this.gs.partidoFutbolDTO.equipo1Id,
       equipo2Id: this.gs.partidoFutbolDTO.equipo2Id,
       fecha: this.gs.partidoFutbolDTO.fecha,
->>>>>>>>> Temporary merge branch 2
+      /* Cambios de JULIO
+      equipo1: this.equipo1,
+      equipo2: this.equipo2,
+      fecha: new Date().toISOString().split('T')[0], // Reemplazar con la fecha
+      */
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
