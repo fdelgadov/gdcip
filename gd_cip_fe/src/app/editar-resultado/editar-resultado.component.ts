@@ -164,7 +164,7 @@ export class EditarResultadoComponent implements OnInit {
       faltas: this.getNuevasFaltas(),
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golesContra: this.getNuevoGolEnContra(),
       portero: [],
       jugadasPartido: []
     }
@@ -192,5 +192,15 @@ export class EditarResultadoComponent implements OnInit {
     console.log("Nuevas faltas:", nuevasFaltas)
 
     return nuevasFaltas
+  }
+
+  getNuevoGolEnContra(){
+    const nuevosGolesEnContra = [
+      ...this.equipo1.golEnContra,
+      ...this.equipo2.golEnContra
+    ]
+    console.log("Nuevos goles en contra", nuevosGolesEnContra)
+
+    return nuevosGolesEnContra
   }
 }

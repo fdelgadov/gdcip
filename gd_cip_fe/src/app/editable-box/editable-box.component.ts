@@ -12,6 +12,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() items: any[] = [];
   @Input() isCardBox: boolean = false;
   @Input() equipoId = -1
+  @Input() golContra = -1
   @Output() itemsChange = new EventEmitter<any[]>();
   isOpen: boolean = false;
   players: any[] = [];
