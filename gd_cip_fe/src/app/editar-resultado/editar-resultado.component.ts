@@ -2,6 +2,7 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
+import { RegisterUserComponent } from '../register-user/register-user.component';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -167,7 +168,7 @@ export class EditarResultadoComponent implements OnInit {
       tarjetasAzules: [],
       faltas: this.getNuevasFaltas(),
       alineacion: [],
-      sustituciones: [],
+      sustituciones: this.getNuevaSustitucion(),
       golesContra: this.getNuevoGolEnContra(),
       portero: [],
       jugadasPartido: []
@@ -211,6 +212,28 @@ export class EditarResultadoComponent implements OnInit {
 
     return nuevosGolesEnContra
   }
+  /*
+  Sustitucion:
+   - Actualiza, pero no guarda las nuevas sustituciones
+*/
+  getNuevaSustitucion(){
+
+    const nuevaSustitucion = [
+      ...this.equipo1.sustituciones,
+      ...this.equipo2.sustituciones
+    ]
+    console.log("Nueva Sustitucion", nuevaSustitucion)
+
+    return nuevaSustitucion
+  }
+
+  //Alineacion
+
+  
+  
+  //jugadas de partido
+
+  //manejo de tarjertas
 
 
   
