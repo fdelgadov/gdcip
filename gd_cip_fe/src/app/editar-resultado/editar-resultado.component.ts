@@ -158,40 +158,15 @@ export class EditarResultadoComponent implements OnInit {
 
     const detallePartido = {
       goles: this.getNuevosGoles(),
-      tarjetasAmarillas: [
-        ...this.equipo1.tarjetas.filter((tarjeta: { color: number; }) => tarjeta.color === 1), 
-        ...this.equipo2.tarjetas.filter((tarjeta: { color: number; }) => tarjeta.color === 1)
-      ],
-      tarjetasRojas: [
-        ...this.equipo1.tarjetas.filter((tarjeta: { color: number; }) => tarjeta.color === 2), 
-        ...this.equipo2.tarjetas.filter((tarjeta: { color: number; }) => tarjeta.color === 2)
-      ],
-      tarjetasAzules: [
-        ...this.equipo1.tarjetas.filter((tarjeta: { color: number; }) => tarjeta.color === 3), 
-        ...this.equipo2.tarjetas.filter((tarjeta: { color: number; }) => tarjeta.color === 3)
-      ],
-      faltas: [
-        ...this.equipo1.faltas,
-        ...this.equipo2.faltas
-      ],
-      alineacion: [
-        ...this.equipo1.alineacion,
-        ...this.equipo2.alineacion
-      ],
-      sustituciones: [
-        ...this.equipo1.sustituciones,
-        ...this.equipo2.sustituciones
-      ],
-      golesContra: [
-        ...this.equipo1.golEnContra,
-        ...this.equipo2.golEnContra
-      ],
-      portero: [
-
-      ],
-      jugadasPartido: [
-
-      ]
+      tarjetasAmarillas: [],
+      tarjetasRojas: [],
+      tarjetasAzules: [],
+      faltas: this.getNuevasFaltas(),
+      alineacion: [],
+      sustituciones: [],
+      golesContra: [],
+      portero: [],
+      jugadasPartido: []
     }
 
     this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
@@ -200,12 +175,22 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   getNuevosGoles() {
-    const nuevos_goles = [
+    const nuevosGoles = [
       ...this.equipo1.goles,
       ...this.equipo2.goles
     ]
-    console.log("Nuevos goles", nuevos_goles)
+    //console.log("Nuevos goles", nuevosGoles)
 
-    return nuevos_goles
+    return nuevosGoles
+  }
+
+  getNuevasFaltas() {
+    const nuevasFaltas = [
+      ...this.equipo1.faltas,
+      ...this.equipo2.faltas
+    ]
+    console.log("Nuevas faltas:", nuevasFaltas)
+
+    return nuevasFaltas
   }
 }
