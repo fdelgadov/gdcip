@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
@@ -134,6 +134,8 @@ export class EditarResultadoComponent implements OnInit {
     console.log('Estado del partido cambiado a:', newStatus);
   }
 
+  @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento a emitir
+  
   guardar() {
     const partido = {
       id: this.gs.partidoId,
@@ -152,6 +154,8 @@ export class EditarResultadoComponent implements OnInit {
       mejorJugadorId: this.mejorJugadorId
     };
 
+    console.log('Guardando partido:', partido);
+
     this.partidoService.savePartido(1, partido).subscribe(response => {
       console.log('Marcador guardado:', response);
     });
@@ -169,8 +173,12 @@ export class EditarResultadoComponent implements OnInit {
       jugadasPartido: []
     }
 
+    console.log('Guardando detalles del partido:', detallePartido);
+
     this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
       console.log("Detalles guardados", data)
+
+      this.onGuardarExitoso.emit();
     })
   }
 
@@ -203,4 +211,7 @@ export class EditarResultadoComponent implements OnInit {
 
     return nuevosGolesEnContra
   }
+
+
+  
 }

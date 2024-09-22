@@ -190,6 +190,14 @@ export class TablaPartidosComponent implements OnInit {
     console.log(`Match guardada: ${match.equipo1Id} ${match.equipo2Id}`)
     this.gs.partidoFutbolDTO = match
     this.editarResultadoComponent?.ngOnInit()
+    
+    // Escuchar el evento del componente hijo
+    this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {
+      console.log('Se guardó el partido, cerrando modal...');
+      this.cerrarModal();
+      this.loadMatches(); // Recargar la lista de partidos después del guardado
+    });
+
     modal.show();
   }
 
@@ -202,4 +210,12 @@ export class TablaPartidosComponent implements OnInit {
   onVistaPartido(): void {
     this.onVistaPartidoOpen.emit();
   }
+
+  cerrarModal() {
+    const modalElement = document.getElementById('matchModal');
+    const modal = bootstrap.Modal.getInstance(modalElement);
+    modal.hide(); // Cierra el modal
+  }
+
+
 }
