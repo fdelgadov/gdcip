@@ -3,6 +3,7 @@ import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { RegisterUserComponent } from '../register-user/register-user.component';
+import { Tarjeta } from '../services/equipo-vista.service';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -135,7 +136,7 @@ export class EditarResultadoComponent implements OnInit {
     console.log('Estado del partido cambiado a:', newStatus);
   }
 
-  @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento a emitir
+  @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
   guardar() {
     const partido = {
@@ -163,9 +164,9 @@ export class EditarResultadoComponent implements OnInit {
 
     const detallePartido = {
       goles: this.getNuevosGoles(),
-      tarjetasAmarillas: [],
-      tarjetasRojas: [],
-      tarjetasAzules: [],
+      tarjetasAmarillas: this.getNuevaTarjetaAmarilla(),
+      tarjetasRojas: this.getNuevaTarjetaRoja(),
+      tarjetasAzules: this.getNuevaTarjetaAzul(),
       faltas: this.getNuevasFaltas(),
       alineacion: this.getNuevaAlineacion(),
       sustituciones: this.getNuevaSustitucion(),
@@ -246,13 +247,45 @@ export class EditarResultadoComponent implements OnInit {
   }
   
   /*
-    jugadas de partido: ?????
+    jugadas de partido y asistencias ?????
   */
 
 
 
-  /*Manejo de tarjetas
+/*Manejo de tarjetas
+- Situacion similar a las anteriores
+-Actualiza datos existentes, pero no lo guarda
+-calor de equipoID = -1
 */
+
+  getNuevaTarjetaAmarilla(){
+    const nuevaTarjetaAmarilla = [
+      ...this.equipo1.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 1),
+      ...this.equipo2.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 1)
+    ]
+    console.log("Nueva Tarjeta Amarilla", nuevaTarjetaAmarilla)
+
+    return nuevaTarjetaAmarilla
+
+  }
+  getNuevaTarjetaRoja(){
+    const nuevaTarjetaRoja = [
+      ...this.equipo1.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 2),
+      ...this.equipo2.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 2)
+    ]
+    console.log("Nueva Tarjeta Roja", nuevaTarjetaRoja)
+
+    return nuevaTarjetaRoja
+  }
+  getNuevaTarjetaAzul(){
+    const nuevaTarjetaAzul= [
+      ...this.equipo1.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 3),
+      ...this.equipo2.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 3)
+    ]
+    console.log("Nueva Tarjeta Azul", nuevaTarjetaAzul)
+
+    return nuevaTarjetaAzul
+  }
 
   
 }
