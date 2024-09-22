@@ -241,15 +241,20 @@ export class EditarResultadoComponent implements OnInit {
   }
   /*
   Sustitucion:
-   - Actualiza, pero no guarda las nuevas sustituciones
-   - Se guarda con -1 en EquipoId
+   - Actualiza, pero no guarda las nuevas sustituciones; fix
+   - Se guarda con -1 en EquipoId: fix
+
+   Observacion:
+   - En el primer partido funciona bien
+   - En el segundo partido, la info del equipo1 se guarda en Eq2 y lo mismo al reves
+
 */
   getNuevaSustitucion(){
 
     const nuevaSustitucion = [
       ...this.equipo1.sustituciones.map((sustitucion: any) => ({
         ...sustitucion,
-        equipoId: this.equipo1Id
+        equipoId: this.equipo1Id//El id del equipo se guardaba en -1, asi que asigne aqui el id
       })),
       ...this.equipo2.sustituciones.map((sustitucion: any) => ({
         ...sustitucion,
@@ -265,16 +270,23 @@ export class EditarResultadoComponent implements OnInit {
 
   /*
   Alineaciones:
-   - Actualiza y guarda las nuevas sustituciones, pero hay un error de asignacion en los id
-   - Se guarda con -1 en EquipoId
+   - Actualiza y guarda las nuevas sustituciones, pero hay un error de asignacion en los id: FIX
+   - Se guarda con -1 en EquipoId FIX
 */
 
   getNuevaAlineacion(){
-
+    
     const nuevaAlineacion = [
-      ...this.equipo1.alineacion,
-      ...this.equipo2.alineacion
-    ]
+      ...this.equipo1.alineacion.map((jugador:any) => ({
+        ...jugador,
+        equipoId: this.equipo1Id
+      })),
+      ...this.equipo2.alineacion.map((jugador:any) => ({
+        ...jugador,
+        equipoId: this.equipo2Id
+      }))
+    ];
+
     console.log("Nueva Alineacion", nuevaAlineacion)
 
     return nuevaAlineacion
@@ -288,15 +300,25 @@ export class EditarResultadoComponent implements OnInit {
 
 /*Manejo de tarjetas
 - Situacion similar a las anteriores
--Actualiza datos existentes, pero no lo guarda
--color de equipoID = -1
+-Actualiza datos existentes, pero no lo guarda FIX
+-color de equipoID = -1 FIX
+Observacion: 
+- Al crear una tarjeta, inicializa con amarilla, y ese valor es vacio y no  se guarda al asginarle un jugado
+- Al cambiar de tarjeta, se pondra en amarillo y ahi recien se guardara.
 */
 
   getNuevaTarjetaAmarilla(){
     const nuevaTarjetaAmarilla = [
-      ...this.equipo1.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 1),
-      ...this.equipo2.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 1)
-    ]
+      ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
+        ...tarjeta,
+        equipoId: this.equipo1Id  
+      })),
+      ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
+        ...tarjeta,
+        equipoId: this.equipo2Id  
+      }))
+    ];
+
     console.log("Nueva Tarjeta Amarilla", nuevaTarjetaAmarilla)
 
     return nuevaTarjetaAmarilla
@@ -304,18 +326,30 @@ export class EditarResultadoComponent implements OnInit {
   }
   getNuevaTarjetaRoja(){
     const nuevaTarjetaRoja = [
-      ...this.equipo1.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 2),
-      ...this.equipo2.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 2)
-    ]
+      ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
+        ...tarjeta,
+        equipoId: this.equipo1Id  
+      })),
+      ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
+        ...tarjeta,
+        equipoId: this.equipo2Id  
+      })),
+    ];
     console.log("Nueva Tarjeta Roja", nuevaTarjetaRoja)
 
     return nuevaTarjetaRoja
   }
   getNuevaTarjetaAzul(){
     const nuevaTarjetaAzul= [
-      ...this.equipo1.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 3),
-      ...this.equipo2.tarjetas.filter((tarjeta: Tarjeta) => tarjeta.color === 3)
-    ]
+      ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
+        ...tarjeta,
+        equipoId: this.equipo1Id  
+      })),
+      ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
+        ...tarjeta,
+        equipoId: this.equipo2Id  
+      }))
+    ];
     console.log("Nueva Tarjeta Azul", nuevaTarjetaAzul)
 
     return nuevaTarjetaAzul
