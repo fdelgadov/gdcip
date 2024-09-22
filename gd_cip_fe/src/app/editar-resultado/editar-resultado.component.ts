@@ -161,9 +161,10 @@ export class EditarResultadoComponent implements OnInit {
 
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
+  /*Observacion:
+   - Al en el siguiente partido, por alguna razon intercambian datos
+  */
   guardar() {
-
-    
 
     const partido = {
       id: this.gs.partidoId,
@@ -299,12 +300,12 @@ export class EditarResultadoComponent implements OnInit {
 
 
 /*Manejo de tarjetas
-- Situacion similar a las anteriores
--Actualiza datos existentes, pero no lo guarda FIX
--color de equipoID = -1 FIX
+    - Situacion similar a las anteriores FIX
+    -Actualiza datos existentes, pero no lo guarda FIX
+    -color de equipoID = -1 FIX
 Observacion: 
-- Al crear una tarjeta, inicializa con amarilla, y ese valor es vacio y no  se guarda al asginarle un jugado
-- Al cambiar de tarjeta, se pondra en amarillo y ahi recien se guardara.
+- Al crear una tarjeta, inicializa con amarilla, y ese valor es vacio y no  se guarda al asginarle un jugador
+- Al cambiar de tarjeta, se pondra en amarillo otra vez y ahi recien se guardaran los valores.
 */
 
   getNuevaTarjetaAmarilla(){
