@@ -4,6 +4,7 @@ import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { RegisterUserComponent } from '../register-user/register-user.component';
 import { Tarjeta } from '../services/equipo-vista.service';
+import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 
 @Component({
   selector: 'app-editar-resultado',
@@ -50,7 +51,7 @@ export class EditarResultadoComponent implements OnInit {
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
-    private gs: GlobalService,
+    private gs: GlobalService
   ) { }
 
   ngOnInit() {
@@ -356,5 +357,9 @@ Observacion:
     return nuevaTarjetaAzul
   }
 
+  handleCambiarPuntaje(equipoId: number) {
+    if (equipoId = this.equipo1Id) this.incrementScore("equipo1")
+    else this.incrementScore("equipo2")
+  }
   
 }

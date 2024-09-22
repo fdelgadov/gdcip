@@ -217,5 +217,8 @@ export class TablaPartidosComponent implements OnInit {
     modal.hide(); // Cierra el modal
   }
 
+  handleGuardarExitoso(exito: boolean) {
+    this.ngOnInit()
+  }
 
 }
