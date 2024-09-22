@@ -125,7 +125,7 @@ export class EditarResultadoComponent implements OnInit {
         this[equipo].goles.push({ jugador: null }); // Añade un gol
       }
     } else {
-      this[equipo].goles.splice(golesDiff); // Remueve goles
+      this[equipo].goles.splice(this[equipo].goles.length + golesDiff); // Remueve goles
     }
   }
 
@@ -179,7 +179,7 @@ export class EditarResultadoComponent implements OnInit {
       ...this.equipo1.goles,
       ...this.equipo2.goles
     ]
-    //console.log("Nuevos goles", nuevosGoles)
+    console.log("Nuevos goles", nuevosGoles)
 
     return nuevosGoles
   }
