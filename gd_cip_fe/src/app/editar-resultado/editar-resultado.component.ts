@@ -167,7 +167,7 @@ export class EditarResultadoComponent implements OnInit {
       tarjetasRojas: [],
       tarjetasAzules: [],
       faltas: this.getNuevasFaltas(),
-      alineacion: [],
+      alineacion: this.getNuevaAlineacion(),
       sustituciones: this.getNuevaSustitucion(),
       golesContra: this.getNuevoGolEnContra(),
       portero: [],
@@ -215,6 +215,7 @@ export class EditarResultadoComponent implements OnInit {
   /*
   Sustitucion:
    - Actualiza, pero no guarda las nuevas sustituciones
+   - Se guarda con -1 en EquipoId
 */
   getNuevaSustitucion(){
 
@@ -227,14 +228,31 @@ export class EditarResultadoComponent implements OnInit {
     return nuevaSustitucion
   }
 
-  //Alineacion
+  /*
+  Alineaciones:
+   - Actualiza y guarda las nuevas sustituciones, pero hay un error de asignacion en los id
+   - Se guarda con -1 en EquipoId
+*/
 
+  getNuevaAlineacion(){
+
+    const nuevaAlineacion = [
+      ...this.equipo1.alineacion,
+      ...this.equipo2.alineacion
+    ]
+    console.log("Nueva Alineacion", nuevaAlineacion)
+
+    return nuevaAlineacion
+  }
   
-  
-  //jugadas de partido
+  /*
+    jugadas de partido: ?????
+  */
 
-  //manejo de tarjertas
 
+
+  /*Manejo de tarjetas
+*/
 
   
 }
