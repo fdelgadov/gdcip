@@ -161,10 +161,10 @@ export class EditarResultadoComponent implements OnInit {
       tarjetasAmarillas: [],
       tarjetasRojas: [],
       tarjetasAzules: [],
-      faltas: [],
+      faltas: this.getNuevasFaltas(),
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golesContra: this.getNuevoGolEnContra(),
       portero: [],
       jugadasPartido: []
     }
@@ -175,12 +175,32 @@ export class EditarResultadoComponent implements OnInit {
   }
 
   getNuevosGoles() {
-    const nuevos_goles = [
+    const nuevosGoles = [
       ...this.equipo1.goles,
       ...this.equipo2.goles
     ]
-    console.log("Nuevos goles", nuevos_goles)
+    //console.log("Nuevos goles", nuevosGoles)
 
-    return nuevos_goles
+    return nuevosGoles
+  }
+
+  getNuevasFaltas() {
+    const nuevasFaltas = [
+      ...this.equipo1.faltas,
+      ...this.equipo2.faltas
+    ]
+    console.log("Nuevas faltas:", nuevasFaltas)
+
+    return nuevasFaltas
+  }
+
+  getNuevoGolEnContra(){
+    const nuevosGolesEnContra = [
+      ...this.equipo1.golEnContra,
+      ...this.equipo2.golEnContra
+    ]
+    console.log("Nuevos goles en contra", nuevosGolesEnContra)
+
+    return nuevosGolesEnContra
   }
 }
