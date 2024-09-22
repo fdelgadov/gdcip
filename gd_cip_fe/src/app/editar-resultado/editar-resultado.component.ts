@@ -74,24 +74,47 @@ export class EditarResultadoComponent implements OnInit {
     })
   }
 
+
   loadPartido(partidoId: number) {
-    this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado
-    this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id
-    this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id
-
-    console.log(partidoId)
-    this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(response1 => {
-      console.log('Respuesta del equipo 1:', response1);
-      this.mapResponseToTeam(response1, this.equipo1);
-      this.marcador.equipo1 = this.equipo1.goles.length;
-    });
-
-    this.partidoService.getPartidoEquipo(partidoId, 2).subscribe(response2 => {
-      console.log('Respuesta del equipo 2:', response2);
-      this.mapResponseToTeam(response2, this.equipo2);
-      this.marcador.equipo2 = this.equipo2.goles.length;
-    });
+    this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
+    this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
+    this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
+  
+    console.log("Cargando partido con ID:", partidoId);
+  
+    // Equipo 1
+    this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(
+      response1 => {
+        console.log('Respuesta del equipo 1:', response1);
+        if (response1) {
+          this.mapResponseToTeam(response1, this.equipo1);
+          this.marcador.equipo1 = this.equipo1.goles.length;
+        } else {
+          console.error('Error: La respuesta del equipo 1 es nula o indefinida.');
+        }
+      },
+      error => {
+        console.error('Error al cargar los datos del equipo 1:', error);
+      }
+    );
+  
+    // Equipo 2
+    this.partidoService.getPartidoEquipo(partidoId, 2).subscribe(
+      response2 => {
+        console.log('Respuesta del equipo 2:', response2);
+        if (response2) {
+          this.mapResponseToTeam(response2, this.equipo2);
+          this.marcador.equipo2 = this.equipo2.goles.length;
+        } else {
+          console.error('Error: La respuesta del equipo 2 es nula o indefinida.');
+        }
+      },
+      error => {
+        console.error('Error al cargar los datos del equipo 2:', error);
+      }
+    );
   }
+  
 
   mapResponseToTeam(response: any, equipo: any) {
     equipo.goles = response.goles || [];
@@ -139,6 +162,9 @@ export class EditarResultadoComponent implements OnInit {
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
   guardar() {
+
+    
+
     const partido = {
       id: this.gs.partidoId,
       faseId: 1,
@@ -221,9 +247,17 @@ export class EditarResultadoComponent implements OnInit {
   getNuevaSustitucion(){
 
     const nuevaSustitucion = [
-      ...this.equipo1.sustituciones,
-      ...this.equipo2.sustituciones
-    ]
+      ...this.equipo1.sustituciones.map((sustitucion: any) => ({
+        ...sustitucion,
+        equipoId: this.equipo1Id
+      })),
+      ...this.equipo2.sustituciones.map((sustitucion: any) => ({
+        ...sustitucion,
+        equipoId: this.equipo2Id
+      }))
+    
+
+    ];
     console.log("Nueva Sustitucion", nuevaSustitucion)
 
     return nuevaSustitucion
@@ -255,7 +289,7 @@ export class EditarResultadoComponent implements OnInit {
 /*Manejo de tarjetas
 - Situacion similar a las anteriores
 -Actualiza datos existentes, pero no lo guarda
--calor de equipoID = -1
+-color de equipoID = -1
 */
 
   getNuevaTarjetaAmarilla(){
