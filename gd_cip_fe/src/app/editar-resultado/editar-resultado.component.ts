@@ -209,6 +209,7 @@ export class EditarResultadoComponent implements OnInit {
       console.log("Detalles guardados", data)
 
       this.onGuardarExitoso.emit();
+      this.gs.emitUpdatePartidos()
     })
   }
 
@@ -366,6 +367,7 @@ Observacion:
     console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
     this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
       this.onGuardarExitoso.emit()
+      this.gs.emitUpdatePartidos()
     })
   }
 }
