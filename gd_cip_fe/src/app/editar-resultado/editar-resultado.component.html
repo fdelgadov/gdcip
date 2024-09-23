@@ -19,9 +19,9 @@
       <div class="w-50 pe-2">
         <label for="form-select" class="form-label">Estado del partido:</label>
         <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange($event)" id="form-select">
-          <option [value]="estado.REALIZADO">Finalizado</option>
-          <option [value]="estado.NO_REALIZADO">No Finalizado</option>
-          <option [value]="estado.EN_VIVO">En Vivo</option>
+          <option [value]="estado.NO_REALIZADO">NO REALIZADO</option>
+          <option [value]="estado.EN_VIVO">EN VIVO</option>
+          <option [value]="estado.REALIZADO">REALIZADO</option>
         </select>
       </div>
       <div class="w-50 ps-2">
@@ -34,15 +34,11 @@
 
     <div class="score d-flex justify-content-center align-items-center">
       <div class="carousel d-flex align-items-center">
-        <button class="btn btn-success btn-sm" (click)="decrementScore('equipo1')">-</button>
         <h1>{{ marcador.equipo1 }}</h1>
-        <button class="btn btn-success btn-sm" (click)="incrementScore('equipo1')">+</button>
       </div>
       <span class="mx-5 h2">x</span>
       <div class="carousel d-flex align-items-center">
-        <button class="btn btn-success btn-sm" (click)="decrementScore('equipo2')">-</button>
         <h1>{{ marcador.equipo2 }}</h1>
-        <button class="btn btn-success btn-sm" (click)="incrementScore('equipo2')">+</button>
       </div>
     </div>
   </div>
@@ -52,13 +48,32 @@
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       <h2>{{ equipo1.nombre }}</h2>
       <div class="details w-100">
-        <app-editable-box title="Goles" [items]="equipo1.goles" [equipoId]="equipo1Id" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)"></app-editable-box>
-        <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true"></app-editable-box>
-        <app-editable-box title="Faltas" [items]="equipo1.faltas" [equipoId]="equipo1Id"></app-editable-box>
-        <app-editable-box title="Alineación" [items]="equipo1.alineacion"></app-editable-box>
-        <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones"></app-editable-box>
-        <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra" [equipoId]="equipo1Id" [golContra]="1"></app-editable-box>
-        <app-editable-box title="Asistencias" [items]="equipo1.asistencias"></app-editable-box>
+
+        <app-editable-box *ngIf="selectedStatus === estado.NO_REALIZADO" 
+                      title="Alineación" 
+                      [items]="equipo1.alineacion"
+                      [isDisabled]="false">
+        </app-editable-box>
+        
+        <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
+          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Goles" [items]="equipo1.goles" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)" [equipoId]="equipo1Id" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Faltas" [items]="equipo1.faltas" [equipoId]="equipo1Id" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra" [equipoId]="equipo1Id" [golContra]="1" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Asistencias" [items]="equipo1.asistencias" [isDisabled]="false"></app-editable-box>
+        </ng-container>
+
+        <ng-container *ngIf="selectedStatus === estado.REALIZADO">
+          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Goles" [items]="equipo1.goles" [equipoId]="equipo1Id" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Faltas" [items]="equipo1.faltas" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra" [equipoId]="equipo1Id" [golContra]="1" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Asistencias" [items]="equipo1.asistencias" [isDisabled]="true"></app-editable-box>
+        </ng-container>
       </div>
     </div>
   
@@ -66,13 +81,31 @@
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       <h2>{{ equipo2.nombre }}</h2>
       <div class="details w-100">
-        <app-editable-box title="Goles" [items]="equipo2.goles" [equipoId]="equipo2Id" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)"></app-editable-box>
-        <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [isCardBox]="true"></app-editable-box>
-        <app-editable-box title="Faltas" [items]="equipo2.faltas" [equipoId]="equipo2Id"></app-editable-box>
-        <app-editable-box title="Alineación" [items]="equipo2.alineacion"></app-editable-box>
-        <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones"></app-editable-box>
-        <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra" [equipoId]="equipo2Id" [golContra]="1"></app-editable-box>
-        <app-editable-box title="Asistencias" [items]="equipo2.asistencias"></app-editable-box>
+        <app-editable-box *ngIf="selectedStatus === estado.NO_REALIZADO" 
+                      title="Alineación" 
+                      [items]="equipo2.alineacion"
+                      [isDisabled]="false">
+        </app-editable-box>
+        
+        <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
+          <app-editable-box title="Alineación" [items]="equipo2.alineacion" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Goles" [items]="equipo2.goles" [equipoId]="equipo2Id" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [isCardBox]="true" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Faltas" [items]="equipo2.faltas" [equipoId]="equipo2Id" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra" [equipoId]="equipo2Id" [golContra]="0" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Asistencias" [items]="equipo2.asistencias" [isDisabled]="false"></app-editable-box>
+        </ng-container>
+
+        <ng-container *ngIf="selectedStatus === estado.REALIZADO">
+          <app-editable-box title="Alineación" [items]="equipo2.alineacion" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Goles" [items]="equipo2.goles" [equipoId]="equipo1Id" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [isCardBox]="true" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Faltas" [items]="equipo2.faltas" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra" [equipoId]="equipo2Id" [golContra]="1" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Asistencias" [items]="equipo2.asistencias" [isDisabled]="true"></app-editable-box>
+        </ng-container>
       </div>
     </div>
   </div>  

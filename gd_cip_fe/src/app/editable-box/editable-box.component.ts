@@ -11,6 +11,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() isCardBox: boolean = false;
+  @Input() isDisabled: boolean = false;
   @Input() equipoId = -1
   @Input() golContra = 0
   @Input() cambiaPuntaje = false
