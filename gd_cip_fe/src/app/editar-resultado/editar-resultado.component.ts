@@ -1,15 +1,14 @@
 import { Component, EventEmitter, OnInit, Output} from '@angular/core';
 
-
-
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { RegisterUserComponent } from '../register-user/register-user.component';
 import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
+import { Equipo, EquipoService } from '../services/equipo.service';
 
-declare var $: any;
+//declare var $: any;
 
 @Component({
   selector: 'app-editar-resultado',
@@ -49,19 +48,33 @@ export class EditarResultadoComponent implements OnInit{
     equipo2: 0
   };
 
+
   estado = this.gs.partidoFutbolEstado
   equipo1Id = -1
   equipo2Id = -1
 
+  allTeams: { id: number, name: string }[] = [];  // Adaptar estructura para `ng-select`
+  selectedTeam: number | undefined;  // Almacenar el equipo seleccionado
+  
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
+    private equipoService: EquipoService,
     private gs: GlobalService
   ) { }
 
   ngOnInit() {
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
+  }
+
+  loadAllTeams(){
+    this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
+      this.allTeams = equipos.map(equipo => ({
+        id: equipo.id ?? 0,  // Asegurarse que `id` no sea undefined
+        name: equipo.nombre   // Mapeamos `nombre` a `name`
+      }));
+    });
   }
 
   loadAllPlayers() {
@@ -94,6 +107,7 @@ export class EditarResultadoComponent implements OnInit{
         console.log('Respuesta del equipo 1:', response1);
         if (response1) {
           this.mapResponseToTeam(response1, this.equipo1);
+          console.log('Nombre del equipo 1:', this.equipo1.nombre);
           this.marcador.equipo1 = this.equipo1.goles.length;
         } else {
           console.error('Error: La respuesta del equipo 1 es nula o indefinida.');
@@ -110,6 +124,7 @@ export class EditarResultadoComponent implements OnInit{
         console.log('Respuesta del equipo 2:', response2);
         if (response2) {
           this.mapResponseToTeam(response2, this.equipo2);
+          console.log('Nombre del equipo 2:', this.equipo2.nombre);
           this.marcador.equipo2 = this.equipo2.goles.length;
         } else {
           console.error('Error: La respuesta del equipo 2 es nula o indefinida.');
@@ -134,7 +149,7 @@ export class EditarResultadoComponent implements OnInit{
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
     equipo.asistencias = response.asistencias || [];
-    equipo.nombre = response.nombre || equipo.nombre;
+    equipo.nombre = response.nombre || 'Sin Asignar';
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
