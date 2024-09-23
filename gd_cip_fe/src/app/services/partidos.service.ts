@@ -94,4 +94,8 @@ export class PartidosService {
   savePartidoDet(partidoDetalle: any){
     return this.http.post(`${this.apiUrl}/partido/detalle`, partidoDetalle)
   }
+
+  deletePartido(id: number) {
+    return this.http.delete(`${this.apiUrl}/partido/${id}`)
+  }
 }

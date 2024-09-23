@@ -361,5 +361,11 @@ Observacion:
     if (equipoId = this.equipo1Id) this.incrementScore("equipo1")
     else this.incrementScore("equipo2")
   }
-  
+
+  eliminarPartido() {
+    console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
+    this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
+      this.onGuardarExitoso.emit()
+    })
+  }
 }
