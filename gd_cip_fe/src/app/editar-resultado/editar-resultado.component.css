@@ -1,3 +1,8 @@
+.ng-select.custom ::ng-deep .ng-select-container  {            
+  min-height: 0px;
+  border-radius: 0;
+}
+
 .copa-equipo{
   align-items: center;
 }
