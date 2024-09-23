@@ -24,9 +24,9 @@
       </div>
 
       <!-- Caja de Alineación -->
-      <div *ngIf="title === 'Alineación'" class="d-flex align-items-center">
+      <div *ngIf="!isCardBox && title !== 'Sustituciones'" class="d-flex align-items-center">
         <!-- Campo CIP -->
-        <input [(ngModel)]="items[i].cip" [disabled]="isDisabled" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)"/>
+        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].cip" [disabled]="isDisabled" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)"/>
 
         <!-- Campo Nombre del Jugador -->
         <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline-flex me-2">
@@ -34,7 +34,7 @@
         </select>
 
         <!-- Campo Número de Camiseta -->
-        <input [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)"/>  
+        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)"/>  
       </div>
 
       <!-- Caja de Sustituciones -->
