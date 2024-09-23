@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { NgSelectModule } from '@ng-select/ng-select';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
@@ -49,6 +50,7 @@ import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/playe
 
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
+
 
 // Importaciones de Angular Material
 import { MatListModule } from '@angular/material/list';
@@ -123,7 +125,8 @@ import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nu
     MatListModule,
     MatIconModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    NgSelectModule
   ],
   providers: [],
   bootstrap: [AppComponent]

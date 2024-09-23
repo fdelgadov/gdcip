@@ -1,4 +1,7 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output} from '@angular/core';
+
+
+
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
@@ -6,12 +9,14 @@ import { RegisterUserComponent } from '../register-user/register-user.component'
 import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 
+declare var $: any;
+
 @Component({
   selector: 'app-editar-resultado',
   templateUrl: './editar-resultado.component.html',
   styleUrls: ['./editar-resultado.component.css']
 })
-export class EditarResultadoComponent implements OnInit {
+export class EditarResultadoComponent implements OnInit{
   equipo1: any = {
     nombre: 'Equipo 1',
     goles: [],
@@ -244,7 +249,7 @@ export class EditarResultadoComponent implements OnInit {
   }
   /*
   Sustitucion:
-   - Actualiza, pero no guarda las nuevas sustituciones; fix
+   - Actualiza
    - Se guarda con -1 en EquipoId: fix
 
    Observacion:
@@ -358,6 +363,16 @@ Observacion:
     return nuevaTarjetaAzul
   }
 
+  cities = [
+    { id: 1, name: 'Boston' },
+    { id: 2, name: 'Miami' },
+    { id: 3, name: 'New York' },
+    { id: 4, name: 'Los Angeles' },
+    { id: 5, name: 'Dallas' }
+  ];
+  
+  selectedCity: number | undefined;
+  
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
     else this.incrementScore("equipo2")
