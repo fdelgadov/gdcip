@@ -7,6 +7,7 @@ import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { RegisterUserComponent } from '../register-user/register-user.component';
 import { Tarjeta } from '../services/equipo-vista.service';
+import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 
 declare var $: any;
 
@@ -55,7 +56,7 @@ export class EditarResultadoComponent implements OnInit{
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
-    private gs: GlobalService,
+    private gs: GlobalService
   ) { }
 
   ngOnInit() {
@@ -138,7 +139,7 @@ export class EditarResultadoComponent implements OnInit{
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
-    this.updateGoles(equipo);
+    //this.updateGoles(equipo);
   }
 
   decrementScore(equipo: 'equipo1' | 'equipo2') {
@@ -213,6 +214,7 @@ export class EditarResultadoComponent implements OnInit{
       console.log("Detalles guardados", data)
 
       this.onGuardarExitoso.emit();
+      this.gs.emitUpdatePartidos()
     })
   }
 
@@ -371,4 +373,16 @@ Observacion:
   
   selectedCity: number | undefined;
   
+  handleCambiarPuntaje(equipoId: number) {
+    if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
+    else this.incrementScore("equipo2")
+  }
+
+  eliminarPartido() {
+    console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
+    this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
+      this.onGuardarExitoso.emit()
+      this.gs.emitUpdatePartidos()
+    })
+  }
 }
