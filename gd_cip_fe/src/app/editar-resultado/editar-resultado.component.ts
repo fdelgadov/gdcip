@@ -134,7 +134,7 @@ export class EditarResultadoComponent implements OnInit {
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
-    this.updateGoles(equipo);
+    //this.updateGoles(equipo);
   }
 
   decrementScore(equipo: 'equipo1' | 'equipo2') {
@@ -358,7 +358,7 @@ Observacion:
   }
 
   handleCambiarPuntaje(equipoId: number) {
-    if (equipoId = this.equipo1Id) this.incrementScore("equipo1")
+    if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
     else this.incrementScore("equipo2")
   }
 
