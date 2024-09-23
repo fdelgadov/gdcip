@@ -1,6 +1,6 @@
 <div class="container player-management">
     <h1 class="title bg-success">Jugadores</h1>
-    <div class="row justify-content-center search-add-container">
+    <div class="row justify-content-between search-add-container">
         <div class="col-md-6 d-flex align-items-center mb-3">
             <div class="input-group">
                 <div class="input-group-prepend">
@@ -13,15 +13,23 @@
             </div>
         </div>
 
+        <!-- Dropdown para seleccionar equipo -->         
+        <div class="col-md-4 mb-3 d-flex justify-content-center">
+            <select id="team-select" class="form-select" [(ngModel)]="selectedTeam" (change)="filterByTeam()">
+                <option value="0" selected>Selecciona un equipo</option> <!-- Selecciona 'Todos' con valor 0 por defecto -->
+                <option *ngFor="let equipo of equipos" [value]="equipo.id">{{ equipo.nombre }}</option>
+            </select>
+        </div>
         <div class="col-md-3 mb-3">
             <div *ngIf="esAdministrador">
                 <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
                     <i class="bi bi-plus"></i> Añadir un jugador
                 </button>
             </div>
-
         </div>
-    </div>
+    </div>         
+
+    
     <div class="row">
         <div class="col-md-6">
             <p>Total: {{ filteredPlayers.length }}</p>

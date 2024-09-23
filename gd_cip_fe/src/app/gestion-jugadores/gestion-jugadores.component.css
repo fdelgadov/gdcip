@@ -12,7 +12,8 @@
 }
 
 .search-add-container {
-  margin-bottom: 20px;
+   
+  margin-bottom: 20px; /* Espaciado inferior */
 }
 
 .list-group-item {
@@ -47,4 +48,15 @@
 
 .form-horizontal{
   justify-content: center;
+}
+#team-select {
+  background-color: #f8f9fa; /* Color de fondo suave */
+  border: 1px solid #ced4da; /* Bordes claros */
+  max-height: 200px;  /* Altura máxima antes de que aparezca el scroll */
+  overflow-y: auto;   /* Habilitar el scroll vertical */
+}
+
+#team-select:focus {
+  border-color: #80bdff; /* Color del borde al enfocarse */
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Sombra suave al enfocarse */
 }
