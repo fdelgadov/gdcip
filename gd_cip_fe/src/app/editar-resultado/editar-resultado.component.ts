@@ -53,8 +53,9 @@ export class EditarResultadoComponent implements OnInit{
   equipo1Id = -1
   equipo2Id = -1
 
-  allTeams: { id: number, name: string }[] = [];  // Adaptar estructura para `ng-select`
-  selectedTeam: number | undefined;  // Almacenar el equipo seleccionado
+  //Equipos
+  allTeams: { id: number, name: string }[] = [];  
+  selectedTeam: number | undefined;  
   
   constructor(
     private partidoService: PartidosService,
@@ -66,13 +67,14 @@ export class EditarResultadoComponent implements OnInit{
   ngOnInit() {
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
+    this.loadAllTeams();
   }
 
   loadAllTeams(){
     this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
       this.allTeams = equipos.map(equipo => ({
-        id: equipo.id ?? 0,  // Asegurarse que `id` no sea undefined
-        name: equipo.nombre   // Mapeamos `nombre` a `name`
+        id: equipo.id ?? 0,   
+        name: equipo.nombre   
       }));
     });
   }
@@ -149,7 +151,7 @@ export class EditarResultadoComponent implements OnInit{
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
     equipo.asistencias = response.asistencias || [];
-    equipo.nombre = response.nombre || 'Sin Asignar';
+    equipo.nombre = response.nombre || 'Sin Asignar';//Aqui debe asignarse el nombre del equipo sino por default imprime Sin Asignar
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
