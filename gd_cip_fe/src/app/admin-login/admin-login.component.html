@@ -6,13 +6,22 @@
             <label for="username">Usuario:</label>
             <input type="text" id="username" formControlName="usuEmail">
         </div>
-        <div class="form-group">
+        <div class="form-group position-relative">
             <label for="password">Contraseña:</label>
-            <input type="password" id="password" formControlName="usuContraseña">
-        </div>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="usuContraseña"
+              class="form-control"
+            />
+            <i
+              class="fa"
+              [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+              (click)="togglePasswordVisibility()"
+              style="cursor: pointer;"
+            ></i>
+          </div>
         <button type="submit">LOGIN</button>
         <a href="#">Nueva Cuenta</a>
-        <button class="google-btn" (click)="loginWithGoogle()">Inicia sesión con Google</button>
-        <button class="facebook-btn" (click)="loginWithFacebook()">Inicia sesión con Facebook</button>
     </form>
 </div>

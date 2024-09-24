@@ -17,9 +17,30 @@ h2 {
     color: #4CAF50;
 }
 
+.input-group {
+    display: flex;
+    align-items: center;
+}
+  
+.input-group button {
+    margin-left: 10px;
+}
+
+.form-group {
+    position: relative;
+}
+  
+.form-group i {
+    position: absolute;
+    top: 70%;
+    right: 30px;
+    transform: translateY(-50%);
+    color: #666;
+}
+
 .form-group {
     margin-bottom: 20px;
-    text-align: left;
+    text-align: left;   
 }
 
 label {

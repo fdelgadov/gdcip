@@ -17,6 +17,11 @@ declare var FB: any;
 })
 export class AdminLoginComponent implements OnInit {
   loginForm!: FormGroup;
+  showPassword = false;
+
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
+  }
 
   constructor(
     private fb: FormBuilder,
