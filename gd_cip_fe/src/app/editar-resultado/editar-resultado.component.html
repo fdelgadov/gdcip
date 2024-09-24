@@ -65,7 +65,7 @@
         </app-editable-box>
         
         <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
-          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [isDisabled]="false" [equipoId]="equipo1Id"></app-editable-box>
           <app-editable-box title="Goles" [items]="equipo1.goles" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)" [equipoId]="equipo1Id" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Faltas" [items]="equipo1.faltas" [equipoId]="equipo1Id" [isDisabled]="false"></app-editable-box>
@@ -75,12 +75,12 @@
         </ng-container>
 
         <ng-container *ngIf="selectedStatus === estado.REALIZADO">
-          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [isDisabled]="true"></app-editable-box>
-          <app-editable-box title="Goles" [items]="equipo1.goles" [equipoId]="equipo1Id" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [isDisabled]="true" [equipoId]="equipo2Id"></app-editable-box>
+          <app-editable-box title="Goles" [items]="equipo1.goles" [equipoId]="equipo2Id" [isDisabled]="true"></app-editable-box>
           <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true" [isDisabled]="true"></app-editable-box>
           <app-editable-box title="Faltas" [items]="equipo1.faltas" [isDisabled]="true"></app-editable-box>
           <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones" [isDisabled]="true"></app-editable-box>
-          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra" [equipoId]="equipo1Id" [golContra]="1" [isDisabled]="true"></app-editable-box>
+          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra" [equipoId]="equipo2Id" [golContra]="1" [isDisabled]="true"></app-editable-box>
           <app-editable-box title="Asistencias" [items]="equipo1.asistencias" [isDisabled]="true"></app-editable-box>
         </ng-container>
       </div>

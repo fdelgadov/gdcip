@@ -37,6 +37,7 @@ export class EditableBoxComponent implements OnInit {
     */
     this.gs.jugadores$.subscribe(data => {
       this.players = data
+      //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
       console.log("editable-box", this.players)
     })
   }
@@ -102,7 +103,9 @@ export class EditableBoxComponent implements OnInit {
   }  
 
   onCipChange(idx: number){
-    const jugador = this.players.find(jugador => jugador.cip === this.items[idx].cip)
+    let jugador: any
+    if(this.players)
+      jugador = this.players.find(jugador => jugador.cip === this.items[idx].cip)
     if(jugador){
       this.items[idx].nombre = jugador.name
       this.items[idx].jugadorId = jugador.id
