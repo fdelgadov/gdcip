@@ -23,6 +23,7 @@ import { ListaEquiposComponent } from './lista-equipos/lista-equipos.component';
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
 import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summary.component';
+import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -49,6 +50,7 @@ const routes: Routes = [
   { path: 'lista-equipos', component: ListaEquiposComponent},
   { path: 'lista-deportes', component: ListaDeportesComponent},
   { path: 'partidosvistaequipos', component: MatchSummaryComponent},
+  { path: 'gestion-usuarios', component: GestionUsuariosComponent },
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
