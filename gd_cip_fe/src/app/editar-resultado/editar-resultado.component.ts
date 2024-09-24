@@ -76,6 +76,7 @@ export class EditarResultadoComponent implements OnInit{
     */
     this.playerService.getPlayers().subscribe(players => {
       this.gs.updateJugadores(players)
+      this.allPlayers = players
       console.log("GS jugadores", players)
     })
   }
@@ -135,6 +136,12 @@ export class EditarResultadoComponent implements OnInit{
     equipo.golEnContra = response.golesContra || [];
     equipo.asistencias = response.asistencias || [];
     equipo.nombre = response.nombre || equipo.nombre;
+    
+    equipo.alineacion.forEach((element: any) => {
+      const jugador = this.allPlayers.find(jugador => jugador.id === element.jugadorId)
+      element.cip = jugador.cip
+      element.nombre = jugador.name
+    });
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {

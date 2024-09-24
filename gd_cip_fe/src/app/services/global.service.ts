@@ -27,7 +27,7 @@ export class GlobalService {
   constructor() { }
 
   updateJugadores(newValue: any) {
-      this.jugadoresSubject.next(newValue);
+    this.jugadoresSubject.next(newValue);
   }
 
   getJugadores() {

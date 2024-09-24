@@ -100,4 +100,13 @@ export class EditableBoxComponent implements OnInit {
     this.items[index].color = cardColors[newIndex];
     this.updateItems();
   }  
+
+  onCipChange(idx: number){
+    const jugador = this.players.find(jugador => jugador.cip === this.items[idx].cip)
+    if(jugador){
+      this.items[idx].nombre = jugador.name
+      this.items[idx].jugadorId = jugador.id
+    }
+    else this.items[idx].nombre = ''
+  }
 }
