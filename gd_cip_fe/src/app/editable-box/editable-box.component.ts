@@ -11,6 +11,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() isCardBox: boolean = false;
+  @Input() isDisabled: boolean = false;
   @Input() equipoId = -1
   @Input() golContra = 0
   @Input() cambiaPuntaje = false
@@ -36,6 +37,7 @@ export class EditableBoxComponent implements OnInit {
     */
     this.gs.jugadores$.subscribe(data => {
       this.players = data
+      //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
       console.log("editable-box", this.players)
     })
   }
@@ -99,4 +101,15 @@ export class EditableBoxComponent implements OnInit {
     this.items[index].color = cardColors[newIndex];
     this.updateItems();
   }  
+
+  onCipChange(idx: number){
+    let jugador: any
+    if(this.players)
+      jugador = this.players.find(jugador => jugador.cip === this.items[idx].cip)
+    if(jugador){
+      this.items[idx].nombre = jugador.name
+      this.items[idx].jugadorId = jugador.id
+    }
+    else this.items[idx].nombre = ''
+  }
 }
