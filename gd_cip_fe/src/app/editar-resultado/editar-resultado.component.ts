@@ -151,7 +151,12 @@ export class EditarResultadoComponent implements OnInit{
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
     equipo.asistencias = response.asistencias || [];
-    equipo.nombre = response.nombre || 'Sin Asignar';//Aqui debe asignarse el nombre del equipo sino por default imprime Sin Asignar
+
+    //Parte del nombre del equipo
+    const equipoId = response.equipoId || undefined;
+    const equipoData = this.allTeams.find(t => t.id === equipoId);
+
+   equipo.nombre = equipoData ? equipoData.name : 'Sin Asignar';//Aqui debe asignarse el nombre del equipo sino por default imprime Sin Asignar
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
@@ -380,6 +385,8 @@ Observacion:
     return nuevaTarjetaAzul
   }
 
+  /*
+  Solo servia para probar el ng-select
   cities = [
     { id: 1, name: 'Boston' },
     { id: 2, name: 'Miami' },
@@ -388,7 +395,7 @@ Observacion:
     { id: 5, name: 'Dallas' }
   ];
   
-  selectedCity: number | undefined;
+  selectedCity: number | undefined;*/
   
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
