@@ -27,6 +27,17 @@ public class Alineacion {
     
     @Column(name = "aliEquipoId")
     private Long equipoId;
+    
+    @Column(name = "aliNumeroCamiseta")
+    private Integer numeroCamiseta;
+
+    public Integer getNumeroCamiseta() {
+        return numeroCamiseta;
+    }
+
+    public void setNumeroCamiseta(Integer numeroCamiseta) {
+        this.numeroCamiseta = numeroCamiseta;
+    }
 
     public Long getId() {
         return id;

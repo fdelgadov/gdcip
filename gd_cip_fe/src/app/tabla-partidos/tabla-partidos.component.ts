@@ -25,6 +25,8 @@ interface Match {
   score2: number;
   status: string;
   id?: number;
+  equipo1Id?: number;
+  equipo2Id?: number;
 }
 
 interface MatchDate {
@@ -41,7 +43,9 @@ export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
-  @ViewChild(EditarResultadoComponent) editarResultadoComponent: EditarResultadoComponent | undefined;
+  @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
+  
+  partidoFutbolEstado = this.gs.partidoFutbolEstado
 
   constructor(
     private partidosService: PartidosService,
@@ -102,6 +106,8 @@ export class TablaPartidosComponent implements OnInit {
           score2: match.marcadorEquipo2,
           group: match.equipo1.grupoId,
           status: match.tipoResultado,
+          equipo1Id: match.equipo1.id,
+          equipo2Id: match.equipo2.id,
         };
       });
 
@@ -155,7 +161,7 @@ export class TablaPartidosComponent implements OnInit {
           team2: 'Equipo 2',
           team2Icon: '',
           score2: newMatch.marcadorEquipo2,
-          status: newMatch.tipoResultado
+          status: newMatch.tipoResultado,
         };
 
         const selectedDateMatches = this.matchDates.find(
@@ -181,7 +187,17 @@ export class TablaPartidosComponent implements OnInit {
     const modal = new bootstrap.Modal(modalElement);
     console.log(match.id)
     this.gs.partidoId = match.id || 0 
+    console.log(`Match guardada: ${match.equipo1Id} ${match.equipo2Id}`)
+    this.gs.partidoFutbolDTO = match
     this.editarResultadoComponent?.ngOnInit()
+    
+    // Escuchar el evento del componente hijo
+    this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {
+      console.log('Se guardó el partido, cerrando modal...');
+      this.cerrarModal();
+      this.loadMatches(); // Recargar la lista de partidos después del guardado
+    });
+
     modal.show();
   }
 
@@ -194,4 +210,15 @@ export class TablaPartidosComponent implements OnInit {
   onVistaPartido(): void {
     this.onVistaPartidoOpen.emit();
   }
+
+  cerrarModal() {
+    const modalElement = document.getElementById('matchModal');
+    const modal = bootstrap.Modal.getInstance(modalElement);
+    modal.hide(); // Cierra el modal
+  }
+
+  handleGuardarExitoso(exito: boolean) {
+    this.ngOnInit()
+  }
+
 }

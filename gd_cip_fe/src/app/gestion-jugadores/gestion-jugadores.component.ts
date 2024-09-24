@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
 import { EquipoService, Equipo } from '../services/equipo.service';
 
+
 interface Player {
   id?: number;
   name: string;
@@ -32,6 +33,8 @@ export class GestionJugadoresComponent implements OnInit {
   equipos: Equipo[] = [];
   filteredPlayers: Player[] = [];
   searchTerm: string = '';
+  
+  selectedTeam: number = 0; //'0' representará la opción "Todos"
   playerForm: FormGroup;
   isEditing: boolean = false;
   currentPlayerId?: number;
@@ -56,9 +59,11 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.selectedTeam = 0;  // Inicializar con 'Todos' seleccionado
     this.loadPlayers();
     this.loadEquipos();
   }
+  
 
   loadPlayers(): void {
     this.playerService.getPlayers().subscribe(players => {
@@ -72,6 +77,8 @@ export class GestionJugadoresComponent implements OnInit {
     this.equipoService.getEquipos().subscribe(equipos => {
       console.log(equipos);
       this.equipos = equipos;
+      // Ordenar alfabéticamente por el nombre del equipo
+      this.equipos.sort((a, b) => a.nombre.localeCompare(b.nombre));
     });
   }
 
@@ -122,5 +129,21 @@ export class GestionJugadoresComponent implements OnInit {
       player.name.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
+  
+  filterByTeam(): void {
+    
+    const selectedTeamId = Number(this.selectedTeam); 
+    // Si selectedTeam es 0 o "0", mostrar todos los jugadores
+    if (selectedTeamId === 0) {
+        this.filteredPlayers = this.players; // Mostrar todos los jugadores
+        console.log('Mostrando todos los jugadores');
+    } else {
+        // Filtrar por equipo si se selecciona otro equipo
+        this.filteredPlayers = this.players.filter(player => player.equipoID === selectedTeamId);
+        console.log('Jugadores filtrados por equipo:', this.filteredPlayers);
+    }
+}
+
+
 }
 

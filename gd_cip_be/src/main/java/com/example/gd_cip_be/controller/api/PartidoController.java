@@ -45,7 +45,7 @@ public class PartidoController {
     }
     
     @DeleteMapping(path = "/{id}")
-    public void deleteById(Long id) {
+    public void deleteById(@PathVariable("id") Long id) {
         ps.deleteById(id);
     }
     

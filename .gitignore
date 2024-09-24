@@ -1,6 +1,10 @@
 gd_cip_fe/.vs
+<<<<<<< HEAD
 
 # Elastic Beanstalk Files
 .elasticbeanstalk/*
 !.elasticbeanstalk/*.cfg.yml
 !.elasticbeanstalk/*.global.yml
+=======
+gd_cip_be/src/main/resources/GD_CIP.mwb.bak
+>>>>>>> dev

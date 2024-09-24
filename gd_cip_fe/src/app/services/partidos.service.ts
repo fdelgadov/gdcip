@@ -3,6 +3,56 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { GlobalService } from './global.service';
 
+export interface PartidoResponseDTO {
+  faseId : number;
+  equipo1 : {
+    id: number,
+    email: string,
+    nombre: string,
+    entrenador: string,
+    grupoId: number,
+    campeonatoId: number
+  };
+  equipo2 : {
+    id: number,
+    email: string,
+    nombre: string,
+    entrenador: string,
+    grupoId: number,
+    campeonatoId: number
+  };
+  fecha : string;
+  tipoResultado : string;
+  marcadorEquipo1 : number;
+  marcadorEquipo2 : number;
+  mejorJugadorId : number;
+  id : number;
+};
+
+export interface PartidoDetalleRequestDTO {
+  goles: any[];
+  tarjetasAmarillas: any[];
+  tarjetasRojas: any[];
+  tarjetasAzules: any[];
+  faltas: any[];
+  alineacion: any[];
+  sustituciones: any[];
+  golesContra: any[];
+  asistencias: any[];
+};
+
+export interface PartidoDTO {
+  id: number,
+  faseId: number,
+  equipo1Id: number,
+  equipo2Id: number,
+  fecha: string,
+  tipoResultado: string,
+  marcadorEquipo1: number,
+  marcadorEquipo2: number,
+  mejorJugadorId: number
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -31,11 +81,21 @@ export class PartidosService {
     return this.http.get(url);
   }
 
+  
+
   updatePartido(id: number, partido: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/partidos/detalle?partidoId=${id}`, partido);
+    return this.http.post(`${this.apiUrl}/partido/detalle?partidoId=${id}`, partido);
+  }
+
+  savePartido(id: number, partido: any) {
+    return this.http.post(`${this.apiUrl}/partido`, partido)
   }
 
   savePartidoDet(partidoDetalle: any){
     return this.http.post(`${this.apiUrl}/partido/detalle`, partidoDetalle)
+  }
+
+  deletePartido(id: number) {
+    return this.http.delete(`${this.apiUrl}/partido/${id}`)
   }
 }
