@@ -26,12 +26,14 @@
       <!-- Caja de Alineación -->
       <div *ngIf="!isCardBox && title !== 'Sustituciones'" class="d-flex align-items-center">
         <!-- Campo CIP -->
-        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].cip" [disabled]="isDisabled" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)"/>
+        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].cip" (input)="onCipChange(i)" [disabled]="isDisabled" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)"/>
 
         <!-- Campo Nombre del Jugador -->
-        <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline-flex me-2">
+        <select *ngIf="title !== 'Alineación'" [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline-flex me-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
+
+        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].nombre" [disabled]="true"/>  
 
         <!-- Campo Número de Camiseta -->
         <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)"/>  

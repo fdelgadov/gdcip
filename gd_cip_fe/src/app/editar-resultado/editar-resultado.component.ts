@@ -91,6 +91,7 @@ export class EditarResultadoComponent implements OnInit{
     */
     this.playerService.getPlayers().subscribe(players => {
       this.gs.updateJugadores(players)
+      this.allPlayers = players
       console.log("GS jugadores", players)
     })
   }
@@ -151,12 +152,13 @@ export class EditarResultadoComponent implements OnInit{
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
     equipo.asistencias = response.asistencias || [];
-
-    //Parte del nombre del equipo
-    const equipoId = response.equipoId || undefined;
-    const equipoData = this.allTeams.find(t => t.id === equipoId);
-
-   equipo.nombre = equipoData ? equipoData.name : 'Sin Asignar';//Aqui debe asignarse el nombre del equipo sino por default imprime Sin Asignar
+    equipo.nombre = response.nombre || equipo.nombre;
+    
+    equipo.alineacion.forEach((element: any) => {
+      const jugador = this.allPlayers.find(jugador => jugador.id === element.jugadorId)
+      element.cip = jugador.cip
+      element.nombre = jugador.name
+    });
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
