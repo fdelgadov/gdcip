@@ -1,5 +1,4 @@
 import { Component, EventEmitter, OnInit, Output} from '@angular/core';
-
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
@@ -8,7 +7,7 @@ import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
 
-//declare var $: any;
+declare var $: any;
 
 @Component({
   selector: 'app-editar-resultado',
@@ -49,14 +48,16 @@ export class EditarResultadoComponent implements OnInit{
   };
 
 
-  estado = this.gs.partidoFutbolEstado
-  equipo1Id = -1
-  equipo2Id = -1
-
   //Equipos
-  allTeams: { id: number, name: string }[] = [];  
-  selectedTeam: number | undefined;  
-  
+  allTeams: { id: number, name: string }[] = [];
+
+  selectedTeam1: number | undefined;
+  selectedTeam2: number | undefined;  
+
+    estado = this.gs.partidoFutbolEstado
+    equipo1Id = -1
+    equipo2Id = -1
+
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
@@ -69,6 +70,7 @@ export class EditarResultadoComponent implements OnInit{
     this.loadAllPlayers();
     this.loadAllTeams();
   }
+
 
   loadAllTeams(){
     this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
@@ -101,6 +103,10 @@ export class EditarResultadoComponent implements OnInit{
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
     this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
+
+    //selectedTeam es del ng-select
+    this.selectedTeam1 = this.equipo1Id;
+    this.selectedTeam2 = this.equipo2Id;
   
     console.log("Cargando partido con ID:", partidoId);
   
@@ -110,8 +116,8 @@ export class EditarResultadoComponent implements OnInit{
         console.log('Respuesta del equipo 1:', response1);
         if (response1) {
           this.mapResponseToTeam(response1, this.equipo1);
-          console.log('Nombre del equipo 1:', this.equipo1.nombre);
           this.marcador.equipo1 = this.equipo1.goles.length;
+          
         } else {
           console.error('Error: La respuesta del equipo 1 es nula o indefinida.');
         }
@@ -127,7 +133,6 @@ export class EditarResultadoComponent implements OnInit{
         console.log('Respuesta del equipo 2:', response2);
         if (response2) {
           this.mapResponseToTeam(response2, this.equipo2);
-          console.log('Nombre del equipo 2:', this.equipo2.nombre);
           this.marcador.equipo2 = this.equipo2.goles.length;
         } else {
           console.error('Error: La respuesta del equipo 2 es nula o indefinida.');
@@ -195,6 +200,20 @@ export class EditarResultadoComponent implements OnInit{
    - Al en el siguiente partido, por alguna razon intercambian datos
   */
   guardar() {
+    
+    /*Falta:
+    - Parece que hay conflicto  de id's al guardar la info de los nuevos partidos
+    - Mejorar interfaz
+    - Condicional para que no se seleccione un equipo repetido.
+    */
+    if (this.selectedTeam1 === undefined || this.selectedTeam2 === undefined) {
+      console.error('Ambos equipos deben ser seleccionados.');
+      return;
+    }
+  
+    this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
+    this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
+  
 
     const partido = {
       id: this.gs.partidoId,
@@ -360,11 +379,11 @@ Observacion:
     const nuevaTarjetaRoja = [
       ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
-        equipoId: this.equipo1Id  
+        equipoId: this.gs.partidoFutbolDTO.equipo1Id
       })),
       ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
-        equipoId: this.equipo2Id  
+        equipoId: this.gs.partidoFutbolDTO.equipo2Id 
       })),
     ];
     console.log("Nueva Tarjeta Roja", nuevaTarjetaRoja)
@@ -387,17 +406,6 @@ Observacion:
     return nuevaTarjetaAzul
   }
 
-  /*
-  Solo servia para probar el ng-select
-  cities = [
-    { id: 1, name: 'Boston' },
-    { id: 2, name: 'Miami' },
-    { id: 3, name: 'New York' },
-    { id: 4, name: 'Los Angeles' },
-    { id: 5, name: 'Dallas' }
-  ];
-  
-  selectedCity: number | undefined;*/
   
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")

@@ -52,8 +52,8 @@
            [items]="allTeams"
            bindLabel="name"
            bindValue="id"
-           placeholder="Select a team"
-           [(ngModel)]="selectedTeam"
+           placeholder="Select a team 1"
+           [(ngModel)]="selectedTeam1"
            [searchable]="true">
       </ng-select>
       
@@ -91,6 +91,16 @@
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       <h2>{{ equipo2.nombre }}</h2>
+      <ng-select class="custom"
+           [items]="allTeams"
+           bindLabel="name"
+           bindValue="id"
+           placeholder="Select a team2"
+           [(ngModel)]="selectedTeam2"
+           [searchable]="true">
+      </ng-select>
+
+
       <div class="details w-100">
         <app-editable-box *ngIf="selectedStatus === estado.NO_REALIZADO" 
                       title="Alineación" 
