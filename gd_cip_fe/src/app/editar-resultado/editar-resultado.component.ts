@@ -204,12 +204,18 @@ export class EditarResultadoComponent implements OnInit{
     /*Falta:
     - Parece que hay conflicto  de id's al guardar la info de los nuevos partidos
     - Mejorar interfaz
-    - Condicional para que no se seleccione un equipo repetido.
     */
+
+    //Por mientras un condicional para evitar equipo repetidos
     if (this.selectedTeam1 === undefined || this.selectedTeam2 === undefined) {
       console.error('Ambos equipos deben ser seleccionados.');
       return;
     }
+
+    if (this.selectedTeam1 === this.selectedTeam2) {
+      console.error('No puedes seleccionar el mismo equipo para ambos.');
+      return;
+  }
   
     this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
     this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
