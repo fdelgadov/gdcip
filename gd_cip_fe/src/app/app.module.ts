@@ -60,6 +60,9 @@ import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasifica
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
 
+// angular select
+import { NgSelectModule } from '@ng-select/ng-select';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -123,7 +126,8 @@ import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nu
     MatListModule,
     MatIconModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    NgSelectModule
   ],
   providers: [],
   bootstrap: [AppComponent]
