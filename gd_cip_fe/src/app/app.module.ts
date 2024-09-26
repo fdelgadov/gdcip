@@ -60,6 +60,7 @@ import { ListaDeportesComponent } from './lista-deportes/lista-deportes.componen
 import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
+import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
 
 // angular select
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -99,7 +100,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ListaDeportesComponent,
     ClasificacionUsuarioComponent,
     EquipoVistaUsuarioComponent,
-    BotonNuevoCampeonatoComponent
+    BotonNuevoCampeonatoComponent,
+    GestionUsuariosComponent
   ],
   imports: [
     BrowserModule,
