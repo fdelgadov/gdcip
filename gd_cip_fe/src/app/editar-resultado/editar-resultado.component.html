@@ -46,16 +46,18 @@
   <div class="teams row mt-4 justify-content-center">
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light mb-4 mb-md-0 me-md-4">
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
-      <h2>{{ equipo1.nombre }}</h2>
       
-      <ng-select class="custom"
-           [items]="allTeams"
-           bindLabel="name"
-           bindValue="id"
-           placeholder="Select a team 1"
-           [(ngModel)]="selectedTeam1"
-           [searchable]="true">
+      
+      
+      <ng-select style="margin-bottom: 20px;margin-top: 20px;"
+          [items]="allTeams"
+          bindLabel="name"
+          bindValue="id"
+          placeholder="Selecciona al Equipo 1"
+          [(ngModel)]="selectedTeam1"
+          [searchable]="true">
       </ng-select>
+      
       
 
       <div class="details w-100">
@@ -90,12 +92,12 @@
   
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
-      <h2>{{ equipo2.nombre }}</h2>
-      <ng-select class="custom"
+      
+      <ng-select style="margin-bottom: 20px;margin-top: 20px;"
            [items]="allTeams"
            bindLabel="name"
            bindValue="id"
-           placeholder="Select a team2"
+           placeholder="Selecciona al Equipo 2"
            [(ngModel)]="selectedTeam2"
            [searchable]="true">
       </ng-select>

@@ -202,7 +202,6 @@ export class EditarResultadoComponent implements OnInit{
   guardar() {
     
     /*Falta:
-    - Parece que hay conflicto  de id's al guardar la info de los nuevos partidos
     - Mejorar interfaz
     */
 
