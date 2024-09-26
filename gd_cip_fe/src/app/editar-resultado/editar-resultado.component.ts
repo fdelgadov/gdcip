@@ -1,13 +1,11 @@
 import { Component, EventEmitter, OnInit, Output} from '@angular/core';
-
-
-
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { RegisterUserComponent } from '../register-user/register-user.component';
 import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
+import { Equipo, EquipoService } from '../services/equipo.service';
 
 declare var $: any;
 
@@ -49,19 +47,38 @@ export class EditarResultadoComponent implements OnInit{
     equipo2: 0
   };
 
-  estado = this.gs.partidoFutbolEstado
-  equipo1Id = -1
-  equipo2Id = -1
+
+  //Equipos
+  allTeams: { id: number, name: string }[] = [];
+
+  selectedTeam1: number | undefined;
+  selectedTeam2: number | undefined;  
+
+    estado = this.gs.partidoFutbolEstado
+    equipo1Id = -1
+    equipo2Id = -1
 
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
+    private equipoService: EquipoService,
     private gs: GlobalService
   ) { }
 
   ngOnInit() {
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
+    this.loadAllTeams();
+  }
+
+
+  loadAllTeams(){
+    this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
+      this.allTeams = equipos.map(equipo => ({
+        id: equipo.id ?? 0,   
+        name: equipo.nombre   
+      }));
+    });
   }
 
   loadAllPlayers() {
@@ -86,6 +103,10 @@ export class EditarResultadoComponent implements OnInit{
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
     this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
+
+    //selectedTeam es del ng-select
+    this.selectedTeam1 = this.equipo1Id;
+    this.selectedTeam2 = this.equipo2Id;
   
     console.log("Cargando partido con ID:", partidoId);
   
@@ -96,6 +117,7 @@ export class EditarResultadoComponent implements OnInit{
         if (response1) {
           this.mapResponseToTeam(response1, this.equipo1);
           this.marcador.equipo1 = this.equipo1.goles.length;
+          
         } else {
           console.error('Error: La respuesta del equipo 1 es nula o indefinida.');
         }
@@ -178,6 +200,25 @@ export class EditarResultadoComponent implements OnInit{
    - Al en el siguiente partido, por alguna razon intercambian datos
   */
   guardar() {
+    
+    /*Falta:
+    - Mejorar interfaz
+    */
+
+    //Por mientras un condicional para evitar equipo repetidos
+    if (this.selectedTeam1 === undefined || this.selectedTeam2 === undefined) {
+      console.error('Ambos equipos deben ser seleccionados.');
+      return;
+    }
+
+    if (this.selectedTeam1 === this.selectedTeam2) {
+      console.error('No puedes seleccionar el mismo equipo para ambos.');
+      return;
+  }
+  
+    this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
+    this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
+  
 
     const partido = {
       id: this.gs.partidoId,
@@ -343,11 +384,11 @@ Observacion:
     const nuevaTarjetaRoja = [
       ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
-        equipoId: this.equipo1Id  
+        equipoId: this.gs.partidoFutbolDTO.equipo1Id
       })),
       ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
-        equipoId: this.equipo2Id  
+        equipoId: this.gs.partidoFutbolDTO.equipo2Id 
       })),
     ];
     console.log("Nueva Tarjeta Roja", nuevaTarjetaRoja)
@@ -370,15 +411,6 @@ Observacion:
     return nuevaTarjetaAzul
   }
 
-  cities = [
-    { id: 1, name: 'Boston' },
-    { id: 2, name: 'Miami' },
-    { id: 3, name: 'New York' },
-    { id: 4, name: 'Los Angeles' },
-    { id: 5, name: 'Dallas' }
-  ];
-  
-  selectedCity: number | undefined;
   
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
