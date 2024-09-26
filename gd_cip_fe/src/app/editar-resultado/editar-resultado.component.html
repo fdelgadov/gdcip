@@ -30,6 +30,13 @@
           <option *ngFor="let player of allPlayers" [value]="player.id">{{ player.name }}</option>
         </select>
       </div>
+      <div class="w-50 ps-2">
+        <!-- Cambiar ngModel a portero-->
+        <label for="bestGoalKeeper" class="form-label">Mejor Portero:</label>
+        <select id="bestGoalKeeper" [(ngModel)]="mejorJugadorId" class="form-select">
+          <option *ngFor="let player of allPlayers" [value]="player.id">{{ player.name }}</option>
+        </select>
+      </div>
     </div>
 
     <div class="score d-flex justify-content-center align-items-center">

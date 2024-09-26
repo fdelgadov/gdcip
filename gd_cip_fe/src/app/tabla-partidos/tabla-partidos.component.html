@@ -67,6 +67,7 @@
           class="status col-12 text-center mt-2"
           [ngClass]="{
             finalized: match.status === partidoFutbolEstado.REALIZADO,
+            'in-progress': match.status === partidoFutbolEstado.EN_VIVO,
             'not-started': match.status === partidoFutbolEstado.NO_REALIZADO
           }"
         >
