@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { NgSelectModule } from '@ng-select/ng-select';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
@@ -61,6 +60,9 @@ import { ListaDeportesComponent } from './lista-deportes/lista-deportes.componen
 import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
+
+// angular select
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
   declarations: [

@@ -1,8 +1,12 @@
 <div class="container player-management">
-    <h1 class="title bg-success">Jugadores</h1>
-    <div class="row justify-content-between search-add-container">
-        <div class="col-md-6 d-flex align-items-center mb-3">
-            <div class="input-group">
+    <h1 class="title bg-success text-white p-2">Jugadores</h1>
+    
+    <!-- Contenedor principal de la fila -->
+    <div class="row align-items-center mb-3">
+
+        <!-- Columna para el buscador -->
+        <div class="col-md-5 d-flex">
+            <div class="input-group w-100">
                 <div class="input-group-prepend">
                     <span class="input-group-text" id="search-icon">
                         <i class="bi bi-search"></i>
@@ -13,22 +17,29 @@
             </div>
         </div>
 
-        <!-- Dropdown para seleccionar equipo -->         
-        <div class="col-md-4 mb-3 d-flex justify-content-center">
-            <select id="team-select" class="form-select" [(ngModel)]="selectedTeam" (change)="filterByTeam()">
-                <option value="0" selected>Selecciona un equipo</option> <!-- Selecciona 'Todos' con valor 0 por defecto -->
-                <option *ngFor="let equipo of equipos" [value]="equipo.id">{{ equipo.nombre }}</option>
-            </select>
+        <!-- Columna para el selector de equipos -->
+        <div class="col-md-4 d-flex">
+            <ng-select class="w-100"
+                       [items]="equipos"
+                       bindLabel="nombre"
+                       bindValue="id"
+                       [(ngModel)]="selectedTeam"
+                       placeholder="Selecciona un equipo"
+                       (change)="filterByTeam()"
+                       [searchable]="true">
+                <!-- Opción para listar todos los jugadores -->
+                <ng-option [value]="0">Todos los equipos</ng-option>
+            </ng-select>
         </div>
-        <div class="col-md-3 mb-3">
-            <div *ngIf="esAdministrador">
-                <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
-                    <i class="bi bi-plus"></i> Añadir un jugador
-                </button>
-            </div>
-        </div>
-    </div>         
 
+        <!-- Columna para el botón de añadir jugador -->
+        <div class="col-md-3 d-flex justify-content-end">
+            <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
+                <i class="bi bi-plus"></i> Añadir un jugador
+            </button>
+        </div>
+
+    </div>
     
     <div class="row">
         <div class="col-md-6">
