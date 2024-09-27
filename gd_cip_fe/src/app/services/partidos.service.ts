@@ -58,6 +58,7 @@ export interface PartidoDTO {
 })
 export class PartidosService {
   private apiUrl = `${this.gs.rootPath}`; // Cambia esta URL según sea necesario
+  private endpoint = "partido/detalle"
 
   constructor(
     private http: HttpClient,
@@ -97,5 +98,9 @@ export class PartidosService {
 
   deletePartido(id: number) {
     return this.http.delete(`${this.apiUrl}/partido/${id}`)
+  }
+
+  deletePartidoDet(eliminarDetallePartido: any){
+    return this.http.delete(`${this.gs.rootPath}/${this.endpoint}/`, eliminarDetallePartido)
   }
 }

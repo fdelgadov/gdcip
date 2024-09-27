@@ -1,6 +1,8 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { PlayerService, Player } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
+import { Alineacion } from '../services/equipo-vista.service';
+import { AlineacionService } from '../services/alineacion.service';
 
 @Component({
   selector: 'app-editable-box',
@@ -10,6 +12,7 @@ import { GlobalService } from '../services/global.service';
 export class EditableBoxComponent implements OnInit {
   @Input() title: string = '';
   @Input() items: any[] = [];
+  @Input() itemsEliminar: any[] = []
   @Input() isCardBox: boolean = false;
   @Input() isDisabled: boolean = false;
   @Input() equipoId = -1;
@@ -24,8 +27,7 @@ export class EditableBoxComponent implements OnInit {
   jugadorSaleId: number | null = null;
 
   constructor(
-    private playerService: PlayerService,
-    private gs: GlobalService
+    private gs: GlobalService,
   ) {}
 
   ngOnInit() {
@@ -72,8 +74,10 @@ export class EditableBoxComponent implements OnInit {
   }
 
   removeItem(index: number) {
+    this.itemsEliminar.push(this.items[index])
     this.items.splice(index, 1);
     this.updateItems();
+    console.log(`items eliminados`, this.itemsEliminar)
   }
 
   updateItems() {

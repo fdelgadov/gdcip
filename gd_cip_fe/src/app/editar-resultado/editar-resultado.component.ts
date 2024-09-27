@@ -37,6 +37,28 @@ export class EditarResultadoComponent implements OnInit{
     asistencias: []
   };
 
+  partidoEquipo1DetDel: any =  {
+    goles: [],
+    tarjetasAmarillas: [],
+    tarjetasRojas: [],
+    tarjetasAzules: [],
+    faltas: [],
+    alineacion: [],
+    sustituciones: [],
+    golesContra: [],
+  }
+
+  partidoEquipo2DetDel: any = {
+    goles: [],
+    tarjetasAmarillas: [],
+    tarjetasRojas: [],
+    tarjetasAzules: [],
+    faltas: [],
+    alineacion: [],
+    sustituciones: [],
+    golesContra: [],
+  }
+
   //mejorJugador: string | null = null;
   mejorJugadorId: number | null = null;
   allPlayers: any[] = [];
@@ -249,7 +271,7 @@ export class EditarResultadoComponent implements OnInit{
       tarjetasRojas: this.getNuevaTarjetaRoja(),
       tarjetasAzules: this.getNuevaTarjetaAzul(),
       faltas: this.getNuevasFaltas(),
-      alineacion: this.getNuevaAlineacion(),
+      alineacion: this.getNuevaAlineacion(this.equipo1.alineacion, this.equipo2.alineacion),
       sustituciones: this.getNuevaSustitucion(),
       golesContra: this.getNuevoGolEnContra(),
       portero: [],
@@ -263,6 +285,21 @@ export class EditarResultadoComponent implements OnInit{
 
       this.onGuardarExitoso.emit();
       this.gs.emitUpdatePartidos()
+    })
+  
+    const eliminarDetallePartido = {
+      goles: [],
+      tarjetasAmarillas: [],
+      tarjetasRojas: [],
+      tarjetasAzules: [],
+      faltas: [],
+      alineacion: this.getNuevaAlineacion(this.partidoEquipo1DetDel.alineacion, this.partidoEquipo2DetDel.alineacion),
+      sustituciones: [],
+      golesContra: [],
+    }
+
+    this.partidoService.deletePartidoDet(eliminarDetallePartido).subscribe((data) => {
+      console.log("Detalles eliminados", data)
     })
   }
 
@@ -330,14 +367,14 @@ export class EditarResultadoComponent implements OnInit{
    - Se guarda con -1 en EquipoId FIX
 */
 
-  getNuevaAlineacion(){
+  getNuevaAlineacion(alineacion1: any[], alineacion2: any[]){
     
     const nuevaAlineacion = [
-      ...this.equipo1.alineacion.map((jugador:any) => ({
+      ...alineacion1.map((jugador:any) => ({
         ...jugador,
         equipoId: this.equipo1Id
       })),
-      ...this.equipo2.alineacion.map((jugador:any) => ({
+      ...alineacion2.map((jugador:any) => ({
         ...jugador,
         equipoId: this.equipo2Id
       }))
