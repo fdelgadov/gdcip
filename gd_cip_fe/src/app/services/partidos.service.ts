@@ -101,6 +101,8 @@ export class PartidosService {
   }
 
   deletePartidoDet(eliminarDetallePartido: any){
-    return this.http.delete(`${this.gs.rootPath}/${this.endpoint}/`, eliminarDetallePartido)
+    return this.http.delete(`${this.gs.rootPath}/${this.endpoint}`, {
+      body: eliminarDetallePartido
+    })
   }
 }

@@ -31,6 +31,7 @@ export class EditableBoxComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    console.log("ngOnInit()")
     this.loadPlayers();
   }
 
@@ -69,6 +70,8 @@ export class EditableBoxComponent implements OnInit {
     })
     
     this.cambiaPuntaje ? this.onCambiarPuntaje.emit(equipoId) :
+
+    console.log("items", this.items)
 
     this.updateItems();
   }

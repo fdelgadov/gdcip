@@ -37,28 +37,8 @@ export class EditarResultadoComponent implements OnInit{
     asistencias: []
   };
 
-  partidoEquipo1DetDel: any =  {
-    goles: [],
-    tarjetasAmarillas: [],
-    tarjetasRojas: [],
-    tarjetasAzules: [],
-    faltas: [],
-    alineacion: [],
-    sustituciones: [],
-    golesContra: [],
-  }
-
-  partidoEquipo2DetDel: any = {
-    goles: [],
-    tarjetasAmarillas: [],
-    tarjetasRojas: [],
-    tarjetasAzules: [],
-    faltas: [],
-    alineacion: [],
-    sustituciones: [],
-    golesContra: [],
-  }
-
+  partidoEquipo1DetDel: any
+  partidoEquipo2DetDel: any
   //mejorJugador: string | null = null;
   mejorJugadorId: number | null = null;
   allPlayers: any[] = [];
@@ -88,6 +68,8 @@ export class EditarResultadoComponent implements OnInit{
   ) { }
 
   ngOnInit() {
+    console.log("ngOnInit()")
+    this.inicializarEliminarDetalles()
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
     this.loadAllTeams();
@@ -236,7 +218,7 @@ export class EditarResultadoComponent implements OnInit{
     if (this.selectedTeam1 === this.selectedTeam2) {
       console.error('No puedes seleccionar el mismo equipo para ambos.');
       return;
-  }
+    }
   
     this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
     this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
@@ -298,8 +280,10 @@ export class EditarResultadoComponent implements OnInit{
       golesContra: [],
     }
 
+    console.log("eliminarDetPar", eliminarDetallePartido)
     this.partidoService.deletePartidoDet(eliminarDetallePartido).subscribe((data) => {
       console.log("Detalles eliminados", data)
+      this.inicializarEliminarDetalles()
     })
   }
 
@@ -460,5 +444,29 @@ Observacion:
       this.onGuardarExitoso.emit()
       this.gs.emitUpdatePartidos()
     })
+  }
+
+  inicializarEliminarDetalles(){
+    this.partidoEquipo1DetDel = {
+      goles: [],
+      tarjetasAmarillas: [],
+      tarjetasRojas: [],
+      tarjetasAzules: [],
+      faltas: [],
+      alineacion: [],
+      sustituciones: [],
+      golesContra: [],
+    }
+
+    this.partidoEquipo2DetDel = {
+      goles: [],
+      tarjetasAmarillas: [],
+      tarjetasRojas: [],
+      tarjetasAzules: [],
+      faltas: [],
+      alineacion: [],
+      sustituciones: [],
+      golesContra: [],
+    }
   }
 }
