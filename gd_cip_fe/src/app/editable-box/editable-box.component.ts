@@ -15,10 +15,9 @@ export class EditableBoxComponent implements OnInit {
   @Input() itemsEliminar: any[] = []
   @Input() isCardBox: boolean = false;
   @Input() isDisabled: boolean = false;
-  @Input() equipoId = -1;
   @Input() golContra = 0;
   @Input() cambiaPuntaje = false; 
-  @Input() equipo1 = false
+  @Input() numeroEquipo = 1
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
 
@@ -26,7 +25,7 @@ export class EditableBoxComponent implements OnInit {
   players: any[] = [];
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
-  
+  equipoId = -1 
 
   constructor(
     private gs: GlobalService,
@@ -52,7 +51,7 @@ export class EditableBoxComponent implements OnInit {
   }
 
   loadEquipoId(){
-    if (this.equipo1) {
+    if (this.numeroEquipo == 1) {
       this.gs.equipo1Id$.subscribe(() => {
         this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
         console.log("equipo1Id actualizado", this.equipoId)
