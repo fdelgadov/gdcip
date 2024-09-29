@@ -3,6 +3,8 @@ import { PlayerService, Player } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { Alineacion } from '../services/equipo-vista.service';
 import { AlineacionService } from '../services/alineacion.service';
+import { reference } from '@popperjs/core';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-editable-box',
@@ -22,7 +24,7 @@ export class EditableBoxComponent implements OnInit {
   @Output() onCambiarPuntaje = new EventEmitter<number>();
 
   isOpen: boolean = false;
-  players: any[] = [];
+  players: Player[] = [];
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
   equipoId = -1 
@@ -51,11 +53,35 @@ export class EditableBoxComponent implements OnInit {
   }
 
   loadEquipoId(){
+    if (this.numeroEquipo == 1)
+      this.subscribeEquipoId('equipo1Id', this.gs.equipo1Id$)
+    else
+      this.subscribeEquipoId('equipo2Id', this.gs.equipo2Id$)
+  }
+  
+  subscribeEquipoId(equiopIdProp: 'equipo1Id' | 'equipo2Id', equipoId$: Observable<void>){
+    this.equipoId = this.gs.partidoFutbolDTO[equiopIdProp]
+    equipoId$.subscribe(() => {
+      this.equipoId = this.gs.partidoFutbolDTO[equiopIdProp]
+      //console.log(`${equiopIdProp} actualizado`, this.equipoId)
+      
+      if (this.title == 'Alineación') {
+        this.players = this.players.filter(jugador => jugador.equipoID == this.equipoId)
+        console.log(`Jugadores ${equiopIdProp}`, this.players)
+      }
+
+      this.items.splice(0, this.items.length)
+      this.updateItems()
+    })
+
+    // Redundante
+    /*
     if (this.numeroEquipo == 1) {
       this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
       this.gs.equipo1Id$.subscribe(() => {
         this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
         console.log("equipo1Id actualizado", this.equipoId)
+
         this.items.splice(0, this.items.length)
         this.updateItems()
       })
@@ -65,10 +91,12 @@ export class EditableBoxComponent implements OnInit {
       this.gs.equipo2Id$.subscribe(() => {
         this.equipoId = this.gs.partidoFutbolDTO.equipo2Id
         console.log("equipo2Id actualizado", this.equipoId)
+
         this.items.splice(0, this.items.length)
         this.updateItems()
       })
     }
+    */
   }
 
   addItem() {
