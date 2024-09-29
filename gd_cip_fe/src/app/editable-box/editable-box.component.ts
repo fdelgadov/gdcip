@@ -44,7 +44,7 @@ export class EditableBoxComponent implements OnInit {
     this.gs.jugadores$.subscribe(data => {
       this.players = data
       //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
-      console.log("editable-box", this.players)
+      //console.log("editable-box", this.players)
     })
   }
 
