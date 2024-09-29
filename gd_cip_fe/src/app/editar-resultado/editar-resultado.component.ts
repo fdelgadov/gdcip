@@ -221,7 +221,7 @@ export class EditarResultadoComponent implements OnInit{
 
   guardar() {
     
-
+    //Asegurar la asignacion del ID para cada equipo
     if (this.selectedTeam1 && this.selectedTeam2) {
       console.log('Seleccionados:', this.selectedTeam1, this.selectedTeam2);
       this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
@@ -353,17 +353,13 @@ export class EditarResultadoComponent implements OnInit{
 
     return nuevosGolesEnContra
   }
-  /*
-   Observacion:
-   - En el primer partido funciona bien
-   - En el segundo partido, la info del equipo1 se guarda en Eq2 y lo mismo al reves
-*/
+ 
   getNuevaSustitucion(){
 
     const nuevaSustitucion = [
       ...this.equipo1.sustituciones.map((sustitucion: any) => ({
         ...sustitucion,
-        equipoId: this.equipo1Id//El id del equipo se guardaba en -1, asi que asigne aqui el id
+        equipoId: this.equipo1Id
       })),
       ...this.equipo2.sustituciones.map((sustitucion: any) => ({
         ...sustitucion,
@@ -393,13 +389,6 @@ export class EditarResultadoComponent implements OnInit{
     return nuevaAlineacion
   }
   
-
-
-/*
-Observacion: 
-- Al crear una tarjeta, inicializa con amarilla, y ese valor es vacio y no  se guarda al asginarle un jugador
-- Al cambiar de tarjeta, se pondra en amarillo otra vez y ahi recien se guardaran los valores.
-*/
 
   getNuevaTarjetaAmarilla(){
     const nuevaTarjetaAmarilla = [
@@ -487,3 +476,10 @@ Observacion:
     }
   }
 }
+
+/*
+  Falta:
+  - Actuailizar al eliminar goles
+  - Actualizar cuando se eliminan otros atributos del partido
+  - Aun se desconoce sobre el campo de asistencias
+*/
