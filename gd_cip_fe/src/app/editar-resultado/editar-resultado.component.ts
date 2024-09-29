@@ -267,14 +267,14 @@ export class EditarResultadoComponent implements OnInit{
     });
 
     const detallePartido = {
-      goles: this.getNuevosGoles(),
+      goles: this.getNuevosGoles(this.equipo1.goles, this.equipo2.goles),
       tarjetasAmarillas: this.getNuevaTarjetaAmarilla(),
       tarjetasRojas: this.getNuevaTarjetaRoja(),
       tarjetasAzules: this.getNuevaTarjetaAzul(),
-      faltas: this.getNuevasFaltas(),
+      faltas: this.getNuevasFaltas(this.equipo1.faltas, this.equipo2.faltas),
       alineacion: this.getNuevaAlineacion(this.equipo1.alineacion, this.equipo2.alineacion),
       sustituciones: this.getNuevaSustitucion(),
-      golesContra: this.getNuevoGolEnContra(),
+      golesContra: this.getNuevoGolEnContra(this.equipo1.golEnContra, this.equipo2.golEnContra),
       portero: [],
       jugadasPartido: []
     }
@@ -289,14 +289,14 @@ export class EditarResultadoComponent implements OnInit{
     })
   
     const eliminarDetallePartido = {
-      goles: [],
+      goles: this.getNuevosGoles(this.partidoEquipo1DetDel.goles, this.partidoEquipo2DetDel.goles),
       tarjetasAmarillas: [],
       tarjetasRojas: [],
       tarjetasAzules: [],
-      faltas: [],
+      faltas: this.getNuevosGoles(this.partidoEquipo1DetDel.faltas, this.partidoEquipo2DetDel.faltas),
       alineacion: this.getNuevaAlineacion(this.partidoEquipo1DetDel.alineacion, this.partidoEquipo2DetDel.alineacion),
       sustituciones: [],
-      golesContra: [],
+      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golesContra, this.partidoEquipo2DetDel.golesContra),
     }
 
     console.log("eliminarDetPar", eliminarDetallePartido)
@@ -306,7 +306,37 @@ export class EditarResultadoComponent implements OnInit{
     })
   }
 
-  getNuevosGoles() {
+  getNuevaAlineacion(alineacion1: any[], alineacion2: any[]){
+    
+    const nuevaAlineacion = [
+      ...alineacion1.map((jugador:any) => ({
+        ...jugador,
+      })),
+      ...alineacion2.map((jugador:any) => ({
+        ...jugador,
+      }))
+    ];
+
+    console.log("Nueva Alineacion", nuevaAlineacion)
+
+    return nuevaAlineacion
+  }
+
+  getNuevosGoles(gol1: any[], gol2: any[]) {
+    const nuevosGoles = [
+      ...gol1.map((gol:any) => ({
+        ...gol,
+      })),
+      ...gol2.map((gol:any) => ({
+        ...gol,
+      }))
+    ];
+    console.log("Nuevos goles", nuevosGoles)
+
+    return nuevosGoles
+  }
+
+  /*getNuevosGoles() {
     const nuevosGoles = [
       ...this.equipo1.goles.map((gol: any) => ({
         ...gol,
@@ -320,35 +350,51 @@ export class EditarResultadoComponent implements OnInit{
     console.log("Nuevos goles", nuevosGoles)
 
     return nuevosGoles
-  }
+  }*/
 
-  getNuevasFaltas() {
+  
+  getNuevasFaltas(faltas1: any[], faltas2: any[]) {
     const nuevasFaltas = [
-      ...this.equipo1.faltas.map((falta: any) => ({
+      ...faltas1.map((falta:any) => ({
+        ...falta,
+      })),
+      ...faltas2.map((falta:any) => ({
+        ...falta,
+      }))
+
+      /*...this.equipo1.faltas.map((falta: any) => ({
         ...falta,
         equipoId: this.equipo1Id
       })),
       ...this.equipo2.faltas.map((falta: any) => ({
         ...falta,
         equipoId: this.equipo2Id
-      })),
-    ]
+      })),*/
+    ];
     console.log("Nuevas faltas:", nuevasFaltas)
 
     return nuevasFaltas
   }
 
-  getNuevoGolEnContra(){
+  getNuevoGolEnContra(golEnContra1: any[], golEnContra2: any[]){
     const nuevosGolesEnContra = [
-      ...this.equipo1.golEnContra.map((golesEnContra: any) => ({
+
+      ...golEnContra1.map((golesEnContra:any) => ({
+        ...golesEnContra,
+      })),
+      ...golEnContra2.map((golesEnContra:any) => ({
+        ...golesEnContra,
+      }))
+
+      /*...this.equipo1.golEnContra.map((golesEnContra: any) => ({
         ...golesEnContra,
         equipoId: this.equipo1Id
       })),
       ...this.equipo2.golEnContra.map((golesEnContra: any) => ({
         ...golesEnContra,
         equipoId: this.equipo2Id
-      }))
-    ]
+      }))*/
+    ];
     console.log("Nuevos goles en contra", nuevosGolesEnContra)
 
     return nuevosGolesEnContra
@@ -371,22 +417,6 @@ export class EditarResultadoComponent implements OnInit{
     console.log("Nueva Sustitucion", nuevaSustitucion)
 
     return nuevaSustitucion
-  }
-/* Se elimina solo: Estado en vivo, alineacion del equipo 1,  */
-  getNuevaAlineacion(alineacion1: any[], alineacion2: any[]){
-    
-    const nuevaAlineacion = [
-      ...alineacion1.map((jugador:any) => ({
-        ...jugador,
-      })),
-      ...alineacion2.map((jugador:any) => ({
-        ...jugador,
-      }))
-    ];
-
-    console.log("Nueva Alineacion", nuevaAlineacion)
-
-    return nuevaAlineacion
   }
   
 
