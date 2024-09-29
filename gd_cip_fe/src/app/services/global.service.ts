@@ -32,7 +32,7 @@ export class GlobalService {
 
   getJugadores() {
     this.jugadoresSubject.getValue()
-  }
+  } 
 
   emitUpdatePartidos() {
     this.updatePartidoSubject.next()

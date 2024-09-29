@@ -100,6 +100,7 @@ export class EditarResultadoComponent implements OnInit{
 
 
   loadPartido(partidoId: number) {
+    
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
     this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
@@ -113,8 +114,8 @@ export class EditarResultadoComponent implements OnInit{
     // Equipo 1
     this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(
       response1 => {
-        console.log('Respuesta del equipo 1:', response1);
         if (response1) {
+          console.log('Respuesta del equipo 1:', response1);
           this.mapResponseToTeam(response1, this.equipo1);
           this.marcador.equipo1 = this.equipo1.goles.length;
           
@@ -130,8 +131,8 @@ export class EditarResultadoComponent implements OnInit{
     // Equipo 2
     this.partidoService.getPartidoEquipo(partidoId, 2).subscribe(
       response2 => {
-        console.log('Respuesta del equipo 2:', response2);
         if (response2) {
+          console.log('Respuesta del equipo 2:', response2);
           this.mapResponseToTeam(response2, this.equipo2);
           this.marcador.equipo2 = this.equipo2.goles.length;
         } else {
@@ -158,11 +159,15 @@ export class EditarResultadoComponent implements OnInit{
     equipo.golEnContra = response.golesContra || [];
     equipo.asistencias = response.asistencias || [];
     equipo.nombre = response.nombre || equipo.nombre;
+
+    console.log('Equipo asignado:', equipo.nombre, equipo);
     
     equipo.alineacion.forEach((element: any) => {
       const jugador = this.allPlayers.find(jugador => jugador.id === element.jugadorId)
-      element.cip = jugador.cip
-      element.nombre = jugador.name
+      if (jugador) {
+        element.cip = jugador.cip;
+        element.nombre = jugador.name;
+      }
     });
   }
 
@@ -197,13 +202,20 @@ export class EditarResultadoComponent implements OnInit{
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
   /*Observacion:
-   - Al en el siguiente partido, por alguna razon intercambian datos
+   - Al crear un nuevo partido el siguiente partido, por alguna razon intercambian datos
   */
+
   guardar() {
     
-    /*Falta:
-    - Mejorar interfaz
-    */
+
+    if (this.selectedTeam1 && this.selectedTeam2) {
+      console.log('Seleccionados:', this.selectedTeam1, this.selectedTeam2);
+      this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
+      this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
+    
+      this.equipo1Id = this.selectedTeam1;
+      this.equipo2Id = this.selectedTeam2;
+    }
 
     //Por mientras un condicional para evitar equipo repetidos
     if (this.selectedTeam1 === undefined || this.selectedTeam2 === undefined) {
@@ -214,10 +226,7 @@ export class EditarResultadoComponent implements OnInit{
     if (this.selectedTeam1 === this.selectedTeam2) {
       console.error('No puedes seleccionar el mismo equipo para ambos.');
       return;
-  }
-  
-    this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
-    this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
+    }
   
 
     const partido = {
@@ -263,13 +272,24 @@ export class EditarResultadoComponent implements OnInit{
 
       this.onGuardarExitoso.emit();
       this.gs.emitUpdatePartidos()
-    })
+
+      // Recargar después de guardar detalles del partido
+      this.loadAllTeams();
+      this.loadPartido(this.gs.partidoId);
+
+    });
   }
 
   getNuevosGoles() {
     const nuevosGoles = [
-      ...this.equipo1.goles,
-      ...this.equipo2.goles
+      ...this.equipo1.goles.map((gol: any) => ({
+        ...gol,
+        equipoId: this.equipo1Id
+      })),
+      ...this.equipo2.goles.map((gol: any) => ({
+        ...gol,
+        equipoId: this.equipo2Id
+      }))
     ]
     console.log("Nuevos goles", nuevosGoles)
 
@@ -278,8 +298,14 @@ export class EditarResultadoComponent implements OnInit{
 
   getNuevasFaltas() {
     const nuevasFaltas = [
-      ...this.equipo1.faltas,
-      ...this.equipo2.faltas
+      ...this.equipo1.faltas.map((falta: any) => ({
+        ...falta,
+        equipoId: this.equipo1Id
+      })),
+      ...this.equipo2.faltas.map((falta: any) => ({
+        ...falta,
+        equipoId: this.equipo2Id
+      })),
     ]
     console.log("Nuevas faltas:", nuevasFaltas)
 
@@ -288,22 +314,23 @@ export class EditarResultadoComponent implements OnInit{
 
   getNuevoGolEnContra(){
     const nuevosGolesEnContra = [
-      ...this.equipo1.golEnContra,
-      ...this.equipo2.golEnContra
+      ...this.equipo1.golEnContra.map((golesEnContra: any) => ({
+        ...golesEnContra,
+        equipoId: this.equipo1Id
+      })),
+      ...this.equipo2.golEnContra.map((golesEnContra: any) => ({
+        ...golesEnContra,
+        equipoId: this.equipo2Id
+      }))
     ]
     console.log("Nuevos goles en contra", nuevosGolesEnContra)
 
     return nuevosGolesEnContra
   }
   /*
-  Sustitucion:
-   - Actualiza
-   - Se guarda con -1 en EquipoId: fix
-
    Observacion:
    - En el primer partido funciona bien
    - En el segundo partido, la info del equipo1 se guarda en Eq2 y lo mismo al reves
-
 */
   getNuevaSustitucion(){
 
@@ -324,12 +351,6 @@ export class EditarResultadoComponent implements OnInit{
     return nuevaSustitucion
   }
 
-  /*
-  Alineaciones:
-   - Actualiza y guarda las nuevas sustituciones, pero hay un error de asignacion en los id: FIX
-   - Se guarda con -1 en EquipoId FIX
-*/
-
   getNuevaAlineacion(){
     
     const nuevaAlineacion = [
@@ -348,16 +369,9 @@ export class EditarResultadoComponent implements OnInit{
     return nuevaAlineacion
   }
   
-  /*
-    jugadas de partido y asistencias ?????
-  */
 
 
-
-/*Manejo de tarjetas
-    - Situacion similar a las anteriores FIX
-    -Actualiza datos existentes, pero no lo guarda FIX
-    -color de equipoID = -1 FIX
+/*
 Observacion: 
 - Al crear una tarjeta, inicializa con amarilla, y ese valor es vacio y no  se guarda al asginarle un jugador
 - Al cambiar de tarjeta, se pondra en amarillo otra vez y ahi recien se guardaran los valores.

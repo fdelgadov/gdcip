@@ -78,6 +78,7 @@ export class PartidosService {
 
   getPartidoEquipo(partidoId: number, equipoId: number): Observable<any> {
     const url = `${this.apiUrl}/partido/detalle?partidoId=${partidoId}&equipoId=${equipoId}`;
+    
     return this.http.get(url);
   }
 
