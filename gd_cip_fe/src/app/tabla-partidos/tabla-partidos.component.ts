@@ -116,6 +116,9 @@ export class TablaPartidosComponent implements OnInit {
       if (this.matchDates.length > 0) {
         this.selectedDate = this.matchDates[0].fecha;
       }
+      else {
+        this.selectedDate = "fecha-hoy"
+      }
     });
   }
 
