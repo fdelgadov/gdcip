@@ -18,6 +18,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() equipoId = -1;
   @Input() golContra = 0;
   @Input() cambiaPuntaje = false; 
+  @Input() equipo1 = false
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
 
@@ -25,6 +26,7 @@ export class EditableBoxComponent implements OnInit {
   players: any[] = [];
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
+  
 
   constructor(
     private gs: GlobalService,
@@ -32,7 +34,8 @@ export class EditableBoxComponent implements OnInit {
 
   ngOnInit() {
     console.log("ngOnInit()")
-    this.loadPlayers();
+    this.loadPlayers()
+    this.loadEquipoId()
   }
 
   loadPlayers() {
@@ -48,7 +51,26 @@ export class EditableBoxComponent implements OnInit {
     })
   }
 
-  addItem(equipoId: number) {
+  loadEquipoId(){
+    if (this.equipo1) {
+      this.gs.equipo1Id$.subscribe(() => {
+        this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
+        console.log("equipo1Id actualizado", this.equipoId)
+        this.items.splice(0, this.items.length)
+        this.updateItems()
+      })
+    }
+    else {
+      this.gs.equipo2Id$.subscribe(() => {
+        this.equipoId = this.gs.partidoFutbolDTO.equipo2Id
+        console.log("equipo2Id actualizado", this.equipoId)
+        this.items.splice(0, this.items.length)
+        this.updateItems()
+      })
+    }
+  }
+
+  addItem() {
     if (this.isOpen == true) {
       this.toggle();
     }
@@ -65,11 +87,11 @@ export class EditableBoxComponent implements OnInit {
 
     this.items.push({
       partidoId: this.gs.partidoFutbolDTO.id,
-      equipoId: equipoId,
+      equipoId: this.equipoId,
       enContra: this.golContra
     })
     
-    this.cambiaPuntaje ? this.onCambiarPuntaje.emit(equipoId) :
+    this.cambiaPuntaje ? this.onCambiarPuntaje.emit(this.equipoId) :
 
     console.log("items", this.items)
 

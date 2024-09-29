@@ -198,6 +198,16 @@ export class EditarResultadoComponent implements OnInit{
     console.log('Estado del partido cambiado a:', newStatus);
   }
 
+  onItemSelected(flag: number, equipoId: number){
+    console.log("onItemSelected")
+    if (flag == 1) {
+      this.gs.updateEquipo1Id(equipoId)
+    }
+    else {
+      this.gs.updateEquipo2Id(equipoId)
+    }
+  }
+
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
   /*Observacion:
@@ -356,11 +366,9 @@ export class EditarResultadoComponent implements OnInit{
     const nuevaAlineacion = [
       ...alineacion1.map((jugador:any) => ({
         ...jugador,
-        equipoId: this.equipo1Id
       })),
       ...alineacion2.map((jugador:any) => ({
         ...jugador,
-        equipoId: this.equipo2Id
       }))
     ];
 

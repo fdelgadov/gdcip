@@ -62,7 +62,8 @@
           bindValue="id"
           placeholder="Selecciona al Equipo 1"
           [(ngModel)]="selectedTeam1"
-          [searchable]="true">
+          [searchable]="true"
+          (ngModelChange)="onItemSelected(1, $event)">
       </ng-select>
       
       
@@ -72,11 +73,12 @@
         <app-editable-box *ngIf="selectedStatus === estado.NO_REALIZADO" 
                       title="Alineación" 
                       [items]="equipo1.alineacion"
-                      [isDisabled]="false">
+                      [isDisabled]="false"
+                      [equipo1]="true">
         </app-editable-box>
         
         <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
-          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [itemsEliminar]="partidoEquipo1DetDel.alineacion" [isDisabled]="false" [equipoId]="equipo1Id"></app-editable-box>
+          <app-editable-box title="Alineación" [items]="equipo1.alineacion" [itemsEliminar]="partidoEquipo1DetDel.alineacion" [isDisabled]="true" [equipoId]="equipo1Id"></app-editable-box>
           <app-editable-box title="Goles" [items]="equipo1.goles" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)" [equipoId]="equipo1Id" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [isCardBox]="true" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Faltas" [items]="equipo1.faltas" [equipoId]="equipo1Id" [isDisabled]="false"></app-editable-box>
@@ -101,12 +103,13 @@
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       
       <ng-select style="margin-bottom: 20px;margin-top: 20px;"
-           [items]="allTeams"
-           bindLabel="name"
-           bindValue="id"
-           placeholder="Selecciona al Equipo 2"
-           [(ngModel)]="selectedTeam2"
-           [searchable]="true">
+        [items]="allTeams"
+        bindLabel="name"
+        bindValue="id"
+        placeholder="Selecciona al Equipo 2"
+        [(ngModel)]="selectedTeam2"
+        [searchable]="true"
+        (ngModelChange)="onItemSelected(2, $event)">
       </ng-select>
 
 
