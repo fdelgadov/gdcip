@@ -268,12 +268,12 @@ export class EditarResultadoComponent implements OnInit{
 
     const detallePartido = {
       goles: this.getNuevosGoles(this.equipo1.goles, this.equipo2.goles),
-      tarjetasAmarillas: this.getNuevaTarjetaAmarilla(),
-      tarjetasRojas: this.getNuevaTarjetaRoja(),
-      tarjetasAzules: this.getNuevaTarjetaAzul(),
+      tarjetasAmarillas: this.getNuevaTarjetaAmarilla(this.equipo1.tarjetas, this.equipo2.tarjetas),
+      tarjetasRojas: this.getNuevaTarjetaRoja(this.equipo1.tarjetas, this.equipo2.tarjetas),
+      tarjetasAzules: this.getNuevaTarjetaAzul(this.equipo1.tarjetas, this.equipo2.tarjetas),
       faltas: this.getNuevasFaltas(this.equipo1.faltas, this.equipo2.faltas),
       alineacion: this.getNuevaAlineacion(this.equipo1.alineacion, this.equipo2.alineacion),
-      sustituciones: this.getNuevaSustitucion(),
+      sustituciones: this.getNuevaSustitucion(this.equipo1.sustituciones, this.equipo2.sustituciones),
       golesContra: this.getNuevoGolEnContra(this.equipo1.golEnContra, this.equipo2.golEnContra),
       portero: [],
       jugadasPartido: []
@@ -290,13 +290,13 @@ export class EditarResultadoComponent implements OnInit{
   
     const eliminarDetallePartido = {
       goles: this.getNuevosGoles(this.partidoEquipo1DetDel.goles, this.partidoEquipo2DetDel.goles),
-      tarjetasAmarillas: [],
-      tarjetasRojas: [],
-      tarjetasAzules: [],
-      faltas: this.getNuevosGoles(this.partidoEquipo1DetDel.faltas, this.partidoEquipo2DetDel.faltas),
+      tarjetasAmarillas: this.getNuevaTarjetaAmarilla(this.partidoEquipo1DetDel.tarjetas,this.partidoEquipo2DetDel.tarjetas),
+      tarjetasRojas: this.getNuevaTarjetaRoja(this.partidoEquipo1DetDel.tarjetas,this.partidoEquipo2DetDel.tarjetas),
+      tarjetasAzules: this.getNuevaTarjetaAzul(this.partidoEquipo1DetDel.tarjetas,this.partidoEquipo2DetDel.tarjetas),
+      faltas: this.getNuevasFaltas(this.partidoEquipo1DetDel.faltas, this.partidoEquipo2DetDel.faltas),
       alineacion: this.getNuevaAlineacion(this.partidoEquipo1DetDel.alineacion, this.partidoEquipo2DetDel.alineacion),
-      sustituciones: [],
-      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golesContra, this.partidoEquipo2DetDel.golesContra),
+      sustituciones: this.getNuevaSustitucion(this.partidoEquipo1DetDel.sustituciones, this.partidoEquipo2DetDel.sustituciones),
+      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golesContra, this.partidoEquipo2DetDel.golesContra)
     }
 
     console.log("eliminarDetPar", eliminarDetallePartido)
@@ -400,19 +400,24 @@ export class EditarResultadoComponent implements OnInit{
     return nuevosGolesEnContra
   }
  
-  getNuevaSustitucion(){
+  getNuevaSustitucion(sustituciones1: any[], sustituciones2: any[]){
 
     const nuevaSustitucion = [
-      ...this.equipo1.sustituciones.map((sustitucion: any) => ({
+
+      ...sustituciones1.map((sustitucion:any) => ({
+        ...sustitucion,
+      })),
+      ...sustituciones2.map((sustitucion:any) => ({
+        ...sustitucion,
+      }))
+      /*...this.equipo1.sustituciones.map((sustitucion: any) => ({
         ...sustitucion,
         equipoId: this.equipo1Id
       })),
       ...this.equipo2.sustituciones.map((sustitucion: any) => ({
         ...sustitucion,
         equipoId: this.equipo2Id
-      }))
-    
-
+      }))*/
     ];
     console.log("Nueva Sustitucion", nuevaSustitucion)
 
@@ -420,16 +425,23 @@ export class EditarResultadoComponent implements OnInit{
   }
   
 
-  getNuevaTarjetaAmarilla(){
+  getNuevaTarjetaAmarilla(tarjetas1: any[], tarjetas2: any[]){
     const nuevaTarjetaAmarilla = [
-      ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
+      ...tarjetas1.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
+        ...tarjeta,
+      })),
+      ...tarjetas2.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
+        ...tarjeta,
+      }))
+      
+      /*...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
         ...tarjeta,
         equipoId: this.equipo1Id  
       })),
       ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
         ...tarjeta,
         equipoId: this.equipo2Id  
-      }))
+      }))*/
     ];
 
     console.log("Nueva Tarjeta Amarilla", nuevaTarjetaAmarilla)
@@ -437,31 +449,45 @@ export class EditarResultadoComponent implements OnInit{
     return nuevaTarjetaAmarilla
 
   }
-  getNuevaTarjetaRoja(){
+  getNuevaTarjetaRoja(tarjetas1: any[], tarjetas2: any[]){
     const nuevaTarjetaRoja = [
-      ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
+      ...tarjetas1.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
+        ...tarjeta,
+      })),
+      ...tarjetas2.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
+        ...tarjeta,
+      }))
+
+      /*...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
         equipoId: this.gs.partidoFutbolDTO.equipo1Id
       })),
       ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
         equipoId: this.gs.partidoFutbolDTO.equipo2Id 
-      })),
+      })),*/
     ];
     console.log("Nueva Tarjeta Roja", nuevaTarjetaRoja)
 
     return nuevaTarjetaRoja
   }
-  getNuevaTarjetaAzul(){
+  getNuevaTarjetaAzul(tarjetas1: any[], tarjetas2: any[]){
     const nuevaTarjetaAzul= [
-      ...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
+      ...tarjetas1.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
+        ...tarjeta,
+      })),
+      ...tarjetas2.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
+        ...tarjeta,
+      }))
+
+      /*...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
         ...tarjeta,
         equipoId: this.equipo1Id  
       })),
       ...this.equipo2.tarjetas.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
         ...tarjeta,
         equipoId: this.equipo2Id  
-      }))
+      }))*/
     ];
     console.log("Nueva Tarjeta Azul", nuevaTarjetaAzul)
 
@@ -485,9 +511,10 @@ export class EditarResultadoComponent implements OnInit{
   inicializarEliminarDetalles(){
     this.partidoEquipo1DetDel = {
       goles: [],
-      tarjetasAmarillas: [],
+      tarjetas: [],
+      /*tarjetasAmarillas: [],
       tarjetasRojas: [],
-      tarjetasAzules: [],
+      tarjetasAzules: [],*/
       faltas: [],
       alineacion: [],
       sustituciones: [],
@@ -496,9 +523,10 @@ export class EditarResultadoComponent implements OnInit{
 
     this.partidoEquipo2DetDel = {
       goles: [],
-      tarjetasAmarillas: [],
+      tarjetas: [],
+      /*tarjetasAmarillas: [],
       tarjetasRojas: [],
-      tarjetasAzules: [],
+      tarjetasAzules: [],*/
       faltas: [],
       alineacion: [],
       sustituciones: [],
@@ -506,10 +534,3 @@ export class EditarResultadoComponent implements OnInit{
     }
   }
 }
-
-/*
-  Falta:
-  - Actuailizar al eliminar goles
-  - Actualizar cuando se eliminan otros atributos del partido
-  - Aun se desconoce sobre el campo de asistencias
-*/
