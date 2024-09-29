@@ -120,4 +120,8 @@ public class PartidoService {
     public void deleteById(Long id) {
         pr.deleteById(id);
     }
+    
+    public void deletePartidoDet(PartidoDetDTO o) {
+    	as.deleteAll(o.getAlineacion());
+    }
 }

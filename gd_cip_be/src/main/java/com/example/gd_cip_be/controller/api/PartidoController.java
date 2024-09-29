@@ -44,6 +44,11 @@ public class PartidoController {
         return ps.savePartidoEquipoId(o);
     }
     
+    @DeleteMapping(path = "/detalle")
+    public void deletePartidoDet(@RequestBody PartidoDetDTO o) {
+    	ps.deletePartidoDet(o);
+    }
+    
     @DeleteMapping(path = "/{id}")
     public void deleteById(@PathVariable("id") Long id) {
         ps.deleteById(id);

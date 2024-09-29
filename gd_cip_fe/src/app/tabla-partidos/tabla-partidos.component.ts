@@ -162,6 +162,7 @@ export class TablaPartidosComponent implements OnInit {
           team2Icon: '',
           score2: newMatch.marcadorEquipo2,
           status: newMatch.tipoResultado,
+          id: response.id
         };
 
         const selectedDateMatches = this.matchDates.find(
