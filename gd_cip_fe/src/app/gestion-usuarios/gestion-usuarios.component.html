@@ -1,0 +1,76 @@
+<div class="container mt-4">
+  <h1 class="text-success mb-4">Usuarios</h1>
+  
+  <div class="row mb-4">
+      <div class="col-md-8 mb-3 mb-md-0">
+          <div class="input-group">
+              <span class="input-group-text bg-white">
+                  <i class="bi bi-search"></i>
+              </span>
+              <input type="text" class="form-control" placeholder="Buscar usuario" [(ngModel)]="searchTerm" (ngModelChange)="filterUsuarios()">
+          </div>
+      </div>
+      <div class="col-md-4">
+          <button class="btn btn-success w-100" type="button" (click)="openAddUserDialog()" *ngIf="esAdministrador">
+              <i class="bi bi-plus-circle me-2"></i> Añadir un usuario
+          </button>
+      </div>
+  </div>
+
+  <p class="text-muted">Total: {{ filteredUsuarios.length }}</p>
+  <ul class="list-group">
+      <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" *ngFor="let usuario of filteredUsuarios" (click)="openEditUserDialog(usuario)">
+          <span>{{ usuario.nombre }} {{ usuario.apellidos }}</span>
+          <span class="badge bg-primary rounded-pill">{{ usuario.rol }}</span>
+      </li>
+  </ul>
+</div>
+
+<!-- Modal para Añadir/Editar Usuario -->
+<ng-template #userDialog>
+  <div class="modal-header bg-success text-white">
+      <h5 class="modal-title">{{ isEditing ? 'Editar Usuario' : 'Añadir Usuario' }}</h5>
+      <button type="button" class="btn-close btn-close-white" (click)="closeDialog()"></button>
+  </div>
+  <div class="modal-body">
+      <form [formGroup]="userForm">
+          <div class="mb-3">
+              <label for="email" class="form-label">Correo</label>
+              <input type="email" class="form-control" id="email" formControlName="email">
+          </div>
+          <div class="mb-3">
+              <label for="contraseña" class="form-label">Contraseña</label>
+              <input type="password" class="form-control" id="contraseña" formControlName="contraseña">
+          </div>
+          <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="nombre" formControlName="nombre">
+          </div>
+          <div class="mb-3">
+              <label for="apellidos" class="form-label">Apellidos</label>
+              <input type="text" class="form-control" id="apellidos" formControlName="apellidos">
+          </div>
+          <div class="mb-3">
+              <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
+              <input type="date" class="form-control" id="fechaNacimiento" formControlName="fechaNacimiento">
+          </div>
+          <div class="mb-3">
+              <label for="dni" class="form-label">DNI</label>
+              <input type="text" class="form-control" id="dni" formControlName="dni">
+          </div>
+          <div class="mb-3">
+              <label for="rol" class="form-label">Rol</label>
+              <select class="form-select" id="rol" formControlName="rol">
+                  <option value="delegado de mensa">Delegado de Mensa</option>
+                  <option value="árbitro">Árbitro</option>
+                  <option value="administrador">Administrador</option>
+              </select>
+          </div>
+      </form>
+  </div>
+  <div class="modal-footer">
+      <button type="button" class="btn btn-danger me-auto" (click)="deleteUser()" *ngIf="esAdministrador && isEditing">Eliminar</button>
+      <button type="button" class="btn btn-secondary" (click)="closeDialog()">Cerrar</button>
+      <button type="button" class="btn btn-success" (click)="saveUser()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
+  </div>
+</ng-template>

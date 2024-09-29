@@ -11,11 +11,17 @@ export class EditableBoxComponent implements OnInit {
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() isCardBox: boolean = false;
-  @Input() equipoId = -1
-  @Input() golContra = -1
+  @Input() isDisabled: boolean = false;
+  @Input() equipoId = -1;
+  @Input() golContra = 0;
+  @Input() cambiaPuntaje = false; 
   @Output() itemsChange = new EventEmitter<any[]>();
+  @Output() onCambiarPuntaje = new EventEmitter<number>();
+
   isOpen: boolean = false;
   players: any[] = [];
+  jugadorEntraId: number | null = null; // Selección del jugador que entra
+  jugadorSaleId: number | null = null;
 
   constructor(
     private playerService: PlayerService,
@@ -34,8 +40,9 @@ export class EditableBoxComponent implements OnInit {
     */
     this.gs.jugadores$.subscribe(data => {
       this.players = data
+      //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
+      console.log("editable-box", this.players)
     })
-    console.log("editable-box", this.players)
   }
 
   addItem(equipoId: number) {
@@ -56,9 +63,16 @@ export class EditableBoxComponent implements OnInit {
     this.items.push({
       partidoId: this.gs.partidoFutbolDTO.id,
       equipoId: equipoId,
-      enContra: 0
+      enContra: this.golContra
     })
+    
+    this.cambiaPuntaje ? this.onCambiarPuntaje.emit(equipoId) :
 
+    this.updateItems();
+  }
+
+  removeItem(index: number) {
+    this.items.splice(index, 1);
     this.updateItems();
   }
 
@@ -69,7 +83,20 @@ export class EditableBoxComponent implements OnInit {
   toggle() {
     this.isOpen = !this.isOpen;
   }
+  
+  // Manejar cambios en las selecciones de jugador
+  onPlayerChange(index: number, type: 'entra' | 'sale') {
+    const jugador = this.items[index][type === 'entra' ? 'jugadorEntraId' : 'jugadorSaleId'];
 
+    // Validar que no se seleccione el mismo jugador en ambas categorías
+    if (this.items[index].jugadorEntraId === this.items[index].jugadorSaleId) {
+      alert('No puedes seleccionar el mismo jugador que entra y sale.');
+      this.items[index][type === 'entra' ? 'jugadorSaleId' : 'jugadorEntraId'] = null;
+    }
+    
+    this.updateItems();
+  }
+  
   getCardClass(color: number): string {
     switch (color) {
       case 1: // Amarilla
@@ -95,4 +122,16 @@ export class EditableBoxComponent implements OnInit {
     this.items[index].color = cardColors[newIndex];
     this.updateItems();
   }  
+
+  onCipChange(idx: number){
+    //console.log(`onCipChange(${idx})\nitems:`, this.items)
+    let jugador: any
+    if(this.players)
+      jugador = this.players.find(jugador => jugador.cip === this.items[idx].cip)
+    if(jugador){
+      this.items[idx].nombre = jugador.name
+      this.items[idx].jugadorId = jugador.id
+    }
+    else this.items[idx].nombre = ''
+  }
 }

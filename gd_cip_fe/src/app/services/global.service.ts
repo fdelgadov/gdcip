@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { PartidoDTO } from './partidos.service';
 
 @Injectable({
@@ -12,8 +12,11 @@ export class GlobalService {
   public partidoId = 0
   public partidoFutbolDTO: any
 
-  private jugadoreSubject = new BehaviorSubject<any>([]);
-  jugadores$ = this.jugadoreSubject.asObservable();
+  private jugadoresSubject = new BehaviorSubject<any>([]);
+  jugadores$ = this.jugadoresSubject.asObservable();
+
+  private updatePartidoSubject = new Subject<void>()
+  updatePartido$ = this.updatePartidoSubject.asObservable()
 
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",
@@ -24,10 +27,14 @@ export class GlobalService {
   constructor() { }
 
   updateJugadores(newValue: any) {
-      this.jugadoreSubject.next(newValue);
+    this.jugadoresSubject.next(newValue);
   }
 
   getJugadores() {
-    this.jugadoreSubject.getValue()
+    this.jugadoresSubject.getValue()
+  }
+
+  emitUpdatePartidos() {
+    this.updatePartidoSubject.next()
   }
 }

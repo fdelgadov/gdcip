@@ -42,6 +42,17 @@ public class Jugador {
     
     @Column(name = "jugEquipoId")
     private Long equipoID;
+    
+    @Column(name = "jugCIP")
+    private Long cip;
+
+    public Long getCip() {
+        return cip;
+    }
+
+    public void setCip(Long cip) {
+        this.cip = cip;
+    }
 
     public Long getId() {
         return id;
