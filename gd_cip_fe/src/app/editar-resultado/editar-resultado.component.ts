@@ -115,7 +115,7 @@ export class EditarResultadoComponent implements OnInit{
     console.log("Cargando partido con ID:", partidoId);
   
     // Equipo 1
-    this.partidoService.getPartidoEquipo(partidoId, 1).subscribe(
+    this.partidoService.getPartidoEquipo(partidoId, this.equipo1Id).subscribe(
       response1 => {
         console.log('Respuesta del equipo 1:', response1);
         if (response1) {
@@ -132,7 +132,7 @@ export class EditarResultadoComponent implements OnInit{
     );
   
     // Equipo 2
-    this.partidoService.getPartidoEquipo(partidoId, 2).subscribe(
+    this.partidoService.getPartidoEquipo(partidoId, this.equipo2Id).subscribe(
       response2 => {
         console.log('Respuesta del equipo 2:', response2);
         if (response2) {

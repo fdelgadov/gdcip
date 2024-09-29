@@ -52,6 +52,7 @@ export class EditableBoxComponent implements OnInit {
 
   loadEquipoId(){
     if (this.numeroEquipo == 1) {
+      this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
       this.gs.equipo1Id$.subscribe(() => {
         this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
         console.log("equipo1Id actualizado", this.equipoId)
@@ -60,6 +61,7 @@ export class EditableBoxComponent implements OnInit {
       })
     }
     else {
+      this.equipoId = this.gs.partidoFutbolDTO.equipo2Id
       this.gs.equipo2Id$.subscribe(() => {
         this.equipoId = this.gs.partidoFutbolDTO.equipo2Id
         console.log("equipo2Id actualizado", this.equipoId)
