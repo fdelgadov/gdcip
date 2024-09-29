@@ -372,7 +372,7 @@ export class EditarResultadoComponent implements OnInit{
 
     return nuevaSustitucion
   }
-
+/* Se elimina solo: Estado en vivo, alineacion del equipo 1,  */
   getNuevaAlineacion(alineacion1: any[], alineacion2: any[]){
     
     const nuevaAlineacion = [
