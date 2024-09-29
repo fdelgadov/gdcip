@@ -66,7 +66,7 @@ export class EditableBoxComponent implements OnInit {
       //console.log(`${equiopIdProp} actualizado`, this.equipoId)
       
       if (this.title == 'Alineación') {
-        this.players = this.players.filter(jugador => jugador.equipoID == this.equipoId)
+        this.players = this.gs.getJugadores().filter((jugador: any) => jugador.equipoID == this.equipoId)
         console.log(`Jugadores ${equiopIdProp}`, this.players)
       }
 

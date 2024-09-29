@@ -37,7 +37,7 @@ export class GlobalService {
   }
 
   getJugadores() {
-    this.jugadoresSubject.getValue()
+    return this.jugadoresSubject.getValue()
   }
 
   emitUpdatePartidos() {
