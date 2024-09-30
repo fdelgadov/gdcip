@@ -1,12 +1,10 @@
 <div class="container player-management">
-    <h1 class="title bg-success text-white p-2">Jugadores</h1>
-    
-    <!-- Contenedor principal de la fila -->
-    <div class="row align-items-center mb-3">
-
-        <!-- Columna para el buscador -->
-        <div class="col-md-5 d-flex">
-            <div class="input-group w-100">
+    <div class="container bg-success rounded-4 m-3">
+        <h1 class="title bg-success text-white p-2">Jugadores</h1>
+    </div>
+    <div class="row justify-content-between search-add-container">
+        <div class="col-md-6 d-flex align-items-center mb-3">
+            <div class="input-group">
                 <div class="input-group-prepend">
                     <span class="input-group-text" id="search-icon">
                         <i class="bi bi-search"></i>
@@ -71,8 +69,8 @@
                                 <input id="name" type="text" class="form-control" formControlName="name">
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="shortName">Nombre abreviado</label>
-                                <input id="shortName" type="text" class="form-control" formControlName="shortName">
+                                <label for="codCIP">COD. CIP / COD. INVITADO</label>
+                                <input id="codCIP" type="text" class="form-control" formControlName="codCIP">
                             </div>
                         </div>
                         <div class="form-row">
@@ -80,9 +78,10 @@
                                 <label for="position">Posición de jugador</label>
                                 <input id="position" type="text" class="form-control" formControlName="position">
                             </div>
+                            
                             <div class="form-group col-md-6">
-                                <label for="number">Nº de camiseta/Registro</label>
-                                <input id="number" type="text" class="form-control" formControlName="number">
+                                <label for="codFam">COD. FAMILIAR</label>
+                                <input id="codFam" type="text" class="form-control" formControlName="codFam">
                             </div>
                         </div>
                         <div class="form-row">
@@ -105,12 +104,20 @@
                                 <input id="email" type="email" class="form-control" formControlName="email">
                             </div>
                         </div>
+                        
                         <div class="form-row">
                             <div class="form-group col-md-12">
                                 <label for="equipoID">Equipo</label>
-                                <select id="equipoID" class="form-control" formControlName="equipoID">
-                                    <option *ngFor="let equipo of equipos" [value]="equipo.id">{{ equipo.nombre }}</option>
-                                </select>
+                                <ng-select class="w-100"
+                                           [items]="equipos"
+                                           bindLabel="nombre"
+                                           bindValue="id"
+                                           formControlName="equipoID"
+                                           placeholder="Selecciona un equipo"
+                                           [searchable]="true">
+                                    <!-- Opción para listar todos los equipos -->
+                                    <ng-option [value]="0">Todos los equipos</ng-option>
+                                </ng-select>
                             </div>
                         </div>
                     </form>

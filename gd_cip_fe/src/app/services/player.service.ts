@@ -7,13 +7,16 @@ export interface Player {
   id?: number;
   email: string;
   name: string;
-  shortName: string;
+  shortName: string;// BORRAR
+  codCIP: number;
   position: string;
-  number: string;
+  number: string; //BORRAR
+  codFam: number;
   document: string;
   birthDate: Date;
   phone: string;
   equipoID: number;
+  cip?: string
 }
 
 @Injectable({
