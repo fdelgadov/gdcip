@@ -37,4 +37,8 @@ public class SustitucionService {
     public void deleteById(Long id) {
         sr.deleteById(id);
     }
+    
+    public void deleteAll(List<Sustitucion> sustituciones) {
+        sr.deleteAll(sustituciones);
+    }
 }

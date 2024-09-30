@@ -38,4 +38,8 @@ public class TarjetaService {
     public void deleteById(Long id) {
         tr.deleteById(id);
     }
+    
+    public void deleteAll(List<Tarjeta> tarjetas) {
+        tr.deleteAll(tarjetas);
+    }
 }
