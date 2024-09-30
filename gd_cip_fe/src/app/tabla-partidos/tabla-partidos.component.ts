@@ -192,7 +192,7 @@ export class TablaPartidosComponent implements OnInit {
     this.gs.partidoFutbolDTO = match
     this.editarResultadoComponent?.ngOnInit()
     
-    // Escuchar el evento del componente hijo
+    // Escuchar el evento del componente hijo: Guardado del partido 
     this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {
       console.log('Se guardó el partido, cerrando modal...');
       this.cerrarModal();

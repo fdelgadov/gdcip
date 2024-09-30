@@ -212,7 +212,8 @@ export class EditarResultadoComponent implements OnInit{
       this.gs.updateEquipo2Id(equipoId)
     }
   }
-
+  
+  
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
   /*Observacion:
@@ -221,15 +222,7 @@ export class EditarResultadoComponent implements OnInit{
 
   guardar() {
     
-    //Asegurar la asignacion del ID para cada equipo
-    if (this.selectedTeam1 && this.selectedTeam2) {
-      console.log('Seleccionados:', this.selectedTeam1, this.selectedTeam2);
-      this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
-      this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
     
-      this.equipo1Id = this.selectedTeam1;
-      this.equipo2Id = this.selectedTeam2;
-    }
 
     //Por mientras un condicional para evitar equipo repetidos
     if (this.selectedTeam1 === undefined || this.selectedTeam2 === undefined) {
@@ -241,7 +234,9 @@ export class EditarResultadoComponent implements OnInit{
       console.error('No puedes seleccionar el mismo equipo para ambos.');
       return;
     }
-  
+    
+    this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
+    this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
 
     const partido = {
       id: this.gs.partidoId,
