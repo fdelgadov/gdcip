@@ -1,4 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { PartidosService } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
@@ -38,18 +39,22 @@ interface MatchDate {
   selector: 'app-tabla-partidos',
   templateUrl: './tabla-partidos.component.html',
   styleUrls: ['./tabla-partidos.component.css'],
+  providers:[DatePipe]
 })
 export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
-  
+  toggleDatePicker: boolean = false;
+  formattedDate: string = '';
+
   partidoFutbolEstado = this.gs.partidoFutbolEstado
 
   constructor(
     private partidosService: PartidosService,
     private gs: GlobalService,
+    private datePipe: DatePipe
   ) {}
 
   ngOnInit(): void {
@@ -136,8 +141,66 @@ export class TablaPartidosComponent implements OnInit {
     }));
   }
 
-  onDateChange(event: any): void {
+  addFecha() {
+    const nuevaFecha = { fecha: '', partidos: [] };
+    this.matchDates.push(nuevaFecha);
+    this.selectedDate = '';
+    this.updateFormattedDate(); // Actualiza la fecha formateada
+  }
+  
+  // Método para remover la fecha seleccionada y los partidos asociados
+  removeFecha(index: number): void {
+    if (this.matchDates.length === 0 || index < 0 || index >= this.matchDates.length) {
+      console.error('Índice fuera de rango o no hay fechas para eliminar.');
+      return;
+    }
+  
+    // Confirmación antes de eliminar la fecha y los partidos asociados.
+    const confirmation = window.confirm(
+      `¿Estás seguro de que deseas eliminar la fecha ${index + 1} y todos los partidos asociados?`
+    );
+  
+    if (confirmation) {
+      // Obtener los ID de todos los partidos de la fecha seleccionada.
+      const partidosIds = this.matchDates[index].partidos.map((partido) => partido.id).filter(id => id !== undefined);
+  
+      if (partidosIds.length === 0) {
+        console.error('No hay partidos con ID válido para eliminar.');
+        return;
+      }
+  
+      // Realizar una llamada al servicio para eliminar cada partido por su ID.
+      partidosIds.forEach((partidoId) => {
+        this.partidosService.deletePartido(partidoId as number).subscribe(
+          (response) => {
+            console.log(`Partido con ID ${partidoId} eliminado de la base de datos:`, response);
+  
+            // Elimina la fecha del array `matchDates` después de que se hayan eliminado todos los partidos.
+            this.matchDates.splice(index, 1);
+  
+            // Si la fecha eliminada es la seleccionada, restablecer `selectedDate`.
+            if (this.selectedDate === this.matchDates[index]?.fecha) {
+              this.selectedDate = '';
+            }
+  
+            // Actualiza la fecha formateada si es necesario.
+            this.updateFormattedDate();
+  
+            // Mostrar un mensaje de éxito al usuario (opcional).
+            alert('Fecha y partidos eliminados correctamente.');
+          },
+          (error) => {
+            console.error(`Error eliminando partido con ID ${partidoId}:`, error);
+          }
+        );
+      });
+    }
+  }
+
+  // Método para manejar cambios en la fecha seleccionada desde el input de calendario
+  onDateChange(event: any) {
     this.selectedDate = event.target.value;
+    this.updateFormattedDate();
   }
 
   addMatch(): void {
@@ -180,6 +243,12 @@ export class TablaPartidosComponent implements OnInit {
         console.error('Error al agregar partido:', error);
       }
     );
+  }
+
+  // Actualizar la fecha formateada en dd/MM/yy
+  updateFormattedDate() {
+    const transformedDate = this.datePipe.transform(this.selectedDate, 'dd/MM/yy');
+    this.formattedDate = transformedDate !== null ? transformedDate : '';
   }
 
   openOptions(match: Match): void {
