@@ -24,30 +24,16 @@
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-md">
-            <p>Total: {{ filteredEquipos.length }}</p>
-            <ul class="list-group">
-                <li class="list-group-item mt-2" *ngFor="let equipo of filteredEquipos; let i = index">
-                    <div class="justify-content-between align-items-center" (click)="toggleDesplegable(i)">
-                        <div class="col-10 ml-1">
-                            <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
-                            <span>{{ equipo.nombre }}</span>
-                        </div>
-                        <div class="col-2 mt-2">
-                            <button class="btn btn-sm btn-success" (click)="openEditEquipoDialog(equipo); $event.stopPropagation()">Editar</button>
-                        </div>
+    <div class="container">
+        <div class="row">
+            <div *ngFor="let equipo of filteredEquipos" class="col-sm-6 col-md-4 col-lg-3 mb-3">
+                <div class="card text-center" (click)="openEditEquipoDialog(equipo)">
+                    <img src="../../assets/logoEquipo.jpg" alt="..." class="card-img-top" style="width: 100%; height: auto;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ equipo.nombre }}</h5>
                     </div>
-
-                    <div *ngIf="desplegablesEquipos[i]">
-                        <ul class="list-group mt-2" *ngIf="equipo.id !== undefined">
-                            <li class="list-group-item" *ngFor="let player of filterPlayersByEquipo(equipo.id!)">
-                                {{ player.name }} - {{ player.position }} - {{ player.number }}
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
+                </div>
+            </div>
         </div>
     </div>
 
