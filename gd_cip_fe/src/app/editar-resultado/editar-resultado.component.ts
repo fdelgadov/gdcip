@@ -357,9 +357,11 @@ export class EditarResultadoComponent implements OnInit{
     const nuevasFaltas = [
       ...faltas1.map((falta:any) => ({
         ...falta,
+        equipoId: this.equipo1Id
       })),
       ...faltas2.map((falta:any) => ({
         ...falta,
+        equipoId: this.equipo2Id
       }))
 
       /*...this.equipo1.faltas.map((falta: any) => ({
@@ -381,9 +383,11 @@ export class EditarResultadoComponent implements OnInit{
 
       ...golEnContra1.map((golesEnContra:any) => ({
         ...golesEnContra,
+        equipoId: this.equipo1Id
       })),
       ...golEnContra2.map((golesEnContra:any) => ({
         ...golesEnContra,
+        equipoId: this.equipo2Id
       }))
 
       /*...this.equipo1.golEnContra.map((golesEnContra: any) => ({
@@ -406,9 +410,11 @@ export class EditarResultadoComponent implements OnInit{
 
       ...sustituciones1.map((sustitucion:any) => ({
         ...sustitucion,
+        equipoId: this.equipo1Id
       })),
       ...sustituciones2.map((sustitucion:any) => ({
         ...sustitucion,
+        equipoId: this.equipo2Id
       }))
       /*...this.equipo1.sustituciones.map((sustitucion: any) => ({
         ...sustitucion,
@@ -429,9 +435,11 @@ export class EditarResultadoComponent implements OnInit{
     const nuevaTarjetaAmarilla = [
       ...tarjetas1.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
         ...tarjeta,
+        equipoId: this.equipo1Id
       })),
       ...tarjetas2.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
         ...tarjeta,
+        equipoId: this.equipo2Id
       }))
       
       /*...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 1).map((tarjeta: any) => ({
@@ -453,9 +461,11 @@ export class EditarResultadoComponent implements OnInit{
     const nuevaTarjetaRoja = [
       ...tarjetas1.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
+        equipoId: this.equipo1Id
       })),
       ...tarjetas2.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
         ...tarjeta,
+        equipoId: this.equipo2Id
       }))
 
       /*...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 2).map((tarjeta: any) => ({
@@ -475,9 +485,11 @@ export class EditarResultadoComponent implements OnInit{
     const nuevaTarjetaAzul= [
       ...tarjetas1.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
         ...tarjeta,
+        equipoId: this.equipo1Id
       })),
       ...tarjetas2.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
         ...tarjeta,
+        equipoId: this.equipo2Id
       }))
 
       /*...this.equipo1.tarjetas.filter((tarjeta: any) => tarjeta.color === 3).map((tarjeta: any) => ({
@@ -534,3 +546,8 @@ export class EditarResultadoComponent implements OnInit{
     }
   }
 }
+
+/*Observaciones: 
+- Se debe definir primero las alineaciones, sin eso el partido al modificar goles se bugea y asigna al equipo contrario
+
+*/ 
