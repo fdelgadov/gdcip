@@ -8,9 +8,11 @@ import { EquipoService, Equipo } from '../services/equipo.service';
 interface Player {
   id?: number;
   name: string;
-  shortName: string;
+  shortName: string; // BORRAR ATRIBUTO
+  codCIP: number;
   position: string;
-  number: string;
+  number: string; // BORRAR ATRIBUTO
+  codFam: number; 
   document: string;
   birthDate: Date;
   phone: string;
@@ -31,10 +33,12 @@ export class GestionJugadoresComponent implements OnInit {
 
   players: Player[] = [];
   equipos: Equipo[] = [];
+  
   filteredPlayers: Player[] = [];
   searchTerm: string = '';
   
-  selectedTeam: number = 0; //'0' representará la opción "Todos"
+  selectedTeam: number | null = null;  // Nuevo: para manejar la selección de equipo
+
   playerForm: FormGroup;
   isEditing: boolean = false;
   currentPlayerId?: number;
@@ -47,9 +51,11 @@ export class GestionJugadoresComponent implements OnInit {
   ) {
     this.playerForm = this.fb.group({
       name: [''],
-      shortName: [''],
+      shortName: [''], // BORRAR
+      codCIP: [''],
       position: [''],
-      number: [''],
+      number: [''], // BORRAR
+      codFam: [''],
       document: [''],
       birthDate: [''],
       phone: [''],
@@ -79,7 +85,9 @@ export class GestionJugadoresComponent implements OnInit {
       this.equipos = equipos;
       // Ordenar alfabéticamente por el nombre del equipo
       this.equipos.sort((a, b) => a.nombre.localeCompare(b.nombre));
+      
     });
+
   }
 
   openAddPlayerDialog(): void {
@@ -131,18 +139,16 @@ export class GestionJugadoresComponent implements OnInit {
   }
   
   filterByTeam(): void {
-    
-    const selectedTeamId = Number(this.selectedTeam); 
-    // Si selectedTeam es 0 o "0", mostrar todos los jugadores
-    if (selectedTeamId === 0) {
-        this.filteredPlayers = this.players; // Mostrar todos los jugadores
-        console.log('Mostrando todos los jugadores');
+    if (this.selectedTeam === null) {
+      // Mostrar todos los jugadores cuando se seleccione "Todos los equipos"
+      this.filteredPlayers = this.players;
     } else {
-        // Filtrar por equipo si se selecciona otro equipo
-        this.filteredPlayers = this.players.filter(player => player.equipoID === selectedTeamId);
-        console.log('Jugadores filtrados por equipo:', this.filteredPlayers);
+      // Filtrar los jugadores por el equipo seleccionado
+      this.filteredPlayers = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
-}
+  }
+  
+  
 
 
 }

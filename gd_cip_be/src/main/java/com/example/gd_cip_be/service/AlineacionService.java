@@ -37,4 +37,8 @@ public class AlineacionService {
     public void deleteById(Long id) {
         ar.deleteById(id);
     }
+    
+    public void deleteAll(List<Alineacion> alineacion) {
+    	ar.deleteAll(alineacion);
+    }
 }

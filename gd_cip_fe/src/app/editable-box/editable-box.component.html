@@ -3,7 +3,7 @@
   <!--  Título de la caja -->
   <div class="title-container d-flex justify-content-between align-items-center" (click)="toggle()">
     <h3 class="m-0">{{ title }}</h3>
-    <button class="btn btn-success btn-sm" (click)="addItem(equipoId)">+</button>
+    <button class="btn btn-success btn-sm" (click)="addItem()"><i class="bi bi-plus-lg"></i></button>
   </div>
 
   <!--  Contenido de la caja -->
@@ -21,34 +21,62 @@
         <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select mr-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
+        <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
+          <i class="bi bi-dash-lg"></i>
+        </button>
       </div>
 
       <!-- Caja de Alineación -->
       <div *ngIf="!isCardBox && title !== 'Sustituciones'" class="d-flex align-items-center">
         <!-- Campo CIP -->
+        <!-- HEAD
         <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].cip" (input)="onCipChange(i)" [disabled]="isDisabled" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)"/>
 
-        <!-- Campo Nombre del Jugador -->
+        Campo Nombre del Jugador
         <select *ngIf="title !== 'Alineación'" [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline-flex me-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
+        -->
+        
+        <!-- JULIO -->
+        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].cip" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)" />
 
-        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].nombre" [disabled]="true"/>  
+        <!-- Campo Nombre del Jugador o Input en lugar del Select -->
+        <ng-container *ngIf="title === 'Alineación'; else selectPlayer">
+          <input [(ngModel)]="items[i].nombre" [disabled]="true" placeholder="Nombre del Jugador" class="form-control d-inline-flex me-2" />
+        </ng-container>
+        <ng-template #selectPlayer>
+          <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline me-2">
+            <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
+          </select>
+        </ng-template>
+        <!-- JULIO -->
+
+        <!--input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].nombre" [disabled]="true"/-->  
 
         <!-- Campo Número de Camiseta -->
-        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)"/>  
+        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto me-2" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)" />
+        <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
+          <i class="bi bi-dash-lg"></i>
+        </button>        
       </div>
 
       <!-- Caja de Sustituciones -->
       <div *ngIf="title === 'Sustituciones'" class="d-flex align-items-center">
-        <select [(ngModel)]="items[i].jugadorEntraId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select mr-2">
+        <!-- Jugador que entra -->
+        <select [(ngModel)]="items[i].jugadorEntraId" (ngModelChange)="onPlayerChange(i, 'entra')" class="form-select mr-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
         <span class="mx-2">por</span>
-        <select [(ngModel)]="items[i].jugadorSaleId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select mr-2">
+
+        <!-- Jugador que sale -->
+        <select [(ngModel)]="items[i].jugadorSaleId" (ngModelChange)="onPlayerChange(i, 'sale')" class="form-select mr-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
-      </div>
+        <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
+          <i class="bi bi-dash-lg"></i>
+        </button>
+      </div>      
     </li>
   </ul>
 </div>

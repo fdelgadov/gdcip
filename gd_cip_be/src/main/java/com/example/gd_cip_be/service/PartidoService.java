@@ -120,4 +120,15 @@ public class PartidoService {
     public void deleteById(Long id) {
         pr.deleteById(id);
     }
+    
+    public void deletePartidoDet(PartidoDetDTO o) {
+        gs.deleteAll(o.getGoles());
+        ts.deleteAll(o.getTarjetasAmarillas());
+        ts.deleteAll(o.getTarjetasRojas());
+        ts.deleteAll(o.getTarjetasAzules());
+        fs.deleteAll(o.getFaltas());
+    	as.deleteAll(o.getAlineacion());
+    	ss.deleteAll(o.getSustituciones());
+    	gs.deleteAll(o.getGolesContra());
+    }
 }

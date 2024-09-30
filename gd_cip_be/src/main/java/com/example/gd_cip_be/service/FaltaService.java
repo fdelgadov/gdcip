@@ -37,4 +37,8 @@ public class FaltaService {
     public void deleteById(Long id) {
         fr.deleteById(id);
     }
+    
+    public void deleteAll(List<Falta> faltas) {
+        fr.deleteAll(faltas);
+    }
 }

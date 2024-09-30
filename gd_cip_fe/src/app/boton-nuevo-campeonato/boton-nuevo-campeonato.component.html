@@ -19,7 +19,7 @@
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h1 class="modal-title">{{ isEditing ? 'Editar Jugador' : 'Añadir Jugador' }}</h1>
+                                <h1 class="modal-title">{{ isEditing ? 'Editar Campeonato' : 'Añadir Campeonato' }}</h1>
                                 <button type="button" class="close" (click)="closeDialog()">
                                     <span>&times;</span>
                                 </button>
@@ -35,6 +35,12 @@
                                             <label for="organizadorNombre">Nombre del Organizador</label>
                                             <input id="organizadorNombre" type="text" class="form-control"
                                                 formControlName="organizadorNombre">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col-md-12">
+                                            <label for="nombreHonorifico">Nombre Honorifico</label>
+                                            <input id="nombreHonorifico" type="text" class="form-control" formControlName="nombreHonorifico">
                                         </div>
                                     </div>
                                     <div class="form-row">
