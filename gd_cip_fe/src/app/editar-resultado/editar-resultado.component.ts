@@ -7,7 +7,7 @@ import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
 
-declare var $: any;
+//declare var $: any;
 
 @Component({
   selector: 'app-editar-resultado',
@@ -104,12 +104,17 @@ export class EditarResultadoComponent implements OnInit{
 
 
   loadPartido(partidoId: number) {
-    
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
     this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
-
-    //selectedTeam es del ng-select
+  
+    // Si no hay equipos seleccionados, inicializa todo vacío
+    if (this.equipo1Id === undefined || this.equipo2Id === undefined || this.equipo1Id === -1 || this.equipo2Id === -1) {
+      this.inicializarPartidoVacio();
+      return;
+    }
+  
+    // Continuar con la carga de los equipos si están seleccionados
     this.selectedTeam1 = this.equipo1Id;
     this.selectedTeam2 = this.equipo2Id;
   
@@ -122,7 +127,6 @@ export class EditarResultadoComponent implements OnInit{
           console.log('Respuesta del equipo 1:', response1);
           this.mapResponseToTeam(response1, this.equipo1);
           this.marcador.equipo1 = this.equipo1.goles.length;
-          
         } else {
           console.error('Error: La respuesta del equipo 1 es nula o indefinida.');
         }
@@ -148,6 +152,41 @@ export class EditarResultadoComponent implements OnInit{
       }
     );
   }
+  
+  inicializarPartidoVacio() {
+    this.equipo1 = {
+      nombre: 'Equipo 1',
+      goles: [],
+      tarjetas: [],
+      faltas: [],
+      alineacion: [],
+      sustituciones: [],
+      golEnContra: [],
+      asistencias: []
+    };
+  
+    this.equipo2 = {
+      nombre: 'Equipo 2',
+      goles: [],
+      tarjetas: [],
+      faltas: [],
+      alineacion: [],
+      sustituciones: [],
+      golEnContra: [],
+      asistencias: []
+    };
+  
+    this.marcador = {
+      equipo1: 0,
+      equipo2: 0
+    };
+  
+    this.selectedTeam1 = undefined;
+    this.selectedTeam2 = undefined;
+  
+    console.log("Partido inicializado sin equipos.");
+  }
+  
   
 
   mapResponseToTeam(response: any, equipo: any) {
@@ -213,7 +252,7 @@ export class EditarResultadoComponent implements OnInit{
     }
   }
   
-  
+
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
   /*Observacion:
@@ -544,5 +583,4 @@ export class EditarResultadoComponent implements OnInit{
 
 /*Observaciones: 
 - Se debe definir primero las alineaciones, sin eso el partido al modificar goles se bugea y asigna al equipo contrario
-
 */ 
