@@ -8,7 +8,7 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="nav flex-column">
                         <!-- Área de Login -->
-                        <div class="row m-1 text-white">
+                        <div class="row m-1 mt-4 text-white">
                             <div *ngIf="isLoggedIn; else loginTemplate">
                                 <h1>
                                     <img class="rounded-circle" alt="photo" src="https://github.com/midudev.png"
@@ -38,7 +38,7 @@
                         <!-- Inicio de la Barra de Navegación -->
                         <div class="row p-5 ">
 
-                            <li class="nav-item  mt-3">
+                            <li class="nav-item  ">
                                 <button (click)="resetMenuItems(); menuItems.misCampeonatosMenu= true" class="nav-link text-white list-group-item-action list-group-item-success"
                                                 aria-current="page" href="#">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
