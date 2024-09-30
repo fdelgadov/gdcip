@@ -56,7 +56,7 @@
       
       
       
-      <ng-select style="margin-bottom: 20px;margin-top: 20px;"
+      <ng-select class="selectTeam" style="margin-bottom: 20px;margin-top: 20px;"
           [items]="allTeams"
           bindLabel="name"
           bindValue="id"
@@ -103,7 +103,7 @@
     <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
       <i class="bi bi-trophy-fill text-warning" style="font-size: 100px;"></i>
       
-      <ng-select style="margin-bottom: 20px;margin-top: 20px;"
+      <ng-select class="selectTeam" style="margin-bottom: 20px;margin-top: 20px;"
         [items]="allTeams"
         bindLabel="name"
         bindValue="id"
@@ -124,7 +124,7 @@
         </app-editable-box>
         
         <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
-          <app-editable-box title="Alineación" [items]="equipo2.alineacion" [itemsEliminar]="partidoEquipo2DetDel.alineacion" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Alineación" [items]="equipo2.alineacion" [itemsEliminar]="partidoEquipo2DetDel.alineacion" [isDisabled]="true"></app-editable-box>
           <app-editable-box title="Goles" [items]="equipo2.goles" [itemsEliminar]="partidoEquipo2DetDel.goles" [numeroEquipo]="2" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [itemsEliminar]="partidoEquipo2DetDel.tarjetas" [isCardBox]="true" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Faltas" [items]="equipo2.faltas" [itemsEliminar]="partidoEquipo2DetDel.faltas" [numeroEquipo]="2" [isDisabled]="false"></app-editable-box>
@@ -146,4 +146,3 @@
     </div>
   </div>  
 </div>
-
