@@ -8,9 +8,11 @@ import { EquipoService, Equipo } from '../services/equipo.service';
 interface Player {
   id?: number;
   name: string;
-  shortName: string;
+  shortName: string; // BORRAR ATRIBUTO
+  codCIP: number;
   position: string;
-  number: string;
+  number: string; // BORRAR ATRIBUTO
+  codFam: number; 
   document: string;
   birthDate: Date;
   phone: string;
@@ -49,9 +51,11 @@ export class GestionJugadoresComponent implements OnInit {
   ) {
     this.playerForm = this.fb.group({
       name: [''],
-      shortName: [''],
+      shortName: [''], // BORRAR
+      codCIP: [''],
       position: [''],
-      number: [''],
+      number: [''], // BORRAR
+      codFam: [''],
       document: [''],
       birthDate: [''],
       phone: [''],
