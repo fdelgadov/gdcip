@@ -28,49 +28,51 @@
 
 <!-- Modal para Añadir/Editar Usuario -->
 <ng-template #userDialog>
-  <div class="modal-header bg-success text-white">
-      <h5 class="modal-title">{{ isEditing ? 'Editar Usuario' : 'Añadir Usuario' }}</h5>
-      <button type="button" class="btn-close btn-close-white" (click)="closeDialog()"></button>
-  </div>
-  <div class="modal-body">
-      <form [formGroup]="userForm">
-          <div class="mb-3">
-              <label for="email" class="form-label">Correo</label>
-              <input type="email" class="form-control" id="email" formControlName="email">
+    <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">{{ isEditing ? 'Editar Usuario' : 'Añadir Usuario' }}</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeDialog()"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="userForm" class="row g-3">
+          <div class="col-md-6">
+            <label for="email" class="form-label">Correo</label>
+            <input type="email" class="form-control" id="email" formControlName="email">
           </div>
-          <div class="mb-3">
-              <label for="contraseña" class="form-label">Contraseña</label>
-              <input type="password" class="form-control" id="contraseña" formControlName="contraseña">
+          <div class="col-md-6">
+            <label for="contraseña" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="contraseña" formControlName="contraseña">
           </div>
-          <div class="mb-3">
-              <label for="nombre" class="form-label">Nombre</label>
-              <input type="text" class="form-control" id="nombre" formControlName="nombre">
+          <div class="col-md-6">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" formControlName="nombre">
           </div>
-          <div class="mb-3">
-              <label for="apellidos" class="form-label">Apellidos</label>
-              <input type="text" class="form-control" id="apellidos" formControlName="apellidos">
+          <div class="col-md-6">
+            <label for="apellidos" class="form-label">Apellidos</label>
+            <input type="text" class="form-control" id="apellidos" formControlName="apellidos">
           </div>
-          <div class="mb-3">
-              <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-              <input type="date" class="form-control" id="fechaNacimiento" formControlName="fechaNacimiento">
+          <div class="col-md-6">
+            <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
+            <input type="date" class="form-control" id="fechaNacimiento" formControlName="fechaNacimiento">
           </div>
-          <div class="mb-3">
-              <label for="dni" class="form-label">DNI</label>
-              <input type="text" class="form-control" id="dni" formControlName="dni">
+          <div class="col-md-6">
+            <label for="dni" class="form-label">DNI</label>
+            <input type="text" class="form-control" id="dni" formControlName="dni">
           </div>
-          <div class="mb-3">
-              <label for="rol" class="form-label">Rol</label>
-              <select class="form-select" id="rol" formControlName="rol">
-                  <option value="delegado de mensa">Delegado de Mensa</option>
-                  <option value="árbitro">Árbitro</option>
-                  <option value="administrador">Administrador</option>
-              </select>
+          <div class="col-12">
+            <label for="rol" class="form-label">Rol</label>
+            <select class="form-select" id="rol" formControlName="rol">
+              <option value="delegado de mensa">Delegado de Mensa</option>
+              <option value="árbitro">Árbitro</option>
+              <option value="administrador">Administrador</option>
+            </select>
           </div>
-      </form>
-  </div>
-  <div class="modal-footer">
-      <button type="button" class="btn btn-danger me-auto" (click)="deleteUser()" *ngIf="esAdministrador && isEditing">Eliminar</button>
-      <button type="button" class="btn btn-secondary" (click)="closeDialog()">Cerrar</button>
-      <button type="button" class="btn btn-success" (click)="saveUser()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
-  </div>
+        </form>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-danger" (click)="deleteUser()" *ngIf="esAdministrador && isEditing">Eliminar</button>
+        <div>
+          <button type="button" class="btn btn-secondary me-2" (click)="closeDialog()">Cerrar</button>
+          <button type="button" class="btn btn-success" (click)="saveUser()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
+        </div>
+      </div>
 </ng-template>
