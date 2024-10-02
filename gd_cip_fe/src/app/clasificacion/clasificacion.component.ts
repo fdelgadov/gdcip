@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';
 import { ClasificacionService } from '../services/clasificacion.service';
 import { Router } from '@angular/router';
+import { GlobalService } from '../services/global.service';
 
 @Component({
   selector: 'app-clasificacion',
@@ -26,39 +27,44 @@ export class ClasificacionComponent implements OnInit {
   constructor(
     public dialog: MatDialog, 
     private clasificacionService: ClasificacionService, 
-    private router: Router) 
+    private router: Router,
+    private gs: GlobalService) 
   {}
 
   ngOnInit(): void {
-    this.loadClasificacionData();
+    this.loadClasificacionData()
+    this.gs.updatePartido$.subscribe(() => {
+      this.loadClasificacionData();
+    })
   }
-//Carga datos de clasificacion
-loadClasificacionData(): void {
-  this.clasificacionService.getAllEquipos().subscribe(equiposData => {
-    this.equipos = equiposData.reduce((acc, equipo) => {
-      acc[equipo.id] = equipo.nombre;
-      return acc;
-    }, {});
-    
-    this.clasificacionService.getClasificacionData().subscribe(data => {
-      this.allTeamsDataSource = data.detalle.map(d => ({
-        id: d.clasificacionDet.claDetEquipoId,
-        position: d.posicion,
-        team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
-        pts: d.clasificacionDet.claDetPuntos ?? 0,
-        j: d.clasificacionDet.claDetJuegos ?? 0,
-        g: d.clasificacionDet.claDetGanados ?? 0,
-        e: d.clasificacionDet.claDetEmpates ?? 0,
-        p: d.clasificacionDet.claDetPerdidos ?? 0,
-        gf: d.clasificacionDet.claDetGolesFavor ?? 0,
-        gc: d.clasificacionDet.claDetGolesContra ?? 0,
-        dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
-      }));
+  //Carga datos de clasificacion
+  loadClasificacionData(): void {
+    console.log("Cargando clasificacion")
+    this.clasificacionService.getAllEquipos().subscribe(equiposData => {
+      this.equipos = equiposData.reduce((acc, equipo) => {
+        acc[equipo.id] = equipo.nombre;
+        return acc;
+      }, {});
+      
+      this.clasificacionService.getClasificacionData().subscribe(data => {
+        this.allTeamsDataSource = data.detalle.map(d => ({
+          id: d.clasificacionDet.claDetEquipoId,
+          position: d.posicion,
+          team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
+          pts: d.clasificacionDet.claDetPuntos ?? 0,
+          j: d.clasificacionDet.claDetJuegos ?? 0,
+          g: d.clasificacionDet.claDetGanados ?? 0,
+          e: d.clasificacionDet.claDetEmpates ?? 0,
+          p: d.clasificacionDet.claDetPerdidos ?? 0,
+          gf: d.clasificacionDet.claDetGolesFavor ?? 0,
+          gc: d.clasificacionDet.claDetGolesContra ?? 0,
+          dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
+        }));
 
-      this.updatePhaseData();
+        this.updatePhaseData();
+      });
     });
-  });
-}
+  }
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;

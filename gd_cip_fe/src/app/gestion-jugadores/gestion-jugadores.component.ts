@@ -4,12 +4,15 @@ import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
 import { EquipoService, Equipo } from '../services/equipo.service';
 
+
 interface Player {
   id?: number;
   name: string;
-  shortName: string;
+  shortName: string; // BORRAR ATRIBUTO
+  codCIP: number;
   position: string;
-  number: string;
+  number: string; // BORRAR ATRIBUTO
+  codFam: number; 
   document: string;
   birthDate: Date;
   phone: string;
@@ -30,8 +33,12 @@ export class GestionJugadoresComponent implements OnInit {
 
   players: Player[] = [];
   equipos: Equipo[] = [];
+  
   filteredPlayers: Player[] = [];
   searchTerm: string = '';
+  
+  selectedTeam: number | null = null;  // Nuevo: para manejar la selección de equipo
+
   playerForm: FormGroup;
   isEditing: boolean = false;
   currentPlayerId?: number;
@@ -44,9 +51,11 @@ export class GestionJugadoresComponent implements OnInit {
   ) {
     this.playerForm = this.fb.group({
       name: [''],
-      shortName: [''],
+      shortName: [''], // BORRAR
+      codCIP: [''],
       position: [''],
-      number: [''],
+      number: [''], // BORRAR
+      codFam: [''],
       document: [''],
       birthDate: [''],
       phone: [''],
@@ -56,9 +65,11 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.selectedTeam = 0;  // Inicializar con 'Todos' seleccionado
     this.loadPlayers();
     this.loadEquipos();
   }
+  
 
   loadPlayers(): void {
     this.playerService.getPlayers().subscribe(players => {
@@ -72,7 +83,11 @@ export class GestionJugadoresComponent implements OnInit {
     this.equipoService.getEquipos().subscribe(equipos => {
       console.log(equipos);
       this.equipos = equipos;
+      // Ordenar alfabéticamente por el nombre del equipo
+      this.equipos.sort((a, b) => a.nombre.localeCompare(b.nombre));
+      
     });
+
   }
 
   openAddPlayerDialog(): void {
@@ -122,5 +137,19 @@ export class GestionJugadoresComponent implements OnInit {
       player.name.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
+  
+  filterByTeam(): void {
+    if (this.selectedTeam === null) {
+      // Mostrar todos los jugadores cuando se seleccione "Todos los equipos"
+      this.filteredPlayers = this.players;
+    } else {
+      // Filtrar los jugadores por el equipo seleccionado
+      this.filteredPlayers = this.players.filter(player => player.equipoID === this.selectedTeam);
+    }
+  }
+  
+  
+
+
 }
 

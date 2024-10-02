@@ -1,6 +1,8 @@
 <div class="container player-management">
-    <h1 class="title bg-success">Jugadores</h1>
-    <div class="row justify-content-center search-add-container">
+    <div class="container bg-success rounded-4 m-3">
+        <h1 class="title bg-success text-white p-2">Jugadores</h1>
+    </div>
+    <div class="row justify-content-between search-add-container">
         <div class="col-md-6 d-flex align-items-center mb-3">
             <div class="input-group">
                 <div class="input-group-prepend">
@@ -13,15 +15,30 @@
             </div>
         </div>
 
-        <div class="col-md-3 mb-3">
-            <div *ngIf="esAdministrador">
-                <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
-                    <i class="bi bi-plus"></i> Añadir un jugador
-                </button>
-            </div>
-
+        <!-- Columna para el selector de equipos -->
+        <div class="col-md-4 d-flex">
+            <ng-select class="w-100"
+                       [items]="equipos"
+                       bindLabel="nombre"
+                       bindValue="id"
+                       [(ngModel)]="selectedTeam"
+                       placeholder="Selecciona un equipo"
+                       (change)="filterByTeam()"
+                       [searchable]="true">
+                <!-- Opción para listar todos los jugadores -->
+                <ng-option [value]="0">Todos los equipos</ng-option>
+            </ng-select>
         </div>
+
+        <!-- Columna para el botón de añadir jugador -->
+        <div class="col-md-3 d-flex justify-content-end">
+            <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
+                <i class="bi bi-plus"></i> Añadir un jugador
+            </button>
+        </div>
+
     </div>
+    
     <div class="row">
         <div class="col-md-6">
             <p>Total: {{ filteredPlayers.length }}</p>
@@ -52,8 +69,8 @@
                                 <input id="name" type="text" class="form-control" formControlName="name">
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="shortName">Nombre abreviado</label>
-                                <input id="shortName" type="text" class="form-control" formControlName="shortName">
+                                <label for="codCIP">COD. CIP / COD. INVITADO</label>
+                                <input id="codCIP" type="text" class="form-control" formControlName="codCIP">
                             </div>
                         </div>
                         <div class="form-row">
@@ -61,9 +78,10 @@
                                 <label for="position">Posición de jugador</label>
                                 <input id="position" type="text" class="form-control" formControlName="position">
                             </div>
+                            
                             <div class="form-group col-md-6">
-                                <label for="number">Nº de camiseta/Registro</label>
-                                <input id="number" type="text" class="form-control" formControlName="number">
+                                <label for="codFam">COD. FAMILIAR</label>
+                                <input id="codFam" type="text" class="form-control" formControlName="codFam">
                             </div>
                         </div>
                         <div class="form-row">
@@ -86,12 +104,20 @@
                                 <input id="email" type="email" class="form-control" formControlName="email">
                             </div>
                         </div>
+                        
                         <div class="form-row">
                             <div class="form-group col-md-12">
                                 <label for="equipoID">Equipo</label>
-                                <select id="equipoID" class="form-control" formControlName="equipoID">
-                                    <option *ngFor="let equipo of equipos" [value]="equipo.id">{{ equipo.nombre }}</option>
-                                </select>
+                                <ng-select class="w-100"
+                                           [items]="equipos"
+                                           bindLabel="nombre"
+                                           bindValue="id"
+                                           formControlName="equipoID"
+                                           placeholder="Selecciona un equipo"
+                                           [searchable]="true">
+                                    <!-- Opción para listar todos los equipos -->
+                                    <ng-option [value]="0">Todos los equipos</ng-option>
+                                </ng-select>
                             </div>
                         </div>
                     </form>

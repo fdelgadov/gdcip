@@ -50,6 +50,7 @@ import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/playe
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
 
+
 // Importaciones de Angular Material
 import { MatListModule } from '@angular/material/list';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -59,6 +60,10 @@ import { ListaDeportesComponent } from './lista-deportes/lista-deportes.componen
 import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
+import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
+
+// angular select
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
   declarations: [
@@ -95,7 +100,8 @@ import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nu
     ListaDeportesComponent,
     ClasificacionUsuarioComponent,
     EquipoVistaUsuarioComponent,
-    BotonNuevoCampeonatoComponent
+    BotonNuevoCampeonatoComponent,
+    GestionUsuariosComponent
   ],
   imports: [
     BrowserModule,
@@ -123,7 +129,8 @@ import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nu
     MatListModule,
     MatIconModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    NgSelectModule
   ],
   providers: [],
   bootstrap: [AppComponent]

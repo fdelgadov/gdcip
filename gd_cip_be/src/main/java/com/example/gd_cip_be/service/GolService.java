@@ -38,4 +38,8 @@ public class GolService {
     public void deleteById(Long id) {
         gr.deleteById(id);
     }
+    
+    public void deleteAll(List<Gol> g) {
+        gr.deleteAll(g);
+    }
 }

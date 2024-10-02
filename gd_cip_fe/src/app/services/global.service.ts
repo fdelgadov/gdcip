@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Subject } from 'rxjs';
+import { PartidoDTO } from './partidos.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,6 +10,47 @@ export class GlobalService {
   public adminView = false
   public nombreUsuario = "Usuario"
   public partidoId = 0
+  public partidoFutbolDTO: any
+
+  private jugadoresSubject = new BehaviorSubject<any>([]);
+  jugadores$ = this.jugadoresSubject.asObservable();
+
+  private equipo1IdSubject = new Subject<void>()
+  equipo1Id$ = this.equipo1IdSubject.asObservable()
+
+  private equipo2IdSubject = new Subject<void>()
+  equipo2Id$ = this.equipo2IdSubject.asObservable()
+
+  private updatePartidoSubject = new Subject<void>()
+  updatePartido$ = this.updatePartidoSubject.asObservable()
+
+  public partidoFutbolEstado = {
+    REALIZADO: "REALIZADO",
+    NO_REALIZADO: "NO REALIZADO",
+    EN_VIVO: "EN VIVO"
+  }
 
   constructor() { }
+
+  updateJugadores(newValue: any) {
+    this.jugadoresSubject.next(newValue);
+  }
+
+  getJugadores() {
+    return this.jugadoresSubject.getValue()
+  }
+
+  emitUpdatePartidos() {
+    this.updatePartidoSubject.next()
+  }
+
+  updateEquipo1Id(value: number){
+    this.partidoFutbolDTO.equipo1Id = value
+    this.equipo1IdSubject.next()
+  }
+
+  updateEquipo2Id(value: number) {
+    this.partidoFutbolDTO.equipo2Id = value
+    this.equipo2IdSubject.next()
+  }
 }

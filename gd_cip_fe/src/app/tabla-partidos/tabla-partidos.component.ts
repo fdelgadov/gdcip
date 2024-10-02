@@ -1,4 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { PartidosService } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
@@ -25,6 +26,8 @@ interface Match {
   score2: number;
   status: string;
   id?: number;
+  equipo1Id?: number;
+  equipo2Id?: number;
 }
 
 interface MatchDate {
@@ -36,16 +39,22 @@ interface MatchDate {
   selector: 'app-tabla-partidos',
   templateUrl: './tabla-partidos.component.html',
   styleUrls: ['./tabla-partidos.component.css'],
+  providers:[DatePipe]
 })
 export class TablaPartidosComponent implements OnInit {
   matchDates: MatchDate[] = [];
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
-  @ViewChild(EditarResultadoComponent) editarResultadoComponent: EditarResultadoComponent | undefined;
+  @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
+  toggleDatePicker: boolean = false;
+  formattedDate: string = '';
+
+  partidoFutbolEstado = this.gs.partidoFutbolEstado
 
   constructor(
     private partidosService: PartidosService,
     private gs: GlobalService,
+    private datePipe: DatePipe
   ) {}
 
   ngOnInit(): void {
@@ -102,6 +111,8 @@ export class TablaPartidosComponent implements OnInit {
           score2: match.marcadorEquipo2,
           group: match.equipo1.grupoId,
           status: match.tipoResultado,
+          equipo1Id: match.equipo1.id,
+          equipo2Id: match.equipo2.id,
         };
       });
 
@@ -109,6 +120,9 @@ export class TablaPartidosComponent implements OnInit {
       this.matchDates = groupedMatches;
       if (this.matchDates.length > 0) {
         this.selectedDate = this.matchDates[0].fecha;
+      }
+      else {
+        this.selectedDate = "fecha-hoy"
       }
     });
   }
@@ -130,8 +144,66 @@ export class TablaPartidosComponent implements OnInit {
     }));
   }
 
-  onDateChange(event: any): void {
+  addFecha() {
+    const nuevaFecha = { fecha: '', partidos: [] };
+    this.matchDates.push(nuevaFecha);
+    this.selectedDate = '';
+    this.updateFormattedDate(); // Actualiza la fecha formateada
+  }
+  
+  // Método para remover la fecha seleccionada y los partidos asociados
+  removeFecha(index: number): void {
+    if (this.matchDates.length === 0 || index < 0 || index >= this.matchDates.length) {
+      console.error('Índice fuera de rango o no hay fechas para eliminar.');
+      return;
+    }
+  
+    // Confirmación antes de eliminar la fecha y los partidos asociados.
+    const confirmation = window.confirm(
+      `¿Estás seguro de que deseas eliminar la fecha ${index + 1} y todos los partidos asociados?`
+    );
+  
+    if (confirmation) {
+      // Obtener los ID de todos los partidos de la fecha seleccionada.
+      const partidosIds = this.matchDates[index].partidos.map((partido) => partido.id).filter(id => id !== undefined);
+  
+      if (partidosIds.length === 0) {
+        console.error('No hay partidos con ID válido para eliminar.');
+        return;
+      }
+  
+      // Realizar una llamada al servicio para eliminar cada partido por su ID.
+      partidosIds.forEach((partidoId) => {
+        this.partidosService.deletePartido(partidoId as number).subscribe(
+          (response) => {
+            console.log(`Partido con ID ${partidoId} eliminado de la base de datos:`, response);
+  
+            // Elimina la fecha del array `matchDates` después de que se hayan eliminado todos los partidos.
+            this.matchDates.splice(index, 1);
+  
+            // Si la fecha eliminada es la seleccionada, restablecer `selectedDate`.
+            if (this.selectedDate === this.matchDates[index]?.fecha) {
+              this.selectedDate = '';
+            }
+  
+            // Actualiza la fecha formateada si es necesario.
+            this.updateFormattedDate();
+  
+            // Mostrar un mensaje de éxito al usuario (opcional).
+            alert('Fecha y partidos eliminados correctamente.');
+          },
+          (error) => {
+            console.error(`Error eliminando partido con ID ${partidoId}:`, error);
+          }
+        );
+      });
+    }
+  }
+
+  // Método para manejar cambios en la fecha seleccionada desde el input de calendario
+  onDateChange(event: any) {
     this.selectedDate = event.target.value;
+    this.updateFormattedDate();
   }
 
   addMatch(): void {
@@ -155,7 +227,8 @@ export class TablaPartidosComponent implements OnInit {
           team2: 'Equipo 2',
           team2Icon: '',
           score2: newMatch.marcadorEquipo2,
-          status: newMatch.tipoResultado
+          status: newMatch.tipoResultado,
+          id: response.id
         };
 
         const selectedDateMatches = this.matchDates.find(
@@ -176,12 +249,28 @@ export class TablaPartidosComponent implements OnInit {
     );
   }
 
+  // Actualizar la fecha formateada en dd/MM/yy
+  updateFormattedDate() {
+    const transformedDate = this.datePipe.transform(this.selectedDate, 'dd/MM/yy');
+    this.formattedDate = transformedDate !== null ? transformedDate : '';
+  }
+
   openOptions(match: Match): void {
     const modalElement = document.getElementById('matchModal');
     const modal = new bootstrap.Modal(modalElement);
     console.log(match.id)
     this.gs.partidoId = match.id || 0 
+    console.log(`Match guardada: ${match.equipo1Id} ${match.equipo2Id}`)
+    this.gs.partidoFutbolDTO = match
     this.editarResultadoComponent?.ngOnInit()
+    
+    // Escuchar el evento del componente hijo: Guardado del partido 
+    this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {
+      console.log('Se guardó el partido, cerrando modal...');
+      this.cerrarModal();
+      this.loadMatches(); // Recargar la lista de partidos después del guardado
+    });
+
     modal.show();
   }
 
@@ -194,4 +283,15 @@ export class TablaPartidosComponent implements OnInit {
   onVistaPartido(): void {
     this.onVistaPartidoOpen.emit();
   }
+
+  cerrarModal() {
+    const modalElement = document.getElementById('matchModal');
+    const modal = bootstrap.Modal.getInstance(modalElement);
+    modal.hide(); // Cierra el modal
+  }
+
+  handleGuardarExitoso(exito: boolean) {
+    this.ngOnInit()
+  }
+
 }

@@ -225,6 +225,8 @@ public class ClasificacionService {
             }
         }
         
+        if(ordenado.isEmpty()) return ordenado;
+        
         if(!enCopia) {
             res.add(ordenado.getLast());
         }
