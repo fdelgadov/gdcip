@@ -6,7 +6,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "equipo")
 public class Equipo {
@@ -30,53 +34,34 @@ public class Equipo {
     
     @Column(name = "equCampeonatoId")
     private Long campeonatoId;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getEntrenador() {
-        return entrenador;
-    }
-
-    public void setEntrenador(String entrenador) {
-        this.entrenador = entrenador;
-    }
-
-    public Long getGrupoId() {
-        return grupoId;
-    }
-
-    public void setGrupoId(Long grupoId) {
-        this.grupoId = grupoId;
-    }
-
-    public Long getCampeonatoId() {
-        return campeonatoId;
-    }
-
-    public void setCampeonatoId(Long campeonatoId) {
-        this.campeonatoId = campeonatoId;
-    }
     
+    @Column(name = "equDelegadoNombre1")
+    private String delegadoNombre1;
+
+    @Column(name = "equDelegadoTelefono1")
+    private String delegadoTelefono1;
+
+    @Column(name = "equDelegadoNombre2")
+    private String delegadoNombre2;
+
+    @Column(name = "equDelegadoTelefono2")
+    private String delegadoTelefono2;
+    
+    @Column(name = "equDelegadoNombre3")
+    private String delegadoNombre3;
+
+    @Column(name = "equDelegadoTelefono3")
+    private String delegadoTelefono3;
+
+    @Column(name = "equDelegadoNombre4")
+    private String delegadoNombre4;
+
+    @Column(name = "equDelegadoTelefono4")
+    private String delegadoTelefono4;
+
+    @Column(name = "equDelegadoNombre5")
+    private String delegadoNombre5;
+
+    @Column(name = "equDelegadoTelefono5")
+    private String delegadoTelefono5;
 }
