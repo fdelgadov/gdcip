@@ -24,9 +24,6 @@ public class Jugador {
     @Column(name = "jugNombre")
     private String name;
     
-    @Column(name = "jugApodo")
-    private String shortName;
-    
     @Column(name = "jugPosicion")
     private String position;
     
@@ -39,15 +36,12 @@ public class Jugador {
     @Column(name = "jugNacimiento")
     private String birthDate;
     
-    @Column(name = "jugCreacion")
-    private String number;
-    
     @Column(name = "jugEquipoId")
     private Long equipoID;
     
     @Column(name = "jugCIP")
-    private Long cip;
+    private Long codCIP;
     
     @Column(name = "jugFamiliarCIP")
-    private String familiarCIP;
+    private String codFam;
 }
