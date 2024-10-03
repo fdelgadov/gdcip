@@ -580,5 +580,7 @@ export class EditarResultadoComponent implements OnInit{
 }
 
 /*Observaciones: 
-- Se debe definir primero las alineaciones, sin eso el partido al modificar goles se bugea y asigna al equipo contrario
+- Las alineaciones ya no muestran su codigo CIP
+- Las alineaciones son las jugadas del partido
+- actualizacion de sustituciones en alineaciones
 */ 

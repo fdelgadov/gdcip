@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { PartidosService } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
+import { take } from 'rxjs';
 
 declare var bootstrap: any;
 
@@ -48,6 +49,7 @@ export class TablaPartidosComponent implements OnInit {
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
   toggleDatePicker: boolean = false;
   formattedDate: string = '';
+  
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
 
@@ -265,7 +267,7 @@ export class TablaPartidosComponent implements OnInit {
     this.editarResultadoComponent?.ngOnInit()
     
     // Escuchar el evento del componente hijo: Guardado del partido 
-    this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {
+    this.editarResultadoComponent.onGuardarExitoso.pipe(take(1)).subscribe(() => {
       console.log('Se guardó el partido, cerrando modal...');
       this.cerrarModal();
       this.loadMatches(); // Recargar la lista de partidos después del guardado
