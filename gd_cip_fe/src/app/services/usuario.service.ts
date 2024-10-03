@@ -38,4 +38,8 @@ export class UsuarioService {
   getAll(){
     return this.http.get<Usuario[]>(`${this.urlApi}/${this.usuarioEp}`)
   }
+
+  save(usuario: Usuario){
+    return this.http.post<Usuario>(`${this.urlApi}/${this.usuarioEp}`, usuario)
+  }
 }

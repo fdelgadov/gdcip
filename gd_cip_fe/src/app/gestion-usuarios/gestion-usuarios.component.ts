@@ -71,6 +71,7 @@ export class GestionUsuariosComponent implements OnInit {
   }
 
   saveUser(): void {
+    /*
     if (this.isEditing && this.currentUserId !== undefined) {
       const updatedUser: Usuario = { id: this.currentUserId, ...this.userForm.value };
       // Actualizar usuario en la lista
@@ -83,6 +84,15 @@ export class GestionUsuariosComponent implements OnInit {
       this.usuarios.push(newUser);
       this.filteredUsuarios = this.usuarios;
     }
+    */
+
+    const usuario = {...this.userForm.value}
+    if (this.isEditing) usuario.id = this.currentUserId
+    this.s.save(usuario).subscribe((data) => {
+      console.log(data)
+      this.ngOnInit()
+    })
+    
     this.dialog.closeAll();
   }
 
