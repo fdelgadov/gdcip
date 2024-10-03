@@ -1,5 +1,7 @@
 package com.example.gd_cip_be.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,11 +31,15 @@ public class UsuarioService {
         
         if(u == null)
             return null;
-        if(u.getUsuContraseña().contentEquals(contraseña)) {
+        if(u.getContraseña().contentEquals(contraseña)) {
             return u;
         }
         else {
             return null;
         }
+    }
+    
+    public List<Usuario> getAll(){
+    	return r.findAll();
     }
 }

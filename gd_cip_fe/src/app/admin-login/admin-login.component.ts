@@ -73,7 +73,7 @@ export class AdminLoginComponent implements OnInit {
         if (data != null){
           this.router.navigate(['/menu1'])
           this.gs.adminView = true
-          this.gs.nombreUsuario = data.usuNombre
+          this.gs.nombreUsuario = data.nombre
           this.rs.cambiarEsAdministrador(true)
         }
       })

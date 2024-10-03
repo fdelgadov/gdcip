@@ -1,17 +1,9 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-
-interface Usuario {
-  id?: number;
-  email: string;
-  contraseña: string;
-  nombre: string;
-  apellidos: string;
-  fechaNacimiento: string;
-  dni: string;
-  rol: string;
-}
+import { UsuarioService } from '../services/usuario.service';
+import { Usuario } from '../services/usuario.service';
 
 @Component({
   selector: 'app-gestion-usuarios',
@@ -33,7 +25,8 @@ export class GestionUsuariosComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private s: UsuarioService,
   ) {
     this.userForm = this.fb.group({
       email: [''],
@@ -51,11 +44,17 @@ export class GestionUsuariosComponent implements OnInit {
   }
 
   loadUsuarios(): void {
+    /*
     this.usuarios = [
       { id: 1, email: 'admin@example.com', contraseña: 'admin123', nombre: 'Admin', apellidos: 'User', fechaNacimiento: '1990-01-01', dni: '12345678', rol: 'administrador' },
       { id: 2, email: 'delegado@example.com', contraseña: 'delegado123', nombre: 'Delegado', apellidos: 'Mensa', fechaNacimiento: '1985-05-15', dni: '87654321', rol: 'delegado de mensa' }
     ];
-    this.filteredUsuarios = this.usuarios;
+    */
+
+    this.s.getAll().subscribe((data) => {
+      this.usuarios = data
+      this.filteredUsuarios = this.usuarios;
+    })
   }
 
   openAddUserDialog(): void {
