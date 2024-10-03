@@ -255,9 +255,7 @@ export class EditarResultadoComponent implements OnInit{
 
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
-  /*Observacion:
-   - Al crear un nuevo partido el siguiente partido, por alguna razon intercambian datos
-  */
+ 
 
   guardar() {
     
@@ -318,7 +316,7 @@ export class EditarResultadoComponent implements OnInit{
     this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
       console.log("Detalles guardados", data)
 
-      this.onGuardarExitoso.emit();
+      this.onGuardarExitoso.emit();//parte de guardar
       this.gs.emitUpdatePartidos()
     })
   
