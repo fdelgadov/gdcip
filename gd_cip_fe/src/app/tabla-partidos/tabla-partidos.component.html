@@ -18,7 +18,7 @@
             <i class="bi bi-plus-lg"></i>
           </button>
           <!-- Botón para eliminar fecha -->
-          <button class="btn btn-danger me-2"  style="font-weight: bold;">
+          <button *ngIf="matchDates.length > 0" class="btn btn-danger me-2" (click)="removeFecha(selectedDate)" style="font-weight: bold;">
             <i class="bi bi-dash-lg"></i>
           </button>
           <!-- Selección de fecha -->
@@ -28,14 +28,7 @@
             </option>
           </select>
           <!-- Input de fecha formateada -->
-          <input
-            type="date"
-            class="form-control me-2"
-            [value]="formattedDate"
-            placeholder="Seleccione una fecha"
-            (click)="toggleDatePicker = true"
-          />
-
+          <input type="date" class="form-control me-2" [(ngModel)]="selectedDate" (change)="onDateChange($event)" />
         </div>
       </div>
     </div>
