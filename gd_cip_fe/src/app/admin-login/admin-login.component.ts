@@ -33,8 +33,8 @@ export class AdminLoginComponent implements OnInit {
   ngOnInit(): void {
     this.loginForm = this.fb.group({
       cip: [''],
-      usuEmail: ['', Validators.required],
-      usuContraseña: ['', Validators.required]
+      email: ['', Validators.required],
+      contraseña: ['', Validators.required]
     });
     // Inicializar el SDK de Facebook
     (window as any).fbAsyncInit = function() {
