@@ -84,7 +84,7 @@
           <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [itemsEliminar]="partidoEquipo1DetDel.tarjetas" [isCardBox]="true" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Faltas" [items]="equipo1.faltas" [itemsEliminar]="partidoEquipo1DetDel.faltas" [numeroEquipo]="1" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones" [itemsEliminar]="partidoEquipo1DetDel.sustituciones" [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra" [itemsEliminar]="partidoEquipo1DetDel.golEnContra" [numeroEquipo]="1" [golContra]="1" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra" [itemsEliminar]="partidoEquipo1DetDel.golEnContra" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntajeEnContra($event)" (onDisminuirPuntaje)="handleDisminuirPuntajeEnContra($event)" [numeroEquipo]="1" [golContra]="1" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Asistencias" [items]="equipo1.asistencias" [itemsEliminar]="partidoEquipo1DetDel.asistencias" [isDisabled]="false"></app-editable-box>
         </ng-container>
 
@@ -129,7 +129,7 @@
           <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [itemsEliminar]="partidoEquipo2DetDel.tarjetas" [isCardBox]="true" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Faltas" [items]="equipo2.faltas" [itemsEliminar]="partidoEquipo2DetDel.faltas" [numeroEquipo]="2" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones" [itemsEliminar]="partidoEquipo2DetDel.sustituciones" [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra" [itemsEliminar]="partidoEquipo2DetDel.golEnContra" [numeroEquipo]="2" [golContra]="0" [isDisabled]="false"></app-editable-box>
+          <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra" [itemsEliminar]="partidoEquipo2DetDel.golEnContra" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntajeEnContra($event)" (onDisminuirPuntaje)="handleDisminuirPuntajeEnContra($event)" [numeroEquipo]="2" [golContra]="1" [isDisabled]="false"></app-editable-box>
           <app-editable-box title="Asistencias" [items]="equipo2.asistencias" [itemsEliminar]="partidoEquipo2DetDel.asistencias" [isDisabled]="false"></app-editable-box>
         </ng-container>
 

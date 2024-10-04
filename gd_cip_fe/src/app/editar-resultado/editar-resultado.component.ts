@@ -549,6 +549,18 @@ export class EditarResultadoComponent implements OnInit{
     else this.decrementScore("equipo2")
   }
 
+//Actualiza el marcador contrario cuando es gol en contra:
+  handleCambiarPuntajeEnContra(equipoId: number) {
+    if (equipoId == this.equipo2Id) this.incrementScore("equipo1")
+    else this.incrementScore("equipo2")
+  }
+
+  handleDisminuirPuntajeEnContra(equipoId: number) {
+    if (equipoId == this.equipo2Id) this.decrementScore("equipo1")
+    else this.decrementScore("equipo2")
+  }
+
+
   eliminarPartido() {
     console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
     this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
