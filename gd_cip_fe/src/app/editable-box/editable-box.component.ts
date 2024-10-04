@@ -22,6 +22,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() numeroEquipo = 1
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
+  @Output() onDisminuirPuntaje = new EventEmitter<number>();
 
   isOpen: boolean = false;
   players: Player[] = [];
@@ -131,6 +132,11 @@ export class EditableBoxComponent implements OnInit {
     this.itemsEliminar.push(this.items[index])
     this.items.splice(index, 1);
     this.updateItems();
+
+    if (this.cambiaPuntaje) {
+      this.onDisminuirPuntaje.emit(this.equipoId);  // Emitir el evento para ajustar el marcador
+    }
+  
     console.log(`items eliminados`, this.itemsEliminar)
   }
 

@@ -544,6 +544,11 @@ export class EditarResultadoComponent implements OnInit{
     else this.incrementScore("equipo2")
   }
 
+  handleDisminuirPuntaje(equipoId: number) {
+    if (equipoId == this.equipo1Id) this.decrementScore("equipo1")
+    else this.decrementScore("equipo2")
+  }
+
   eliminarPartido() {
     console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
     this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
@@ -580,6 +585,7 @@ export class EditarResultadoComponent implements OnInit{
 }
 
 /*Observaciones: 
+- Sin alineaciones, al asignar detalles intercambian datos
 - Las alineaciones ya no muestran su codigo CIP
 - Las alineaciones son las jugadas del partido
 - actualizacion de sustituciones en alineaciones
