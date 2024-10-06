@@ -39,7 +39,7 @@
         -->
         
         <!-- JULIO -->
-        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].cip" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)" />
+        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].codCIP" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)" />
 
         <!-- Campo Nombre del Jugador o Input en lugar del Select -->
         <ng-container *ngIf="title === 'Alineación'; else selectPlayer">

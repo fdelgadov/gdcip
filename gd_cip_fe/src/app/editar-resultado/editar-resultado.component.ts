@@ -191,11 +191,13 @@ export class EditarResultadoComponent implements OnInit{
 
   mapResponseToTeam(response: any, equipo: any) {
     equipo.goles = response.goles || [];
+    
     equipo.tarjetas = [
       ...response.tarjetasAmarillas,
       ...response.tarjetasRojas,
       ...response.tarjetasAzules
-    ] || [];
+    ];
+
     equipo.faltas = response.faltas || [];
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
@@ -208,11 +210,12 @@ export class EditarResultadoComponent implements OnInit{
     equipo.alineacion.forEach((element: any) => {
       const jugador = this.allPlayers.find(jugador => jugador.id === element.jugadorId)
       if (jugador) {
-        element.cip = jugador.cip;
+        element.codCIP = jugador.codCIP;
         element.nombre = jugador.name;
       }
     });
   }
+
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;

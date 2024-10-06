@@ -191,7 +191,7 @@ export class EditableBoxComponent implements OnInit {
     //console.log(`onCipChange(${idx})\nitems:`, this.items)
     let jugador: any
     if(this.players)
-      jugador = this.players.find(jugador => jugador.cip === this.items[idx].cip)
+      jugador = this.players.find(jugador => jugador.codCIP === this.items[idx].codCIP)
     if(jugador){
       this.items[idx].nombre = jugador.name
       this.items[idx].jugadorId = jugador.id
