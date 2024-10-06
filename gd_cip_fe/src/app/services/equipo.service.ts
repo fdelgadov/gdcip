@@ -9,7 +9,17 @@ export interface Equipo {
   nombre: string,
   entrenador: string,
   grupoId: number,
-  campeonatoId: number
+  campeonatoId: number,
+  delegadoNombre1: string,
+  delegadoTelefono1: string,
+  delegadoNombre2: string,
+  delegadoTelefono2: string,
+  delegadoNombre3: string,
+  delegadoTelefono3: string,
+  delegadoNombre4: string,
+  delegadoTelefono4: string,
+  delegadoNombre5: string,
+  delegadoTelefono5: string,
 }
 
 @Injectable({
