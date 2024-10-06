@@ -28,6 +28,8 @@ interface Match {
   id?: number;
   equipo1Id?: number;
   equipo2Id?: number;
+  mejorJugadorId?: number;
+  mejorPorteroId?: number;
 }
 
 interface MatchDate {
@@ -88,6 +90,8 @@ export class TablaPartidosComponent implements OnInit {
           equipo1Id: match.equipo1?.id || 0,
           equipo2Id: match.equipo2?.id || 0,
           id: match.id || 0,
+          mejorJugadorId: match.mejorJugadorId,
+          mejorPorteroId: match.mejorPorteroId
         };
       });
 
@@ -229,11 +233,13 @@ export class TablaPartidosComponent implements OnInit {
   openOptions(match: Match): void {
     const modalElement = document.getElementById('matchModal');
     const modal = new bootstrap.Modal(modalElement);
-    console.log(match.id)
+    //console.log(match.id)
     this.gs.partidoId = match.id || 0 
-    console.log(`Match guardada: ${match.equipo1Id} ${match.equipo2Id}`)
+    //console.log(`Match guardada: ${match.equipo1Id} ${match.equipo2Id}`)
     this.gs.partidoFutbolDTO = match
     this.editarResultadoComponent?.ngOnInit()
+
+    console.log("Partido", this.gs.partidoFutbolDTO)
     
     // Escuchar el evento del componente hijo: Guardado del partido 
     this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {

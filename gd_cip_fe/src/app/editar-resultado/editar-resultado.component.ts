@@ -41,6 +41,7 @@ export class EditarResultadoComponent implements OnInit{
   partidoEquipo2DetDel: any
   //mejorJugador: string | null = null;
   mejorJugadorId: number | null = null;
+  mejorPorteroId: number | null = null
   allPlayers: any[] = [];
 
   selectedStatus = ""
@@ -107,6 +108,8 @@ export class EditarResultadoComponent implements OnInit{
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
     this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
+    this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId
+    this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId
   
     // Si no hay equipos seleccionados, inicializa todo vacío
     if (this.equipo1Id === undefined || this.equipo2Id === undefined || this.equipo1Id === -1 || this.equipo2Id === -1) {
@@ -118,7 +121,7 @@ export class EditarResultadoComponent implements OnInit{
     this.selectedTeam1 = this.equipo1Id;
     this.selectedTeam2 = this.equipo2Id;
   
-    console.log("Cargando partido con ID:", partidoId);
+    //console.log("Cargando partido con ID:", partidoId);
   
     // Equipo 1
     this.partidoService.getPartidoEquipo(partidoId, this.equipo1Id).subscribe(
@@ -195,7 +198,7 @@ export class EditarResultadoComponent implements OnInit{
       ...response.tarjetasAmarillas,
       ...response.tarjetasRojas,
       ...response.tarjetasAzules
-    ] || [];
+    ];
     equipo.faltas = response.faltas || [];
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
@@ -291,7 +294,8 @@ export class EditarResultadoComponent implements OnInit{
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
-      mejorJugadorId: this.mejorJugadorId
+      mejorJugadorId: this.mejorJugadorId,
+      mejorPorteroId: this.mejorPorteroId
     };
 
     console.log('Guardando partido:', partido);
