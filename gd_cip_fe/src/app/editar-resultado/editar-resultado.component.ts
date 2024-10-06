@@ -23,7 +23,7 @@ export class EditarResultadoComponent implements OnInit{
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    asistencias: []
+    asistencias: []   //Asistencias
   };
 
   equipo2: any = {
@@ -34,7 +34,7 @@ export class EditarResultadoComponent implements OnInit{
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    asistencias: []
+    asistencias: [] //Asistencias
   };
 
   partidoEquipo1DetDel: any
@@ -202,10 +202,8 @@ export class EditarResultadoComponent implements OnInit{
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
-    equipo.asistencias = response.asistencias || [];
+    equipo.asistencias = response.jugadasPartido|| [];
     equipo.nombre = response.nombre || equipo.nombre;
-
-    console.log('Equipo asignado:', equipo.nombre, equipo);
     
     equipo.alineacion.forEach((element: any) => {
       const jugador = this.allPlayers.find(jugador => jugador.id === element.jugadorId)
@@ -311,7 +309,7 @@ export class EditarResultadoComponent implements OnInit{
       sustituciones: this.getNuevaSustitucion(this.equipo1.sustituciones, this.equipo2.sustituciones),
       golesContra: this.getNuevoGolEnContra(this.equipo1.golEnContra, this.equipo2.golEnContra),
       portero: [],
-      jugadasPartido: []
+      jugadasPartido: this.getNuevaAsistencia(this.equipo1.asistencias, this.equipo2.asistencias)
     }
 
     console.log('Guardando detalles del partido:', detallePartido);
@@ -331,7 +329,8 @@ export class EditarResultadoComponent implements OnInit{
       faltas: this.getNuevasFaltas(this.partidoEquipo1DetDel.faltas, this.partidoEquipo2DetDel.faltas),
       alineacion: this.getNuevaAlineacion(this.partidoEquipo1DetDel.alineacion, this.partidoEquipo2DetDel.alineacion),
       sustituciones: this.getNuevaSustitucion(this.partidoEquipo1DetDel.sustituciones, this.partidoEquipo2DetDel.sustituciones),
-      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golesContra, this.partidoEquipo2DetDel.golesContra)
+      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golEnContra, this.partidoEquipo2DetDel.golEnContra),
+      jugadasPartido: this.getNuevaAsistencia(this.partidoEquipo1DetDel.asistencias, this.partidoEquipo2DetDel.asistencias)
     }
 
     console.log("eliminarDetPar", eliminarDetallePartido)
@@ -541,6 +540,24 @@ export class EditarResultadoComponent implements OnInit{
     return nuevaTarjetaAzul
   }
 
+  getNuevaAsistencia(asistencia1: any[], asistencia2: any []){
+    const nuevasAsistencias = [
+
+      ...asistencia1.map((asistencias:any) => ({
+        ...asistencias,
+        equipoId: this.equipo1Id
+      })),
+      ...asistencia2.map((asistencias:any) => ({
+        ...asistencias,
+        equipoId: this.equipo2Id
+      }))
+
+    ];
+    console.log("Nuevas aistencias", nuevasAsistencias)
+    return nuevasAsistencias
+
+  }
+
   
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
@@ -582,7 +599,8 @@ export class EditarResultadoComponent implements OnInit{
       faltas: [],
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golEnContra: [],
+      asistencias: [],//asistencia
     }
 
     this.partidoEquipo2DetDel = {
@@ -594,14 +612,14 @@ export class EditarResultadoComponent implements OnInit{
       faltas: [],
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golEnContra: [],
+      asistencias: [], //asistencias
     }
   }
 }
 
 /*Observaciones: 
 - Sin alineaciones, al asignar detalles intercambian datos
-- Las alineaciones ya no muestran su codigo CIP
-- Las alineaciones son las jugadas del partido
-- actualizacion de sustituciones en alineaciones
+- Las asistencias son las jugadas del partido
+- 
 */ 
