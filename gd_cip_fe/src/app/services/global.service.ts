@@ -26,7 +26,7 @@ export class GlobalService {
 
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",
-    NO_REALIZADO: "NO REALIZADO",
+    NO_REALIZADO: "PREPARACION",
     EN_VIVO: "EN VIVO"
   }
 

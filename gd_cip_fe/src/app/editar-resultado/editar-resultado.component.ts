@@ -99,6 +99,9 @@ export class EditarResultadoComponent implements OnInit{
     this.playerService.getPlayers().subscribe(players => {
       this.gs.updateJugadores(players)
       this.allPlayers = players
+      this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId
+      this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId
+
       console.log("GS jugadores", players)
     })
   }
@@ -108,8 +111,6 @@ export class EditarResultadoComponent implements OnInit{
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
     this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
-    this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId
-    this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId
   
     // Si no hay equipos seleccionados, inicializa todo vacío
     if (this.equipo1Id === undefined || this.equipo2Id === undefined || this.equipo1Id === -1 || this.equipo2Id === -1) {
