@@ -4,15 +4,16 @@ import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
 export interface Campeonato {
-  id?: number,
-  tituloCampeonato: string,
-  tipoCampeonato?: string,
-  fechaInicio: string,
-  fechaFin: string,
+  id?: number
+  tituloCampeonato: string
+  tipoCampeonato?: string
+  fechaInicio: string
+  fechaFin: string
   campeonatoId?: number
   organizadorNombre: string
   organizadorEmail: string
   organizadorNumero: string
+  tituloHonorifico: string
 }
 
 @Injectable({
