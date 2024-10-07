@@ -75,7 +75,8 @@
                       [items]="equipo1.alineacion"
                       [itemsEliminar]="partidoEquipo1DetDel.alineacion"
                       [isDisabled]="false"
-                      [numeroEquipo]="1">
+                      [numeroEquipo]="1"
+                      [flag]="1">
         </app-editable-box>
         
         <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
@@ -120,7 +121,8 @@
                       [items]="equipo2.alineacion"
                       [itemsEliminar]="partidoEquipo2DetDel.alineacion"
                       [isDisabled]="false"
-                      [numeroEquipo]="2">
+                      [numeroEquipo]="2"
+                      [flag]="1">
         </app-editable-box>
         
         <ng-container *ngIf="selectedStatus === estado.EN_VIVO">

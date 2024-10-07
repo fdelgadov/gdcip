@@ -12,6 +12,9 @@ export class GlobalService {
   public partidoId = 0
   public partidoFutbolDTO: any
 
+  public alineacion1: any[] = []
+  public alineacion2: any[] = []
+
   private jugadoresSubject = new BehaviorSubject<any>([]);
   jugadores$ = this.jugadoresSubject.asObservable();
 
