@@ -2,7 +2,11 @@ import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/cor
 import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
+import { take } from 'rxjs';
+
 import * as moment from 'moment';
+
+
 
 declare var bootstrap: any;
 
@@ -48,8 +52,6 @@ export class TablaPartidosComponent implements OnInit {
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
-  toggleDatePicker: boolean = false;
-  formattedDate: string = '';
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
 
@@ -218,6 +220,7 @@ export class TablaPartidosComponent implements OnInit {
       }
     );
   }
+
 
   openOptions(match: Match): void {
     const modalElement = document.getElementById('matchModal');
