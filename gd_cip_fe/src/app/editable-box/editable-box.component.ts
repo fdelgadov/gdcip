@@ -20,6 +20,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() golContra = 0;
   @Input() cambiaPuntaje = false; 
   @Input() numeroEquipo = 1
+  @Input() flag = 0
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
   @Output() onDisminuirPuntaje = new EventEmitter<number>();
@@ -29,6 +30,7 @@ export class EditableBoxComponent implements OnInit {
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
   equipoId = -1 
+
 
   constructor(
     private gs: GlobalService,
@@ -48,7 +50,10 @@ export class EditableBoxComponent implements OnInit {
     */
     this.gs.jugadores$.subscribe(data => {
       this.players = data
-      //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
+      if(this.flag == 0) {
+        //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
+        this.players = this.gs.alineacion1
+      }
       //console.log("editable-box", this.players)
     })
   }

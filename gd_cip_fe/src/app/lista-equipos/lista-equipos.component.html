@@ -50,17 +50,34 @@
                 <div class="modal-body">
                     <form [formGroup]="equipoForm" class="form-horizontal">
                         <div class="form-row">
+                            <!--Nombre del equipo-->
                             <div class="form-group col-md-6">
                                 <label for="nombre">Nombre del equipo</label>
                                 <input id="nombre" type="text" class="form-control" formControlName="nombre">
                             </div>
+                            <!--Email-->
                             <div class="form-group col-md-6">
                                 <label for="email">Email</label>
                                 <input id="email" type="email" class="form-control" formControlName="email">
                             </div>
-                            <div class="form-group col-md-6">
-                                <label for="entrenador">Entrenador</label>
-                                <input id="entrenador" type="text" class="form-control" formControlName="entrenador">
+                            <!--Delegado-->
+                            <div class="form-group col-md-12">
+                                <label for="delegado">Delegado(s)</label>
+                                <div class="row">
+                                    <!-- Primera columna: Cuadros de texto Nombres -->
+                                    <div class="col-md-6">
+                                        <div *ngFor="let i of [1,2,3,4,5]">
+                                            <input id="cuadroTexto{{i}}" type="text" class="form-control mb-2" placeholder="Nombre #{{i}}" formControlName="delegadoNombre{{i}}">
+                                        </div>
+                                    </div>
+                                    <!-- Segunda columna: Cuadros de números Celulares-->
+                                    <div class="col-md-6">
+                                        <div *ngFor="let i of [1,2,3,4,5]">
+                                            <input id="cuadroTelefono{{i}}" type="tel" class="form-control mb-2" placeholder="Nro. celular #{{i}}" formControlName="delegadoTelefono{{i}}" pattern="[0-9]*">
+                                        </div>
+                                    </div>
+                                </div>
+                                
                             </div>
                         </div>
                     </form>
@@ -68,7 +85,8 @@
                 <div *ngIf="esAdministrador">
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" (click)="deleteEquipo()">Quitar</button>
-                        <button type="button" class="btn btn-success" (click)="saveEquipo()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
+                        <!--<button type="button" class="btn btn-success" (click)="saveEquipo()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>-->
+                        <button type="button" class="btn btn-success" (click)="saveEquipo()">Guardar</button>
                     </div>
                 </div>
             </div>

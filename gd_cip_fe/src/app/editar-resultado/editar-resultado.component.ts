@@ -41,6 +41,7 @@ export class EditarResultadoComponent implements OnInit{
   partidoEquipo2DetDel: any
   //mejorJugador: string | null = null;
   mejorJugadorId: number | null = null;
+  mejorPorteroId: number | null = null
   allPlayers: any[] = [];
 
   selectedStatus = ""
@@ -98,6 +99,9 @@ export class EditarResultadoComponent implements OnInit{
     this.playerService.getPlayers().subscribe(players => {
       this.gs.updateJugadores(players)
       this.allPlayers = players
+      this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId
+      this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId
+
       console.log("GS jugadores", players)
     })
   }
@@ -118,7 +122,7 @@ export class EditarResultadoComponent implements OnInit{
     this.selectedTeam1 = this.equipo1Id;
     this.selectedTeam2 = this.equipo2Id;
   
-    console.log("Cargando partido con ID:", partidoId);
+    //console.log("Cargando partido con ID:", partidoId);
   
     // Equipo 1
     this.partidoService.getPartidoEquipo(partidoId, this.equipo1Id).subscribe(
@@ -290,7 +294,8 @@ export class EditarResultadoComponent implements OnInit{
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
-      mejorJugadorId: this.mejorJugadorId
+      mejorJugadorId: this.mejorJugadorId,
+      mejorPorteroId: this.mejorPorteroId
     };
 
     console.log('Guardando partido:', partido);

@@ -19,7 +19,7 @@
       <div class="w-50 pe-2">
         <label for="form-select" class="form-label">Estado del partido:</label>
         <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange($event)" id="form-select">
-          <option [value]="estado.NO_REALIZADO">NO REALIZADO</option>
+          <option [value]="estado.NO_REALIZADO">PREPARACION</option>
           <option [value]="estado.EN_VIVO">EN VIVO</option>
           <option [value]="estado.REALIZADO">REALIZADO</option>
         </select>
@@ -33,7 +33,7 @@
       <div class="w-50 ps-2">
         <!-- Cambiar ngModel a portero-->
         <label for="bestGoalKeeper" class="form-label">Mejor Portero:</label>
-        <select id="bestGoalKeeper" [(ngModel)]="mejorJugadorId" class="form-select">
+        <select id="bestGoalKeeper" [(ngModel)]="mejorPorteroId" class="form-select">
           <option *ngFor="let player of allPlayers" [value]="player.id">{{ player.name }}</option>
         </select>
       </div>
@@ -75,7 +75,8 @@
                       [items]="equipo1.alineacion"
                       [itemsEliminar]="partidoEquipo1DetDel.alineacion"
                       [isDisabled]="false"
-                      [numeroEquipo]="1">
+                      [numeroEquipo]="1"
+                      [flag]="1">
         </app-editable-box>
         
         <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
@@ -122,7 +123,8 @@
                       [items]="equipo2.alineacion"
                       [itemsEliminar]="partidoEquipo2DetDel.alineacion"
                       [isDisabled]="false"
-                      [numeroEquipo]="2">
+                      [numeroEquipo]="2"
+                      [flag]="1">
         </app-editable-box>
         
         <ng-container *ngIf="selectedStatus === estado.EN_VIVO">

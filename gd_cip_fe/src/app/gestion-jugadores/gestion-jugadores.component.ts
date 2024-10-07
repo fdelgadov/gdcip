@@ -12,7 +12,7 @@ interface Player {
   codCIP: number;
   position: string;
   number: string; // BORRAR ATRIBUTO
-  codFam: number; 
+  codFam: string; 
   document: string;
   birthDate: Date;
   phone: string;
