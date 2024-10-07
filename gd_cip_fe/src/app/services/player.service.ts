@@ -16,7 +16,7 @@ export interface Player {
   birthDate: Date;
   phone: string;
   equipoID: number;
-  cip?: string
+  //cip?: string
 }
 
 @Injectable({
