@@ -620,6 +620,6 @@ export class EditarResultadoComponent implements OnInit{
 
 /*Observaciones: 
 - Sin alineaciones, al asignar detalles intercambian datos
-- Las asistencias son las jugadas del partido
+- Las asistencias las puse como jugadas del partido
 - 
 */ 
