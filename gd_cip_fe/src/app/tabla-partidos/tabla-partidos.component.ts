@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
-import { PartidosService } from '../services/partidos.service';
+import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
 import * as moment from 'moment';
@@ -58,9 +58,6 @@ export class TablaPartidosComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadMatches();
-    if (this.selectedDate) {
-      this.selectedDate = moment(this.selectedDate, 'YYYY/MM/DD').format('YYYY-MM-DD');
-    }
   }
 
   loadMatches(): void {
@@ -96,8 +93,8 @@ export class TablaPartidosComponent implements OnInit {
       });
 
       this.matchDates = this.groupMatchesByDate(processedData);
-
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
+      this.filterMatchesByDate();
     });
   }
 
@@ -117,12 +114,6 @@ export class TablaPartidosComponent implements OnInit {
     }));
   }
 
-  addFecha() {
-    // Añadir fecha formateada correctamente para evitar conflictos con el input type="date"
-    const newFecha = moment().format('YYYY-MM-DD');
-    this.matchDates.push({ fecha: newFecha, partidos: [] });
-  }
-  
   // Método para remover la fecha seleccionada y los partidos asociados
   removeFecha(fechaSeleccionada: string): void {
     const index = this.matchDates.findIndex(date => date.fecha === fechaSeleccionada);
@@ -162,28 +153,21 @@ export class TablaPartidosComponent implements OnInit {
     }
   }
 
-  // Método para manejar cambios en la fecha seleccionada desde el input de calendario
+  // Maneja el cambio en el input de tipo date para modificar la fecha de los partidos
   onDateChange(event: any): void {
-    const newDate = event?.target?.value; // Obtiene la nueva fecha seleccionada
-    if (newDate) {
-      this.updateMatchDates(newDate); // Llama a la función para actualizar las fechas de los partidos
-    }
+    const newDate = event.target.value; // Nueva fecha seleccionada
+    // Obtén los partidos que corresponden a la fecha seleccionada
+    const selectedMatches = this.matches; // Suponiendo que "matches" contiene los partidos para la fecha seleccionada
   }
 
-  // Método que actualiza la fecha de todos los partidos a la nueva fecha seleccionada
-  private updateMatchDates(newDate: string): void {
-    this.matches.forEach(match => {
-      // Aquí se asume que match tiene una propiedad 'fecha'
-      if (match.fecha === this.selectedDate) {
-        match.fecha = newDate; // Actualiza la fecha del partido
-      }
-    });
-  
-    this.selectedDate = newDate; // Actualiza la fecha seleccionada
+  // Maneja el cambio en el select y actualiza la lista de partidos
+  onDateSelectChange(event: any): void {
+    this.selectedDate = event.target.value; // Obtiene la fecha seleccionada
+    this.filterMatchesByDate(); // Actualiza los partidos mostrados según la fecha seleccionada
   }
 
+  // Actualiza la lista de partidos a mostrar basados en la fecha seleccionada
   private filterMatchesByDate(): void {
-    // Lógica para mostrar partidos solo de la fecha seleccionada
     this.matches = this.matchDates.find(date => date.fecha === this.selectedDate)?.partidos || [];
   }
 
@@ -223,6 +207,9 @@ export class TablaPartidosComponent implements OnInit {
             partidos: [match],
           });
         }
+
+        // Selecciona automáticamente la nueva fecha
+        this.selectedDate = newMatch.fecha;
       },
       (error) => {
         console.error('Error al agregar partido:', error);

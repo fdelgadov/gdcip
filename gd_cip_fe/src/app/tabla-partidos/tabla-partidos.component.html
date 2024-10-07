@@ -13,22 +13,18 @@
     <div class="row align-items-center mt-2 justify-content-center">
       <div class="col-auto">
         <div class="dropdowns d-flex">
-          <!-- Botón para añadir fecha -->
-          <button class="btn btn-primary me-2" (click)="addFecha()" style="font-weight: bold;">
-            <i class="bi bi-plus-lg"></i>
-          </button>
+          <!-- Selección de fecha -->
+          <select class="form-select me-2" [(ngModel)]="selectedDate" (change)="onDateSelectChange($event)">
+            <option *ngFor="let date of matchDates; let i = index" [value]="date.fecha">
+              {{ matchDates.indexOf(date) + 1 }}°   fecha
+            </option>
+          </select>
+          <!-- Input de fecha formateada -->
+          <input type="date" class="form-control me-2" [(ngModel)]="selectedDate" (change)="onDateChange($event)"/>
           <!-- Botón para eliminar fecha -->
           <button *ngIf="matchDates.length > 0" class="btn btn-danger me-2" (click)="removeFecha(selectedDate)" style="font-weight: bold;">
             <i class="bi bi-dash-lg"></i>
           </button>
-          <!-- Selección de fecha -->
-          <select class="form-select me-2" (change)="onDateChange($event)">
-            <option *ngFor="let date of matchDates; let i = index" [value]="date.fecha">
-              {{ i + 1 }}ra fecha
-            </option>
-          </select>
-          <!-- Input de fecha formateada -->
-          <input type="date" class="form-control me-2" [(ngModel)]="selectedDate" (change)="onDateChange($event)" />
         </div>
       </div>
     </div>
