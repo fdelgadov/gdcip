@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
-import { EquipoService } from '../services/equipo.service';
+import { EquipoService, Equipo } from '../services/equipo.service';
 
 interface Player {
   id?: number;
@@ -18,15 +18,6 @@ interface Player {
   equipoID: number;
 }
 
-interface Equipo {
-  id?: number,
-  email: string,
-  nombre: string,
-  entrenador: string,
-  grupoId: number,
-  campeonatoId: number
-}
-  
 @Component({
   selector: 'app-lista-equipos',
   templateUrl: './lista-equipos.component.html',
@@ -59,6 +50,16 @@ export class ListaEquiposComponent implements OnInit {
       email: [''],
       nombre: [''],
       entrenador: [''],
+      delegadoNombre1: [''],
+      delegadoTelefono1: [''],
+      delegadoNombre2: [''],
+      delegadoTelefono2: [''],
+      delegadoNombre3: [''],
+      delegadoTelefono3: [''],
+      delegadoNombre4: [''],
+      delegadoTelefono4: [''],
+      delegadoNombre5: [''],
+      delegadoTelefono5: [''],
     });
    }
   

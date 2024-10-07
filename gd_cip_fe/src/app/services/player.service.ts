@@ -11,12 +11,12 @@ export interface Player {
   codCIP: number;
   position: string;
   number: string; //BORRAR
-  codFam: number;
+  codFam: string;
   document: string;
   birthDate: Date;
   phone: string;
   equipoID: number;
-  cip?: string
+  //cip?: string
 }
 
 @Injectable({

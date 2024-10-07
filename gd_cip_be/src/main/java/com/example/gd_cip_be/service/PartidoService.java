@@ -74,7 +74,8 @@ public class PartidoService {
                 o.getTipoResultado(), 
                 o.getMarcadorEquipo1(), 
                 o.getMarcadorEquipo2(),
-                o.getMejorJugadorId()
+                o.getMejorJugadorId(),
+                o.getMejorPorteroId()
             ));
         }
         

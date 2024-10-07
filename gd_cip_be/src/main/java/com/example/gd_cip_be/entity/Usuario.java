@@ -6,7 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Data;
 
+@Data
 @Entity
 @Table(name = "usuario")
 public class Usuario {
@@ -21,31 +23,18 @@ public class Usuario {
     @Column(name = "usuNombre", length = 150)
     private String nombre;
     
+    @Column(name = "usuApellidos")
+    private String apellidos;
+    
+    @Column(name = "usuFechaNacimiento")
+    private String fechaNacimiento;
+    
     @Column(name = "usuContraseña", length = 45)
     private String contraseña;
     
-    public Long getUsuId() {
-        return id;
-    }
-    public void setUsuId(Long usuId) {
-        this.id = usuId;
-    }
-    public String getUsuEmail() {
-        return email;
-    }
-    public void setUsuEmail(String usuEmail) {
-        this.email = usuEmail;
-    }
-    public String getUsuNombre() {
-        return nombre;
-    }
-    public void setUsuNombre(String usuNombre) {
-        this.nombre = usuNombre;
-    }
-    public String getUsuContraseña() {
-        return contraseña;
-    }
-    public void setUsuContraseña(String usuContraseña) {
-        this.contraseña = usuContraseña;
-    }
+    @Column(name = "usuDNI")
+    private String dni;
+    
+    @Column(name = "usuRol")
+    private String rol;
 }

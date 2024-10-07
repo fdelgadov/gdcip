@@ -2,20 +2,7 @@ import { Component, OnInit, TemplateRef, ViewChild, Input} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { CampeonatoService } from '../services/campeonato.service';
-
-export interface Campeonato {
-  id?: number,
-  tituloCampeonato: string,
-  tipoCampeonato?: string,
-  fechaInicio: string,
-  fechaFin: string,
-  campeonatoId?: number
-  organizadorNombre: string
-  organizadorEmail: string
-  organizadorNumero: string
-}
-
+import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 
 @Component({
   selector: 'app-boton-nuevo-campeonato',

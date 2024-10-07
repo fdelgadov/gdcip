@@ -6,7 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Data;
 
+@Data
 @Entity
 @Table(name = "jugador")
 public class Jugador {
@@ -22,9 +24,6 @@ public class Jugador {
     @Column(name = "jugNombre")
     private String name;
     
-    @Column(name = "jugApodo")
-    private String shortName;
-    
     @Column(name = "jugPosicion")
     private String position;
     
@@ -37,100 +36,12 @@ public class Jugador {
     @Column(name = "jugNacimiento")
     private String birthDate;
     
-    @Column(name = "jugCreacion")
-    private String number;
-    
     @Column(name = "jugEquipoId")
     private Long equipoID;
     
     @Column(name = "jugCIP")
-    private Long cip;
-
-    public Long getCip() {
-        return cip;
-    }
-
-    public void setCip(Long cip) {
-        this.cip = cip;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getShortName() {
-        return shortName;
-    }
-
-    public void setShortName(String shortName) {
-        this.shortName = shortName;
-    }
-
-    public String getPosition() {
-        return position;
-    }
-
-    public void setPosition(String position) {
-        this.position = position;
-    }
-
-    public String getDocument() {
-        return document;
-    }
-
-    public void setDocument(String document) {
-        this.document = document;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getBirthDate() {
-        return birthDate;
-    }
-
-    public void setBirthDate(String birthDate) {
-        this.birthDate = birthDate;
-    }
-
-    public String getNumber() {
-        return number;
-    }
-
-    public void setNumber(String number) {
-        this.number = number;
-    }
-
-    public Long getEquipoID() {
-        return equipoID;
-    }
-
-    public void setEquipoID(Long equipoID) {
-        this.equipoID = equipoID;
-    }
+    private Long codCIP;
+    
+    @Column(name = "jugFamiliarCIP")
+    private String codFam;
 }
