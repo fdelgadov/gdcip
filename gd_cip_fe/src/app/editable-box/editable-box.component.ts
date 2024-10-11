@@ -42,6 +42,7 @@ export class EditableBoxComponent implements OnInit {
     this.loadEquipoId()
   }
 
+  //Carga anterior
   loadPlayers() {
     /*
     this.playerService.getPlayers().subscribe(players => {
@@ -50,13 +51,26 @@ export class EditableBoxComponent implements OnInit {
     */
     this.gs.jugadores$.subscribe(data => {
       this.players = data
+      //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
+      //console.log("editable-box", this.players)
+    })
+  }
+  //Version para alineacion
+  /*loadPlayers() {
+    
+    this.playerService.getPlayers().subscribe(players => {
+      this.players = players;
+    });
+    
+    this.gs.jugadores$.subscribe(data => {
+      this.players = data
       if(this.flag == 0) {
         //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
         this.players = this.gs.alineacion1
       }
       //console.log("editable-box", this.players)
     })
-  }
+  }*/
 
   loadEquipoId(){
     if (this.numeroEquipo == 1)
