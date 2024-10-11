@@ -42,26 +42,12 @@ export class EditableBoxComponent implements OnInit {
     this.loadEquipoId()
   }
 
-  //Carga anterior
   loadPlayers() {
     /*
     this.playerService.getPlayers().subscribe(players => {
       this.players = players;
     });
     */
-    this.gs.jugadores$.subscribe(data => {
-      this.players = data
-      //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
-      //console.log("editable-box", this.players)
-    })
-  }
-  //Version para alineacion
-  /*loadPlayers() {
-    
-    this.playerService.getPlayers().subscribe(players => {
-      this.players = players;
-    });
-    
     this.gs.jugadores$.subscribe(data => {
       this.players = data
       /*
@@ -72,7 +58,7 @@ export class EditableBoxComponent implements OnInit {
         */
       //console.log("editable-box", this.players)
     })
-  }*/
+  }
 
   loadEquipoId(){
     if (this.numeroEquipo == 1)
@@ -153,11 +139,6 @@ export class EditableBoxComponent implements OnInit {
     this.itemsEliminar.push(this.items[index])
     this.items.splice(index, 1);
     this.updateItems();
-
-    if (this.cambiaPuntaje) {
-      this.onDisminuirPuntaje.emit(this.equipoId);  // Emitir el evento para ajustar el marcador
-    }
-  
     console.log(`items eliminados`, this.itemsEliminar)
   }
 
@@ -212,7 +193,6 @@ export class EditableBoxComponent implements OnInit {
     //console.log(`onCipChange(${idx})\nitems:`, this.items)
     let jugador: any
     if(this.players)
-      jugador = this.players.find(jugador => jugador.codCIP === this.items[idx].codCIP)
       jugador = this.players.find(jugador => jugador.codCIP === this.items[idx].codCIP)
     if(jugador){
       this.items[idx].nombre = jugador.name

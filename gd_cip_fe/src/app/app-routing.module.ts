@@ -25,6 +25,8 @@ import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasifica
 import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summary.component';
 import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
+import { ClasificacionVoleyComponent } from './clasificacion-voley/clasificacion-voley.component';
+import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -53,6 +55,9 @@ const routes: Routes = [
   { path: 'partidosvistaequipos', component: MatchSummaryComponent},
   { path: 'gestion-usuarios', component: GestionUsuariosComponent },
   { path: 'boton-nuevo-campeonato', component: BotonNuevoCampeonatoComponent},
+  { path: 'clasificacion-voley', component: ClasificacionVoleyComponent},
+  { path: 'Team-Voley', component: EqvoleyVistaComponent},
+
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
