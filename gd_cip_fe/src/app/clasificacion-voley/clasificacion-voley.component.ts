@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';
-import { ClasificacionService } from '../services/clasificacion.service';
+import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';//
+import { ClasificacionService } from '../services/clasificacion.service';//Por ahora usa el servicio de futbol
 import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 
@@ -46,15 +46,14 @@ export class ClasificacionVoleyComponent {
         acc[equipo.id] = equipo.nombre;
         return acc;
       }, {});
-      //displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'p', 'f', 'c', 'ds', 'dp'];
 
       this.clasificacionService.getClasificacionData().subscribe(data => {
         this.allTeamsDataSource = data.detalle.map(d => ({
           id: d.clasificacionDet.claDetEquipoId,
           position: d.posicion,
           team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
-          pts: d.clasificacionDet.claDetPuntos ?? 0, //PUNTOS
-          j: d.clasificacionDet.claDetJuegos ?? 0,  //
+          pts: d.clasificacionDet.claDetPuntos ?? 0, 
+          j: d.clasificacionDet.claDetJuegos ?? 0,  
           g: d.clasificacionDet.claDetGanados ?? 0,
           p: d.clasificacionDet.claDetPerdidos ?? 0,
           f: d.clasificacionDet.claDetGolesFavor ?? 0,

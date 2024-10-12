@@ -66,6 +66,9 @@ import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.co
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ClasificacionVoleyComponent } from './clasificacion-voley/clasificacion-voley.component';
 import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
+import { VteamCardComponent } from './eqvoley-vista/vteam-card/vteam-card.component';
+import { VplayerListComponent } from './eqvoley-vista/vplayer-list/vplayer-list.component';
+import { VmatchSummaryComponent } from './eqvoley-vista/vmatch-summary/vmatch-summary.component';
 
 @NgModule({
   declarations: [
@@ -105,7 +108,10 @@ import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
     BotonNuevoCampeonatoComponent,
     GestionUsuariosComponent,
     ClasificacionVoleyComponent,
-    EqvoleyVistaComponent
+    EqvoleyVistaComponent,
+    VteamCardComponent,
+    VplayerListComponent,
+    VmatchSummaryComponent
   ],
   imports: [
     BrowserModule,

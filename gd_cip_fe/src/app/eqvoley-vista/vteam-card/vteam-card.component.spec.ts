@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TeamCardComponent } from './team-card.component';
+import { VteamCardComponent } from './vteam-card.component';
 
-describe('TeamCardComponent', () => {
-  let component: TeamCardComponent;
-  let fixture: ComponentFixture<TeamCardComponent>;
+describe('VteamCardComponent', () => {
+  let component: VteamCardComponent;
+  let fixture: ComponentFixture<VteamCardComponent>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TeamCardComponent]
+      declarations: [VteamCardComponent]
     });
-    fixture = TestBed.createComponent(TeamCardComponent);
+    fixture = TestBed.createComponent(VteamCardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
