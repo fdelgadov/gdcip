@@ -64,6 +64,7 @@ import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.co
 
 // angular select
 import { NgSelectModule } from '@ng-select/ng-select';
+import { TablaPartidosVoleyComponent } from './tabla-partidos-voley/tabla-partidos-voley.component';
 
 @NgModule({
   declarations: [
@@ -101,7 +102,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ClasificacionUsuarioComponent,
     EquipoVistaUsuarioComponent,
     BotonNuevoCampeonatoComponent,
-    GestionUsuariosComponent
+    GestionUsuariosComponent,
+    TablaPartidosVoleyComponent
   ],
   imports: [
     BrowserModule,

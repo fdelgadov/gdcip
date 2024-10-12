@@ -1,0 +1,114 @@
+<div class="matches-container container">
+  <div class="matches-header mb-3">
+    <div class="row align-items-center">
+      <div class="col">
+        <h2>Partidos</h2>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-success">
+          <i class="bi bi-three-dots-vertical"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row align-items-center mt-2 justify-content-center">
+      <div class="col-auto">
+        <div class="dropdowns d-flex">
+          <!-- Selección de fecha -->
+          <select
+            class="form-select me-2"
+            [(ngModel)]="selectedDate"
+            (change)="onDateSelectChange($event)"
+          >
+            <option
+              *ngFor="let date of matchDates; let i = index"
+              [value]="date.fecha"
+            >
+              {{ matchDates.indexOf(date) + 1 }}° fecha
+            </option>
+          </select>
+          <!-- Input de fecha formateada -->
+          <input
+            type="date"
+            class="form-control me-2"
+            [(ngModel)]="selectedDate"
+            (change)="onDateChange($event)"
+          />
+          <!-- Botón para eliminar fecha -->
+          <button
+            *ngIf="matchDates.length > 0"
+            class="btn btn-danger me-2"
+            (click)="removeFecha(selectedDate)"
+            style="font-weight: bold"
+          >
+            <i class="bi bi-dash-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button
+    
+    class="btn btn-success w-100 mb-2"
+    (click)="addMatch()"
+  >
+    AGREGAR PARTIDO
+  </button>
+
+  <div *ngIf="matchDates.length === 0" class="no-matches">No hay partidos</div>
+
+  <div class="container">
+    <div class="col text-center">
+      <!-- Matches Loop -->
+      <div class="col match " *ngFor="let match of matches">
+        <div class="match-container">
+          
+          <div class="team-info row">
+            <div class="col team">
+              <i class="bi bi-trophy-fill"></i>
+              <span>{{ match.team1.name }}</span>
+            </div>
+            <div class="sets-container col">
+              <div class="set-row">
+                <span
+                  class="set-box"
+                  [ngClass]="{ winner: set.winner }"
+                  *ngFor="let set of match.team1.sets; let i = index"
+                >
+                  <span class="set-score">{{ set.score }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col team">
+              <i class="bi bi-trophy-fill"></i>
+              <span>{{ match.team2.name }}</span>
+            </div>
+            <div class="sets-container col">
+              <div class="set-row">
+                <span
+                  class="set-box"
+                  [ngClass]="{ winner: set.winner }"
+                  *ngFor="let set of match.team2.sets; let i = index"
+                >
+                  <span class="set-score">{{ set.score }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="status"
+            [ngClass]="{
+              finalized: match.status === 'Finalizado',
+              'in-progress': match.status === 'En Vivo',
+              'not-started': match.status === 'No Iniciado'
+            }"
+          >
+            {{ match.status }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
