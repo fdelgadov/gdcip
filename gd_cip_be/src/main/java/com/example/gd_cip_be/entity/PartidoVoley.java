@@ -52,4 +52,10 @@ public class PartidoVoley {
 	 
 	 @Column(name = "parCampeonatoId")
 	 private Long campeonatoId;
+
+	 @Column(name = "parEquipo1Id")
+	 private Long equipo1Id;
+
+	 @Column(name = "parEquipo2Id")
+	 private Long equipo2Id;
 }

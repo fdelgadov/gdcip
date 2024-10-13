@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import com.example.gd_cip_be.dto.PartidoCabDTO;
 import com.example.gd_cip_be.dto.PartidoDetDTO;
 import com.example.gd_cip_be.entity.Equipo;
-import com.example.gd_cip_be.entity.Gol;
 import com.example.gd_cip_be.entity.Partido;
 import com.example.gd_cip_be.entity.repository.PartidoRepository;
 

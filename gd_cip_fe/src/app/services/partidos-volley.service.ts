@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { GlobalService } from './global.service';
+import { Observable } from 'rxjs';
 
 export interface VoleyMatchDTO {
   id: number;
@@ -26,10 +27,26 @@ export interface VoleyMatchDTO {
 })
 export class PartidosVolleyService {
   private apiUrl = `${this.gs.rootPath}`;
-  private endpoint = "" // Endpoint de partidos de voley
+  private endpoint = "partidoVoley" // Endpoint de partidos de voley
 
   constructor(
     private http: HttpClient,
     private gs: GlobalService,
   ) { }
+
+  findByCampeonatoId(id: number): Observable<VoleyMatchDTO[]> {
+    return this.http.get<VoleyMatchDTO[]>(`${this.apiUrl}/${this.endpoint}/byCampeonato/${id}`)
+  }
+
+  findById(id: number): Observable<VoleyMatchDTO>{
+    return this.http.get<VoleyMatchDTO>(`${this.apiUrl}/${this.endpoint}/${id}`)
+  }
+
+  deleteById(id: number) {
+    this.http.delete(`${this.apiUrl}/${this.endpoint}/${id}`)
+  }
+
+  save(o: VoleyMatchDTO): Observable<VoleyMatchDTO>{
+    return this.http.post<VoleyMatchDTO>(`${this.apiUrl}/${this.endpoint}`, o)
+  }
 }

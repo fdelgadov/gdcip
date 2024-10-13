@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GlobalService } from '../services/global.service';
 import { PartidosVolleyService, VoleyMatchDTO } from '../services/partidos-volley.service';
+import { Partido } from '../services/equipo-vista.service';
 
 declare var bootstrap : any;
 
@@ -12,7 +13,7 @@ declare var bootstrap : any;
 export class TablaPartidosVoleyComponent implements OnInit {
   selectedDate: string = '';
   matchDates: any[] = [];
-  matches = [
+  matches: any[] = [
     {
       id: 1,
       fecha: '3/4/2023',
@@ -84,7 +85,8 @@ export class TablaPartidosVoleyComponent implements OnInit {
   partidoVoleyEstado = "";
 
   constructor (
-    private gs: GlobalService
+    private gs: GlobalService,
+    private pvs: PartidosVolleyService,
   ) {}
 
   ngOnInit(): void {
@@ -92,7 +94,11 @@ export class TablaPartidosVoleyComponent implements OnInit {
   }
 
   loadMatches() {
-    this.matchDates = this.matches;
+    const campeonatoId = 3
+    this.pvs.findByCampeonatoId(campeonatoId).subscribe((data) => {
+      this.matches = data
+      this.matchDates = this.matches;
+    })
   }
 
   onDateChange(event: any): void {
