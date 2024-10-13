@@ -11,6 +11,7 @@ import { CrCampCatComponent} from './cr-camp-cat/cr-camp-cat.component'
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { InicioMenu2Component } from './inicio-menu2/inicio-menu2.component';
 import { TablaPartidosComponent } from './tabla-partidos/tabla-partidos.component';
+import { TablaPartidosVoleyComponent } from './tabla-partidos-voley/tabla-partidos-voley.component';
 import { EditarResultadoComponent } from './editar-resultado/editar-resultado.component';
 import { ClasificacionComponent } from './clasificacion/clasificacion.component';
 import { EquipoVistaComponent } from './equipo-vista/equipo-vista.component';
@@ -53,6 +54,7 @@ const routes: Routes = [
   { path: 'partidosvistaequipos', component: MatchSummaryComponent},
   { path: 'gestion-usuarios', component: GestionUsuariosComponent },
   { path: 'boton-nuevo-campeonato', component: BotonNuevoCampeonatoComponent},
+  { path: 'partidos-voley', component: TablaPartidosVoleyComponent},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
 ];
 
