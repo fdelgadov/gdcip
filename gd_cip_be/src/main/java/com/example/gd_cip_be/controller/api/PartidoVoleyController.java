@@ -31,8 +31,13 @@ public class PartidoVoleyController {
 		ps.deleteById(id);
 	}
 	
-	@GetMapping(path = "/{id}")
+	@GetMapping(path = "/byCampeonato/{id}")
 	public List<PartidoVoley> findByCameponatoId(@PathVariable Long id){
 		return ps.findByCampeonatoId(id);
+	}
+
+	@GetMapping(path = "/{id}")
+	public PartidoVoley findById(@PathVariable Long id){
+		return ps.findById(id);
 	}
 }

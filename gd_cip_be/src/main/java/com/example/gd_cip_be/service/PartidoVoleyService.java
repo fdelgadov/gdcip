@@ -25,4 +25,8 @@ public class PartidoVoleyService {
 	public List<PartidoVoley> findByCampeonatoId(Long id){
 		return r.findByCampeonatoId(id);
 	}
+
+	public PartidoVoley findById(Long id){
+		return r.findById(id).orElseThrow();
+	}
 }
