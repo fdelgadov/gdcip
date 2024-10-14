@@ -26,6 +26,7 @@ import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasifica
 import { MatchSummaryComponent } from './equipo-vista/match-summary/match-summary.component';
 import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
+import { EditarResultadoVoleyComponent } from './editar-resultado-voley/editar-resultado-voley.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},
@@ -56,6 +57,7 @@ const routes: Routes = [
   { path: 'boton-nuevo-campeonato', component: BotonNuevoCampeonatoComponent},
   { path: 'partidos-voley', component: TablaPartidosVoleyComponent},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
+  { path: 'editar-resultado-voley', component: EditarResultadoVoleyComponent },
 ];
 
 @NgModule({
