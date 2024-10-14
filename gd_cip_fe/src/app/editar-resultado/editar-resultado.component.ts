@@ -23,7 +23,7 @@ export class EditarResultadoComponent implements OnInit{
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    asistencias: []
+    asistencias: []   //Asistencias
   };
 
   equipo2: any = {
@@ -34,7 +34,7 @@ export class EditarResultadoComponent implements OnInit{
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    asistencias: []
+    asistencias: [] //Asistencias
   };
 
   partidoEquipo1DetDel: any
@@ -195,28 +195,29 @@ export class EditarResultadoComponent implements OnInit{
 
   mapResponseToTeam(response: any, equipo: any) {
     equipo.goles = response.goles || [];
+    
     equipo.tarjetas = [
       ...response.tarjetasAmarillas,
       ...response.tarjetasRojas,
       ...response.tarjetasAzules
     ];
+
     equipo.faltas = response.faltas || [];
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
-    equipo.asistencias = response.asistencias || [];
+    equipo.asistencias = response.jugadasPartido|| [];
     equipo.nombre = response.nombre || equipo.nombre;
-
-    console.log('Equipo asignado:', equipo.nombre, equipo);
     
     equipo.alineacion.forEach((element: any) => {
       const jugador = this.allPlayers.find(jugador => jugador.id === element.jugadorId)
       if (jugador) {
-        element.cip = jugador.cip;
+        element.codCIP = jugador.codCIP;
         element.nombre = jugador.name;
       }
     });
   }
+
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
@@ -259,9 +260,7 @@ export class EditarResultadoComponent implements OnInit{
 
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
-  /*Observacion:
-   - Al crear un nuevo partido el siguiente partido, por alguna razon intercambian datos
-  */
+ 
 
   guardar() {
     
@@ -315,7 +314,7 @@ export class EditarResultadoComponent implements OnInit{
       sustituciones: this.getNuevaSustitucion(this.equipo1.sustituciones, this.equipo2.sustituciones),
       golesContra: this.getNuevoGolEnContra(this.equipo1.golEnContra, this.equipo2.golEnContra),
       portero: [],
-      jugadasPartido: []
+      jugadasPartido: this.getNuevaAsistencia(this.equipo1.asistencias, this.equipo2.asistencias)
     }
 
     console.log('Guardando detalles del partido:', detallePartido);
@@ -323,7 +322,7 @@ export class EditarResultadoComponent implements OnInit{
     this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
       console.log("Detalles guardados", data)
 
-      this.onGuardarExitoso.emit();
+      this.onGuardarExitoso.emit();//parte de guardar
       this.gs.emitUpdatePartidos()
     })
   
@@ -335,7 +334,8 @@ export class EditarResultadoComponent implements OnInit{
       faltas: this.getNuevasFaltas(this.partidoEquipo1DetDel.faltas, this.partidoEquipo2DetDel.faltas),
       alineacion: this.getNuevaAlineacion(this.partidoEquipo1DetDel.alineacion, this.partidoEquipo2DetDel.alineacion),
       sustituciones: this.getNuevaSustitucion(this.partidoEquipo1DetDel.sustituciones, this.partidoEquipo2DetDel.sustituciones),
-      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golesContra, this.partidoEquipo2DetDel.golesContra)
+      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golEnContra, this.partidoEquipo2DetDel.golEnContra),
+      jugadasPartido: this.getNuevaAsistencia(this.partidoEquipo1DetDel.asistencias, this.partidoEquipo2DetDel.asistencias)
     }
 
     console.log("eliminarDetPar", eliminarDetallePartido)
@@ -545,11 +545,46 @@ export class EditarResultadoComponent implements OnInit{
     return nuevaTarjetaAzul
   }
 
+  getNuevaAsistencia(asistencia1: any[], asistencia2: any []){
+    const nuevasAsistencias = [
+
+      ...asistencia1.map((asistencias:any) => ({
+        ...asistencias,
+        equipoId: this.equipo1Id
+      })),
+      ...asistencia2.map((asistencias:any) => ({
+        ...asistencias,
+        equipoId: this.equipo2Id
+      }))
+
+    ];
+    console.log("Nuevas aistencias", nuevasAsistencias)
+    return nuevasAsistencias
+
+  }
+
   
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
     else this.incrementScore("equipo2")
   }
+
+  handleDisminuirPuntaje(equipoId: number) {
+    if (equipoId == this.equipo1Id) this.decrementScore("equipo1")
+    else this.decrementScore("equipo2")
+  }
+
+//Actualiza el marcador contrario cuando es gol en contra:
+  handleCambiarPuntajeEnContra(equipoId: number) {
+    if (equipoId == this.equipo2Id) this.incrementScore("equipo1")
+    else this.incrementScore("equipo2")
+  }
+
+  handleDisminuirPuntajeEnContra(equipoId: number) {
+    if (equipoId == this.equipo2Id) this.decrementScore("equipo1")
+    else this.decrementScore("equipo2")
+  }
+
 
   eliminarPartido() {
     console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
@@ -569,7 +604,8 @@ export class EditarResultadoComponent implements OnInit{
       faltas: [],
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golEnContra: [],
+      asistencias: [],//asistencia
     }
 
     this.partidoEquipo2DetDel = {
@@ -581,11 +617,14 @@ export class EditarResultadoComponent implements OnInit{
       faltas: [],
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golEnContra: [],
+      asistencias: [], //asistencias
     }
   }
 }
 
 /*Observaciones: 
-- Se debe definir primero las alineaciones, sin eso el partido al modificar goles se bugea y asigna al equipo contrario
+- Sin alineaciones, al asignar detalles intercambian datos
+- Las asistencias las puse como jugadas del partido
+- 
 */ 
