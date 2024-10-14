@@ -2,7 +2,11 @@ import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/cor
 import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
-//import * as moment from 'moment';
+import { take } from 'rxjs';
+
+import * as moment from 'moment';
+
+
 
 declare var bootstrap: any;
 
@@ -75,7 +79,7 @@ export class TablaPartidosComponent implements OnInit {
 
         return {
           faseId: match.faseId || 0,
-          //fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
+          fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
           tipoResultado: match.tipoResultado || 'NO REALIZADO',
           team1: match.equipo1?.nombre || defaultTeam.nombre,
           team1Icon: '',
@@ -92,7 +96,7 @@ export class TablaPartidosComponent implements OnInit {
         };
       });
 
-      //this.matchDates = this.groupMatchesByDate(processedData);
+      this.matchDates = this.groupMatchesByDate(processedData);
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
       this.filterMatchesByDate();
     });
@@ -217,6 +221,7 @@ export class TablaPartidosComponent implements OnInit {
     );
   }
 
+
   openOptions(match: Match): void {
     const modalElement = document.getElementById('matchModal');
     const modal = new bootstrap.Modal(modalElement);
@@ -229,7 +234,7 @@ export class TablaPartidosComponent implements OnInit {
     console.log("Partido", this.gs.partidoFutbolDTO)
     
     // Escuchar el evento del componente hijo: Guardado del partido 
-    this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {
+    this.editarResultadoComponent.onGuardarExitoso.pipe(take(1)).subscribe(() => {
       console.log('Se guardó el partido, cerrando modal...');
       this.cerrarModal();
       this.loadMatches(); // Recargar la lista de partidos después del guardado

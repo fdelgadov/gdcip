@@ -1,0 +1,133 @@
+<div class="matches-container container">
+  <div class="matches-header mb-3">
+    <div class="row align-items-center">
+      <div class="col">
+        <h2>Partidos</h2>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-success">
+          <i class="bi bi-three-dots-vertical"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row align-items-center mt-2 justify-content-center">
+      <div class="col-auto">
+        <div class="dropdowns d-flex">
+          <!-- Selección de fecha -->
+          <select
+            class="form-select me-2"
+            [(ngModel)]="selectedDate"
+            (change)="onDateSelectChange($event)"
+          >
+            <option
+              *ngFor="let date of matchDates; let i = index"
+              [value]="date.fecha"
+            >
+              {{ matchDates.indexOf(date) + 1 }}° fecha
+            </option>
+          </select>
+          <!-- Input de fecha formateada -->
+          <input
+            type="date"
+            class="form-control me-2"
+            [(ngModel)]="selectedDate"
+            (change)="onDateChange($event)"
+          />
+          <!-- Botón para eliminar fecha -->
+          <button
+            *ngIf="matchDates.length > 0"
+            class="btn btn-danger me-2"
+            (click)="removeFecha(selectedDate)"
+            style="font-weight: bold"
+          >
+            <i class="bi bi-dash-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button
+    class="btn btn-success w-100 mb-2"
+    (click)="addMatch()"
+  >
+    AGREGAR PARTIDO
+  </button>
+
+  <div *ngIf="matchDates.length === 0" class="no-matches">No hay partidos</div>
+
+  <div class="container">
+    <div class="col text-center">
+      <!-- Matches Loop -->
+      <div class="col match " *ngFor="let match of matches">
+        <div class="match-container">
+          <div class="team-info row">
+            <!-- Equipo 1 -->
+            <div class="col team">
+              <i class="bi bi-trophy-fill"></i>
+              <span>{{ match.equipo1Nombre}}</span>
+            </div>
+            <div class="sets-container col">
+              <div class="set-row">
+                <!-- Equipo 1 puntajes -->
+                <span class="set-box" [ngClass]="{'winner': match.puntaje11 > match.puntaje12}">
+                  <span class="set-score">{{ match.puntaje11 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje21 > 0" [ngClass]="{'winner': match.puntaje21 > match.puntaje22}">
+                  <span class="set-score">{{ match.puntaje21 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje31 > 0" [ngClass]="{'winner': match.puntaje31 > match.puntaje32}">
+                  <span class="set-score">{{ match.puntaje31 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje41 > 0" [ngClass]="{'winner': match.puntaje41 > match.puntaje42}">
+                  <span class="set-score">{{ match.puntaje41 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje51 > 0" [ngClass]="{'winner': match.puntaje51 > match.puntaje52}">
+                  <span class="set-score">{{ match.puntaje51 }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <!-- Equipo 2 -->
+          <div class="row">
+            <div class="col team">
+              <i class="bi bi-trophy-fill"></i>
+              <span>{{ match.equipo2Nombre }}</span>
+            </div>
+            <div class="sets-container col">
+              <div class="set-row">
+                <!-- Equipo 2 puntajes -->
+                <span class="set-box" [ngClass]="{'winner': match.puntaje11 < match.puntaje12}">
+                  <span class="set-score">{{ match.puntaje12 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje22 > 0" [ngClass]="{'winner': match.puntaje21 < match.puntaje22}">
+                  <span class="set-score">{{ match.puntaje22 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje32 > 0" [ngClass]="{'winner': match.puntaje31 < match.puntaje32}">
+                  <span class="set-score">{{ match.puntaje32 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje42 > 0" [ngClass]="{'winner': match.puntaje41 < match.puntaje42}">
+                  <span class="set-score">{{ match.puntaje42 }}</span>
+                </span>
+                <span class="set-box" *ngIf="match.puntaje52 > 0" [ngClass]="{'winner': match.puntaje51 < match.puntaje52}">
+                  <span class="set-score">{{ match.puntaje52 }}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <!-- Status Match-->
+          <div
+            class="status"
+            [ngClass]="{
+              finalized: match.estado === 'Finalizado',
+              'in-progress': match.estado === 'En Vivo',
+              'not-started': match.estado === 'No Iniciado'
+            }"
+          >
+            {{ match.estado }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
