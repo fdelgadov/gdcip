@@ -2,7 +2,7 @@ import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/cor
 import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
-import * as moment from 'moment';
+//import * as moment from 'moment';
 
 declare var bootstrap: any;
 
@@ -75,7 +75,7 @@ export class TablaPartidosComponent implements OnInit {
 
         return {
           faseId: match.faseId || 0,
-          fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
+          //fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
           tipoResultado: match.tipoResultado || 'NO REALIZADO',
           team1: match.equipo1?.nombre || defaultTeam.nombre,
           team1Icon: '',
@@ -92,7 +92,7 @@ export class TablaPartidosComponent implements OnInit {
         };
       });
 
-      this.matchDates = this.groupMatchesByDate(processedData);
+      //this.matchDates = this.groupMatchesByDate(processedData);
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
       this.filterMatchesByDate();
     });
