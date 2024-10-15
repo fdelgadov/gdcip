@@ -49,7 +49,7 @@
       <div *ngIf="isGrouped; else allTeams">
         <div *ngFor="let group of groups">
           <h3  style="text-align: center;" >{{ group.name }}</h3>
-          <div class="scroll-container">
+          <div id="contenedor">
             <table mat-table [dataSource]="group.teams" class="mat-elevation-z8 mt-3">
               <!-- Columnas de la tabla POR GRUPOS -->
               <ng-container matColumnDef="position">
@@ -112,7 +112,7 @@
 
       <ng-template #allTeams>
         <h3 style="text-align: center;">Clasificación</h3>
-        <div class="scroll-container">
+        <div id="contenedor">
           <table id="miTabla" class="tabla">
             <!-- Cabecera de la tabla -->
             <tr>
