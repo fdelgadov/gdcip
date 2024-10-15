@@ -116,7 +116,7 @@
           <table mat-table [dataSource]="allTeamsDataSource">
             <!-- Columnas de la tabla CLASIFICACION -->
             <ng-container matColumnDef="position">
-              <mat-header-cell *matHeaderCellDef class="mat-sticky pos-column color-letra-Pos">Pos</mat-header-cell>
+              <mat-header-cell matTooltip="posicion" *matHeaderCellDef class="mat-sticky pos-column color-letra-Pos">Pos</mat-header-cell>
               <mat-cell *matCellDef="let element" class="mat-sticky pos-column" matRipple>{{ element.position }}</mat-cell>
             </ng-container>
 
@@ -127,42 +127,42 @@
             </ng-container>
 
             <ng-container matColumnDef="pts">
-              <mat-header-cell *matHeaderCellDef class="header-cell">Pts</mat-header-cell>
+              <mat-header-cell matTooltip="Puntos" *matHeaderCellDef class="header-cell">Pts</mat-header-cell>
               <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.pts }}</mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="j">
-              <mat-header-cell *matHeaderCellDef class="header-cell">J</mat-header-cell>
+              <mat-header-cell matTooltip="Juegos" *matHeaderCellDef class="header-cell">J</mat-header-cell>
               <mat-cell *matCellDef="let element" matRipple class="column">{{ element.j }}</mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="g">
-              <mat-header-cell *matHeaderCellDef class="header-cell">G</mat-header-cell>
+              <mat-header-cell matTooltip="Ganados" *matHeaderCellDef class="header-cell">G</mat-header-cell>
               <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.g }}</mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="p">
-              <mat-header-cell *matHeaderCellDef class="header-cell">P</mat-header-cell>
+              <mat-header-cell matTooltip="Perdidos" *matHeaderCellDef class="header-cell">P</mat-header-cell>
               <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.p }}</mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="f">
-              <mat-header-cell *matHeaderCellDef class="header-cell">F</mat-header-cell>
+              <mat-header-cell matTooltip="Sets a favor" *matHeaderCellDef class="header-cell">F</mat-header-cell>
               <mat-cell *matCellDef="let element" matRipple class="column">{{ element.f }}</mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="c">
-              <mat-header-cell *matHeaderCellDef class="header-cell">C</mat-header-cell>
+              <mat-header-cell matTooltip="Sets en contra" *matHeaderCellDef class="header-cell">C</mat-header-cell>
               <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.c }}</mat-cell>
             </ng-container>
 
             <ng-container matColumnDef="ds">
-                <mat-header-cell *matHeaderCellDef class="header-cell">DS</mat-header-cell>
+                <mat-header-cell matTooltip="Diferencia de sets" *matHeaderCellDef class="header-cell">DS</mat-header-cell>
                 <mat-cell *matCellDef="let element" matRipple class="column">{{ element.ds }}</mat-cell>
               </ng-container>
 
             <ng-container matColumnDef="dp">
-              <mat-header-cell *matHeaderCellDef class="header-cell">DP</mat-header-cell>
+              <mat-header-cell matTooltip="Diferencia de puntos" *matHeaderCellDef class="header-cell">DP</mat-header-cell>
               <mat-cell *matCellDef="let element" matRipple class="column">{{ element.dp }}</mat-cell>
             </ng-container>
 
