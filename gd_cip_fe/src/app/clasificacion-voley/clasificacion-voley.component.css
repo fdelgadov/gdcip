@@ -1,3 +1,64 @@
+/*Estilo de la tabla*/
+  table, th, td {                 
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 10px;
+    text-align: center;
+  }
+  #contenedor {
+    width: 100%;
+    overflow: auto;
+  }
+  .columna-estatica {
+    position: sticky;
+    left: 0;
+    background-color: white;
+    z-index: 1;
+  }
+  .tabla {
+    /*table-layout: fixed;*/
+    width: 100%;
+    font-size: 14px;
+    border-spacing: 0px 9px;
+    border-collapse: separate;
+  }
+  .dinamica {
+    width: auto;
+    background-color: white;
+  }
+
+  .head-dinamica{
+  width: auto;
+  }
+
+  .header-estatica-pos {
+    background-color: #f0f0f0;
+    color: #04167a;
+    width: 60px;
+    height: 40px;
+  }
+  .header-estatica-eq {
+    background-color: #f0f0f0;
+    color: #04167a;
+  }
+
+  .fila-estatica-pos {
+  background-color: #04167a;
+  color: white;
+  }
+
+  .fila-estatica-eq {
+    text-align: left;
+    color: #04167a;
+  }
+
+  .fila-estatica-eq:hover {
+    background-color: #e0e0e0;
+    cursor: pointer;
+  }
+
+
 /* Estilo del select */
 .styled-select select {
     width: 100%;
@@ -18,40 +79,6 @@
     padding: 40px;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  }
-  
-  /* Estilos para eliminar estilos por defecto de Angular Material en las celdas del encabezado */
-  .mat-header-cell {
-    background-color: transparent !important;
-  }
-  
-  /* Estilo para la celda de posición en el encabezado */
-  .pos-header {
-    left: 0;
-    z-index: 2;
-  }
-  
-  /* Estilos para las celdas del encabezado */
-  .header-cell {
-    background-color: #ffffff;
-    color: rgb(7, 7, 7);
-    left: 0px;
-    display: flex;
-    justify-content: space-evenly;
-  }
-  
-  /* Estilos para las filas de la tabla */
-  .custom-row {
-    margin-bottom: 10px;
-    background-color: white;
-    color: black;
-  }
-  
-  /* Estilo para columnas alternas */
-  .alternate-column, .column {
-    display: flex;
-    justify-content: center;
-    align-items: center;
   }
   
   /* Estilo del encabezado */
@@ -96,8 +123,6 @@
   
   .custom-div{
     
-    
-   
     text-align: center;
   }
   
@@ -110,11 +135,6 @@
     color: white;
   }
   
-  /* Estilo para contenedor de scroll */
-  .scroll-container {
-    overflow-x: auto;
-    white-space: nowrap;
-  }
   
   /* Estilo para la tabla */
   table {
@@ -123,49 +143,9 @@
     table-layout: auto; /* Permite a las columnas ajustar su tamaño según el contenido */
   }
   
-  /* Estilo para celdas del encabezado */
-  .mat-header-cell.mat-cell {
-    padding: 0px; /* Espacio interno de las celdas */
-    border-bottom: none; /* Sin borde inferior */
-  }
+
   
-  /* Estilo para celdas "sticky" */
-  .mat-sticky {
-    position: -webkit-sticky; /* Soporte para Safari */
-    position: sticky; /* Posición fija al hacer scroll */
-    z-index: 1; /* Prioridad del z-index */
-  }
-  
-  /* Estilo de columna de posición */
-  .pos-column {
-    left: 0; /* Fija a la izquierda */
-    z-index: 2; /* Prioridad para estar encima */
-    background-color: #04167a; /* Color de fondo */
-    color: rgb(255, 255, 255); /* Color del texto */
-    max-width: 60px;
-    position: sticky;
-  }
-  
-  /* Estilo de columna de equipo */
-  .team-column {
-    left: 60px; /* Ajusta según el ancho de la columna "POS" */
-    z-index: 2; /* Mayor prioridad */
-    background-color: #ffffff; /* Color de fondo */
-    color: #04167a; /* Color del texto */
-    min-width: 200px; /* Ancho mínimo de la columna */
-    white-space: nowrap; /* Evita el wrap de contenido */
-    position: sticky;
-  }
-  
-  .mat-sticky.team-column img {
-    width: 45px; /* Ajusta el ancho según tus necesidades */
-    margin-right: 10px; /* Espacio entre la imagen y el texto */
-  }
-  
-  /* Estilo de celdas "sticky" en el encabezado */
-  .mat-sticky.mat-header-cell {
-    z-index: 3;
-  }
+ 
   
   /* Estilo para el toggle de clasificación por grupo */
   .toggle-container {
