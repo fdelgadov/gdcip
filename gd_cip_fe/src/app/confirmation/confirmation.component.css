@@ -1,7 +1,15 @@
 .alert {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
   position: fixed;
   top: 20px;
   right: 20px;
   z-index: 1050;
   width: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.bi {
+  color: #4CAF50;
 }

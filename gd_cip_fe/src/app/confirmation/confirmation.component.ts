@@ -12,12 +12,11 @@ export class ConfirmationComponent {
 
   ngOnInit(): void {}
 
-  show(message : string): void {
-    this.message = message;
+  show(): void {
     this.visible = true;
     // Ocultar el mensaje después de 3 segundos
     setTimeout(() => {
       this.visible = false;
-    }, 3000);
+    }, 5000);
   }
 }
