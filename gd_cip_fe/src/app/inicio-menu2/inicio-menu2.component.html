@@ -5,10 +5,10 @@
     </div>
     <div class="row mt-4 ">
         <div class="card " style="height: 300px">
-            <div *ngIf="campeonato.tipoCampeonato != 'Futbol'">
+            <div *ngIf="campeonato.tipoCampeonato != 1">
                 <img src="../../assets/portadaSoccer.jpg" class="card-img" alt="..." style="height: 100%;">
             </div>
-            <div *ngIf="campeonato.tipoCampeonato == 'Voleibol'">
+            <div *ngIf="campeonato.tipoCampeonato == 2">
                 <img src="../../assets/portadaVoley.jpg" class="card-img" alt="..." style="height: 100%;">
             </div>
             <div class="card-img-overlay ">
@@ -82,7 +82,7 @@
     </div>
     <span class="placeholder bg-success" style="width: 100%;"></span>
     <!--  Condicional para tipo de Campeonato -->
-    <div *ngIf="campeonato.tipoCampeonato != 'Voleibol'">
+    <div *ngIf="campeonato.tipoCampeonato != 1">
 
         <div class="row mt-5">
             <h3>Resultados de Campeonato </h3>

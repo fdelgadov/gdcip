@@ -10,7 +10,7 @@ import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 export interface Campeonato {
   id: number;
   tituloCampeonato: string;
-  tipoCampeonato: string;
+  tipoCampeonato: number;
   fechaInicio: string;
   fechaFin: string;
   campeonatoId: number;

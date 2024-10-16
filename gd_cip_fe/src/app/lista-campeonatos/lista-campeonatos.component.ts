@@ -162,7 +162,7 @@ export class ListaCampeonatosComponent implements OnInit{
   addEquiposToCampeonato(): void {
     const selectedEquipos = this.equiposForm.value.equipos;
     console.log('Equipos seleccionados:', selectedEquipos);
-    // Aquí puedes manejar la lógica para añadir los equipos seleccionados al campeonato
+    // Logica para añadir los equipos de selectedEquipos (Estan sus IDs) a campeonatos
     this.closeSeleccionarEquiposDialog();
   }
   
