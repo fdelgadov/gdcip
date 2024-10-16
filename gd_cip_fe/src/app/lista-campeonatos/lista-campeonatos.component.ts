@@ -3,6 +3,8 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CampeonatoService, Campeonato } from '../services/campeonato.service';
+import { Equipo, EquipoService } from '../services/equipo.service';
+
 
 @Component({
   selector: 'app-lista-campeonatos',
@@ -11,6 +13,7 @@ import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 })
 export class ListaCampeonatosComponent implements OnInit{
   @ViewChild('campeonatoDialog') campeonatoDialog!: TemplateRef<any>;
+  @ViewChild('seleccionarEquiposDialog') seleccionarEquiposDialog!: TemplateRef<any>;
 
   @Input() esAdministrador: boolean = true;
   nuevoCampeonatoOpen = false;
@@ -23,8 +26,11 @@ export class ListaCampeonatosComponent implements OnInit{
   filteredCampeonatos: Campeonato[] = [];
   searchTerm: string = '';
   campeonatoForm: FormGroup;
+  equipoForm: FormGroup;
+  equipos: Equipo[] = [];
   isEditing: boolean = false;
   currentCampeonatoId?: number;
+  equiposForm: FormGroup;
 
   desplegablesCampeonatos: boolean[] = [];
 
@@ -32,6 +38,7 @@ export class ListaCampeonatosComponent implements OnInit{
     private fb: FormBuilder,
     private dialog: MatDialog,
     private router: Router,
+    private equipoService: EquipoService,
     private CampeonatoService: CampeonatoService,
     private route: ActivatedRoute
   ) {
@@ -45,10 +52,31 @@ export class ListaCampeonatosComponent implements OnInit{
       organizadorNumero: [''],
       tituloHonorifico: [''],
     });
+
+    this.equiposForm = this.fb.group({
+      equipos: [[]],
+    });
+
+    this.equipoForm = this.fb.group({
+      email: [''],
+      nombre: [''],
+      entrenador: [''],
+      delegadoNombre1: [''],
+      delegadoTelefono1: [''],
+      delegadoNombre2: [''],
+      delegadoTelefono2: [''],
+      delegadoNombre3: [''],
+      delegadoTelefono3: [''],
+      delegadoNombre4: [''],
+      delegadoTelefono4: [''],
+      delegadoNombre5: [''],
+      delegadoTelefono5: [''],
+    });
   }
 
   ngOnInit(): void {
     this.loadCampeonato();
+    this.loadEquipos();
 
   }
 
@@ -67,6 +95,16 @@ export class ListaCampeonatosComponent implements OnInit{
       this.filteredCampeonatos = campeonatos
     });
   }
+
+  loadEquipos(): void {
+    this.equipoService.getEquipos().subscribe(equipos => {
+      console.log(equipos);
+      this.equipos = equipos; // Asigna la respuesta a la lista de equipos
+    }, (error) => {
+      console.error('Error al cargar los equipos', error); // Manejo de errores
+    });
+  }
+
   //Metodos de Dialogo
   openAddCampeonatoDialog(): void {
     this.isEditing = false;
@@ -109,7 +147,24 @@ export class ListaCampeonatosComponent implements OnInit{
     );
   }
 
+  //Dialog para seleccionar equipos
+  openSeleccionarEquiposDialog(): void {
+    this.dialog.open(this.seleccionarEquiposDialog, {
+      width: '500px',
+  });
+  }
 
+  closeSeleccionarEquiposDialog(): void {
+    this.equiposForm.reset();
+    this.dialog.closeAll();
+  }
+
+  addEquiposToCampeonato(): void {
+    const selectedEquipos = this.equiposForm.value.equipos;
+    console.log('Equipos seleccionados:', selectedEquipos);
+    // Aquí puedes manejar la lógica para añadir los equipos seleccionados al campeonato
+    this.closeSeleccionarEquiposDialog();
+  }
   
 
 }

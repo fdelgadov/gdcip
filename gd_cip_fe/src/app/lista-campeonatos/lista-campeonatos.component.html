@@ -84,7 +84,7 @@
                         </div>
                         <div *ngIf="esAdministrador" class="col-2">
                             <button type="button" class="btn btn-success m-2"
-                                (click)="openEditCampeonatoDialog(campeonato)"><svg xmlns="http://www.w3.org/2000/svg"
+                                (click)="openSeleccionarEquiposDialog()"><svg xmlns="http://www.w3.org/2000/svg"
                                     width="16" height="16" fill="currentColor" class="bi bi-person-fill-add"
                                     viewBox="0 0 16 16">
                                     <path
@@ -180,5 +180,39 @@
                 </div>
             </div>
         </ng-template>
+
+        <!-- Dialog Template para seleccionar equipos -->
+        <ng-template #seleccionarEquiposDialog class="modal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title">Añadir Equipos al Campeonato</h1>
+                        <button type="button" class="close" (click)="closeSeleccionarEquiposDialog()">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form [formGroup]="equiposForm" class="form-horizontal">
+                            <div class="form-row">
+                                <div class="form-group col-md-12">
+                                    <label for="equiposSelect">Seleccionar Equipos</label>
+                                    <select id="equiposSelect" formControlName="equipos" class="form-select" multiple>
+                                        <option *ngFor="let equipo of equipos" [value]="equipo.id">{{ equipo.nombre }}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Añadir
+                            Equipos</button>
+                        <button type="button" class="btn btn-secondary"
+                            (click)="closeSeleccionarEquiposDialog()">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        
 
     </div>
