@@ -23,6 +23,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() flag = 0
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
+  @Output() onDisminuirPuntaje = new EventEmitter<number>();
 
   isOpen: boolean = false;
   players: Player[] = [];
