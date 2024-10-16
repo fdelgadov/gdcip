@@ -39,7 +39,7 @@ export interface PartidoDetalleRequestDTO {
   alineacion: any[];
   sustituciones: any[];
   golesContra: any[];
-  asistencias: any[];
+  jugadasPartido: any[]; //asistencias
 };
 
 export interface PartidoDTO {
