@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild, Input} from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
@@ -11,14 +11,14 @@ import { Equipo, EquipoService } from '../services/equipo.service';
   templateUrl: './lista-campeonatos.component.html',
   styleUrls: ['./lista-campeonatos.component.css']
 })
-export class ListaCampeonatosComponent implements OnInit{
+export class ListaCampeonatosComponent implements OnInit {
   @ViewChild('campeonatoDialog') campeonatoDialog!: TemplateRef<any>;
   @ViewChild('seleccionarEquiposDialog') seleccionarEquiposDialog!: TemplateRef<any>;
 
   @Input() esAdministrador: boolean = true;
   nuevoCampeonatoOpen = false;
 
-  nombreCamp= "Vacio";
+  nombreCamp = "Vacio";
 
   //@Input() esAdministrador: boolean = true;
 
@@ -31,6 +31,7 @@ export class ListaCampeonatosComponent implements OnInit{
   isEditing: boolean = false;
   currentCampeonatoId?: number;
   equiposForm: FormGroup;
+  
 
   desplegablesCampeonatos: boolean[] = [];
 
@@ -82,14 +83,14 @@ export class ListaCampeonatosComponent implements OnInit{
 
   navigateToMenu2(id: number) {
     console.log(id);
-    this.router.navigate(['/menu2'], { queryParams: { id: id.toString() }});
+    this.router.navigate(['/menu2'], { queryParams: { id: id.toString() } });
   }
-  
+
   loadCampeonato(): void {
     this.CampeonatoService.getCampeonatos().subscribe(campeonatos => {
       console.log(campeonatos);
       this.campeonatos = campeonatos;
-      
+
       this.desplegablesCampeonatos = new Array(this.campeonatos.length).fill(false);
       console.log(this.desplegablesCampeonatos);
       this.filteredCampeonatos = campeonatos
@@ -100,6 +101,11 @@ export class ListaCampeonatosComponent implements OnInit{
     this.equipoService.getEquipos().subscribe(equipos => {
       console.log(equipos);
       this.equipos = equipos; // Asigna la respuesta a la lista de equipos
+      // Inicializar el FormGroup para cada equipo
+      this.equiposForm = this.fb.group({});
+      this.equipos.forEach(equipo => {
+          this.equiposForm.addControl(equipo.id!.toString(), this.fb.control(false)); // Asegúrate de que el ID sea una cadena
+      });
     }, (error) => {
       console.error('Error al cargar los equipos', error); // Manejo de errores
     });
@@ -111,14 +117,14 @@ export class ListaCampeonatosComponent implements OnInit{
     this.campeonatoForm.reset();
     this.dialog.open(this.campeonatoDialog);
   }
-  
+
   openEditCampeonatoDialog(campeonato: Campeonato): void {
     this.isEditing = true;
     this.currentCampeonatoId = campeonato.id;
     this.campeonatoForm.patchValue(campeonato);
     this.dialog.open(this.campeonatoDialog);
   }
-  
+
   closeDialog(): void {
     this.dialog.closeAll();
   }
@@ -139,7 +145,7 @@ export class ListaCampeonatosComponent implements OnInit{
       });
     }
   }
-  
+
 
   filterCampeonatos(): void {
     this.filteredCampeonatos = this.campeonatos.filter(campeonato =>
@@ -148,23 +154,42 @@ export class ListaCampeonatosComponent implements OnInit{
   }
 
   //Dialog para seleccionar equipos
+  // Declaración del array para almacenar los equipos seleccionados
+  selectedEquipos: number[] = [];
+
+  onCheckboxChange(event: any, id: number) {
+    const checked = event.target.checked;
+    if (checked) {
+      this.selectedEquipos.push(id);
+    } else {
+      const index = this.selectedEquipos.indexOf(id);
+      if (index > -1) {
+        this.selectedEquipos.splice(index, 1);
+      }
+    }
+  }
+
+  // Dialog para seleccionar equipos
   openSeleccionarEquiposDialog(): void {
     this.dialog.open(this.seleccionarEquiposDialog, {
       width: '500px',
-  });
+    });
   }
 
   closeSeleccionarEquiposDialog(): void {
     this.equiposForm.reset();
+    this.selectedEquipos = [];  // Reiniciar el array de equipos seleccionados al cerrar el diálogo
     this.dialog.closeAll();
   }
 
   addEquiposToCampeonato(): void {
-    const selectedEquipos = this.equiposForm.value.equipos;
-    console.log('Equipos seleccionados:', selectedEquipos);
-    // Logica para añadir los equipos de selectedEquipos (Estan sus IDs) a campeonatos
+    // Aquí obtienes los IDs de los equipos seleccionados desde el array
+    console.log('Equipos seleccionados:', this.selectedEquipos);
+
+    // Lógica para el service
+
     this.closeSeleccionarEquiposDialog();
   }
-  
+
 
 }

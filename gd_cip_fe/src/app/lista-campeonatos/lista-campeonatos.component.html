@@ -195,11 +195,15 @@
                         <form [formGroup]="equiposForm" class="form-horizontal">
                             <div class="form-row">
                                 <div class="form-group col-md-12">
-                                    <label for="equiposSelect">Seleccionar Equipos</label>
-                                    <select id="equiposSelect" formControlName="equipos" class="form-select" multiple>
-                                        <option *ngFor="let equipo of equipos" [value]="equipo.id">{{ equipo.nombre }}
-                                        </option>
-                                    </select>
+                                    <label>Seleccionar Equipos</label>
+                                    <div *ngFor="let equipo of equipos">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input"
+                                                [formControlName]="equipo.id!"
+                                                (change)="onCheckboxChange($event, equipo.id!)" />
+                                            <label class="form-check-label">{{ equipo.nombre }}</label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -213,6 +217,7 @@
                 </div>
             </div>
         </ng-template>
-        
+
+
 
     </div>
