@@ -2,6 +2,7 @@ import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/cor
 import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
+import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import * as moment from 'moment';
 
 declare var bootstrap: any;
@@ -48,6 +49,7 @@ export class TablaPartidosComponent implements OnInit {
   selectedDate: string = '';
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
+  @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
 
@@ -151,6 +153,7 @@ export class TablaPartidosComponent implements OnInit {
         );
       });
     }
+    this.confirmation.show("Fecha eliminada exitosamente");
   }
 
   // Maneja el cambio en el input de tipo date para modificar la fecha de los partidos

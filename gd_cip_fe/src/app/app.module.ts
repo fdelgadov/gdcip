@@ -61,6 +61,7 @@ import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasifica
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
 import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
+import { ConfirmationComponent } from './confirmation/confirmation.component';
 
 // angular select
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -103,7 +104,8 @@ import { TablaPartidosVoleyComponent } from './tabla-partidos-voley/tabla-partid
     EquipoVistaUsuarioComponent,
     BotonNuevoCampeonatoComponent,
     GestionUsuariosComponent,
-    TablaPartidosVoleyComponent
+    TablaPartidosVoleyComponent,
+    ConfirmationComponent
   ],
   imports: [
     BrowserModule,

@@ -25,6 +25,8 @@
           <button *ngIf="matchDates.length > 0" class="btn btn-danger me-2" (click)="removeFecha(selectedDate)" style="font-weight: bold;">
             <i class="bi bi-dash-lg"></i>
           </button>
+          <!-- Componente de confirmación -->
+          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente'" [type]="'info'"></app-confirmation>
         </div>
       </div>
     </div>
