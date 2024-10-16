@@ -17,7 +17,7 @@
                         Inicio
                         <br>
                         {{campeonato.fechaInicio}}
-                        
+
                     </li>
                     <li class="list-group-item bg-transparent text-light">
                         Finalizacion
@@ -116,8 +116,8 @@
                     <div class="card  text-center" style="width: 300px;">
                         <img src="../../assets/logoEquipo.jpg" class="card-img-top" alt="...">
                         <div class="card-body">
-                        <h5 class="card-title">Puesto 3</h5>
-                        <p class="card-text">{{equipos[2].nombre}}</p>
+                            <h5 class="card-title">Puesto 3</h5>
+                            <p class="card-text">{{equipos[2].nombre}}</p>
                         </div>
                     </div>
                 </div>
@@ -125,7 +125,44 @@
             <!--Fin de presentacion de Resultados-->
         </div>
     </div>
-    <span class="placeholder bg-success mt-5" style="width: 100%;"></span>   
+    <span class="placeholder bg-success mt-5" style="width: 100%;"></span>
+
+    <!-- Contiene el listado de los equipos -->
+    <div class="container mt-5">
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div *ngFor="let grupo of getEquiposEnGrupos(6); let i = index" class="carousel-item"
+                    [ngClass]="{'active': i === 0}">
+                    <div class="row justify-content-center">
+                        <div *ngFor="let equipo of grupo" class="col-6 col-md-4 col-lg-2 mb-3">
+                            <!-- Ajusta el tamaño de las tarjetas -->
+                            <div class="card text-center">
+                                <img src="../../assets/logoEquipo.jpg" alt="..." class="card-img-top"
+                                    style="width: 100%; height: auto;">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ equipo.nombre }}</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev"
+                style="left: -5%;">
+                <span class="text-success"><i class="bi bi-chevron-left" style="font-size: 2rem;"></i></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next"
+                style="right: -5%;">
+                <span class="text-success"><i class="bi bi-chevron-right" style="font-size: 2rem;"></i></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+    <span class="placeholder bg-success mt-5" style="width: 100%;"></span>
     <div class="row mt-3">
         <h3>Equipos:</h3>
         <ul class="list-group list-group-flush list-group-item-action m-3">
