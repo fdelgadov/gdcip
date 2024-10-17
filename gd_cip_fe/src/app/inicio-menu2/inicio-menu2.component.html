@@ -5,13 +5,19 @@
     </div>
     <div class="row mt-4 ">
         <div class="card " style="height: 300px">
-            <img src="../../assets/portadaSoccer.jpg" class="card-img" alt="..." style="height: 100%;">
+            <div *ngIf="campeonato.tipoCampeonato != 'Futbol'">
+                <img src="../../assets/portadaSoccer.jpg" class="card-img" alt="..." style="height: 100%;">
+            </div>
+            <div *ngIf="campeonato.tipoCampeonato == 'Voleibol'">
+                <img src="../../assets/portadaVoley.jpg" class="card-img" alt="..." style="height: 100%;">
+            </div>
             <div class="card-img-overlay ">
                 <ul class="list-group list-group-horizontal ">
                     <li class="list-group-item bg-transparent text-light">
                         Inicio
                         <br>
                         {{campeonato.fechaInicio}}
+                        
                     </li>
                     <li class="list-group-item bg-transparent text-light">
                         Finalizacion
@@ -75,45 +81,49 @@
         </ul>
     </div>
     <span class="placeholder bg-success" style="width: 100%;"></span>
-    <div class="row mt-5">
-        <h3>Resultados de Campeonato </h3>
-        <!-- Presentacion de Resultados del torneo -->
+    <!--  Condicional para tipo de Campeonato -->
+    <div *ngIf="campeonato.tipoCampeonato != 'Voleibol'">
+
         <div class="row mt-5">
-            <div class="col-sm-4 mb-3 mb-sm-0 ">
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <div class="card text-center" style="width: 300px;">
-                    <img src="../../assets/logoEquipo.jpg" class="card-img-top " alt="...">
-                    <div class="card-body ">
-                        <h5 class="card-title">Puesto 2</h5>
-                        <p class="card-text">{{equipos[1].nombre}}</p>
+            <h3>Resultados de Campeonato </h3>
+            <!-- Presentacion de Resultados del torneo -->
+            <div class="row mt-5">
+                <div class="col-sm-4 mb-3 mb-sm-0 ">
+                    <span class="placeholder bg-transparent" style="width: 100%;"></span>
+                    <span class="placeholder bg-transparent" style="width: 100%;"></span>
+                    <div class="card text-center" style="width: 300px;">
+                        <img src="../../assets/logoEquipo.jpg" class="card-img-top " alt="...">
+                        <div class="card-body ">
+                            <h5 class="card-title">Puesto 2</h5>
+                            <p class="card-text">{{equipos[1].nombre}}</p>
+                        </div>
                     </div>
-                  </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card  text-center" style="width: 300px;">
+                        <img src="../../assets/logoEquipo.jpg" class="card-img-top rounded-5" alt="...">
+                        <div class="card-body">
+                            <h5 class="card-title">Puesto 1</h5>
+                            <p class="card-text">{{equipos[0].nombre}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <span class="placeholder bg-transparent" style="width: 100%;"></span>
+                    <span class="placeholder bg-transparent" style="width: 100%;"></span>
+                    <span class="placeholder bg-transparent" style="width: 100%;"></span>
+                    <span class="placeholder bg-transparent" style="width: 100%;"></span>
+                    <div class="card  text-center" style="width: 300px;">
+                        <img src="../../assets/logoEquipo.jpg" class="card-img-top" alt="...">
+                        <div class="card-body">
+                        <h5 class="card-title">Puesto 3</h5>
+                        <p class="card-text">{{equipos[2].nombre}}</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-sm-4">
-                <div class="card  text-center" style="width: 300px;">
-                    <img src="../../assets/logoEquipo.jpg" class="card-img-top rounded-5" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Puesto 1</h5>
-                        <p class="card-text">{{equipos[0].nombre}}</p>
-                    </div>
-                  </div>
-            </div>
-            <div class="col-sm-4">
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <span class="placeholder bg-transparent" style="width: 100%;"></span>
-                <div class="card  text-center" style="width: 300px;">
-                    <img src="../../assets/logoEquipo.jpg" class="card-img-top" alt="...">
-                    <div class="card-body">
-                      <h5 class="card-title">Puesto 3</h5>
-                      <p class="card-text">{{equipos[2].nombre}}</p>
-                    </div>
-                  </div>
-              </div>
-          </div>
-          <!--Fin de presentacion de Resultados-->
+            <!--Fin de presentacion de Resultados-->
+        </div>
     </div>
     <span class="placeholder bg-success mt-5" style="width: 100%;"></span>   
     <div class="row mt-3">
