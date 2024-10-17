@@ -42,6 +42,8 @@
           >
             <i class="bi bi-dash-lg"></i>
           </button>
+          <!-- Componente de confirmación -->
+          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente'" [type]="'info'"></app-confirmation>
         </div>
       </div>
     </div>
@@ -65,7 +67,7 @@
             <!-- Equipo 1 -->
             <div class="col team">
               <i class="bi bi-trophy-fill"></i>
-              <span>{{ match.equipo1Nombre}}</span>
+              <span class="ms-2">{{ match.equipo1Nombre}}</span>
             </div>
             <div class="sets-container col">
               <div class="set-row">
@@ -92,7 +94,7 @@
           <div class="row">
             <div class="col team">
               <i class="bi bi-trophy-fill"></i>
-              <span>{{ match.equipo2Nombre }}</span>
+              <span class="ms-2">{{ match.equipo2Nombre }}</span>
             </div>
             <div class="sets-container col">
               <div class="set-row">
