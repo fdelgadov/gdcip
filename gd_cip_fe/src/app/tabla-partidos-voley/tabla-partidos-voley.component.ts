@@ -19,7 +19,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
 
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
-  partidoVoleyEstado = "";
+  partidoVoleyEstado = this.gs.partidoFutbolEstado;
 
   constructor (
     private gs: GlobalService,
@@ -61,8 +61,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
 
   // Maneja el cambio en el input de tipo date para modificar la fecha de los partidos
   onDateChange(event: any): void {
-    const newDate = event.target.value;
-    this.selectedDate = newDate;
+    this.selectedDate = event.target.value;
     this.filterMatchesByDate();
   }
 
@@ -140,6 +139,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
     this.pvs.save(newMatch).subscribe(
       (response) => {
         const match: VoleyMatchDTO = { ...newMatch, id: response.id };
+        this.matches.push(match); 
         const selectedDateMatches = this.matchDates.find((date) => date.fecha === this.selectedDate);
 
         if (selectedDateMatches) {
@@ -158,6 +158,41 @@ export class TablaPartidosVoleyComponent implements OnInit {
       }
     );
   }
+
+  shouldDisplaySet(setNumber: number, match: VoleyMatchDTO): boolean {
+    // Contamos cuántos sets ha ganado cada equipo
+    let equipo1Wins = 0;
+    let equipo2Wins = 0;
+
+    if (setNumber === 3) {
+      if (match.puntaje11 > match.puntaje12) equipo1Wins++;
+      else if (match.puntaje12 > match.puntaje11) equipo2Wins++;
+  
+      if (match.puntaje21 > match.puntaje22) equipo1Wins++;
+      else if (match.puntaje22 > match.puntaje21) equipo2Wins++;
+  
+      // Si alguno de los dos equipos ha ganado al menos 2 sets, mostramos el tercer set con marcador 0-0 si no se ha jugado
+      return equipo1Wins >= 2 || equipo2Wins >= 2 || match.puntaje31 > 0;
+    }
+    if (setNumber === 5) {
+      if (match.puntaje11 > match.puntaje12) equipo1Wins++;
+      else if (match.puntaje12 > match.puntaje11) equipo2Wins++;
+  
+      if (match.puntaje21 > match.puntaje22) equipo1Wins++;
+      else if (match.puntaje22 > match.puntaje21) equipo2Wins++;
+  
+      if (match.puntaje31 > match.puntaje32) equipo1Wins++;
+      else if (match.puntaje32 > match.puntaje31) equipo2Wins++;
+  
+      if (match.puntaje41 > match.puntaje42) equipo1Wins++;
+      else if (match.puntaje42 > match.puntaje41) equipo2Wins++;
+  
+      // Si alguno de los dos equipos ha ganado al menos 3 sets, mostramos el quinto set con marcador 0-0 si no se ha jugado
+      return equipo1Wins >= 3 || equipo2Wins >= 3 || match.puntaje51 > 0;
+    }
+    return true; // Siempre mostrar el set 1 y set 2
+  }
+  
 
   openOptions(match: any): void {
     const modal = new bootstrap.Modal(document.getElementById('matchModal'), {
