@@ -13,7 +13,7 @@ interface Equipo {
 export interface Campeonato {
   id: number;
   tituloCampeonato: string;
-  tipoCampeonato: string;
+  tipoCampeonato: number;
   fechaInicio: string;
   fechaFin: string;
   campeonatoId: number;
@@ -26,7 +26,7 @@ export class Comentario {
     public nombre: string,
     public textoComentario: string,
     public fecha: string
-  ) {}
+  ) { }
 }
 
 @Component({
@@ -40,17 +40,17 @@ export class InicioMenu2Component {
   campeonato!: Campeonato;
 
   equipos: Equipo[] = [];
-  
-  
+
+
   numeroSeguidores = "125";
   privacidadTorneo = "Publico";
-  
-  
+
+
 
   constructor(
     private equipoService: EquipoService,
     private listaCampeonatosService: ListaCampeonatosService
-  ) {  }
+  ) { }
 
   ngOnInit(): void {
     this.loadEquipos();
@@ -72,7 +72,16 @@ export class InicioMenu2Component {
       console.error('Error al cargar campeonatos:', error);
     });
   }
-  
+
+  // Función para dividir los equipos en grupos
+  getEquiposEnGrupos(tamañoGrupo: number) {
+    let grupos = [];
+    for (let i = 0; i < this.equipos.length; i += tamañoGrupo) {
+      grupos.push(this.equipos.slice(i, i + tamañoGrupo));
+    }
+    return grupos;
+  }
+
   comentarios: Comentario[] = [
     new Comentario('Usuario 1', 'Este es un gran producto.', "17/06/2023"),
     new Comentario('Usuario 2', 'Me encanta su servicio al cliente.', "17/06/2023"),
