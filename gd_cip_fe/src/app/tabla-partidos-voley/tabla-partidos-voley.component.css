@@ -6,6 +6,25 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
+.matches-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #4caf50;
+}
+
+.no-matches {
+  text-align: center;
+  font-size: 1.5rem;
+  margin: 20px 0;
+  color: #0379c7;
+}
+
+.dropdowns select {
+  margin-right: 5px;
+  display: inline;
+  width: auto;
+}
+
 .match-container {
   border-bottom: 1px solid #ddd;
   padding: 10px 0;
@@ -86,4 +105,16 @@
 .team i {
   font-size: 1rem;
   color: #757575;
+}
+
+.bi {
+  font-weight: bold;
+}
+
+.btn-success {
+  background-color: #4caf50;
+}
+
+.btn-danger {
+  background-color: #f44336;
 }
