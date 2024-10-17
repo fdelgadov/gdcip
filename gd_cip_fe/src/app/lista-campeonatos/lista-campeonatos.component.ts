@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
+import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 
 
 @Component({
@@ -41,7 +42,8 @@ export class ListaCampeonatosComponent implements OnInit {
     private router: Router,
     private equipoService: EquipoService,
     private CampeonatoService: CampeonatoService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private equipoCampeonatoService: EquipoCampeonatoService,
   ) {
     this.campeonatoForm = this.fb.group({
       tituloCampeonato: [''],
@@ -187,6 +189,7 @@ export class ListaCampeonatosComponent implements OnInit {
     console.log('Equipos seleccionados:', this.selectedEquipos);
 
     // Lógica para el service
+    //this.equipoCampeonatoService.saveAll
 
     this.closeSeleccionarEquiposDialog();
   }
