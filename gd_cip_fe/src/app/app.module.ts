@@ -61,9 +61,19 @@ import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasifica
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
 import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 // angular select
 import { NgSelectModule } from '@ng-select/ng-select';
+import { TablaPartidosVoleyComponent } from './tabla-partidos-voley/tabla-partidos-voley.component';
+import { EditarResultadoVoleyComponent } from './editar-resultado-voley/editar-resultado-voley.component';
+import { ClasificacionVoleyComponent } from './clasificacion-voley/clasificacion-voley.component';
+import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
+import { VteamCardComponent } from './eqvoley-vista/vteam-card/vteam-card.component';
+import { VplayerListComponent } from './eqvoley-vista/vplayer-list/vplayer-list.component';
+import { VmatchSummaryComponent } from './eqvoley-vista/vmatch-summary/vmatch-summary.component';
+import { ConfirmationComponent } from './confirmation/confirmation.component';
+import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
 
 @NgModule({
   declarations: [
@@ -101,7 +111,16 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ClasificacionUsuarioComponent,
     EquipoVistaUsuarioComponent,
     BotonNuevoCampeonatoComponent,
-    GestionUsuariosComponent
+    GestionUsuariosComponent,
+    TablaPartidosVoleyComponent,
+    EditarResultadoVoleyComponent,
+    ClasificacionVoleyComponent,
+    EqvoleyVistaComponent,
+    VteamCardComponent,
+    VplayerListComponent,
+    VmatchSummaryComponent,
+    ConfirmationComponent,
+    EditableBoxVoleyComponent
   ],
   imports: [
     BrowserModule,
@@ -130,7 +149,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     MatIconModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    NgSelectModule
+    NgSelectModule,
+    MatTooltipModule
   ],
   providers: [],
   bootstrap: [AppComponent]
