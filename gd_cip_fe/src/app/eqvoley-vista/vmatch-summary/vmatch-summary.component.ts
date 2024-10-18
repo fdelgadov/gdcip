@@ -14,7 +14,7 @@ export class VmatchSummaryComponent {
   @Input()
   viewMode: string = 'user'; //Variable para cambiar de entre user y admin
 
-  numColumnas: number = 7;
+  numColumnas: number = 5;
   columnas: number[] = [];
 
   constructor(
