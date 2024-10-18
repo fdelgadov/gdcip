@@ -5,7 +5,7 @@
     </div>
     <div class="row mt-4 ">
         <div class="card " style="height: 300px">
-            <div *ngIf="campeonato.tipoCampeonato != 1">
+            <div *ngIf="campeonato.tipoCampeonato == 1">
                 <img src="../../assets/portadaSoccer.jpg" class="card-img" alt="..." style="height: 100%;">
             </div>
             <div *ngIf="campeonato.tipoCampeonato == 2">
@@ -80,9 +80,10 @@
             </ul>
         </ul>
     </div>
-    <span class="placeholder bg-success" style="width: 100%;"></span>
     <!--  Condicional para tipo de Campeonato -->
-    <div *ngIf="campeonato.tipoCampeonato != 1">
+    <div *ngIf="campeonato.tipoCampeonato == 1">
+        <span class="placeholder bg-success" style="width: 100%;"></span>
+
 
         <div class="row mt-5">
             <h3>Resultados de Campeonato </h3>
