@@ -1,12 +1,10 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
 import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
 import { take } from 'rxjs';
 
 import * as moment from 'moment';
-
-
 
 declare var bootstrap: any;
 
@@ -47,6 +45,9 @@ interface MatchDate {
   styleUrls: ['./tabla-partidos.component.css'],
 })
 export class TablaPartidosComponent implements OnInit {
+  
+  idCampeonato: number = -1; //variable para filtrado por campeonato
+
   matchDates: MatchDate[] = [];
   matches: any[] = [];
   selectedDate: string = '';
@@ -61,14 +62,24 @@ export class TablaPartidosComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadMatches();
+     // Nos suscribimos a los cambios del idCampeonato
+     this.gs.campeonatoSelected$.subscribe(id => {
+      this.idCampeonato = id;
+      console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
+      this.loadMatches(); // Cargamos los partidos cuando obtenemos el idCampeonato
+    });
   }
 
   loadMatches(): void {
+
     this.partidosService.getPartidos().subscribe((data) => {
       console.log(data);
 
-      const processedData = data.map((match: any) => {
+      const filteredData = data.filter((match: any) => {
+        return match.equipo1?.campeonatoId === this.idCampeonato || match.equipo2?.campeonatoId === this.idCampeonato;
+      });
+
+      const processedData = filteredData.map((match: any) => {
         const defaultTeam: Team = {
           email: '',
           nombre: 'Equipo',

@@ -59,8 +59,8 @@ export class InicioMenu2Component {
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
-      this.equipos = equipos;
-      console.log(this.equipos);
+      this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.idCampeonato);
+      console.log('Equipos del campeonato',this.equipos);
     });
   }
 

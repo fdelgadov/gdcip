@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
@@ -55,11 +55,13 @@ export class EditarResultadoComponent implements OnInit{
   allTeams: { id: number, name: string }[] = [];
 
   selectedTeam1: number | undefined;
-  selectedTeam2: number | undefined;  
+  selectedTeam2: number | undefined;
 
-    estado = this.gs.partidoFutbolEstado
-    equipo1Id = -1
-    equipo2Id = -1
+  idCampeonato: number = -1;
+
+  estado = this.gs.partidoFutbolEstado
+  equipo1Id = -1
+  equipo2Id = -1
 
   constructor(
     private partidoService: PartidosService,
@@ -69,20 +71,29 @@ export class EditarResultadoComponent implements OnInit{
   ) { }
 
   ngOnInit() {
+    this.gs.campeonatoSelected$.subscribe(id => {
+      this.idCampeonato = id;
+      //console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
+      this.loadAllTeams(); // Cargamos los equipos una vez que obtenemos el idCampeonato
+    });
     console.log("ngOnInit()")
     this.inicializarEliminarDetalles()
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
-    this.loadAllTeams();
+    
   }
 
 
   loadAllTeams(){
     this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
-      this.allTeams = equipos.map(equipo => ({
+      //console.log("Equipos obtenidos:", equipos);
+      this.allTeams = equipos
+      .filter(equipo => equipo.campeonatoId === this.idCampeonato)
+      .map(equipo => ({
         id: equipo.id ?? 0,   
         name: equipo.nombre   
       }));
+      //console.log("Equipos filtrados:", this.allTeams);
     });
   }
 
