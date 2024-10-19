@@ -73,6 +73,7 @@ export class Menu2Component implements OnInit {
   cargarCampeonatos(idCampeonato: number): void {
     this.listaCampeonatosService.getCampeonato(idCampeonato).subscribe((campeonato) => {
       this.campeonato = campeonato;
+      this.gs.setCampeonatoSelected(this.idCampeonato);
       console.log(this.campeonato); // Verifica los datos recibidos en la consola
     }, error => {
       console.error('Error al cargar campeonatos:', error);

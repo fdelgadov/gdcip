@@ -12,6 +12,7 @@ export class GlobalService {
   public partidoId = 0
   public partidoFutbolDTO: any
 
+
   public alineacion1: any[] = []
   public alineacion2: any[] = []
 
@@ -27,6 +28,9 @@ export class GlobalService {
   private updatePartidoSubject = new Subject<void>()
   updatePartido$ = this.updatePartidoSubject.asObservable()
 
+  private campeonatoSource = new BehaviorSubject<number>(-1);
+  campeonatoSelected$ = this.campeonatoSource.asObservable();
+
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",
     NO_REALIZADO: "PREPARACION",
@@ -34,6 +38,10 @@ export class GlobalService {
   }
 
   constructor() { }
+
+  setCampeonatoSelected(idCampeonato:number):void{
+    this.campeonatoSource.next(idCampeonato);
+  }
 
   updateJugadores(newValue: any) {
     this.jugadoresSubject.next(newValue);
