@@ -3,7 +3,7 @@ import { Route, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
-import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
+import { Observable, Subscription } from 'rxjs'; // Importa Subscription de rxjs
 import { RolUsuarioService } from '../rol-usuario.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 
@@ -15,6 +15,8 @@ import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 export class Menu2Component implements OnInit {
 
   idCampeonato: number = -1;
+
+  campeonato$!: Observable<Campeonato>
 
   campeonato!: Campeonato;
   nuevoCampeonatoOpen= true;
@@ -52,7 +54,8 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
-      this.cargarCampeonatos(this.idCampeonato);
+      this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
+      //this.cargarCampeonatos(this.idCampeonato);
     });
   }
 

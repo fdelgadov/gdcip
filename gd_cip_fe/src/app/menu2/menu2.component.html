@@ -1,4 +1,4 @@
-<div >
+<div *ngIf="campeonato$ | async as campeonato">
     <div class="row">
         <div class="col-3">
             <div class="container-auto h-100 rounded-5  bg-white">
@@ -114,7 +114,7 @@
         </div>
         <div class="col-9 mt-5">
             <div *ngIf="menuItems.inicioMenu">
-                <app-inicio-menu2 [idCampeonato]=idCampeonato/>
+                <app-inicio-menu2 [campeonato]=campeonato/>
             </div>
             <div *ngIf="menuItems.clasificacionMenu">
                 <div *ngIf="!esAdministrador">

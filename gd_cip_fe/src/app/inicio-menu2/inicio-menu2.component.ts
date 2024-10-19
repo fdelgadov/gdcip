@@ -2,6 +2,8 @@ import { Component, Input } from '@angular/core';
 import { EquipoService } from '../services/equipo.service';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
+import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
+import { Observable } from 'rxjs';
 
 interface Equipo {
   id?: number,
@@ -27,8 +29,7 @@ export class Comentario {
 })
 export class InicioMenu2Component {
 
-  @Input() idCampeonato = -1;
-  campeonato!: Campeonato;
+  @Input() campeonato!: Campeonato;
 
   equipos: Equipo[] = [];
 
@@ -41,11 +42,12 @@ export class InicioMenu2Component {
   constructor(
     private equipoService: EquipoService,
     private campeonatoService: CampeonatoService,
+    private equipoCampeonatoService: EquipoCampeonatoService,
   ) { }
 
   ngOnInit(): void {
     this.loadEquipos();
-    this.cargarCampeonatos(this.idCampeonato);
+    //this.cargarCampeonatos(this.idCampeonato);
   }
 
   loadEquipos(): void {
