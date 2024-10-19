@@ -16,12 +16,14 @@ export class Menu2Component implements OnInit {
 
   idCampeonato: number = -1;
 
-  campeonato$!: Observable<Campeonato>
+  campeonato$!: Observable<Campeonato>;
 
   campeonato!: Campeonato;
   nuevoCampeonatoOpen= true;
   isLoggedIn= true;
   esAdministrador = false;
+
+  deporte = this.gs.Deporte;
 
   private subscription!: Subscription;
 
