@@ -48,7 +48,12 @@
 .state.finalizado {
   color: green;
 }
-
+.team-icon{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 150px;
+}
 .team-icon img {
   width: 60px;
   height: 60px;
@@ -89,10 +94,10 @@
 }
 
 /* Media Queries */
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .match-summary {
     flex-direction: column;
-    align-items: flex-start;
+    
   }
   
   .team-icon {
@@ -119,7 +124,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 375px) {
   .match-summary {
     padding: 5px;
   }

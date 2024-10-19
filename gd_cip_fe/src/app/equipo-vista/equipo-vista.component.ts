@@ -130,7 +130,7 @@ export class EquipoVistaComponent {
               icon: '/assets/perfil.jpg',
               name: jugadorData ? jugadorData.name : 'Desconocido',
               nrocamiseta: jugadorData ? jugadorData.number : '',
-              posicion: jugadorData ? `| ${jugadorData.position}` : '',
+              posicion: jugadorData ? `|${jugadorData.position}` : '',
               goals: 0,
               matches: 0,
               yellowCards: 0,

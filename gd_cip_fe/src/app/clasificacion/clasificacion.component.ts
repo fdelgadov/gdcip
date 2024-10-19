@@ -15,6 +15,7 @@ export class ClasificacionComponent implements OnInit {
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
   selectedPhase: string = '1';
+  selectedCampeonatoId: number = 1;//para el filtrado por campeonato
 
   groups: { name: string, teams: any[] }[] = [];//por grupos
   allTeamsDataSource: any[] = [];//array de todos los equipos
@@ -32,34 +33,80 @@ export class ClasificacionComponent implements OnInit {
   {}
 
   ngOnInit(): void {
-    this.loadClasificacionData()
+
+    this.gs.campeonatoSelected$.subscribe(idCampeonato =>{
+      if (idCampeonato !== -1) { 
+        this.selectedCampeonatoId = idCampeonato; 
+        this.loadClasificacionData(); 
+      }
+    });
+      //this.loadClasificacionData()
+    
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
     })
   }
+  
+  changeCampeonato(campeonatoId:number):void{
+    this.selectedCampeonatoId = campeonatoId;
+    this.loadClasificacionData();
+  }
+
   //Carga datos de clasificacion
   loadClasificacionData(): void {
-    console.log("Cargando clasificacion")
+    console.log("Cargando clasificacion", this.selectedCampeonatoId);
+
+
     this.clasificacionService.getAllEquipos().subscribe(equiposData => {
-      this.equipos = equiposData.reduce((acc, equipo) => {
+
+      const equiposFiltrados = equiposData.filter(equipo => equipo.campeonatoId === this.selectedCampeonatoId);
+
+      this.equipos = equiposFiltrados.reduce((acc, equipo) => {
         acc[equipo.id] = equipo.nombre;
         return acc;
       }, {});
+
       
       this.clasificacionService.getClasificacionData().subscribe(data => {
-        this.allTeamsDataSource = data.detalle.map(d => ({
-          id: d.clasificacionDet.claDetEquipoId,
-          position: d.posicion,
-          team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
-          pts: d.clasificacionDet.claDetPuntos ?? 0,
-          j: d.clasificacionDet.claDetJuegos ?? 0,
-          g: d.clasificacionDet.claDetGanados ?? 0,
-          e: d.clasificacionDet.claDetEmpates ?? 0,
-          p: d.clasificacionDet.claDetPerdidos ?? 0,
-          gf: d.clasificacionDet.claDetGolesFavor ?? 0,
-          gc: d.clasificacionDet.claDetGolesContra ?? 0,
-          dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
-        }));
+        const clasificacionEquiposIds = data.detalle.map(d => d.clasificacionDet.claDetEquipoId);
+
+          this.allTeamsDataSource = data.detalle
+          .filter(d => equiposFiltrados.some(e => e.id === d.clasificacionDet.claDetEquipoId))
+          .map(d => ({
+            id: d.clasificacionDet.claDetEquipoId,
+            position: d.posicion,
+            team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
+            pts: d.clasificacionDet.claDetPuntos ?? 0,
+            j: d.clasificacionDet.claDetJuegos ?? 0,
+            g: d.clasificacionDet.claDetGanados ?? 0,
+            e: d.clasificacionDet.claDetEmpates ?? 0,
+            p: d.clasificacionDet.claDetPerdidos ?? 0,
+            gf: d.clasificacionDet.claDetGolesFavor ?? 0,
+            gc: d.clasificacionDet.claDetGolesContra ?? 0,
+            dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
+          }));
+        
+        //Obtener la última posición usada
+        let lastPosition = this.allTeamsDataSource.length;
+
+        equiposFiltrados.forEach(equipo => {
+          if (!clasificacionEquiposIds.includes(equipo.id)) {
+            lastPosition++;
+            this.allTeamsDataSource.push({
+              id: equipo.id,
+              position: lastPosition,
+              team: equipo.nombre,
+              pts: 0,
+              j: 0,
+              g: 0,
+              e: 0,
+              p: 0,
+              gf: 0,
+              gc: 0,
+              dif: 0
+            });
+          }
+        });
 
         this.updatePhaseData();
       });
