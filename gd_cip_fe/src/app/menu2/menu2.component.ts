@@ -5,19 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
 import { RolUsuarioService } from '../rol-usuario.service';
-import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
-
-export interface Campeonato {
-  id: number;
-  tituloCampeonato: string;
-  tipoCampeonato: number;
-  fechaInicio: string;
-  fechaFin: string;
-  campeonatoId: number;
-  organizadorNombre: string;
-  organizadorEmail: string;
-  organizadorNumero: string;
-}
+import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 
 @Component({
   selector: 'app-menu2',
@@ -45,7 +33,7 @@ export class Menu2Component implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private rolUsuarioService: RolUsuarioService,
-    private listaCampeonatosService: ListaCampeonatosService,
+    private campeonatoService: CampeonatoService,
     private router: Router,
     private gs: GlobalService,
   ) {}
@@ -66,12 +54,10 @@ export class Menu2Component implements OnInit {
       this.idCampeonato = Number(id);
       this.cargarCampeonatos(this.idCampeonato);
     });
-    
-
   }
 
   cargarCampeonatos(idCampeonato: number): void {
-    this.listaCampeonatosService.getCampeonato(idCampeonato).subscribe((campeonato) => {
+    this.campeonatoService.getCampeonato(idCampeonato).subscribe((campeonato) => {
       this.campeonato = campeonato;
       console.log(this.campeonato); // Verifica los datos recibidos en la consola
     }, error => {

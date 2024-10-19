@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { EquipoService } from '../services/equipo.service';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
+import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 
 interface Equipo {
   id?: number,
@@ -10,17 +11,7 @@ interface Equipo {
   grupoId: number,
   campeonatoId: number
 }
-export interface Campeonato {
-  id: number;
-  tituloCampeonato: string;
-  tipoCampeonato: number;
-  fechaInicio: string;
-  fechaFin: string;
-  campeonatoId: number;
-  organizadorNombre: string;
-  organizadorEmail: string;
-  organizadorNumero: string;
-}
+
 export class Comentario {
   constructor(
     public nombre: string,
@@ -49,7 +40,7 @@ export class InicioMenu2Component {
 
   constructor(
     private equipoService: EquipoService,
-    private listaCampeonatosService: ListaCampeonatosService
+    private campeonatoService: CampeonatoService,
   ) { }
 
   ngOnInit(): void {
@@ -65,7 +56,7 @@ export class InicioMenu2Component {
   }
 
   cargarCampeonatos(idCampeonato: number): void {
-    this.listaCampeonatosService.getCampeonato(idCampeonato).subscribe((campeonato) => {
+    this.campeonatoService.getCampeonato(idCampeonato).subscribe((campeonato) => {
       this.campeonato = campeonato;
       console.log(this.campeonato); // Verifica los datos recibidos en la consola
     }, error => {
