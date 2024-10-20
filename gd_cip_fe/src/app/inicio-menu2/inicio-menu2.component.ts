@@ -3,7 +3,7 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
-import { Observable } from 'rxjs';
+import { Observable, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../services/global.service';
 
 export class Comentario {
@@ -24,9 +24,11 @@ export class InicioMenu2Component implements OnInit {
   idCampeonato = -1;
   @Input() campeonato!: Campeonato;
 
-  equipos!: Equipo[]
+  equipos: any[] = []
+  equiposEnGrupos: any[] = []
 
   equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
+  private destroy$ = new Subject<void>()
 
   numeroSeguidores = "125";
   privacidadTorneo = "Publico";
@@ -41,11 +43,18 @@ export class InicioMenu2Component implements OnInit {
   }
 
   ngOnInit(): void {
-    //this.loadEquipos();
+    this.loadEquiposEnCampeonato();
     //this.cargarCampeonatos(this.idCampeonato);
   }
 
-  
+  loadEquiposEnCampeonato(){
+    this.equiposEnCampeonato$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        this.equipos = data
+        this.equiposEnGrupos = this.getEquiposEnGrupos(5)
+      })
+  }
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
@@ -65,6 +74,7 @@ export class InicioMenu2Component implements OnInit {
 
   // Función para dividir los equipos en grupos
   getEquiposEnGrupos(tamañoGrupo: number) {
+    console.log("getEquiposEnGrupos", this.equipos)
     let grupos = [];
     if (!this.equipos)
       return []
@@ -79,4 +89,8 @@ export class InicioMenu2Component implements OnInit {
     new Comentario('Usuario 2', 'Me encanta su servicio al cliente.', "17/06/2023"),
   ];
 
+  ngOnDestroy(){
+    this.destroy$.next()
+    this.destroy$.complete()
+  }
 }

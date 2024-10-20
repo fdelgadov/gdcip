@@ -3,7 +3,7 @@ import { Route, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
-import { combineLatest, Observable, Subscription } from 'rxjs'; // Importa Subscription de rxjs
+import { combineLatest, Observable, Subject, Subscription, takeUntil } from 'rxjs'; // Importa Subscription de rxjs
 import { RolUsuarioService } from '../rol-usuario.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
@@ -19,6 +19,7 @@ export class Menu2Component implements OnInit {
   idCampeonato: number = -1;
 
   campeonato$!: Observable<Campeonato>;
+  private destroy$ = new Subject<void>()
 
   campeonato!: Campeonato;
   nuevoCampeonatoOpen= true;
@@ -94,7 +95,9 @@ export class Menu2Component implements OnInit {
     combineLatest([
       this.equipoCampeonatoService.findByCampeonatoId(this.idCampeonato),
       this.equipoService.getEquipos()
-    ]).subscribe(([equipoCampeonatoData, equiposData]) => {
+    ])
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(([equipoCampeonatoData, equiposData]) => {
       //console.log("equipoCampeonato", equipoCampeonatoData)
       //console.log("equiposData", equiposData)
       let equipos: any[] = []
@@ -137,6 +140,8 @@ export class Menu2Component implements OnInit {
   }
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
+    this.destroy$.next()
+    this.destroy$.complete()
   }
 
   toMenu1(){
