@@ -4,7 +4,7 @@ import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
 export interface Campeonato {
-  id?: number
+  id: number
   tituloCampeonato: string
   tipoCampeonato?: number
   fechaInicio: string
