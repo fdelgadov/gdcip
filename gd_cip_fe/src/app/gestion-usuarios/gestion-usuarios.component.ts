@@ -1,5 +1,5 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 
 interface Usuario {
@@ -37,13 +37,14 @@ export class GestionUsuariosComponent implements OnInit {
   ) {
     this.userForm = this.fb.group({
       email: [''],
-      contraseña: [''],
+      contraseña: ['', Validators.required],
+      repetirContraseña: ['', Validators.required],
       nombre: [''],
       apellidos: [''],
       fechaNacimiento: [''],
       dni: [''],
       rol: ['']
-    });
+    }, { validators: this.passwordsMatchValidator });
   }
 
   ngOnInit(): void {
@@ -53,7 +54,7 @@ export class GestionUsuariosComponent implements OnInit {
   loadUsuarios(): void {
     this.usuarios = [
       { id: 1, email: 'admin@example.com', contraseña: 'admin123', nombre: 'Admin', apellidos: 'User', fechaNacimiento: '1990-01-01', dni: '12345678', rol: 'administrador' },
-      { id: 2, email: 'delegado@example.com', contraseña: 'delegado123', nombre: 'Delegado', apellidos: 'Mensa', fechaNacimiento: '1985-05-15', dni: '87654321', rol: 'delegado de mensa' }
+      { id: 2, email: 'delegado@example.com', contraseña: 'delegado123', nombre: 'Delegado', apellidos: 'Mesa', fechaNacimiento: '1985-05-15', dni: '87654321', rol: 'delegado de mesa' }
     ];
     this.filteredUsuarios = this.usuarios;
   }
@@ -67,24 +68,27 @@ export class GestionUsuariosComponent implements OnInit {
   openEditUserDialog(usuario: Usuario): void {
     this.isEditing = true;
     this.currentUserId = usuario.id;
-    this.userForm.patchValue(usuario);
+    this.userForm.patchValue({ ...usuario, repetirContraseña: usuario.contraseña });
     this.dialog.open(this.userDialog);
   }
 
   saveUser(): void {
-    if (this.isEditing && this.currentUserId !== undefined) {
-      const updatedUser: Usuario = { id: this.currentUserId, ...this.userForm.value };
-      // Actualizar usuario en la lista
-      const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
-      this.usuarios[index] = updatedUser;
-      this.filteredUsuarios = this.usuarios;
-    } else {
-      const newUser: Usuario = { ...this.userForm.value };
-      newUser.id = this.usuarios.length + 1;
-      this.usuarios.push(newUser);
-      this.filteredUsuarios = this.usuarios;
+    if (this.userForm.valid) {
+        const { repetirContraseña, ...userData } = this.userForm.value; // Excluir 'repetirContraseña'
+
+        if (this.isEditing && this.currentUserId !== undefined) {
+            const updatedUser: Usuario = { id: this.currentUserId, ...userData };
+            const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
+            this.usuarios[index] = updatedUser;
+            this.filteredUsuarios = this.usuarios;
+        } else {
+            const newUser: Usuario = { ...userData };
+            newUser.id = this.usuarios.length + 1;
+            this.usuarios.push(newUser);
+            this.filteredUsuarios = this.usuarios;
+        }
+        this.dialog.closeAll();
     }
-    this.dialog.closeAll();
   }
 
   deleteUser(): void {
@@ -100,7 +104,14 @@ export class GestionUsuariosComponent implements OnInit {
       usuario.nombre.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
+
   closeDialog(): void {
     this.dialog.closeAll();
+  }
+
+  private passwordsMatchValidator(control: AbstractControl): ValidationErrors | null {
+    const password = control.get('contraseña')?.value;
+    const confirmPassword = control.get('repetirContraseña')?.value;
+    return password === confirmPassword ? null : { passwordsMismatch: true };
   }
 }
