@@ -6,6 +6,7 @@ import { RegisterUserComponent } from '../register-user/register-user.component'
 import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
+import { Campeonato } from '../services/campeonato.service';
 
 //declare var $: any;
 
@@ -63,6 +64,10 @@ export class EditarResultadoComponent implements OnInit{
   equipo1Id = -1
   equipo2Id = -1
 
+  equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
+
+  @Input() campeonato!: Campeonato
+
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
@@ -71,18 +76,28 @@ export class EditarResultadoComponent implements OnInit{
   ) { }
 
   ngOnInit() {
+    /*
     this.gs.campeonatoSelected$.subscribe(id => {
       this.idCampeonato = id;
       //console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
       this.loadAllTeams(); // Cargamos los equipos una vez que obtenemos el idCampeonato
     });
-    console.log("ngOnInit()")
+    */
+
+    //Carga los equipos agregados al campeonato
+    this.equiposEnCampeonato$.subscribe((equipos: Equipo[]) => {
+      this.allTeams = equipos
+        .map(equipo => ({
+          id: equipo.id,
+          name: equipo.nombre
+        }))
+    })
+
+    //console.log("ngOnInit()")
     this.inicializarEliminarDetalles()
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
-    
   }
-
 
   loadAllTeams(){
     this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
