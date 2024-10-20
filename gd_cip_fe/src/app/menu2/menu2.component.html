@@ -128,7 +128,7 @@
                         <div class="row">
                             <div class="col-7">
                                 <div *ngIf="menuItemsCenter.vistaClasificacion">
-                                    <app-clasificacion/>
+                                    <app-clasificacion [campeonato]="campeonato"/>
                                 </div>
                                 <div *ngIf="menuItemsCenter.vistaPartido">
                                     <app-vista-partido/>
@@ -136,7 +136,8 @@
                             </div>
 
                             <div class="col-5">
-                                <app-tabla-partidos (onVistaPartidoOpen) = "onVistaPartidoOpen()" />
+                                <app-tabla-partidos (onVistaPartidoOpen) = "onVistaPartidoOpen()"
+                                    [campeonato]=campeonato/>
                             </div>
                         </div>
                     </div>
@@ -146,7 +147,7 @@
                         <div class="row">
                             <div class="col-7">
                                 <div *ngIf="menuItemsCenter.vistaClasificacion">
-                                    <app-clasificacion-voley/>
+                                    <app-clasificacion-voley [campeonato]=campeonato/>
                                 </div>
                                 <div *ngIf="menuItemsCenter.vistaPartido">
                                     <app-eqvoley-vista/>

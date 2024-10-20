@@ -52,7 +52,10 @@ public class ClasificacionService {
         ClasificacionCab cabecera = ccr.findById(id)
                 .orElseThrow(() -> new RuntimeException("No se encontró cabecera con id "+id+""));
                 
+        //Lectura de base de datos de datos de prueba, ya no se usa porque la tabla de genera segun
+        //el resultado de los partidos
         //List<ClasificacionDet> detalles =  cdr.findAllByClaDetCabeceraId(id);
+
         List<ClasificacionDet> detalles = new ArrayList<ClasificacionDet>();
         
         ArrayList<Long> equiposIds = new ArrayList<Long>();
@@ -251,5 +254,10 @@ public class ClasificacionService {
         }
         
         return res;
+    }
+
+    //Creacion de cabecera de clasificacion, se genera junto al Campeonato
+    public ClasificacionCab saveClasificacionCab(ClasificacionCab o){
+        return ccr.save(o);
     }
 }

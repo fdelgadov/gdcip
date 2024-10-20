@@ -30,6 +30,11 @@
   padding: 10px 0;
 }
 
+.match-container:hover{
+  cursor: pointer;
+  background-color: aliceblue;
+}
+
 .match-container:last-child {
   border-bottom: none;
 }

@@ -1,19 +1,10 @@
-import { Component, Input } from '@angular/core';
-import { EquipoService } from '../services/equipo.service';
+import { Component, Input, OnInit } from '@angular/core';
+import { Equipo, EquipoService } from '../services/equipo.service';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
-import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
-import { Observable } from 'rxjs';
+import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
+import { Observable, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../services/global.service';
-
-interface Equipo {
-  id?: number,
-  email: string,
-  nombre: string,
-  entrenador: string,
-  grupoId: number,
-  campeonatoId: number
-}
 
 export class Comentario {
   constructor(
@@ -28,47 +19,48 @@ export class Comentario {
   templateUrl: './inicio-menu2.component.html',
   styleUrls: ['./inicio-menu2.component.css']
 })
-export class InicioMenu2Component {
+export class InicioMenu2Component implements OnInit {
 
   idCampeonato = -1;
   @Input() campeonato!: Campeonato;
 
-  equipos: Equipo[] = [];
+  equipos: any[] = []
+  equiposEnGrupos: any[] = []
 
+  equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
+  private destroy$ = new Subject<void>()
 
   numeroSeguidores = "125";
   privacidadTorneo = "Publico";
-
-
 
   constructor(
     private equipoService: EquipoService,
     private campeonatoService: CampeonatoService,
     private globalService: GlobalService,
     private equipoCampeonatoService: EquipoCampeonatoService,
-  ) { }
+    private gs: GlobalService,
+  ) {
+  }
 
   ngOnInit(): void {
-    this.globalService.campeonatoSelected$.subscribe(id => {
-      this.idCampeonato = id; // Asignar el id del campeonato seleccionado
-      this.loadEquipos(); // Cargar los equipos cuando cambie el campeonato
-    });
-    //this.loadEquipos();
+    this.loadEquiposEnCampeonato();
     //this.cargarCampeonatos(this.idCampeonato);
   }
 
-  
+  loadEquiposEnCampeonato(){
+    this.equiposEnCampeonato$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        this.equipos = data
+        this.equiposEnGrupos = this.getEquiposEnGrupos(5)
+      })
+  }
 
   loadEquipos(): void {
-
-   if (this.idCampeonato !== -1) {
-      this.equipoService.getEquipos().subscribe(equipos => {
-        this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.idCampeonato);
-        console.log('Equipos del campeonato', this.equipos);
-      });
-    } else {
-      console.log('idCampeonato no válido:', this.idCampeonato);
-    }
+    this.equipoService.getEquipos().subscribe(equipos => {
+      this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.campeonato.id);
+      console.log('Equipos del campeonato',this.equipos);
+    });
   }
 
   cargarCampeonatos(idCampeonato: number): void {
@@ -82,7 +74,10 @@ export class InicioMenu2Component {
 
   // Función para dividir los equipos en grupos
   getEquiposEnGrupos(tamañoGrupo: number) {
+    console.log("getEquiposEnGrupos", this.equipos)
     let grupos = [];
+    if (!this.equipos)
+      return []
     for (let i = 0; i < this.equipos.length; i += tamañoGrupo) {
       grupos.push(this.equipos.slice(i, i + tamañoGrupo));
     }
@@ -94,4 +89,8 @@ export class InicioMenu2Component {
     new Comentario('Usuario 2', 'Me encanta su servicio al cliente.', "17/06/2023"),
   ];
 
+  ngOnDestroy(){
+    this.destroy$.next()
+    this.destroy$.complete()
+  }
 }

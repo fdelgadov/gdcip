@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';
 import { ClasificacionService } from '../services/clasificacion.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
+import { Campeonato } from '../services/campeonato.service';
 
 @Component({
   selector: 'app-clasificacion',
@@ -11,6 +12,9 @@ import { GlobalService } from '../services/global.service';
   styleUrls: ['./clasificacion.component.css']
 })
 export class ClasificacionComponent implements OnInit {
+
+  @Input() campeonato!: Campeonato
+
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
@@ -33,14 +37,15 @@ export class ClasificacionComponent implements OnInit {
   {}
 
   ngOnInit(): void {
-
+    /*
     this.gs.campeonatoSelected$.subscribe(idCampeonato =>{
       if (idCampeonato !== -1) { 
         this.selectedCampeonatoId = idCampeonato; 
         this.loadClasificacionData(); 
       }
     });
-      //this.loadClasificacionData()
+    */
+    this.loadClasificacionData()
     
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
@@ -50,6 +55,7 @@ export class ClasificacionComponent implements OnInit {
   
   //Carga datos de clasificacion
   loadClasificacionData(): void {
+    this.selectedCampeonatoId = this.campeonato.id
     console.log("Cargando clasificación", this.selectedCampeonatoId);
   
     this.clasificacionService.getAllEquipos().subscribe(equiposData => {
