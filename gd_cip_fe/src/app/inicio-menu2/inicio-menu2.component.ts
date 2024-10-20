@@ -1,18 +1,10 @@
-import { Component, Input } from '@angular/core';
-import { EquipoService } from '../services/equipo.service';
+import { Component, Input, OnInit } from '@angular/core';
+import { Equipo, EquipoService } from '../services/equipo.service';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
-import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
+import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { Observable } from 'rxjs';
-
-interface Equipo {
-  id?: number,
-  email: string,
-  nombre: string,
-  entrenador: string,
-  grupoId: number,
-  campeonatoId: number
-}
+import { GlobalService } from '../services/global.service';
 
 export class Comentario {
   constructor(
@@ -27,32 +19,33 @@ export class Comentario {
   templateUrl: './inicio-menu2.component.html',
   styleUrls: ['./inicio-menu2.component.css']
 })
-export class InicioMenu2Component {
+export class InicioMenu2Component implements OnInit {
 
   @Input() campeonato!: Campeonato;
 
-  equipos: Equipo[] = [];
+  equipos!: Equipo[]
 
+  equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
 
   numeroSeguidores = "125";
   privacidadTorneo = "Publico";
-
-
 
   constructor(
     private equipoService: EquipoService,
     private campeonatoService: CampeonatoService,
     private equipoCampeonatoService: EquipoCampeonatoService,
-  ) { }
+    private gs: GlobalService,
+  ) {
+  }
 
   ngOnInit(): void {
-    this.loadEquipos();
+    //this.loadEquipos();
     //this.cargarCampeonatos(this.idCampeonato);
   }
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
-      this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.idCampeonato);
+      this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.campeonato.id);
       console.log('Equipos del campeonato',this.equipos);
     });
   }
@@ -69,6 +62,8 @@ export class InicioMenu2Component {
   // Función para dividir los equipos en grupos
   getEquiposEnGrupos(tamañoGrupo: number) {
     let grupos = [];
+    if (!this.equipos)
+      return []
     for (let i = 0; i < this.equipos.length; i += tamañoGrupo) {
       grupos.push(this.equipos.slice(i, i + tamañoGrupo));
     }
