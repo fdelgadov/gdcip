@@ -4,6 +4,7 @@ import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { Observable } from 'rxjs';
+import { GlobalService } from '../services/global.service';
 
 interface Equipo {
   id?: number,
@@ -29,6 +30,7 @@ export class Comentario {
 })
 export class InicioMenu2Component {
 
+  idCampeonato = -1;
   @Input() campeonato!: Campeonato;
 
   equipos: Equipo[] = [];
@@ -42,19 +44,31 @@ export class InicioMenu2Component {
   constructor(
     private equipoService: EquipoService,
     private campeonatoService: CampeonatoService,
+    private globalService: GlobalService,
     private equipoCampeonatoService: EquipoCampeonatoService,
   ) { }
 
   ngOnInit(): void {
-    this.loadEquipos();
+    this.globalService.campeonatoSelected$.subscribe(id => {
+      this.idCampeonato = id; // Asignar el id del campeonato seleccionado
+      this.loadEquipos(); // Cargar los equipos cuando cambie el campeonato
+    });
+    //this.loadEquipos();
     //this.cargarCampeonatos(this.idCampeonato);
   }
 
+  
+
   loadEquipos(): void {
-    this.equipoService.getEquipos().subscribe(equipos => {
-      this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.idCampeonato);
-      console.log('Equipos del campeonato',this.equipos);
-    });
+
+   if (this.idCampeonato !== -1) {
+      this.equipoService.getEquipos().subscribe(equipos => {
+        this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.idCampeonato);
+        console.log('Equipos del campeonato', this.equipos);
+      });
+    } else {
+      console.log('idCampeonato no válido:', this.idCampeonato);
+    }
   }
 
   cargarCampeonatos(idCampeonato: number): void {
