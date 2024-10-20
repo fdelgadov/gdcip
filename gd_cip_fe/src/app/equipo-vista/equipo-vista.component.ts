@@ -31,14 +31,13 @@ export class EquipoVistaComponent {
     image: '/assets/soccer-ball.jpg'
   };
 
-  /* Informacion de la tabla jugadores, los valores de nombre, nro de camiseta, posicion.*/
+  /*Informacion de la tabla jugadores, los valores de nombre, nro de camiseta, posicion.*/
   /*goles se obtiene al momento de actualizar los goles en Editar Resultado o cuaod se el asigna un gol*/
   /*Las tarjetas, jugadas, faltas se obtiene al editar resultado de partido*/
 
   players: any[] = [];
 
   /* Informacion del partido, donde solo se lista los partidos que tiene el equipo seleccionado*/
-  /* Pienso que tiene la misma estructura del tabla partidos de Julio, Solo seria ponerle un filtro*/
   
   matches: any[] = [];
 
@@ -68,9 +67,9 @@ export class EquipoVistaComponent {
       // Obtener todos los jugadores
       this.equipoVistaService.getJugadoresData().subscribe((allJugadores) => {
         // Filtrar los jugadores que pertenecen al equipo seleccionado
-        console.log('Todos los jugadores:', allJugadores);
+        //console.log('Todos los jugadores:', allJugadores);
         const jugadoresEquipo = allJugadores.filter(jugador => jugador.equipoID === equipoId);
-        console.log('Jugadores del equipo seleccionado:', jugadoresEquipo);
+       // console.log('Jugadores del equipo seleccionado:', jugadoresEquipo);
         if (jugadoresEquipo.length === 0) {
           this.players = [];
           return;
@@ -125,18 +124,20 @@ loadPartidoData(): void {
     this.equipoVistaService.getAllPartidos().subscribe((data: any[]) => {
       this.matches = data
         .filter(match =>
-          match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre,
+          match.equipo1 && match.equipo2 &&
+          (match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre),
         )
         .map(match => ({
           ...match,
-          equipo1: {
+          equipo1:match.equipo1 ? {
             ...match.equipo1,
             icon1: '/assets/team1-icon.png' 
-          },
-          equipo2: {
+          }: {},
+          equipo2: match.equipo2 ?{
             ...match.equipo2,
             icon2: '/assets/team2-icon.png'
-          }
+          }: {}
+
         }));
     });
   }

@@ -15,7 +15,7 @@ export class ClasificacionComponent implements OnInit {
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
   selectedPhase: string = '1';
-  selectedCampeonatoId: number = 1;//para el filtrado por campeonato
+  selectedCampeonatoId: number = -1;//para el filtrado por campeonato
 
   groups: { name: string, teams: any[] }[] = [];//por grupos
   allTeamsDataSource: any[] = [];//array de todos los equipos
