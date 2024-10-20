@@ -148,9 +148,9 @@ export interface Equipo {
 export class EquipoVistaService {
 
 
-  private clasUrl = 'http://localhost:8080/clasificacion/1';
-  private partUrl = 'http://localhost:8080/partido/detalle';
-  private jugaUrl = 'http://localhost:8080/jugador';
+  private clasUrl = `${this.gs.rootPath}/clasificacion/1`;
+  private partUrl = `${this.gs.rootPath}/partido/detalle`;
+  private jugaUrl = `${this.gs.rootPath}/jugador`;
 
   private pUrl = `${this.gs.rootPath}/partido?faseId=1`;
 
