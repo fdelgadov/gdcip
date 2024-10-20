@@ -16,6 +16,7 @@ export class ClasificacionVoleyComponent {
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'p', 'f', 'c', 'ds', 'dp'];
   isGrouped: boolean = false;
   selectedPhase: string = '1';
+  selectedCampeonatoId: number = 1;//para el filtrado por campeonato
 
   groups: { name: string, teams: any[] }[] = [];//por grupos
   allTeamsDataSource: any[] = [];//array de todos los equipos
@@ -33,6 +34,12 @@ export class ClasificacionVoleyComponent {
   {}
 
   ngOnInit(): void {
+    /*this.gs.campeonatoSelected$.subscribe(idCampeonato =>{
+      if (idCampeonato !== -1) { 
+        this.selectedCampeonatoId = idCampeonato; 
+        this.loadClasificacionData(); 
+      }
+    });*/
     this.loadClasificacionData()
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
@@ -40,15 +47,29 @@ export class ClasificacionVoleyComponent {
   }
   //Carga datos de clasificacion
   loadClasificacionData(): void {
-    console.log("Cargando clasificacion")
+    console.log("Cargando clasificacion",  this.selectedCampeonatoId)
+
     this.clasificacionService.getAllEquipos().subscribe(equiposData => {
+      const equiposFiltrados = equiposData.filter(e => e.campeonatoId === this.selectedCampeonatoId);
+      
       this.equipos = equiposData.reduce((acc, equipo) => {
         acc[equipo.id] = equipo.nombre;
         return acc;
       }, {});
+      this.clasificacionService.getClasificacionData(this.selectedCampeonatoId).subscribe(data => {
+        
+        // Asignar el claCabId correctamente
+        data.cabecera.claCabId = this.selectedCampeonatoId;
+  
+        data.detalle.forEach(detalle => {
+          detalle.clasificacionDet.claDetCabeceraId = this.selectedCampeonatoId;
+        });
 
-      this.clasificacionService.getClasificacionData().subscribe(data => {
-        this.allTeamsDataSource = data.detalle.map(d => ({
+        const clasificacionEquiposIds = data.detalle.map(d => d.clasificacionDet.claDetEquipoId);
+
+        this.allTeamsDataSource = data.detalle
+        .filter(d => equiposFiltrados.some(e => e.id === d.clasificacionDet.claDetEquipoId))
+        .map(d => ({
           id: d.clasificacionDet.claDetEquipoId,
           position: d.posicion,
           team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
@@ -61,6 +82,27 @@ export class ClasificacionVoleyComponent {
           ds: d.clasificacionDet.claDetEmpates ?? 0,//Diferencia de sets
           dp: d.clasificacionDet.claDetDiferenciaGoles ?? 0//Diferencia de puntos
         }));
+
+        let lastPosition = this.allTeamsDataSource.length;
+  
+        equiposFiltrados.forEach(equipo => {
+          if (!clasificacionEquiposIds.includes(equipo.id)) {
+            lastPosition++;
+            this.allTeamsDataSource.push({
+              id: equipo.id,
+              position: lastPosition,
+              team: equipo.nombre,
+              pts: 0,
+              j: 0,
+              g: 0,
+              p: 0,
+              f: 0,
+              c: 0,
+              ds: 0,
+              dp: 0
+            });
+          }
+        });
 
         this.updatePhaseData();
       });

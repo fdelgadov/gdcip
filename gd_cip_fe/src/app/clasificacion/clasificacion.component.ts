@@ -47,30 +47,30 @@ export class ClasificacionComponent implements OnInit {
     })
   }
   
-  changeCampeonato(campeonatoId:number):void{
-    this.selectedCampeonatoId = campeonatoId;
-    this.loadClasificacionData();
-  }
-
+  
   //Carga datos de clasificacion
   loadClasificacionData(): void {
-    console.log("Cargando clasificacion", this.selectedCampeonatoId);
-
-
+    console.log("Cargando clasificación", this.selectedCampeonatoId);
+  
     this.clasificacionService.getAllEquipos().subscribe(equiposData => {
-
-      const equiposFiltrados = equiposData.filter(equipo => equipo.campeonatoId === this.selectedCampeonatoId);
-
+      const equiposFiltrados = equiposData.filter(e => e.campeonatoId === this.selectedCampeonatoId);
+  
       this.equipos = equiposFiltrados.reduce((acc, equipo) => {
         acc[equipo.id] = equipo.nombre;
         return acc;
       }, {});
-
-      
-      this.clasificacionService.getClasificacionData().subscribe(data => {
+  
+      this.clasificacionService.getClasificacionData(this.selectedCampeonatoId).subscribe(data => {
+        // Asignar el claCabId correctamente
+        data.cabecera.claCabId = this.selectedCampeonatoId;
+  
+        data.detalle.forEach(detalle => {
+          detalle.clasificacionDet.claDetCabeceraId = this.selectedCampeonatoId;
+        });
+  
         const clasificacionEquiposIds = data.detalle.map(d => d.clasificacionDet.claDetEquipoId);
-
-          this.allTeamsDataSource = data.detalle
+  
+        this.allTeamsDataSource = data.detalle
           .filter(d => equiposFiltrados.some(e => e.id === d.clasificacionDet.claDetEquipoId))
           .map(d => ({
             id: d.clasificacionDet.claDetEquipoId,
@@ -83,12 +83,11 @@ export class ClasificacionComponent implements OnInit {
             p: d.clasificacionDet.claDetPerdidos ?? 0,
             gf: d.clasificacionDet.claDetGolesFavor ?? 0,
             gc: d.clasificacionDet.claDetGolesContra ?? 0,
-            dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
+            dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0
           }));
-        
-        //Obtener la última posición usada
+  
         let lastPosition = this.allTeamsDataSource.length;
-
+  
         equiposFiltrados.forEach(equipo => {
           if (!clasificacionEquiposIds.includes(equipo.id)) {
             lastPosition++;
@@ -107,11 +106,13 @@ export class ClasificacionComponent implements OnInit {
             });
           }
         });
-
+  
         this.updatePhaseData();
       });
     });
   }
+  
+  
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;

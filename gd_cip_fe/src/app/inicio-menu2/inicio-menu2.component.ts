@@ -21,6 +21,7 @@ export class Comentario {
 })
 export class InicioMenu2Component implements OnInit {
 
+  idCampeonato = -1;
   @Input() campeonato!: Campeonato;
 
   equipos!: Equipo[]
@@ -33,6 +34,7 @@ export class InicioMenu2Component implements OnInit {
   constructor(
     private equipoService: EquipoService,
     private campeonatoService: CampeonatoService,
+    private globalService: GlobalService,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private gs: GlobalService,
   ) {
@@ -42,6 +44,8 @@ export class InicioMenu2Component implements OnInit {
     //this.loadEquipos();
     //this.cargarCampeonatos(this.idCampeonato);
   }
+
+  
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {

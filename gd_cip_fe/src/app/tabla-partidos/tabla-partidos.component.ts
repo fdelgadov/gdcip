@@ -69,7 +69,7 @@ export class TablaPartidosComponent implements OnInit {
     // Nos suscribimos a los cambios del idCampeonato
     this.gs.campeonatoSelected$.subscribe(id => {
       this.idCampeonato = id;
-      console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
+      //console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
       this.loadMatches(); // Cargamos los partidos cuando obtenemos el idCampeonato
     });
     */
