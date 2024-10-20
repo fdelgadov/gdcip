@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
@@ -7,6 +7,7 @@ import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { Campeonato } from '../services/campeonato.service';
+import { Subject, takeUntil } from 'rxjs';
 
 //declare var $: any;
 
@@ -15,7 +16,7 @@ import { Campeonato } from '../services/campeonato.service';
   templateUrl: './editar-resultado.component.html',
   styleUrls: ['./editar-resultado.component.css']
 })
-export class EditarResultadoComponent implements OnInit{
+export class EditarResultadoComponent implements OnInit, OnDestroy{
   equipo1: any = {
     nombre: 'Equipo 1',
     goles: [],
@@ -64,6 +65,7 @@ export class EditarResultadoComponent implements OnInit{
   equipo1Id = -1
   equipo2Id = -1
 
+  destroy$ = new Subject<void>()
   equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
 
   @Input() campeonato!: Campeonato
@@ -85,12 +87,14 @@ export class EditarResultadoComponent implements OnInit{
     */
 
     //Carga los equipos agregados al campeonato
-    this.equiposEnCampeonato$.subscribe((equipos: Equipo[]) => {
-      this.allTeams = equipos
-        .map(equipo => ({
-          id: equipo.id,
-          name: equipo.nombre
-        }))
+    this.equiposEnCampeonato$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((equipos: Equipo[]) => {
+        this.allTeams = equipos
+          .map(equipo => ({
+            id: equipo.id,
+            name: equipo.nombre
+          }))
     })
 
     //console.log("ngOnInit()")
@@ -646,6 +650,12 @@ export class EditarResultadoComponent implements OnInit{
       golEnContra: [],
       asistencias: [], //asistencias
     }
+  }
+
+
+  ngOnDestroy(): void {
+    this.destroy$.next()
+    this.destroy$.complete()
   }
 }
 
