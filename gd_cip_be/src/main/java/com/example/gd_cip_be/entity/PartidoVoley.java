@@ -61,4 +61,7 @@ public class PartidoVoley {
 
 	@Column(name = "parEstado")
 	private String estado;
+
+	@Column(name = "parNumeroSets")
+	private Integer numeroSets;
 }
