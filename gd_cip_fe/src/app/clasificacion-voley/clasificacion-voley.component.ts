@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';//
 import { ClasificacionService } from '../services/clasificacion.service';//Por ahora usa el servicio de futbol
 import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
+import { Campeonato } from '../services/campeonato.service';
 
 @Component({
   selector: 'app-clasificacion-voley',
@@ -11,6 +12,8 @@ import { GlobalService } from '../services/global.service';
   styleUrls: ['./clasificacion-voley.component.css']
 })
 export class ClasificacionVoleyComponent {
+
+  @Input() campeonato!: Campeonato
 
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'p', 'f', 'c', 'ds', 'dp'];
@@ -40,6 +43,7 @@ export class ClasificacionVoleyComponent {
         this.loadClasificacionData(); 
       }
     });*/
+    this.selectedCampeonatoId = this.campeonato.id
     this.loadClasificacionData()
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
