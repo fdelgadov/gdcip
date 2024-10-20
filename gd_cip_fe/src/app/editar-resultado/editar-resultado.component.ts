@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
@@ -6,6 +6,8 @@ import { RegisterUserComponent } from '../register-user/register-user.component'
 import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
+import { Campeonato } from '../services/campeonato.service';
+import { Subject, takeUntil } from 'rxjs';
 
 //declare var $: any;
 
@@ -14,7 +16,7 @@ import { Equipo, EquipoService } from '../services/equipo.service';
   templateUrl: './editar-resultado.component.html',
   styleUrls: ['./editar-resultado.component.css']
 })
-export class EditarResultadoComponent implements OnInit{
+export class EditarResultadoComponent implements OnInit, OnDestroy{
   equipo1: any = {
     nombre: 'Equipo 1',
     goles: [],
@@ -23,7 +25,7 @@ export class EditarResultadoComponent implements OnInit{
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    asistencias: []
+    asistencias: []   //Asistencias
   };
 
   equipo2: any = {
@@ -34,13 +36,14 @@ export class EditarResultadoComponent implements OnInit{
     alineacion: [],
     sustituciones: [],
     golEnContra: [],
-    asistencias: []
+    asistencias: [] //Asistencias
   };
 
   partidoEquipo1DetDel: any
   partidoEquipo2DetDel: any
   //mejorJugador: string | null = null;
   mejorJugadorId: number | null = null;
+  mejorPorteroId: number | null = null
   allPlayers: any[] = [];
 
   selectedStatus = ""
@@ -54,11 +57,18 @@ export class EditarResultadoComponent implements OnInit{
   allTeams: { id: number, name: string }[] = [];
 
   selectedTeam1: number | undefined;
-  selectedTeam2: number | undefined;  
+  selectedTeam2: number | undefined;
 
-    estado = this.gs.partidoFutbolEstado
-    equipo1Id = -1
-    equipo2Id = -1
+  idCampeonato: number = -1;
+
+  estado = this.gs.partidoFutbolEstado
+  equipo1Id = -1
+  equipo2Id = -1
+
+  destroy$ = new Subject<void>()
+  equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
+
+  @Input() campeonato!: Campeonato
 
   constructor(
     private partidoService: PartidosService,
@@ -68,20 +78,41 @@ export class EditarResultadoComponent implements OnInit{
   ) { }
 
   ngOnInit() {
-    console.log("ngOnInit()")
+    /*
+    this.gs.campeonatoSelected$.subscribe(id => {
+      this.idCampeonato = id;
+      //console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
+      this.loadAllTeams(); // Cargamos los equipos una vez que obtenemos el idCampeonato
+    });
+    */
+
+    //Carga los equipos agregados al campeonato
+    this.equiposEnCampeonato$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((equipos: Equipo[]) => {
+        this.allTeams = equipos
+          .map(equipo => ({
+            id: equipo.id,
+            name: equipo.nombre
+          }))
+    })
+
+    //console.log("ngOnInit()")
     this.inicializarEliminarDetalles()
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
-    this.loadAllTeams();
   }
-
 
   loadAllTeams(){
     this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
-      this.allTeams = equipos.map(equipo => ({
+      //console.log("Equipos obtenidos:", equipos);
+      this.allTeams = equipos
+      .filter(equipo => equipo.campeonatoId === this.idCampeonato)
+      .map(equipo => ({
         id: equipo.id ?? 0,   
         name: equipo.nombre   
       }));
+      //console.log("Equipos filtrados:", this.allTeams);
     });
   }
 
@@ -98,6 +129,9 @@ export class EditarResultadoComponent implements OnInit{
     this.playerService.getPlayers().subscribe(players => {
       this.gs.updateJugadores(players)
       this.allPlayers = players
+      this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId
+      this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId
+
       console.log("GS jugadores", players)
     })
   }
@@ -118,7 +152,7 @@ export class EditarResultadoComponent implements OnInit{
     this.selectedTeam1 = this.equipo1Id;
     this.selectedTeam2 = this.equipo2Id;
   
-    console.log("Cargando partido con ID:", partidoId);
+    //console.log("Cargando partido con ID:", partidoId);
   
     // Equipo 1
     this.partidoService.getPartidoEquipo(partidoId, this.equipo1Id).subscribe(
@@ -191,28 +225,29 @@ export class EditarResultadoComponent implements OnInit{
 
   mapResponseToTeam(response: any, equipo: any) {
     equipo.goles = response.goles || [];
+    
     equipo.tarjetas = [
       ...response.tarjetasAmarillas,
       ...response.tarjetasRojas,
       ...response.tarjetasAzules
-    ] || [];
+    ];
+
     equipo.faltas = response.faltas || [];
     equipo.alineacion = response.alineacion || [];
     equipo.sustituciones = response.sustituciones || [];
     equipo.golEnContra = response.golesContra || [];
-    equipo.asistencias = response.asistencias || [];
+    equipo.asistencias = response.jugadasPartido|| [];
     equipo.nombre = response.nombre || equipo.nombre;
-
-    console.log('Equipo asignado:', equipo.nombre, equipo);
     
     equipo.alineacion.forEach((element: any) => {
       const jugador = this.allPlayers.find(jugador => jugador.id === element.jugadorId)
       if (jugador) {
-        element.cip = jugador.cip;
+        element.codCIP = jugador.codCIP;
         element.nombre = jugador.name;
       }
     });
   }
+
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
@@ -255,9 +290,7 @@ export class EditarResultadoComponent implements OnInit{
 
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
   
-  /*Observacion:
-   - Al crear un nuevo partido el siguiente partido, por alguna razon intercambian datos
-  */
+ 
 
   guardar() {
     
@@ -291,7 +324,8 @@ export class EditarResultadoComponent implements OnInit{
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
-      mejorJugadorId: this.mejorJugadorId
+      mejorJugadorId: this.mejorJugadorId,
+      mejorPorteroId: this.mejorPorteroId
     };
 
     console.log('Guardando partido:', partido);
@@ -310,7 +344,7 @@ export class EditarResultadoComponent implements OnInit{
       sustituciones: this.getNuevaSustitucion(this.equipo1.sustituciones, this.equipo2.sustituciones),
       golesContra: this.getNuevoGolEnContra(this.equipo1.golEnContra, this.equipo2.golEnContra),
       portero: [],
-      jugadasPartido: []
+      jugadasPartido: this.getNuevaAsistencia(this.equipo1.asistencias, this.equipo2.asistencias)
     }
 
     console.log('Guardando detalles del partido:', detallePartido);
@@ -318,7 +352,7 @@ export class EditarResultadoComponent implements OnInit{
     this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
       console.log("Detalles guardados", data)
 
-      this.onGuardarExitoso.emit();
+      this.onGuardarExitoso.emit();//parte de guardar
       this.gs.emitUpdatePartidos()
     })
   
@@ -330,7 +364,8 @@ export class EditarResultadoComponent implements OnInit{
       faltas: this.getNuevasFaltas(this.partidoEquipo1DetDel.faltas, this.partidoEquipo2DetDel.faltas),
       alineacion: this.getNuevaAlineacion(this.partidoEquipo1DetDel.alineacion, this.partidoEquipo2DetDel.alineacion),
       sustituciones: this.getNuevaSustitucion(this.partidoEquipo1DetDel.sustituciones, this.partidoEquipo2DetDel.sustituciones),
-      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golesContra, this.partidoEquipo2DetDel.golesContra)
+      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golEnContra, this.partidoEquipo2DetDel.golEnContra),
+      jugadasPartido: this.getNuevaAsistencia(this.partidoEquipo1DetDel.asistencias, this.partidoEquipo2DetDel.asistencias)
     }
 
     console.log("eliminarDetPar", eliminarDetallePartido)
@@ -540,11 +575,46 @@ export class EditarResultadoComponent implements OnInit{
     return nuevaTarjetaAzul
   }
 
+  getNuevaAsistencia(asistencia1: any[], asistencia2: any []){
+    const nuevasAsistencias = [
+
+      ...asistencia1.map((asistencias:any) => ({
+        ...asistencias,
+        equipoId: this.equipo1Id
+      })),
+      ...asistencia2.map((asistencias:any) => ({
+        ...asistencias,
+        equipoId: this.equipo2Id
+      }))
+
+    ];
+    console.log("Nuevas aistencias", nuevasAsistencias)
+    return nuevasAsistencias
+
+  }
+
   
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
     else this.incrementScore("equipo2")
   }
+
+  handleDisminuirPuntaje(equipoId: number) {
+    if (equipoId == this.equipo1Id) this.decrementScore("equipo1")
+    else this.decrementScore("equipo2")
+  }
+
+//Actualiza el marcador contrario cuando es gol en contra:
+  handleCambiarPuntajeEnContra(equipoId: number) {
+    if (equipoId == this.equipo2Id) this.incrementScore("equipo1")
+    else this.incrementScore("equipo2")
+  }
+
+  handleDisminuirPuntajeEnContra(equipoId: number) {
+    if (equipoId == this.equipo2Id) this.decrementScore("equipo1")
+    else this.decrementScore("equipo2")
+  }
+
 
   eliminarPartido() {
     console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
@@ -564,7 +634,8 @@ export class EditarResultadoComponent implements OnInit{
       faltas: [],
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golEnContra: [],
+      asistencias: [],//asistencia
     }
 
     this.partidoEquipo2DetDel = {
@@ -576,11 +647,20 @@ export class EditarResultadoComponent implements OnInit{
       faltas: [],
       alineacion: [],
       sustituciones: [],
-      golesContra: [],
+      golEnContra: [],
+      asistencias: [], //asistencias
     }
+  }
+
+
+  ngOnDestroy(): void {
+    this.destroy$.next()
+    this.destroy$.complete()
   }
 }
 
 /*Observaciones: 
-- Se debe definir primero las alineaciones, sin eso el partido al modificar goles se bugea y asigna al equipo contrario
+- Sin alineaciones, al asignar detalles intercambian datos
+- Las asistencias las puse como jugadas del partido
+- 
 */ 

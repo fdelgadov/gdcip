@@ -1,0 +1,125 @@
+.matches-container {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.matches-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #4caf50;
+}
+
+.no-matches {
+  text-align: center;
+  font-size: 1.5rem;
+  margin: 20px 0;
+  color: #0379c7;
+}
+
+.dropdowns select {
+  margin-right: 5px;
+  display: inline;
+  width: auto;
+}
+
+.match-container {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.match-container:hover{
+  cursor: pointer;
+  background-color: aliceblue;
+}
+
+.match-container:last-child {
+  border-bottom: none;
+}
+
+.match {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.team-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.team img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.sets-container {
+  display: flex;
+  justify-content: center;
+}
+
+.set-row {
+  display: flex;
+}
+
+.set-box {
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 5px;
+  text-align: center;
+  font-size: 1.25rem;
+  width: 40px; /* Tamaño fijo para alineación */
+  margin: 0; /* Elimina los márgenes */
+}
+
+.set-box.winner {
+  background-color: #4caf50;
+  color: white;
+}
+
+.status {
+  margin-bottom: 10px;
+}
+
+.status.finalized {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.status.in-progress {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.status.not-started {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.team-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.team i {
+  font-size: 1rem;
+  color: #757575;
+}
+
+.bi {
+  font-weight: bold;
+}
+
+.btn-success {
+  background-color: #4caf50;
+}
+
+.btn-danger {
+  background-color: #f44336;
+}

@@ -128,16 +128,16 @@
             <!-- Arregar posicion del boton-->
             <div class="row">
                 <div *ngIf="menuItems.misCampeonatosMenu">  
-                    <app-lista-campeonatos [esAdministrador]="esAdministrador"/>
+                    <app-lista-campeonatos [esAdministrador]="true"/>
                 </div>
                 <div *ngIf="menuItems.registroEquiposMenu">
-                    <app-lista-equipos [esAdministrador]="esAdministrador"/>
+                    <app-lista-equipos [esAdministrador]="true"/>
                 </div>
                 <div *ngIf="menuItems.registroJugadoresMenu">
-                    <app-gestion-jugadores [esAdministrador]="esAdministrador"/>
+                    <app-gestion-jugadores [esAdministrador]="true"/>
                 </div>
                 <div *ngIf="menuItems.registroUsuariosMenu">
-                    <app-gestion-usuarios [esAdministrador]="esAdministrador"/>
+                    <app-gestion-usuarios [esAdministrador]="true"/>
                 </div>
             </div>
         </div>

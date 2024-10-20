@@ -1,6 +1,6 @@
 <div *ngIf="esAdministrador">
-    <button type="button" class=" btn-lg ml-3 text-white px-5 rounded-5 border-success"
-        (click)="nuevoCampeonatoOpen = !nuevoCampeonatoOpen" style="background-color: #4CAF50;">Nuevo
+    <button type="button bg-success" class=" btn-lg ml-3 text-white px-5 rounded-5 border-success bg-success"
+        (click)="nuevoCampeonatoOpen = !nuevoCampeonatoOpen">Nuevo
         Campeonato
     </button>
 </div>
@@ -21,75 +21,13 @@
                     <button type="button" class="btn btn-success" (click)="openAddCampeonatoDialog()">
                         Seleccionar
                     </button>
-                    <!-- Dialog Template -->
-                    <ng-template #campeonatoDialog class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h1 class="modal-title">{{ isEditing ? 'Editar Jugador' : 'Añadir Jugador' }}</h1>
-                                    <button type="button" class="close" (click)="closeDialog()">
-                                        <span>&times;</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-                                    <form [formGroup]="campeonatoForm" class="form-horizontal">
-                                        <div class="form-row">
-                                            <div class="form-group col-md-6">
-                                                <label for="tituloCampeonato">Titulo del Campeonato</label>
-                                                <input id="tituloCampeonato" type="text" class="form-control"
-                                                    formControlName="tituloCampeonato">
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="organizadorNombre">Nombre del Organizador</label>
-                                                <input id="organizadorNombre" type="text" class="form-control"
-                                                    formControlName="organizadorNombre">
-                                            </div>
-                                        </div>
-                                        <div class="form-row">
-                                            <div class="form-group col-md-12">
-                                                <label for="tituloHonorifico">Titulo Honorifico</label>
-                                                <input id="tituloHonorifico" type="text" class="form-control"
-                                                    formControlName="tituloHonorifico">
-                                            </div>
-                                        </div>
-                                        <div class="form-row">
-                                            <div class="form-group col-md-6">
-                                                <label for="fechaInicio">Fecha de Inicio</label>
-                                                <input id="fechaInicio" type="date" class="form-control"
-                                                    formControlName="fechaInicio">
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="fechaFin">Fecha de Finalizacion</label>
-                                                <input id="fechaFin" type="date" class="form-control"
-                                                    formControlName="fechaFin">
-                                            </div>
-                                        </div>
-                                        <div class="form-row">
-                                            <div class="form-group col-md-6">
-                                                <label for="organizadorNumero">Teléfono del Organizador</label>
-                                                <input id="organizadorNumero" type="text" class="form-control"
-                                                    formControlName="organizadorNumero">
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="organizadorEmail">Email del organizador</label>
-                                                <input id="organizadorEmail" type="email" class="form-control"
-                                                    formControlName="organizadorEmail">
-                                            </div>
-                                        </div>
 
-                                    </form>
-                                </div>
-                                <div class="modal-footer">
-
-                                    <button type="button" class="btn btn-success" (click)="saveCampeonato()">
-                                        Guardar</button>
-                                </div>
-                            </div>
-                        </div>
-                    </ng-template>
                 </div>
+
             </div>
+
         </div>
+
         <div class="col-6">
             <div class="card" style="height: 15rem;">
                 <div class="card-body">
@@ -130,22 +68,157 @@
             </div>
         </div>
 
+        <!--LISTA DE CAMPEONATOS-->
         <div class="row mt-3">
             <h3>Campeonatos:</h3>
             <ul class="list-group list-group-flush list-group-item-action m-3">
                 <div *ngFor="let campeonato of filteredCampeonatos; let i = index">
                     <div class="row">
-                        <div class="col-11">
+                        <div class="col-10">
                             <button (click)="navigateToMenu2(campeonato.id || 0)" type="button"
                                 class="list-group-item list-group-item-action ">
                                 <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
                                 {{campeonato.tituloCampeonato}}
-                            </button>
-                        </div>
 
+                            </button>
+
+                        </div>
+                        <div *ngIf="true" class="col-2">
+                            <button type="button" class="btn btn-success m-2"
+                                (click)="openSeleccionarEquiposDialog()"><svg xmlns="http://www.w3.org/2000/svg"
+                                    width="16" height="16" fill="currentColor" class="bi bi-person-fill-add"
+                                    viewBox="0 0 16 16">
+                                    <path
+                                        d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0m-2-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                                    <path
+                                        d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4" />
+                                </svg></button>
+                            <button type="button" class="btn btn-success m-2"
+                                (click)="openEditCampeonatoDialog(campeonato)"><svg xmlns="http://www.w3.org/2000/svg"
+                                    width="16" height="16" fill="currentColor" class="bi bi-brush-fill"
+                                    viewBox="0 0 16 16">
+                                    <path
+                                        d="M15.825.12a.5.5 0 0 1 .132.584c-1.53 3.43-4.743 8.17-7.095 10.64a6.1 6.1 0 0 1-2.373 1.534c-.018.227-.06.538-.16.868-.201.659-.667 1.479-1.708 1.74a8.1 8.1 0 0 1-3.078.132 4 4 0 0 1-.562-.135 1.4 1.4 0 0 1-.466-.247.7.7 0 0 1-.204-.288.62.62 0 0 1 .004-.443c.095-.245.316-.38.461-.452.394-.197.625-.453.867-.826.095-.144.184-.297.287-.472l.117-.198c.151-.255.326-.54.546-.848.528-.739 1.201-.925 1.746-.896q.19.012.348.048c.062-.172.142-.38.238-.608.261-.619.658-1.419 1.187-2.069 2.176-2.67 6.18-6.206 9.117-8.104a.5.5 0 0 1 .596.04" />
+                                </svg></button>
+                        </div>
                     </div>
                 </div>
             </ul>
         </div>
+        <!-- Dialog Template -->
+        <ng-template #campeonatoDialog class="modal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title">{{ isEditing ? 'Editar Campeonato' : 'Añadir Campeonato' }}</h1>
+                        <button type="button" class="close" (click)="closeDialog()">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form [formGroup]="campeonatoForm" class="form-horizontal">
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="tituloCampeonato">Titulo del Campeonato</label>
+                                    <input id="tituloCampeonato" type="text" class="form-control"
+                                        formControlName="tituloCampeonato">
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="organizadorNombre">Nombre del Organizador</label>
+                                    <input id="organizadorNombre" type="text" class="form-control"
+                                        formControlName="organizadorNombre">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-12">
+                                    <label for="tituloHonorifico">Titulo Honorifico</label>
+                                    <input id="tituloHonorifico" type="text" class="form-control"
+                                        formControlName="tituloHonorifico">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="fechaInicio">Fecha de Inicio</label>
+                                    <input id="fechaInicio" type="date" class="form-control"
+                                        formControlName="fechaInicio">
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="fechaFin">Fecha de Finalizacion</label>
+                                    <input id="fechaFin" type="date" class="form-control" formControlName="fechaFin">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="organizadorNumero">Teléfono del Organizador</label>
+                                    <input id="organizadorNumero" type="text" class="form-control"
+                                        formControlName="organizadorNumero">
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="organizadorEmail">Email del organizador</label>
+                                    <input id="organizadorEmail" type="email" class="form-control"
+                                        formControlName="organizadorEmail">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-12">
+                                    <label for="tipoCampeonato">Tipo de Campeonato</label>
+                                    <select id="tipoCampeonato" class="form-select" formControlName="tipoCampeonato"
+                                        aria-label="Seleccionar tipo de campeonato">
+                                        <option value="" disabled selected>Selecciona una opción</option>
+                                        <option value="1">Fútbol</option>
+                                        <option value="2">Voleibol</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-success" (click)="saveCampeonato()">
+                            Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+
+        <!-- Dialog Template para seleccionar equipos -->
+        <ng-template #seleccionarEquiposDialog class="modal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title">Añadir Equipos al Campeonato</h1>
+                        <button type="button" class="close" (click)="closeSeleccionarEquiposDialog()">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form [formGroup]="equiposForm" class="form-horizontal">
+                            <div class="form-row">
+                                <div class="form-group col-md-12">
+                                    <label>Seleccionar Equipos</label>
+                                    <div *ngFor="let equipo of equipos">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input"
+                                                [formControlName]="equipo.id!"
+                                                (change)="onCheckboxChange($event, equipo.id!)" />
+                                            <label class="form-check-label">{{ equipo.nombre }}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Añadir
+                            Equipos</button>
+                        <button type="button" class="btn btn-secondary"
+                            (click)="closeSeleccionarEquiposDialog()">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+
+
 
     </div>

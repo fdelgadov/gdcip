@@ -41,48 +41,6 @@ export class EquipoVistaComponent {
   /* Pienso que tiene la misma estructura del tabla partidos de Julio, Solo seria ponerle un filtro*/
   
   matches: any[] = [];
- /* matches = [
-    {
-      equipo1: {
-        nombre: 'Equipo 1',
-        icon1: '/assets/team1-icon.png'
-      },
-      equipo2: {
-        nombre: 'Equipo 2',
-        icon2: '/assets/team2-icon.png'
-      },
-      marcadorEquipo1: 0,
-      marcadorEquipo2: 0,
-      tipoResultado: 'Finalizado'
-    },
-    {
-      equipo1: {
-        nombre: 'Equipo 3',
-        icon1: '/assets/team1-icon.png'
-      },
-      equipo2: {
-        nombre: 'Equipo 1',
-        icon2: '/assets/team2-icon.png'
-      },
-      marcadorEquipo1: 1,
-      marcadorEquipo2: 1,
-      tipoResultado: 'En vivo'
-    },
-
-    {
-      equipo1: {
-        nombre: 'Equipo 1',
-        icon1: '/assets/team1-icon.png'
-      },
-      equipo2: {
-        nombre: 'Equipo 4',
-        icon2: '/assets/team2-icon.png'
-      },
-      marcadorEquipo1: 1,
-      marcadorEquipo2: 0,
-      tipoResultado: 'No Realizado'
-    }
-  ];*/
 
 
   ngOnInit(): void {
@@ -130,7 +88,7 @@ export class EquipoVistaComponent {
               icon: '/assets/perfil.jpg',
               name: jugadorData ? jugadorData.name : 'Desconocido',
               nrocamiseta: jugadorData ? jugadorData.number : '',
-              posicion: jugadorData ? `| ${jugadorData.position}` : '',
+              posicion: jugadorData ? `|${jugadorData.position}` : '',
               goals: 0,
               matches: 0,
               yellowCards: 0,

@@ -1,8 +1,12 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import { PartidosService } from '../services/partidos.service';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angular/core';
+import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
+import { ConfirmationComponent } from '../confirmation/confirmation.component';
+import { take } from 'rxjs';
+
+import * as moment from 'moment';
+import { Campeonato } from '../services/campeonato.service';
 
 declare var bootstrap: any;
 
@@ -28,6 +32,8 @@ interface Match {
   id?: number;
   equipo1Id?: number;
   equipo2Id?: number;
+  mejorJugadorId?: number;
+  mejorPorteroId?: number;
 }
 
 interface MatchDate {
@@ -39,91 +45,77 @@ interface MatchDate {
   selector: 'app-tabla-partidos',
   templateUrl: './tabla-partidos.component.html',
   styleUrls: ['./tabla-partidos.component.css'],
-  providers:[DatePipe]
 })
 export class TablaPartidosComponent implements OnInit {
+  
+  @Input() campeonato!: Campeonato
+
   matchDates: MatchDate[] = [];
-  selectedDate: string = '';
+  matches: any[] = [];
+  selectedDate: string = moment().format('YYYY-MM-DD'); // Fecha seleccionada por defecto, hoy en formato 'YYYY-MM-DD'
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
-  toggleDatePicker: boolean = false;
-  formattedDate: string = '';
+  @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
 
   constructor(
     private partidosService: PartidosService,
     private gs: GlobalService,
-    private datePipe: DatePipe
   ) {}
 
   ngOnInit(): void {
-    this.loadMatches();
+    /*
+    // Nos suscribimos a los cambios del idCampeonato
+    this.gs.campeonatoSelected$.subscribe(id => {
+      this.idCampeonato = id;
+      //console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
+      this.loadMatches(); // Cargamos los partidos cuando obtenemos el idCampeonato
+    });
+    */
+   this.loadMatches()
   }
 
   loadMatches(): void {
-    this.partidosService.getPartidos().subscribe((data) => {
+
+    this.partidosService.getPartido(this.campeonato.id).subscribe((data) => {
       console.log(data);
 
-      const processedData = data.map((match: any) => {
-        if (
-          !match.equipo1 ||
-          !match.equipo1.id ||
-          !match.equipo2 ||
-          !match.equipo2.id
-        ) {
-          return {
-            faseId: match.faseId || 0,
-            equipo1: {
-              email: '',
-              nombre: 'Equipo 1',
-              entrenador: '',
-              grupoId: 0,
-              campeonatoId: 0,
-            },
-            equipo2: {
-              email: '',
-              nombre: 'Equipo 2',
-              entrenador: '',
-              grupoId: 0,
-              campeonatoId: 0,
-            },
-            fecha: match.fecha || '',
-            tipoResultado: 'NO REALIZADO',
-            id: match.id || 0,
-            team1: 'Equipo 1',
-            team1Icon: '',
-            score1: 0,
-            team2: 'Equipo 2',
-            team2Icon: '',
-            score2: 0,
-            group: 'Grupo X',
-            status: 'NO REALIZADO',
-          };
-        }
+      const filteredData = data.filter((match: any) => {
+        return match.equipo1?.campeonatoId === this.campeonato.id || match.equipo2?.campeonatoId === this.campeonato.id;
+      });
+
+      const processedData = filteredData.map((match: any) => {
+        const defaultTeam: Team = {
+          email: '',
+          nombre: 'Equipo',
+          entrenador: '',
+          grupoId: 0,
+          campeonatoId: 0,
+        };
+
         return {
-          ...match,
-          team1: match.equipo1.nombre,
+          faseId: match.faseId || 0,
+          fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
+          tipoResultado: match.tipoResultado || 'PREPARACION',
+          team1: match.equipo1?.nombre || defaultTeam.nombre,
           team1Icon: '',
-          score1: match.marcadorEquipo1,
-          team2: match.equipo2.nombre,
+          score1: match.marcadorEquipo1 || 0,
+          team2: match.equipo2?.nombre || defaultTeam.nombre,
           team2Icon: '',
-          score2: match.marcadorEquipo2,
-          group: match.equipo1.grupoId,
-          status: match.tipoResultado,
-          equipo1Id: match.equipo1.id,
-          equipo2Id: match.equipo2.id,
+          score2: match.marcadorEquipo2 || 0,
+          status: match.tipoResultado || 'PREPARACION',
+          equipo1Id: match.equipo1?.id || 0,
+          equipo2Id: match.equipo2?.id || 0,
+          id: match.id || 0,
+          mejorJugadorId: match.mejorJugadorId,
+          mejorPorteroId: match.mejorPorteroId
         };
       });
 
-      const groupedMatches = this.groupMatchesByDate(processedData);
-      this.matchDates = groupedMatches;
-      if (this.matchDates.length > 0) {
-        this.selectedDate = this.matchDates[0].fecha;
-      }
-      else {
-        this.selectedDate = "fecha-hoy"
-      }
+      this.matchDates = this.groupMatchesByDate(processedData);
+      this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
+      this.filterMatchesByDate();
     });
   }
 
@@ -131,11 +123,10 @@ export class TablaPartidosComponent implements OnInit {
     const matchesByDate: { [key: string]: Match[] } = {};
 
     data.forEach((item) => {
-      const fecha = item.fecha;
-      if (!matchesByDate[fecha]) {
-        matchesByDate[fecha] = [];
+      if (!matchesByDate[item.fecha]) {
+        matchesByDate[item.fecha] = [];
       }
-      matchesByDate[fecha].push(item);
+      matchesByDate[item.fecha].push(item);
     });
 
     return Object.keys(matchesByDate).map((fecha) => ({
@@ -144,53 +135,36 @@ export class TablaPartidosComponent implements OnInit {
     }));
   }
 
-  addFecha() {
-    const nuevaFecha = { fecha: '', partidos: [] };
-    this.matchDates.push(nuevaFecha);
-    this.selectedDate = '';
-    this.updateFormattedDate(); // Actualiza la fecha formateada
-  }
-  
   // Método para remover la fecha seleccionada y los partidos asociados
-  removeFecha(index: number): void {
-    if (this.matchDates.length === 0 || index < 0 || index >= this.matchDates.length) {
-      console.error('Índice fuera de rango o no hay fechas para eliminar.');
+  removeFecha(fechaSeleccionada: string): void {
+    const index = this.matchDates.findIndex(date => date.fecha === fechaSeleccionada);
+
+    if (index < 0) {
+      console.error('Fecha no encontrada o no hay fechas para eliminar.');
       return;
     }
-  
-    // Confirmación antes de eliminar la fecha y los partidos asociados.
-    const confirmation = window.confirm(
-      `¿Estás seguro de que deseas eliminar la fecha ${index + 1} y todos los partidos asociados?`
-    );
-  
+
+    const confirmation = window.confirm(`¿Estás seguro de que deseas eliminar la fecha ${fechaSeleccionada} y todos los partidos asociados?`);
+
     if (confirmation) {
-      // Obtener los ID de todos los partidos de la fecha seleccionada.
-      const partidosIds = this.matchDates[index].partidos.map((partido) => partido.id).filter(id => id !== undefined);
-  
+      const partidosIds = this.matchDates[index].partidos
+        .map(partido => partido.id)
+        .filter(id => id !== undefined);
+
       if (partidosIds.length === 0) {
         console.error('No hay partidos con ID válido para eliminar.');
         return;
       }
-  
-      // Realizar una llamada al servicio para eliminar cada partido por su ID.
-      partidosIds.forEach((partidoId) => {
+
+      partidosIds.forEach(partidoId => {
         this.partidosService.deletePartido(partidoId as number).subscribe(
           (response) => {
             console.log(`Partido con ID ${partidoId} eliminado de la base de datos:`, response);
-  
-            // Elimina la fecha del array `matchDates` después de que se hayan eliminado todos los partidos.
             this.matchDates.splice(index, 1);
-  
-            // Si la fecha eliminada es la seleccionada, restablecer `selectedDate`.
-            if (this.selectedDate === this.matchDates[index]?.fecha) {
-              this.selectedDate = '';
+            // Asegúrate de limpiar selectedDate si es necesario
+            if (this.selectedDate === fechaSeleccionada) {
+              this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
             }
-  
-            // Actualiza la fecha formateada si es necesario.
-            this.updateFormattedDate();
-  
-            // Mostrar un mensaje de éxito al usuario (opcional).
-            alert('Fecha y partidos eliminados correctamente.');
           },
           (error) => {
             console.error(`Error eliminando partido con ID ${partidoId}:`, error);
@@ -198,19 +172,32 @@ export class TablaPartidosComponent implements OnInit {
         );
       });
     }
+    this.confirmation.show();
   }
 
-  // Método para manejar cambios en la fecha seleccionada desde el input de calendario
-  onDateChange(event: any) {
-    this.selectedDate = event.target.value;
-    this.updateFormattedDate();
+  // Maneja el cambio en el input de tipo date para modificar la fecha de los partidos
+  onDateChange(event: any): void {
+    const newDate = event.target.value; // Nueva fecha seleccionada
+    // Obtén los partidos que corresponden a la fecha seleccionada
+    const selectedMatches = this.matches; // Suponiendo que "matches" contiene los partidos para la fecha seleccionada
+  }
+
+  // Maneja el cambio en el select y actualiza la lista de partidos
+  onDateSelectChange(event: any): void {
+    this.selectedDate = event.target.value; // Obtiene la fecha seleccionada
+    this.filterMatchesByDate(); // Actualiza los partidos mostrados según la fecha seleccionada
+  }
+
+  // Actualiza la lista de partidos a mostrar basados en la fecha seleccionada
+  private filterMatchesByDate(): void {
+    this.matches = this.matchDates.find(date => date.fecha === this.selectedDate)?.partidos || [];
   }
 
   addMatch(): void {
     const newMatch = {
       faseId: 1,
       fecha: this.selectedDate,
-      tipoResultado: 'NO REALIZADO',
+      tipoResultado: 'PREPARACION',
       marcadorEquipo1: 0,
       marcadorEquipo2: 0,
       equipo1: null,
@@ -242,6 +229,9 @@ export class TablaPartidosComponent implements OnInit {
             partidos: [match],
           });
         }
+
+        // Selecciona automáticamente la nueva fecha
+        this.selectedDate = newMatch.fecha;
       },
       (error) => {
         console.error('Error al agregar partido:', error);
@@ -249,23 +239,20 @@ export class TablaPartidosComponent implements OnInit {
     );
   }
 
-  // Actualizar la fecha formateada en dd/MM/yy
-  updateFormattedDate() {
-    const transformedDate = this.datePipe.transform(this.selectedDate, 'dd/MM/yy');
-    this.formattedDate = transformedDate !== null ? transformedDate : '';
-  }
 
   openOptions(match: Match): void {
     const modalElement = document.getElementById('matchModal');
     const modal = new bootstrap.Modal(modalElement);
-    console.log(match.id)
+    //console.log(match.id)
     this.gs.partidoId = match.id || 0 
-    console.log(`Match guardada: ${match.equipo1Id} ${match.equipo2Id}`)
+    //console.log(`Match guardada: ${match.equipo1Id} ${match.equipo2Id}`)
     this.gs.partidoFutbolDTO = match
     this.editarResultadoComponent?.ngOnInit()
+
+    console.log("Partido", this.gs.partidoFutbolDTO)
     
     // Escuchar el evento del componente hijo: Guardado del partido 
-    this.editarResultadoComponent.onGuardarExitoso.subscribe(() => {
+    this.editarResultadoComponent.onGuardarExitoso.pipe(take(1)).subscribe(() => {
       console.log('Se guardó el partido, cerrando modal...');
       this.cerrarModal();
       this.loadMatches(); // Recargar la lista de partidos después del guardado
@@ -293,5 +280,4 @@ export class TablaPartidosComponent implements OnInit {
   handleGuardarExitoso(exito: boolean) {
     this.ngOnInit()
   }
-
 }

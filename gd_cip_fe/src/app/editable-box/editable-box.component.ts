@@ -20,14 +20,17 @@ export class EditableBoxComponent implements OnInit {
   @Input() golContra = 0;
   @Input() cambiaPuntaje = false; 
   @Input() numeroEquipo = 1
+  @Input() flag = 0
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
+  @Output() onDisminuirPuntaje = new EventEmitter<number>();
 
   isOpen: boolean = false;
   players: Player[] = [];
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
   equipoId = -1 
+
 
   constructor(
     private gs: GlobalService,
@@ -47,7 +50,12 @@ export class EditableBoxComponent implements OnInit {
     */
     this.gs.jugadores$.subscribe(data => {
       this.players = data
-      //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
+      /*
+      if(this.flag == 0) {
+        //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
+        this.players = this.gs.alineacion1
+      }
+        */
       //console.log("editable-box", this.players)
     })
   }
@@ -185,7 +193,7 @@ export class EditableBoxComponent implements OnInit {
     //console.log(`onCipChange(${idx})\nitems:`, this.items)
     let jugador: any
     if(this.players)
-      jugador = this.players.find(jugador => jugador.cip === this.items[idx].cip)
+      jugador = this.players.find(jugador => jugador.codCIP === this.items[idx].codCIP)
     if(jugador){
       this.items[idx].nombre = jugador.name
       this.items[idx].jugadorId = jugador.id

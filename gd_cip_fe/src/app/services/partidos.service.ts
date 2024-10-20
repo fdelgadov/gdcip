@@ -26,6 +26,7 @@ export interface PartidoResponseDTO {
   marcadorEquipo1 : number;
   marcadorEquipo2 : number;
   mejorJugadorId : number;
+  mejorPorteroId : number;
   id : number;
 };
 
@@ -38,7 +39,7 @@ export interface PartidoDetalleRequestDTO {
   alineacion: any[];
   sustituciones: any[];
   golesContra: any[];
-  asistencias: any[];
+  jugadasPartido: any[]; //asistencias
 };
 
 export interface PartidoDTO {
@@ -50,7 +51,8 @@ export interface PartidoDTO {
   tipoResultado: string,
   marcadorEquipo1: number,
   marcadorEquipo2: number,
-  mejorJugadorId: number
+  mejorJugadorId: number,
+  mejorPorteroId: number,
 }
 
 @Injectable({
