@@ -7,7 +7,8 @@ import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
 
-import { Component, EventEmitter, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
+import { VoleyMatchDTO } from '../services/partidos-volley.service';
 
 @Component({
   selector: 'app-editar-resultado-voley',
@@ -18,7 +19,9 @@ import { Component, EventEmitter, OnInit, Output} from '@angular/core';
 //declare var $: any;
 
 
-export class EditarResultadoVoleyComponent implements OnInit{
+export class EditarResultadoVoleyComponent implements OnInit, OnChanges{
+
+  @Input() partido!: VoleyMatchDTO
 
   // Definir las opciones de sets
   setsOptions = [1, 3, 5];
@@ -88,10 +91,16 @@ export class EditarResultadoVoleyComponent implements OnInit{
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
     this.loadAllTeams();
-    
-    
   }
-  
+
+  ngOnChanges(changes: SimpleChanges): void {
+    //ACTUALIZA LA INFORMACION DEL PARTIDO
+    if (changes['partido']){
+      this.partido = changes['partido'].currentValue
+      console.log("editar resultado partido", this.partido)
+    }
+  }
+
   get setsArray(): number[] {
     return Array(this.numeroDeSets).fill(0).map((_, i) => i + 1); // Genera el número de sets
   }

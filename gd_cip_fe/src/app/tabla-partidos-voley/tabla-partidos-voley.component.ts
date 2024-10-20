@@ -1,9 +1,10 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from '../services/global.service';
 import { PartidosVolleyService, VoleyMatchDTO } from '../services/partidos-volley.service';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 
 import * as moment from 'moment';
+import { Campeonato } from '../services/campeonato.service';
 
 declare var bootstrap : any;
 
@@ -13,9 +14,14 @@ declare var bootstrap : any;
   styleUrls: ['./tabla-partidos-voley.component.css']
 })
 export class TablaPartidosVoleyComponent implements OnInit {
+  @Input() campeonato!: Campeonato
+
   selectedDate: string = moment().format('YYYY-MM-DD');
   matchDates: { fecha: string, partidos: VoleyMatchDTO[] }[] = [];
   matches: VoleyMatchDTO[] = [];
+
+  selectedMatch!: VoleyMatchDTO
+  isEditarPartidoModalOpen = false
 
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
@@ -31,9 +37,9 @@ export class TablaPartidosVoleyComponent implements OnInit {
   }
 
   loadMatches() {
-    const campeonatoId = 3
+    const campeonatoId = this.campeonato.id
     this.pvs.findByCampeonatoId(campeonatoId).subscribe((data) => {
-      console.log(data);
+      //console.log(data);
       this.matches = data
       this.matchDates = this.groupMatchesByDate(this.matches);
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
@@ -130,7 +136,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
       puntaje42: 0,
       puntaje51: 0,
       puntaje52: 0,
-      campeonatoId: 3,  // ID del campeonato a ajustar según sea necesario
+      campeonatoId: this.campeonato.id,  // ID del campeonato a ajustar según sea necesario
       estado: 'PREPARACION',
       equipo1Id: 0,
       equipo2Id: 0,
@@ -208,5 +214,9 @@ export class TablaPartidosVoleyComponent implements OnInit {
     });
     modal.show();
     // this.onVistaPartidoOpen.emit();
+  }
+
+  showEditarPartidoModal(match: VoleyMatchDTO){
+    this.selectedMatch = match
   }
 }
