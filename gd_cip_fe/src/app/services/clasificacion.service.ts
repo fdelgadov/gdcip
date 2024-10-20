@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { GlobalService } from './global.service';
 import { Observable,BehaviorSubject } from 'rxjs';
 
 
@@ -39,13 +40,18 @@ interface ClasificacionData {
 })
 export class ClasificacionService {
 
-  private apiUrl = 'http://localhost:8080/clasificacion'; // Ruta api
-  private eqUrl = 'http://localhost:8080/equipo';
+  private apiUrl = `${this.gs.rootPath}/clasificacion`; // Ruta api
+  private eqUrl = `${this.gs.rootPath}/equipo`;
 
   private selectedTeamSource = new BehaviorSubject<any>(null);
   selectedTeam$ = this.selectedTeamSource.asObservable();
   
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private gs: GlobalService
+  ) { 
+    
+  }
 
   getClasificacionData(campeonatoId:number): Observable<ClasificacionData> {
     const url = `${this.apiUrl}/${campeonatoId}`

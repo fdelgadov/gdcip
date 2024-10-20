@@ -59,7 +59,8 @@ export class ClasificacionComponent implements OnInit {
         acc[equipo.id] = equipo.nombre;
         return acc;
       }, {});
-  
+      
+      
       this.clasificacionService.getClasificacionData(this.selectedCampeonatoId).subscribe(data => {
         // Asignar el claCabId correctamente
         data.cabecera.claCabId = this.selectedCampeonatoId;
