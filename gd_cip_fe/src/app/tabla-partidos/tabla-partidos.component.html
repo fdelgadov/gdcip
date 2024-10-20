@@ -25,6 +25,8 @@
           <button *ngIf="matchDates.length > 0" class="btn btn-danger me-2" (click)="removeFecha(selectedDate)" style="font-weight: bold;">
             <i class="bi bi-dash-lg"></i>
           </button>
+          <!-- Componente de confirmación -->
+          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente'" [type]="'info'"></app-confirmation>
         </div>
       </div>
     </div>
@@ -51,7 +53,9 @@
             class="img-fluid"
           />
           <i *ngIf="!match.team1Icon" class="bi bi-trophy-fill"></i>
-          <span>{{ match.team1 }}</span>
+          <div class="align-middle">
+            <span class="align-middle">{{ match.team1 }}</span>
+          </div>
         </div>
         <div class="score col text-center" (click)="openOptions(match)">
           {{ match.score1 }} : {{ match.score2 }}
@@ -64,7 +68,9 @@
             class="img-fluid"
           />
           <i *ngIf="!match.team2Icon" class="bi bi-trophy-fill"></i>
-          <span>{{ match.team2 }}</span>
+          <div class="align-middle">
+            <span class="align-middle">{{ match.team2 }}</span>
+          </div>
         </div>
         <!-- <div class="group col-12 text-center mt-2">
           {{ match.group }}

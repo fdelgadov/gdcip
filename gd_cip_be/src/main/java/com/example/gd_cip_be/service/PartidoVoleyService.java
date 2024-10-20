@@ -3,6 +3,7 @@ package com.example.gd_cip_be.service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,8 +40,16 @@ public class PartidoVoleyService {
 			.collect(Collectors.toMap(Equipo::getId, (equipo) -> equipo));
 
 		partidos.forEach((t) -> {
-			String eq1 = equipos.get(t.getEquipo1Id()).getNombre();
-			String eq2 = equipos.get(t.getEquipo2Id()).getNombre();
+			//String eq1 = equipos.get(t.getEquipo1Id()).getNombre();
+			String eq1 = Optional.ofNullable(t.getEquipo1Id())
+				.map(equipos::get)
+				.map(Equipo::getNombre)
+				.orElse("Equipo 1");
+			//String eq2 = equipos.get(t.getEquipo2Id()).getNombre();
+			String eq2 = Optional.ofNullable(t.getEquipo2Id())
+				.map(equipos::get)
+				.map(Equipo::getNombre)
+				.orElse("Equipo 2");
 			res.add(new PartidoVoleyDTO(t, eq1, eq2));
 		});
 

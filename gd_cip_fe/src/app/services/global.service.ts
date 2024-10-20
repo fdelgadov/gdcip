@@ -37,6 +37,12 @@ export class GlobalService {
     EN_VIVO: "EN VIVO"
   }
 
+  public Deporte = {
+    FUTBOL: 1,
+    VOLEY: 2,
+    BALONCESTO: 3
+  }
+
   constructor() { }
 
   setCampeonatoSelected(idCampeonato:number):void{

@@ -72,6 +72,8 @@ import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
 import { VteamCardComponent } from './eqvoley-vista/vteam-card/vteam-card.component';
 import { VplayerListComponent } from './eqvoley-vista/vplayer-list/vplayer-list.component';
 import { VmatchSummaryComponent } from './eqvoley-vista/vmatch-summary/vmatch-summary.component';
+import { ConfirmationComponent } from './confirmation/confirmation.component';
+import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
 
 @NgModule({
   declarations: [
@@ -116,7 +118,9 @@ import { VmatchSummaryComponent } from './eqvoley-vista/vmatch-summary/vmatch-su
     EqvoleyVistaComponent,
     VteamCardComponent,
     VplayerListComponent,
-    VmatchSummaryComponent
+    VmatchSummaryComponent,
+    ConfirmationComponent,
+    EditableBoxVoleyComponent
   ],
   imports: [
     BrowserModule,

@@ -3,21 +3,9 @@ import { Route, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
-import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
+import { Observable, Subscription } from 'rxjs'; // Importa Subscription de rxjs
 import { RolUsuarioService } from '../rol-usuario.service';
-import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
-
-export interface Campeonato {
-  id: number;
-  tituloCampeonato: string;
-  tipoCampeonato: string;
-  fechaInicio: string;
-  fechaFin: string;
-  campeonatoId: number;
-  organizadorNombre: string;
-  organizadorEmail: string;
-  organizadorNumero: string;
-}
+import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 
 @Component({
   selector: 'app-menu2',
@@ -28,10 +16,14 @@ export class Menu2Component implements OnInit {
 
   idCampeonato: number = -1;
 
+  campeonato$!: Observable<Campeonato>;
+
   campeonato!: Campeonato;
   nuevoCampeonatoOpen= true;
   isLoggedIn= true;
   esAdministrador = false;
+
+  deporte = this.gs.Deporte;
 
   private subscription!: Subscription;
 
@@ -45,7 +37,7 @@ export class Menu2Component implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private rolUsuarioService: RolUsuarioService,
-    private listaCampeonatosService: ListaCampeonatosService,
+    private campeonatoService: CampeonatoService,
     private router: Router,
     private gs: GlobalService,
   ) {}
@@ -64,14 +56,13 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
-      this.cargarCampeonatos(this.idCampeonato);
+      this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
+      //this.cargarCampeonatos(this.idCampeonato);
     });
-    
-
   }
 
   cargarCampeonatos(idCampeonato: number): void {
-    this.listaCampeonatosService.getCampeonato(idCampeonato).subscribe((campeonato) => {
+    this.campeonatoService.getCampeonato(idCampeonato).subscribe((campeonato) => {
       this.campeonato = campeonato;
       this.gs.setCampeonatoSelected(this.idCampeonato);
       console.log(this.campeonato); // Verifica los datos recibidos en la consola

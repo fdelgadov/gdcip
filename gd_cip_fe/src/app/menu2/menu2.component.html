@@ -1,4 +1,4 @@
-<div >
+<div *ngIf="campeonato$ | async as campeonato">
     <div class="row">
         <div class="col-3">
             <div class="container-auto h-100 rounded-5  bg-white">
@@ -114,33 +114,52 @@
         </div>
         <div class="col-9 mt-5">
             <div *ngIf="menuItems.inicioMenu">
-                <app-inicio-menu2 [idCampeonato]=idCampeonato/>
+                <app-inicio-menu2 [campeonato]=campeonato/>
             </div>
+
+            <!--VISTA CLASIFICACION-->
             <div *ngIf="menuItems.clasificacionMenu">
                 <div *ngIf="!esAdministrador">
                         <app-clasificacion/>
                 </div>
                 <div *ngIf="esAdministrador">
-                    <div class="row">
-                        
-                        <div class="col-7">
-                            <div *ngIf="menuItemsCenter.vistaClasificacion">
-                                <app-clasificacion/>
-                            </div>
-                            <div *ngIf="menuItemsCenter.vistaPartido">
-                                <app-vista-partido/>
+                    <!--SI DEPORTE ES FUTBOL-->
+                    <div *ngIf="campeonato.tipoCampeonato == this.deporte.FUTBOL">
+                        <div class="row">
+                            <div class="col-7">
+                                <div *ngIf="menuItemsCenter.vistaClasificacion">
+                                    <app-clasificacion/>
+                                </div>
+                                <div *ngIf="menuItemsCenter.vistaPartido">
+                                    <app-vista-partido/>
+                                </div>
                             </div>
 
-                        </div>
-
-                        <div class="col-5">
-                            <app-tabla-partidos (onVistaPartidoOpen) = "onVistaPartidoOpen()" />
+                            <div class="col-5">
+                                <app-tabla-partidos (onVistaPartidoOpen) = "onVistaPartidoOpen()" />
+                            </div>
                         </div>
                     </div>
-                    
+
+                    <!--SI DEPORTE ES VOLEY-->
+                    <div *ngIf="campeonato.tipoCampeonato == this.deporte.VOLEY">
+                        <div class="row">
+                            <div class="col-7">
+                                <div *ngIf="menuItemsCenter.vistaClasificacion">
+                                    <app-clasificacion-voley/>
+                                </div>
+                                <div *ngIf="menuItemsCenter.vistaPartido">
+                                    <app-eqvoley-vista/>
+                                </div>
+                            </div>
+
+                            <div class="col-5">
+                                <app-tabla-partidos-voley (onVistaPartidoOpen) = "onVistaPartidoOpen()" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            
         </div>
     </div>
 </div>

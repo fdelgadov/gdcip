@@ -29,6 +29,7 @@ import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nu
 import { EditarResultadoVoleyComponent } from './editar-resultado-voley/editar-resultado-voley.component';
 import { ClasificacionVoleyComponent } from './clasificacion-voley/clasificacion-voley.component';
 import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
+import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
 
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent},

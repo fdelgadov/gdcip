@@ -42,15 +42,14 @@
           >
             <i class="bi bi-dash-lg"></i>
           </button>
+          <!-- Componente de confirmación -->
+          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente'" [type]="'info'"></app-confirmation>
         </div>
       </div>
     </div>
   </div>
 
-  <button
-    class="btn btn-success w-100 mb-2"
-    (click)="addMatch()"
-  >
+  <button class="btn btn-success w-100 mb-2" (click)="addMatch()">
     AGREGAR PARTIDO
   </button>
 
@@ -65,7 +64,7 @@
             <!-- Equipo 1 -->
             <div class="col team">
               <i class="bi bi-trophy-fill"></i>
-              <span>{{ match.equipo1Nombre}}</span>
+              <span class="ms-2">{{ match.equipo1Nombre}}</span>
             </div>
             <div class="sets-container col">
               <div class="set-row">
@@ -73,16 +72,16 @@
                 <span class="set-box" [ngClass]="{'winner': match.puntaje11 > match.puntaje12}">
                   <span class="set-score">{{ match.puntaje11 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje21 > 0" [ngClass]="{'winner': match.puntaje21 > match.puntaje22}">
+                <span class="set-box" *ngIf="shouldDisplaySet(3, match)" [ngClass]="{'winner': match.puntaje21 > match.puntaje22}">
                   <span class="set-score">{{ match.puntaje21 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje31 > 0" [ngClass]="{'winner': match.puntaje31 > match.puntaje32}">
+                <span class="set-box" *ngIf="shouldDisplaySet(3, match)" [ngClass]="{'winner': match.puntaje31 > match.puntaje32}">
                   <span class="set-score">{{ match.puntaje31 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje41 > 0" [ngClass]="{'winner': match.puntaje41 > match.puntaje42}">
+                <span class="set-box" *ngIf="shouldDisplaySet(5, match)" [ngClass]="{'winner': match.puntaje41 > match.puntaje42}">
                   <span class="set-score">{{ match.puntaje41 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje51 > 0" [ngClass]="{'winner': match.puntaje51 > match.puntaje52}">
+                <span class="set-box" *ngIf="shouldDisplaySet(5, match)" [ngClass]="{'winner': match.puntaje51 > match.puntaje52}">
                   <span class="set-score">{{ match.puntaje51 }}</span>
                 </span>
               </div>
@@ -92,7 +91,7 @@
           <div class="row">
             <div class="col team">
               <i class="bi bi-trophy-fill"></i>
-              <span>{{ match.equipo2Nombre }}</span>
+              <span class="ms-2">{{ match.equipo2Nombre }}</span>
             </div>
             <div class="sets-container col">
               <div class="set-row">
@@ -100,16 +99,16 @@
                 <span class="set-box" [ngClass]="{'winner': match.puntaje11 < match.puntaje12}">
                   <span class="set-score">{{ match.puntaje12 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje22 > 0" [ngClass]="{'winner': match.puntaje21 < match.puntaje22}">
+                <span class="set-box" *ngIf="shouldDisplaySet(3, match)" [ngClass]="{'winner': match.puntaje21 < match.puntaje22}">
                   <span class="set-score">{{ match.puntaje22 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje32 > 0" [ngClass]="{'winner': match.puntaje31 < match.puntaje32}">
+                <span class="set-box" *ngIf="shouldDisplaySet(3, match)" [ngClass]="{'winner': match.puntaje31 < match.puntaje32}">
                   <span class="set-score">{{ match.puntaje32 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje42 > 0" [ngClass]="{'winner': match.puntaje41 < match.puntaje42}">
+                <span class="set-box" *ngIf="shouldDisplaySet(5, match)" [ngClass]="{'winner': match.puntaje41 < match.puntaje42}">
                   <span class="set-score">{{ match.puntaje42 }}</span>
                 </span>
-                <span class="set-box" *ngIf="match.puntaje52 > 0" [ngClass]="{'winner': match.puntaje51 < match.puntaje52}">
+                <span class="set-box" *ngIf="shouldDisplaySet(5, match)" [ngClass]="{'winner': match.puntaje51 < match.puntaje52}">
                   <span class="set-score">{{ match.puntaje52 }}</span>
                 </span>
               </div>
@@ -119,9 +118,9 @@
           <div
             class="status"
             [ngClass]="{
-              finalized: match.estado === 'Finalizado',
-              'in-progress': match.estado === 'En Vivo',
-              'not-started': match.estado === 'No Iniciado'
+              finalized: match.estado === partidoVoleyEstado.REALIZADO,
+              'in-progress': match.estado === partidoVoleyEstado.EN_VIVO,
+              'not-started': match.estado === partidoVoleyEstado.NO_REALIZADO
             }"
           >
             {{ match.estado }}

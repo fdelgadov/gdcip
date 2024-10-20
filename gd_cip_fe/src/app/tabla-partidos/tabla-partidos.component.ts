@@ -2,6 +2,7 @@ import { Component, OnInit, Output, EventEmitter, ViewChild, Input } from '@angu
 import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
+import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { take } from 'rxjs';
 
 import * as moment from 'moment';
@@ -50,9 +51,10 @@ export class TablaPartidosComponent implements OnInit {
 
   matchDates: MatchDate[] = [];
   matches: any[] = [];
-  selectedDate: string = '';
+  selectedDate: string = moment().format('YYYY-MM-DD'); // Fecha seleccionada por defecto, hoy en formato 'YYYY-MM-DD'
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
+  @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
 
@@ -91,14 +93,14 @@ export class TablaPartidosComponent implements OnInit {
         return {
           faseId: match.faseId || 0,
           fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
-          tipoResultado: match.tipoResultado || 'NO REALIZADO',
+          tipoResultado: match.tipoResultado || 'PREPARACION',
           team1: match.equipo1?.nombre || defaultTeam.nombre,
           team1Icon: '',
           score1: match.marcadorEquipo1 || 0,
           team2: match.equipo2?.nombre || defaultTeam.nombre,
           team2Icon: '',
           score2: match.marcadorEquipo2 || 0,
-          status: match.tipoResultado || 'NO REALIZADO',
+          status: match.tipoResultado || 'PREPARACION',
           equipo1Id: match.equipo1?.id || 0,
           equipo2Id: match.equipo2?.id || 0,
           id: match.id || 0,
@@ -108,7 +110,7 @@ export class TablaPartidosComponent implements OnInit {
       });
 
       this.matchDates = this.groupMatchesByDate(processedData);
-      this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
+      this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
       this.filterMatchesByDate();
     });
   }
@@ -166,6 +168,7 @@ export class TablaPartidosComponent implements OnInit {
         );
       });
     }
+    this.confirmation.show();
   }
 
   // Maneja el cambio en el input de tipo date para modificar la fecha de los partidos
@@ -190,7 +193,7 @@ export class TablaPartidosComponent implements OnInit {
     const newMatch = {
       faseId: 1,
       fecha: this.selectedDate,
-      tipoResultado: 'NO REALIZADO',
+      tipoResultado: 'PREPARACION',
       marcadorEquipo1: 0,
       marcadorEquipo2: 0,
       equipo1: null,

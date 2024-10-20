@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 export interface Campeonato {
   id?: number
   tituloCampeonato: string
-  tipoCampeonato?: string
+  tipoCampeonato?: number
   fechaInicio: string
   fechaFin: string
   campeonatoId?: number
@@ -21,7 +21,6 @@ export interface Campeonato {
 })
 export class CampeonatoService {
   private campeonatoUrl = this.gs.rootPath + '/campeonato'; // Deberías obtener esta URL de tu servicio global o directamente en el constructor
-
 
   constructor(private http: HttpClient, private gs:GlobalService) { }
 
