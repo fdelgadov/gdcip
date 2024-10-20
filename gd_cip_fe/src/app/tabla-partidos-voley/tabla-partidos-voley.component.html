@@ -59,7 +59,8 @@
     <div class="col text-center">
       <!-- Matches Loop -->
       <div class="col match " *ngFor="let match of matches">
-        <div class="match-container">
+        <!--CONTENEDOR DE UN PARTIDO-->
+        <div class="match-container" data-bs-toggle="modal" data-bs-target="#matchModal">
           <div class="team-info row">
             <!-- Equipo 1 -->
             <div class="col team">
@@ -125,6 +126,23 @@
           >
             {{ match.estado }}
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--MODAL PARA EDITAR PARTIDO-->
+  <div
+    class="modal fade"
+    id="matchModal"
+    tabindex="-1"
+    aria-labelledby="modalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-body">
+          <app-editar-resultado-voley/>
         </div>
       </div>
     </div>
