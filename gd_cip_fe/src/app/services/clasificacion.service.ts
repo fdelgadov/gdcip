@@ -4,6 +4,7 @@ import { Observable,BehaviorSubject } from 'rxjs';
 
 
 interface ClasificacionDet {
+  claDetDiferenciaPuntos: number;
   claDetId: number;
   claDetPuntos: number;
   claDetJuegos: number;
@@ -16,6 +17,7 @@ interface ClasificacionDet {
   claDetAprovechamiento: number;
   claDetPuntosExtra: number;
   claDetEquipoId: number;
+  claDetCabeceraId:number;
 }
 
 interface ClasificacionDetalle {
@@ -37,7 +39,7 @@ interface ClasificacionData {
 })
 export class ClasificacionService {
 
-  private apiUrl = 'http://localhost:8080/clasificacion/1'; // Ruta api
+  private apiUrl = 'http://localhost:8080/clasificacion'; // Ruta api
   private eqUrl = 'http://localhost:8080/equipo';
 
   private selectedTeamSource = new BehaviorSubject<any>(null);
@@ -45,9 +47,12 @@ export class ClasificacionService {
   
   constructor(private http: HttpClient) { }
 
-  getClasificacionData(): Observable<ClasificacionData> {
-    return this.http.get<ClasificacionData>(this.apiUrl);
+  getClasificacionData(campeonatoId:number): Observable<ClasificacionData> {
+    const url = `${this.apiUrl}/${campeonatoId}`
+    return this.http.get<ClasificacionData>(url);
   }
+  
+  
 
   getAllEquipos(): Observable<any[]> {
     return this.http.get<any[]>(this.eqUrl);

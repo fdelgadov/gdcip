@@ -33,13 +33,13 @@ export class ClasificacionVoleyComponent {
   {}
 
   ngOnInit(): void {
-    this.loadClasificacionData()
+    /*this.loadClasificacionData()
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
-    })
+    })*/
   }
   //Carga datos de clasificacion
-  loadClasificacionData(): void {
+  /*loadClasificacionData(): void {
     console.log("Cargando clasificacion")
     this.clasificacionService.getAllEquipos().subscribe(equiposData => {
       this.equipos = equiposData.reduce((acc, equipo) => {
@@ -65,7 +65,7 @@ export class ClasificacionVoleyComponent {
         this.updatePhaseData();
       });
     });
-  }
+  }*/
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;
