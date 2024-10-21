@@ -98,7 +98,7 @@ export class TablaPartidosComponent implements OnInit {
         };
 
         return {
-          campeonatoId: match.campeonato.id || 0,
+          campeonatoId: match.campeonatoId || 0,
           fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
           tipoResultado: match.tipoResultado || 'PREPARACION',
           team1: match.equipo1?.nombre || defaultTeam.nombre,
