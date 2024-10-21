@@ -13,9 +13,8 @@ export interface EquipoCampeonato {
   providedIn: 'root'
 })
 export class EquipoCampeonatoService {
-  private apiUrl = `${this.gs.rootPath}`
   private endpoint = "equipoCampeonato"
-  private url = `${this.apiUrl}/${this.endpoint}`
+  private url = `${this.gs.rootPath}/${this.endpoint}`
 
   constructor(
     private http: HttpClient,
@@ -39,6 +38,6 @@ export class EquipoCampeonatoService {
   }
 
   findByCampeonatoId(id: number): Observable<EquipoCampeonato[]>{
-    return this.http.get<EquipoCampeonato[]>(`${this.apiUrl}/${id}`)
+    return this.http.get<EquipoCampeonato[]>(`${this.url}/${id}`)
   }
 }
