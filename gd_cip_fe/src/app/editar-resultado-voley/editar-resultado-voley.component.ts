@@ -85,19 +85,21 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges{
 
   ngOnInit() {
     console.log("ngOnInit()");
+    /*
     this.initializeGoles();
     this.onSetsChange();
     this.inicializarEliminarDetalles();
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
     this.loadAllTeams();
+    */
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     //ACTUALIZA LA INFORMACION DEL PARTIDO
     if (changes['partido']){
       this.partido = changes['partido'].currentValue
-      console.log("editar resultado partido", this.partido)
+      this.reloadPartidoData()
     }
   }
 
@@ -143,7 +145,13 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges{
     })
   }
 
+  //CARGA LA INFORMACION ASOCIADA AL PARTIDO
+  reloadPartidoData(){
+    console.log("editar resultado partido", this.partido)
+    this.numeroDeSets = this.partido.numeroSets
+  }
 
+  /*
   loadPartido(partidoId: number) {
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
@@ -193,6 +201,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges{
       }
     );
   }
+  */
   
   inicializarPartidoVacio() {
     this.equipo1 = {

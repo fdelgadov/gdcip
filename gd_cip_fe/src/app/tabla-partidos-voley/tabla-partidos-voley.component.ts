@@ -5,6 +5,7 @@ import { ConfirmationComponent } from '../confirmation/confirmation.component';
 
 import * as moment from 'moment';
 import { Campeonato } from '../services/campeonato.service';
+import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
 
 declare var bootstrap : any;
 
@@ -24,6 +25,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
   isEditarPartidoModalOpen = false
 
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
+  @ViewChild(EditarResultadoVoleyComponent) editarResultadoVoley!: EditarResultadoVoleyComponent
 
   partidoVoleyEstado = this.gs.partidoFutbolEstado;
 
@@ -140,6 +142,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
       estado: 'PREPARACION',
       equipo1Id: 0,
       equipo2Id: 0,
+      numeroSets: 1,
     };
 
     this.pvs.save(newMatch).subscribe(
@@ -217,6 +220,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
   }
 
   showEditarPartidoModal(match: VoleyMatchDTO){
-    this.selectedMatch = match
+    if (this.selectedMatch != match) this.selectedMatch = match
+    else this.editarResultadoVoley.reloadPartidoData()
   }
 }
