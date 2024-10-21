@@ -54,10 +54,9 @@ export class ListaCampeonatosComponent implements OnInit {
       fechaInicio: ['', Validators.required],
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
-      organizadorEmail: ['', Validators.required, Validators.email],
+      organizadorEmail: ['', Validators.required],
       organizadorNumero: [''],
       tituloHonorifico: [''],
-      urlImagen: [''],
     });
 
     this.equiposForm = this.fb.group({
@@ -137,29 +136,58 @@ export class ListaCampeonatosComponent implements OnInit {
 
   //Manipulacion de Campeonatos
   saveCampeonato(): void {
-    console.log(this.campeonatoForm);
-      if (this.isEditing && this.currentCampeonatoId !== undefined) {
-        if (confirm('¿Estás seguro de que deseas editar este campeonato?')) {
-
-          const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
-          this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
-            this.loadCampeonato();
-            this.dialog.closeAll();
-
-          });
-        }
-      } else {
-        if (confirm('¿Estás seguro de que deseas crear este campeonato?')) {
-
-          const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
-          this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
-            this.loadCampeonato();
-            this.dialog.closeAll();
-          });
-        }
-      }
+    console.log('Estado actual del formulario:', this.campeonatoForm.value);
     
+    // Agregar el nuevo campo solo una vez para evitar que se agregue cada vez que se guarda
+    if (!this.campeonatoForm.contains('urlImagen')) {
+      this.campeonatoForm.addControl('urlImagen', this.fb.control(''));
+      console.log('Campo "urlImagen" agregado al formulario.');
+    }
+  
+    // Obtener el valor de tipoCampeonato directamente desde el formulario
+    const tipoCampeonatoSeleccionado = this.campeonatoForm.get('tipoCampeonato')?.value;
+    console.log('Tipo de Campeonato Seleccionado:', tipoCampeonatoSeleccionado);
+  
+    let imagenUrl = '';
+  
+    if (tipoCampeonatoSeleccionado === '1') {
+      imagenUrl = '../../assets/portadaSoccer.jpg';
+    } else if (tipoCampeonatoSeleccionado === '2') {
+      imagenUrl = '../../assets/portadaVoley.jpg';
+    }
+  
+    // Actualizar el campo urlImagen en el formulario
+    this.campeonatoForm.patchValue({
+      urlImagen: imagenUrl
+    });
+    console.log('URL de imagen asignada a urlImagen:', imagenUrl);
+  
+    if (this.isEditing && this.currentCampeonatoId !== undefined) {
+      if (confirm('¿Estás seguro de que deseas editar este campeonato?')) {
+        const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
+        console.log('Actualizando campeonato con ID:', this.currentCampeonatoId, 'Con datos:', updateCampeonato);
+        
+        this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
+          console.log('Campeonato actualizado correctamente.');
+          this.loadCampeonato();
+          this.dialog.closeAll();
+        });
+      }
+    } else {
+      if (confirm('¿Estás seguro de que deseas crear este campeonato?')) {
+        const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
+        console.log('Creando nuevo campeonato con datos:', newCampeonato);
+  
+        this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
+          console.log('Nuevo campeonato creado correctamente.');
+          this.loadCampeonato();
+          this.dialog.closeAll();
+        });
+      }
+    }
   }
+  
+  
 
 
   filterCampeonatos(): void {
