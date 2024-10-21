@@ -20,6 +20,7 @@ export interface Campeonato {
   organizadorNombre: string;
   organizadorEmail: string;
   organizadorNumero: string;
+  urlImagen: string;
 }
 export class Comentario {
   constructor(

@@ -17,6 +17,7 @@ export interface Campeonato {
   organizadorNombre: string;
   organizadorEmail: string;
   organizadorNumero: string;
+  urlImagen: String;
 }
 
 @Component({
