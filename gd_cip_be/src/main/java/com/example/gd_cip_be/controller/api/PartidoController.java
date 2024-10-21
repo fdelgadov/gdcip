@@ -24,9 +24,9 @@ public class PartidoController {
     @Autowired
     PartidoService ps;
     
-    @GetMapping
-    public List<PartidoCabDTO> getByFaseId(@RequestParam Long faseId){
-        return ps.getByFaseId(faseId);
+    @GetMapping(path = "/byCampeonatoId/{id}")
+    public List<PartidoCabDTO> getByCampeonatoId(@PathVariable("id") Long campeonatoId){
+        return ps.getByCampeonatoId(campeonatoId);
     }
     
     @PostMapping
@@ -35,7 +35,7 @@ public class PartidoController {
     }
     
     @GetMapping(path = "/detalle")
-    public PartidoDetDTO getByPartidoIdFaseId(@RequestParam Long partidoId, @RequestParam Long equipoId){
+    public PartidoDetDTO getByPartidoIdEquipoId(@RequestParam Long partidoId, @RequestParam Long equipoId){
         return ps.getByPartidoEquipoId(partidoId, equipoId);
     }
     
