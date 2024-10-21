@@ -163,6 +163,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   //CARGA LA INFORMACION ASOCIADA AL PARTIDO
   reloadPartidoData(){
     console.log("editar resultado partido", this.partido)
+    if(!this.partido)
+      return
     this.numeroDeSets = this.partido.numeroSets
 
     this.selectedTeam1 = this.partido.equipo1Id

@@ -65,7 +65,12 @@
         <div class="col text-center">
           <!-- Matches Loop -->
           <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
-            <div class="match-container">
+            <!--CONTENEDOR DE UN PARTIDO-->
+            <div class="match-container"
+              (click)="showEditarPartidoModal(match)"
+              data-bs-target="#matchModal"
+              data-bs-toggle="modal"
+              >
               <div class="team-info row">
                 <!-- Equipo 1 -->
                 <div class="col team">
