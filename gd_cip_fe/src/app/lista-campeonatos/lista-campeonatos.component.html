@@ -163,7 +163,8 @@
                                 <div class="form-group col-md-12">
                                     <label for="tipoCampeonato">Tipo de Campeonato</label>
                                     <select id="tipoCampeonato" class="form-select" formControlName="tipoCampeonato"
-                                        aria-label="Seleccionar tipo de campeonato">
+                                        aria-label="Seleccionar tipo de campeonato"
+                                        (change)="onCampeonatoChange($event)">
                                         <option value="" disabled selected>Selecciona una opción</option>
                                         <option value="1">Fútbol</option>
                                         <option value="2">Voleibol</option>
@@ -177,6 +178,10 @@
 
                         <button type="button" class="btn btn-success" (click)="saveCampeonato()">
                             Guardar</button>
+
+                        <button *ngIf="isEditing" type="button" class="btn btn-danger" (click)="deleteCampeonato()">
+                            Eliminar
+                        </button>
                     </div>
                 </div>
             </div>
