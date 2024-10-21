@@ -74,7 +74,6 @@ import { VplayerListComponent } from './eqvoley-vista/vplayer-list/vplayer-list.
 import { VmatchSummaryComponent } from './eqvoley-vista/vmatch-summary/vmatch-summary.component';
 import { ConfirmationComponent } from './confirmation/confirmation.component';
 import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
-import { FilterPipe } from './filter.pipe';
 
 @NgModule({
   declarations: [
@@ -122,7 +121,6 @@ import { FilterPipe } from './filter.pipe';
     VmatchSummaryComponent,
     ConfirmationComponent,
     EditableBoxVoleyComponent,
-    FilterPipe
   ],
   imports: [
     BrowserModule,
@@ -153,8 +151,6 @@ import { FilterPipe } from './filter.pipe';
     MatNativeDateModule,
     NgSelectModule,
     MatTooltipModule,
-    BrowserModule,
-    ReactiveFormsModule,
     
   ],
   providers: [],
