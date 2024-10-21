@@ -43,7 +43,7 @@ export class ClasificacionVoleyComponent {
         this.loadClasificacionData(); 
       }
     });*/
-    this.selectedCampeonatoId = this.campeonato.id
+    this.selectedCampeonatoId = this.campeonato.id;
     this.loadClasificacionData()
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
