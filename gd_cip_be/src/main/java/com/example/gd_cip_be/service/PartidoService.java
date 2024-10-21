@@ -49,9 +49,9 @@ public class PartidoService {
         return pr.save(o);
     }
     
-    public ArrayList<PartidoCabDTO> getByFaseId(Long id) {
+    public ArrayList<PartidoCabDTO> getByCampeonatoId(Long id) {
         ArrayList<PartidoCabDTO> res = new ArrayList<PartidoCabDTO>();
-        ArrayList<Partido> aux = (ArrayList<Partido>) pr.findByFaseId(id);
+        ArrayList<Partido> aux = (ArrayList<Partido>) pr.findByCampeonatoId(id);
         
         for(Partido o: aux) {
             Equipo eq1, eq2;
@@ -66,7 +66,7 @@ public class PartidoService {
                         
             res.add(new PartidoCabDTO(
                 o.getId(),
-                o.getFaseId(), 
+                o.getCampeonatoId(), 
                 eq1, 
                 eq2, 
                 o.getFecha(), 

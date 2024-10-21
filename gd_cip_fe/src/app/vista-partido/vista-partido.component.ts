@@ -67,7 +67,7 @@ export class VistaPartidoComponent implements OnInit{
     const equipo1Id = 1;
     const equipo2Id = 2;
 
-    this.partidosService.getPartido(partidoId).subscribe(data => {
+    this.partidosService.getPartidoById(partidoId).subscribe(data => {
       this.partido = data;
       this.loadTeamsDetails(partidoId, equipo1Id, equipo2Id);
     });
@@ -91,7 +91,7 @@ export class VistaPartidoComponent implements OnInit{
   }
 
   loadTeamsDetails(partidoId: number, equipo1Id: number, equipo2Id: number): void {
-    this.partidosService.getPartido(partidoId).subscribe((data: any) => {
+    this.partidosService.getPartidoById(partidoId).subscribe((data: any) => {
       if (data && data.length > 0) {
         const partido = data[partidoId];
         this.numPartido = partido.id;

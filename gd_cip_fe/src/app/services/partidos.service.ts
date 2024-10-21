@@ -67,12 +67,12 @@ export class PartidosService {
     private gs: GlobalService,
   ) { }
 
-  getPartidos(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/partido?faseId=1`);
+  getPartidosByCampeonato(campeonatoId: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/partido/byCampeonatoId/${campeonatoId}`);
   }
 
-  getPartido(faseId: number): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/partido?faseId=${faseId}`);
+  getPartidoById(partidoId: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/partido/${partidoId}`);
   }
 
   addPartido(partido: any): Observable<any> {
@@ -84,8 +84,6 @@ export class PartidosService {
     
     return this.http.get(url);
   }
-
-  
 
   updatePartido(id: number, partido: any): Observable<any> {
     return this.http.post(`${this.apiUrl}/partido/detalle?partidoId=${id}`, partido);

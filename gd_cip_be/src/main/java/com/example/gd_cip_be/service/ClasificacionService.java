@@ -59,7 +59,7 @@ public class ClasificacionService {
         List<ClasificacionDet> detalles = new ArrayList<ClasificacionDet>();
         
         ArrayList<Long> equiposIds = new ArrayList<Long>();
-        for(PartidoCabDTO p: ps.getByFaseId(id)) {
+        for(PartidoCabDTO p: ps.getByCampeonatoId(id)) {
             if(!p.getTipoResultado().contentEquals("REALIZADO"))
                 continue;
             long equipoIdAux = p.getEquipo1().getId();
@@ -88,7 +88,7 @@ public class ClasificacionService {
         res.setClaDetCabeceraId(cabeceraId);
         res.setClaDetEquipoId(equipoId);
         
-        List<PartidoCabDTO> partidos = ps.getByFaseId((long) 1);
+        List<PartidoCabDTO> partidos = ps.getByCampeonatoId((long) 1);
         if(partidos.size() == 0) return res;
         
         for(PartidoCabDTO p: partidos) {

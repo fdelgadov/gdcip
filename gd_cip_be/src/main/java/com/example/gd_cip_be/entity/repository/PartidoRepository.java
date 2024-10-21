@@ -9,5 +9,6 @@ import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 
 @RepositoryRestResource(collectionResourceRel = "partido", path = "partido")
 public interface PartidoRepository extends JpaRepository<Partido, Long> {
-    List<Partido> findByFaseId(Long id);
+    //List<Partido> findByFaseId(Long id);
+    List<Partido> findByCampeonatoId(Long id);
 }

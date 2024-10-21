@@ -312,7 +312,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy{
 
     const partido = {
       id: this.gs.partidoId,
-      faseId: 1,
+      campeonatoId: this.campeonato.id,
       equipo1Id: this.gs.partidoFutbolDTO.equipo1Id,
       equipo2Id: this.gs.partidoFutbolDTO.equipo2Id,
       fecha: this.gs.partidoFutbolDTO.fecha,
