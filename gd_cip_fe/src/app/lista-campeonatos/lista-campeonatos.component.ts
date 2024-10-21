@@ -6,6 +6,8 @@ import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
+import { FilterPipe } from '../filter.pipe'; // Ajusta la ruta según tu estructura de archivos
+
 
 
 
@@ -255,28 +257,30 @@ export class ListaCampeonatosComponent implements OnInit {
   // Método para añadir los equipos seleccionados al campeonato
   addEquiposToCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
-      // Asegúrate de que this.selectedEquipos contenga solo los ids
-      const equiposCampeonato: EquipoCampeonato[] = this.selectedEquipos.map(equipoId => ({
-        id: 0, 
-        equipoId: equipoId, // Aquí solo necesitas el id
-        campeonatoId: this.currentCampeonatoId!
-      }));
+        // Asegúrate de que this.selectedEquipos contenga solo los ids
+        const equiposCampeonato: EquipoCampeonato[] = this.selectedEquipos.map(equipo => ({
+            id: 0,
+            equipoId: equipo.id, // Extraer solo el id del objeto equipo
+            campeonatoId: this.currentCampeonatoId!
+        }));
   
-      console.log('IDs de equipos seleccionados para agregar:', this.selectedEquipos);
-      console.log('ID del campeonato al que se están agregando los equipos:', this.currentCampeonatoId);
+        console.log('IDs de equipos seleccionados para agregar:', this.selectedEquipos);
+        console.log('Equipos formateados para enviar:', equiposCampeonato); // Log para ver cómo queda el objeto
+        console.log('ID del campeonato al que se están agregando los equipos:', this.currentCampeonatoId);
   
-      // Llamar al servicio para guardar los equipos asociados al campeonato
-      this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(() => {
-        console.log('Equipos añadidos al campeonato con éxito');
-        this.loadCampeonato();
-        this.closeSeleccionarEquiposDialog();
-      }, error => {
-        console.error('Error al añadir equipos al campeonato', error);
-      });
+        // Llamar al servicio para guardar los equipos asociados al campeonato
+        this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(() => {
+            console.log('Equipos añadidos al campeonato con éxito');
+            this.loadCampeonato();
+            this.closeSeleccionarEquiposDialog();
+        }, error => {
+            console.error('Error al añadir equipos al campeonato', error);
+        });
     } else {
-      console.error('No se ha seleccionado ningún campeonato');
+        console.error('No se ha seleccionado ningún campeonato');
     }
-  }
+}
+
   deleteCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
       if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
