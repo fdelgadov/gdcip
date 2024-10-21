@@ -229,11 +229,20 @@ export class ListaCampeonatosComponent implements OnInit {
   }
 
   // Dialog para seleccionar equipos
-  openSeleccionarEquiposDialog(): void {
-    this.dialog.open(this.seleccionarEquiposDialog, {
-      width: '500px',
-    });
-  }
+  openSeleccionarEquiposDialog(campeonato: Campeonato): void {
+    this.isEditing = true;
+    this.currentCampeonatoId = campeonato.id;
+    this.campeonatoForm.patchValue(campeonato);
+    console.log("El campeonato al que se añadira tiene el id" + this.currentCampeonatoId);
+
+    if (this.currentCampeonatoId !== undefined) {
+        this.dialog.open(this.seleccionarEquiposDialog, {
+            width: '500px',
+        });
+    } else {
+        console.error('No se ha seleccionado ningún campeonato antes de abrir el diálogo');
+    }
+}
 
   closeSeleccionarEquiposDialog(): void {
     this.equiposForm.reset();
@@ -243,17 +252,18 @@ export class ListaCampeonatosComponent implements OnInit {
 
   addEquiposToCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
-      // Crear una lista de objetos EquipoCampeonato para cada equipo seleccionado
       const equiposCampeonato: EquipoCampeonato[] = this.selectedEquipos.map(equipoId => ({
-        id: 0, // Puedes usar 0 o null si el backend genera el ID automáticamente
+        id: 0, 
         equipoId: equipoId,
         campeonato: this.currentCampeonatoId!
       }));
   
+      console.log('Equipos seleccionados para agregar:', this.selectedEquipos);
+      console.log('ID del campeonato al que se están agregando los equipos:', this.currentCampeonatoId);
+      
       // Llamar al servicio para guardar los equipos asociados al campeonato
       this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(() => {
         console.log('Equipos añadidos al campeonato con éxito');
-        // Opcional: recargar la lista de equipos o campeonatos si es necesario
         this.loadCampeonato();
         this.closeSeleccionarEquiposDialog();
       }, error => {
@@ -263,6 +273,7 @@ export class ListaCampeonatosComponent implements OnInit {
       console.error('No se ha seleccionado ningún campeonato');
     }
   }
+  
 
   deleteCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
