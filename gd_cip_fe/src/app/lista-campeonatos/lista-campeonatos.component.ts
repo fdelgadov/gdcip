@@ -1,6 +1,6 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
@@ -49,12 +49,12 @@ export class ListaCampeonatosComponent implements OnInit {
     private equipoCampeonatoService: EquipoCampeonatoService,
   ) {
     this.campeonatoForm = this.fb.group({
-      tituloCampeonato: [''],
-      tipoCampeonato: [''],
-      fechaInicio: [''],
-      fechaFin: [''],
-      organizadorNombre: [''],
-      organizadorEmail: [''],
+      tituloCampeonato: ['', Validators.required],
+      tipoCampeonato: ['', Validators.required],
+      fechaInicio: ['', Validators.required],
+      fechaFin: ['', Validators.required],
+      organizadorNombre: ['', Validators.required],
+      organizadorEmail: ['', Validators.required, Validators.email],
       organizadorNumero: [''],
       tituloHonorifico: [''],
       urlImagen: [''],
@@ -137,7 +137,7 @@ export class ListaCampeonatosComponent implements OnInit {
 
   //Manipulacion de Campeonatos
   saveCampeonato(): void {
-
+    console.log(this.campeonatoForm);
       if (this.isEditing && this.currentCampeonatoId !== undefined) {
         if (confirm('¿Estás seguro de que deseas editar este campeonato?')) {
 
