@@ -239,9 +239,14 @@ export class ListaCampeonatosComponent implements OnInit {
   selectedEquipos: any[] = [];
 
   // Método para añadir equipo a la lista seleccionada
-  addToSelected(equipo: any) {
-    if (!this.selectedEquipos.includes(equipo)) {
+  addToSelected(equipo: any): void {
+    // Verifica si ya existe un equipo con el mismo ID en selectedEquipos
+    const exists = this.selectedEquipos.some(selected => selected.id === equipo.id);
+    
+    if (!exists) {
       this.selectedEquipos.push(equipo);
+    } else {
+      console.log('El equipo ya está en la lista de seleccionados:', equipo);
     }
   }
 
