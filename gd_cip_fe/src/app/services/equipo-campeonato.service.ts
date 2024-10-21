@@ -6,7 +6,7 @@ import { GlobalService } from './global.service';
 export interface EquipoCampeonato {
   id: number
   equipoId: number
-  campeonato: number
+  campeonatoId: number
 }
 
 @Injectable({

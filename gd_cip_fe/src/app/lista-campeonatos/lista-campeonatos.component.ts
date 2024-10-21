@@ -255,7 +255,7 @@ export class ListaCampeonatosComponent implements OnInit {
       const equiposCampeonato: EquipoCampeonato[] = this.selectedEquipos.map(equipoId => ({
         id: 0, 
         equipoId: equipoId,
-        campeonato: this.currentCampeonatoId!
+        campeonatoId: this.currentCampeonatoId!
       }));
   
       console.log('Equipos seleccionados para agregar:', this.selectedEquipos);
