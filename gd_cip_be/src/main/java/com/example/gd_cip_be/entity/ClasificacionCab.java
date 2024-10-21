@@ -6,7 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Data;
 
+@Data
 @Entity
 @Table(name = "clasificacion_cab")
 public class ClasificacionCab {
@@ -19,19 +21,10 @@ public class ClasificacionCab {
     @Column
     private Long claCabGrupoId;
 
-    public Long getClaCabId() {
-        return claCabId;
-    }
+    public ClasificacionCab(){}
 
-    public void setClaCabId(Long claCabId) {
-        this.claCabId = claCabId;
-    }
-
-    public Long getClaCabGrupoId() {
-        return claCabGrupoId;
-    }
-
-    public void setClaCabGrupoId(Long claCabGrupoId) {
-        this.claCabGrupoId = claCabGrupoId;
+    public ClasificacionCab(Long campeonatoId){
+        this.claCabId = campeonatoId;
+        this.claCabGrupoId = (long) 1;
     }
 }

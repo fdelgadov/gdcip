@@ -11,10 +11,7 @@ th, td {
   overflow: auto;
 }
 .columna-estatica {
-  position: sticky;
-  left: 0;
   background-color: white;
-  z-index: 1;
 }
 .tabla {
   /*table-layout: fixed;*/
@@ -41,6 +38,7 @@ width: auto;
 .header-estatica-eq {
   background-color: #f0f0f0;
   color: #04167a;
+  padding-inline: 80px;
 }
 
 .fila-estatica-pos {
@@ -51,6 +49,8 @@ color: white;
 .fila-estatica-eq {
   text-align: left;
   color: #04167a;
+  display:flex;
+  align-items: center;
 }
 
 .fila-estatica-eq:hover {

@@ -23,17 +23,17 @@ export class ClasificacionUsuarioComponent implements OnInit {
   constructor(private clasificacionService: ClasificacionService, private router: Router) {}
 
   ngOnInit(): void {
-    this.loadClasificacionData();
+    //this.loadClasificacionData();
   }
 
   // Carga de datos de clasificación
-  loadClasificacionData(): void {
+  /*loadClasificacionData(): void {
     this.clasificacionService.getClasificacionData().subscribe(data => {
-      // Procesar y actualizar los datos
+      
       this.allTeamsDataSource = data.detalle.map(d => ({
         id:d.clasificacionDet.claDetEquipoId,
         position: d.posicion,
-        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`, // Llama al nombre del equipo aquí
+        team: `Equipo ${d.clasificacionDet.claDetEquipoId}`, 
         pts: d.clasificacionDet.claDetPuntos ?? 0,
         j: d.clasificacionDet.claDetJuegos ?? 0,
         g: d.clasificacionDet.claDetGanados ?? 0,
@@ -44,9 +44,9 @@ export class ClasificacionUsuarioComponent implements OnInit {
         dif: d.clasificacionDet.claDetDiferenciaGoles ?? 0
       }));
       
-      this.updatePhaseData(); // Actualizar datos según la fase seleccionada
+      this.updatePhaseData(); 
     });
-  }
+  }*/
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;

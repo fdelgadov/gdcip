@@ -4,7 +4,7 @@ import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
 export interface Campeonato {
-  id?: number
+  id: number
   tituloCampeonato: string
   tipoCampeonato?: number
   fechaInicio: string
@@ -14,6 +14,7 @@ export interface Campeonato {
   organizadorEmail: string
   organizadorNumero: string
   tituloHonorifico: string
+  urlImagen: string
 }
 
 @Injectable({
@@ -21,7 +22,6 @@ export interface Campeonato {
 })
 export class CampeonatoService {
   private campeonatoUrl = this.gs.rootPath + '/campeonato'; // Deberías obtener esta URL de tu servicio global o directamente en el constructor
-
 
   constructor(private http: HttpClient, private gs:GlobalService) { }
 
@@ -40,6 +40,10 @@ export class CampeonatoService {
 
   updateCampeonato(campeonato: Campeonato): Observable<Campeonato> {
     return this.http.post<Campeonato>(`${this.campeonatoUrl}`, campeonato);
+  }
+
+  deleteCampeonato(campeonatoId: number): Observable<void> {
+    return this.http.delete<void>(`${this.campeonatoUrl}/${campeonatoId}`);
   }
 
 }

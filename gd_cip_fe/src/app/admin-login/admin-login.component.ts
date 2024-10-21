@@ -15,11 +15,7 @@ declare var FB: any;
 })
 export class AdminLoginComponent implements OnInit {
   loginForm!: FormGroup;
-  showPassword = false;
-
-  togglePasswordVisibility(): void {
-    this.showPassword = !this.showPassword;
-  }
+  hidePassword: boolean = true; // Controlar la visibilidad de la contraseña
 
   constructor(
     private fb: FormBuilder,
@@ -58,8 +54,12 @@ export class AdminLoginComponent implements OnInit {
     }(document, 'script', 'facebook-jssdk'));
   }
 
+  togglePasswordVisibility(): void {
+    this.hidePassword = !this.hidePassword;
+  }
+  
   onLogin(): void {
-    const v = this.loginForm.value
+    const v = this.loginForm.value;
 
     if (this.loginForm.valid) {
       // Lógica de inicio de sesión aquí
@@ -76,17 +76,17 @@ export class AdminLoginComponent implements OnInit {
           this.gs.nombreUsuario = data.nombre
           this.rs.cambiarEsAdministrador(true)
         }
-      })
+      });
     } else {
       console.log('Formulario de administrador inválido');
     }
-    
   }
+  
   sendToBackend(accessToken: string) {
     // Aquí puedes usar HttpClient para enviar el token al backend
     this.http.post('http://localhost:8080/api/auth/facebook', { accessToken })
       .subscribe(response => {
-        console.log('Datos enviados al backend: ', { accessToken })
+        console.log('Datos enviados al backend: ', { accessToken });
         console.log('Respuesta del servidor:', response);
       }, error => {
         console.error('Error al enviar el token al backend:', error);

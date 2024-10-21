@@ -123,3 +123,21 @@ a:hover {
     filter: blur(5px);
     /* Ajusta el nivel de desenfoque según sea necesario */
 }
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    width: calc(100% - 40px); /* Espacio adicional para el ícono */
+    padding-right: 40px; /* Espacio para el ícono */
+}
+
+.password-container i {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #333;
+}

@@ -33,4 +33,9 @@ public class CampeonatoController {
         Campeonato nuevoCampeonato = campeonatoService.crearCampeonato(campeonato);
         return ResponseEntity.ok(nuevoCampeonato);
     }
+
+    @DeleteMapping
+    public void deleteCampeonato(@RequestBody Campeonato campeonato){
+        campeonatoService.deleteCampeonato(campeonato);
+    }
 }

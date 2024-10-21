@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { EventEmitter, Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { PartidoDTO } from './partidos.service';
+import { Equipo } from './equipo.service';
 
 @Injectable({
   providedIn: 'root'
@@ -28,13 +29,34 @@ export class GlobalService {
   private updatePartidoSubject = new Subject<void>()
   updatePartido$ = this.updatePartidoSubject.asObservable()
 
+  private campeonatoSource = new BehaviorSubject<number>(-1);
+  campeonatoSelected$ = this.campeonatoSource.asObservable();
+
+  /*
+  private equiposEnCampeonatoSubject = new BehaviorSubject<Map<number, Equipo>>(new Map<number, Equipo>)
+  equiposEnCampeonato$: Observable<Map<number, Equipo>> = this.equiposEnCampeonatoSubject.asObservable()
+  */
+
+  private equiposEnCampeonatoSubject = new BehaviorSubject<any>([])
+  equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
+
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",
     NO_REALIZADO: "PREPARACION",
     EN_VIVO: "EN VIVO"
   }
 
+  public Deporte = {
+    FUTBOL: 1,
+    VOLEY: 2,
+    BALONCESTO: 3
+  }
+
   constructor() { }
+
+  setCampeonatoSelected(idCampeonato:number):void{
+    this.campeonatoSource.next(idCampeonato);
+  }
 
   updateJugadores(newValue: any) {
     this.jugadoresSubject.next(newValue);
@@ -56,5 +78,10 @@ export class GlobalService {
   updateEquipo2Id(value: number) {
     this.partidoFutbolDTO.equipo2Id = value
     this.equipo2IdSubject.next()
+  }
+
+  // Método para agregar o actualizar equipos
+  updateEquipoCampeonato(equipoCampeonato_: Equipo[]): void {
+    this.equiposEnCampeonatoSubject.next(equipoCampeonato_)
   }
 }

@@ -5,6 +5,7 @@ import { GlobalService } from './global.service';
 
 
 interface ClasificacionDet {
+  claDetDiferenciaPuntos: number;
   claDetId: number;
   claDetPuntos: number;
   claDetJuegos: number;
@@ -17,6 +18,7 @@ interface ClasificacionDet {
   claDetAprovechamiento: number;
   claDetPuntosExtra: number;
   claDetEquipoId: number;
+  claDetCabeceraId:number;
 }
 
 interface ClasificacionDetalle {
@@ -38,17 +40,20 @@ interface ClasificacionData {
 })
 export class ClasificacionService {
 
-  private apiUrl = this.gs.rootPath+'/clasificacion/1'; // Ruta api
-  private eqUrl = this.gs.rootPath+'/equipo';
+  private apiUrl = 'http://localhost:8080/clasificacion'; // Ruta api
+  private eqUrl = 'http://localhost:8080/equipo';
 
   private selectedTeamSource = new BehaviorSubject<any>(null);
   selectedTeam$ = this.selectedTeamSource.asObservable();
   
   constructor(private http: HttpClient, private gs:GlobalService) { }
 
-  getClasificacionData(): Observable<ClasificacionData> {
-    return this.http.get<ClasificacionData>(this.apiUrl);
+  getClasificacionData(campeonatoId:number): Observable<ClasificacionData> {
+    const url = `${this.apiUrl}/${campeonatoId}`
+    return this.http.get<ClasificacionData>(url);
   }
+  
+  
 
   getAllEquipos(): Observable<any[]> {
     return this.http.get<any[]>(this.eqUrl);

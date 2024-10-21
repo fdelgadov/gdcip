@@ -5,12 +5,8 @@
     </div>
     <div class="row mt-4 ">
         <div class="card " style="height: 300px">
-            <div *ngIf="campeonato.tipoCampeonato == 1">
-                <img src="../../assets/portadaSoccer.jpg" class="card-img" alt="..." style="height: 100%;">
-            </div>
-            <div *ngIf="campeonato.tipoCampeonato == 2">
-                <img src="../../assets/portadaVoley.jpg" class="card-img" alt="..." style="height: 100%;">
-            </div>
+            <img src={{campeonato.urlImagen}} class="card-img" alt="..." style="height: 100%;">
+
             <div class="card-img-overlay ">
                 <ul class="list-group list-group-horizontal ">
                     <li class="list-group-item bg-transparent text-light">
@@ -18,7 +14,7 @@
                         <br>
                         {{campeonato.fechaInicio}}
 
-                    </li>
+                    </li><
                     <li class="list-group-item bg-transparent text-light">
                         Finalizacion
                         <br>
@@ -96,7 +92,7 @@
                         <img src="../../assets/logoEquipo.jpg" class="card-img-top " alt="...">
                         <div class="card-body ">
                             <h5 class="card-title">Puesto 2</h5>
-                            <p class="card-text">{{equipos[1].nombre}}</p>
+                            <p class="card-text">{{equipos[1]?.nombre}}</p>
                         </div>
                     </div>
                 </div>
@@ -105,7 +101,7 @@
                         <img src="../../assets/logoEquipo.jpg" class="card-img-top rounded-5" alt="...">
                         <div class="card-body">
                             <h5 class="card-title">Puesto 1</h5>
-                            <p class="card-text">{{equipos[0].nombre}}</p>
+                            <p class="card-text">{{equipos[0]?.nombre}}</p>
                         </div>
                     </div>
                 </div>
@@ -118,7 +114,7 @@
                         <img src="../../assets/logoEquipo.jpg" class="card-img-top" alt="...">
                         <div class="card-body">
                             <h5 class="card-title">Puesto 3</h5>
-                            <p class="card-text">{{equipos[2].nombre}}</p>
+                            <p class="card-text">{{equipos[2]?.nombre}}</p>
                         </div>
                     </div>
                 </div>
@@ -132,7 +128,7 @@
     <div class="container mt-5">
         <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-inner">
-                <div *ngFor="let grupo of getEquiposEnGrupos(5); let i = index" class="carousel-item"
+                <div *ngFor="let grupo of this.equiposEnGrupos; let i = index" class="carousel-item"
                     [ngClass]="{'active': i === 0}">
                     <div class="row justify-content-center">
                         <div *ngFor="let equipo of grupo" class="col-6 col-md-4 col-lg-2 mb-3">
@@ -167,6 +163,7 @@
     <div class="row mt-3">
         <h3>Equipos:</h3>
         <ul class="list-group list-group-flush list-group-item-action m-3">
+            <!--ACTUALIZAR BLOQUE AL CARGAR EQUIPOS-->
             <div *ngFor="let equipo of equipos">
                 <button type="button" class="list-group-item list-group-item-action ">
                     <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
