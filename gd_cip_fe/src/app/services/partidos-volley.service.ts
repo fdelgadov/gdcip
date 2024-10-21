@@ -22,6 +22,7 @@ export interface VoleyMatchDTO {
   estado: string;
   equipo1Id: number;
   equipo2Id: number;
+  numeroSets: number;
 }
 
 @Injectable({

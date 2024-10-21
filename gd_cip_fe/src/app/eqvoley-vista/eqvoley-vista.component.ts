@@ -129,7 +129,7 @@ export class EqvoleyVistaComponent {
               icon: '/assets/perfil.jpg',
               name: jugadorData ? jugadorData.name : 'Desconocido',
               nrocamiseta: jugadorData ? jugadorData.number : '',
-              posicion: jugadorData ? `| ${jugadorData.position}` : '',
+              posicion: jugadorData ? `|${jugadorData.position}` : '',
               goals: 0,
               matches: 0,
               yellowCards: 0,
@@ -159,29 +159,31 @@ export class EqvoleyVistaComponent {
   
   
   //Filtramos los partidos en relacion al nombre del equipo
-loadPartidoData(): void {
-  const selectedTeam = this.clasificacionService.getSelectedTeam();
-  if (selectedTeam) {
-    const equipoNombre = selectedTeam.name;
-    this.equipoVistaService.getAllPartidos().subscribe((data: any[]) => {
-      this.matches = data
-        .filter(match =>
-          match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre,
-        )
-        .map(match => ({
-          ...match,
-          equipo1: {
-            ...match.equipo1,
-            icon1: '/assets/team1-icon-voley.png' 
-          },
-          equipo2: {
-            ...match.equipo2,
-            icon2: '/assets/team2-icon-voley.png'
-          }
-        }));
-    });
+  loadPartidoData(): void {
+    const selectedTeam = this.clasificacionService.getSelectedTeam();
+    if (selectedTeam) {
+      const equipoNombre = selectedTeam.name;
+      this.equipoVistaService.getAllPartidos().subscribe((data: any[]) => {
+        this.matches = data
+          .filter(match =>
+            match.equipo1 && match.equipo2 &&
+            (match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre),
+          )
+          .map(match => ({
+            ...match,
+            equipo1:match.equipo1 ? {
+              ...match.equipo1,
+              icon1: '/assets/team1-icon-voley.png' 
+            }: {},
+            equipo2: match.equipo2 ?{
+              ...match.equipo2,
+              icon2: '/assets/team2-icon-voley.png'
+            }: {}
+  
+          }));
+      });
+    }
   }
-}
 
   //boton para regresar, debe mejorarse.
   goBack(): void{

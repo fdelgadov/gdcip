@@ -176,4 +176,22 @@
       </div>
     </div>
   </div>
+
+  <!--MODAL PARA EDITAR PARTIDO-->
+  <div
+    class="modal fade"
+    id="matchModal"
+    tabindex="-1"
+    aria-labelledby="modalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-body">
+          <app-editar-resultado-voley
+            [partido]="selectedMatch"/>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
