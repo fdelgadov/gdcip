@@ -120,7 +120,7 @@ import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-vol
     VplayerListComponent,
     VmatchSummaryComponent,
     ConfirmationComponent,
-    EditableBoxVoleyComponent
+    EditableBoxVoleyComponent,
   ],
   imports: [
     BrowserModule,
@@ -150,7 +150,8 @@ import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-vol
     MatDatepickerModule,
     MatNativeDateModule,
     NgSelectModule,
-    MatTooltipModule
+    MatTooltipModule,
+    
   ],
   providers: [],
   bootstrap: [AppComponent]
