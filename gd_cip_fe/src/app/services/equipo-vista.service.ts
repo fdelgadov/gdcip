@@ -148,7 +148,7 @@ export interface Equipo {
 export class EquipoVistaService {
 
 
-  private clasUrl = 'http://localhost:8080/clasificacion/1';
+  //private clasUrl = 'http://localhost:8080/clasificacion/1';
   private partUrl = 'http://localhost:8080/partido/detalle';
   private jugaUrl = 'http://localhost:8080/jugador';
 
@@ -160,9 +160,9 @@ export class EquipoVistaService {
     private gs: GlobalService,
   ) { }
 
-  getClasificacionData(): Observable<ClasificacionData> {
+  /*getClasificacionData(): Observable<ClasificacionData> {
     return this.http.get<ClasificacionData>(this.clasUrl);
-  }
+  }*/
 
   getPartidoData(partidoId: number, equipoId: number): Observable<DatosEquipo> {
     const url = `${this.partUrl}?partidoId=${partidoId}&equipoId=${equipoId}`;
