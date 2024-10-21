@@ -36,6 +36,7 @@ export class ListaCampeonatosComponent implements OnInit {
   equiposForm: FormGroup;
   urlImagen: string = '';
   
+  
 
   desplegablesCampeonatos: boolean[] = [];
 
@@ -214,53 +215,56 @@ export class ListaCampeonatosComponent implements OnInit {
 
   //Dialog para seleccionar equipos
   // Declaración del array para almacenar los equipos seleccionados
-  selectedEquipos: number[] = [];
+  selectedEquipos: any[] = [];
 
-  onCheckboxChange(event: any, id: number) {
-    const checked = event.target.checked;
-    if (checked) {
-      this.selectedEquipos.push(id);
-    } else {
-      const index = this.selectedEquipos.indexOf(id);
-      if (index > -1) {
-        this.selectedEquipos.splice(index, 1);
-      }
+    // Método para añadir equipo a la lista seleccionada
+  addToSelected(equipo: any) {
+    if (!this.selectedEquipos.includes(equipo)) {
+      this.selectedEquipos.push(equipo);
     }
   }
 
-  // Dialog para seleccionar equipos
+  // Método para eliminar equipo de la lista seleccionada
+  removeFromSelected(equipo: any) {
+    this.selectedEquipos = this.selectedEquipos.filter(e => e !== equipo);
+  }
+
+  // Método para abrir el diálogo de selección de equipos
   openSeleccionarEquiposDialog(campeonato: Campeonato): void {
     this.isEditing = true;
     this.currentCampeonatoId = campeonato.id;
     this.campeonatoForm.patchValue(campeonato);
-    console.log("El campeonato al que se añadira tiene el id" + this.currentCampeonatoId);
+    console.log("El campeonato al que se añadirá tiene el id " + this.currentCampeonatoId);
 
     if (this.currentCampeonatoId !== undefined) {
-        this.dialog.open(this.seleccionarEquiposDialog, {
-            width: '500px',
-        });
+      this.dialog.open(this.seleccionarEquiposDialog, {
+        width: '500px',
+      });
     } else {
-        console.error('No se ha seleccionado ningún campeonato antes de abrir el diálogo');
+      console.error('No se ha seleccionado ningún campeonato antes de abrir el diálogo');
     }
-}
+  }
 
+  // Método para cerrar el diálogo y reiniciar el formulario
   closeSeleccionarEquiposDialog(): void {
     this.equiposForm.reset();
-    this.selectedEquipos = [];  // Reiniciar el array de equipos seleccionados al cerrar el diálogo
+    this.selectedEquipos = [];  // Reiniciar el array de equipos seleccionados
     this.dialog.closeAll();
   }
 
+  // Método para añadir los equipos seleccionados al campeonato
   addEquiposToCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
+      // Asegúrate de que this.selectedEquipos contenga solo los ids
       const equiposCampeonato: EquipoCampeonato[] = this.selectedEquipos.map(equipoId => ({
         id: 0, 
-        equipoId: equipoId,
+        equipoId: equipoId, // Aquí solo necesitas el id
         campeonatoId: this.currentCampeonatoId!
       }));
   
-      console.log('Equipos seleccionados para agregar:', this.selectedEquipos);
+      console.log('IDs de equipos seleccionados para agregar:', this.selectedEquipos);
       console.log('ID del campeonato al que se están agregando los equipos:', this.currentCampeonatoId);
-      
+  
       // Llamar al servicio para guardar los equipos asociados al campeonato
       this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(() => {
         console.log('Equipos añadidos al campeonato con éxito');
@@ -273,8 +277,6 @@ export class ListaCampeonatosComponent implements OnInit {
       console.error('No se ha seleccionado ningún campeonato');
     }
   }
-  
-
   deleteCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
       if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
