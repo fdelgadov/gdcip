@@ -13,6 +13,7 @@ export interface Campeonato {
   organizadorNombre: string;
   organizadorEmail: string;
   organizadorNumero: string;
+  urlImagen: string;
 }
 
 @Injectable({
@@ -40,7 +41,7 @@ export class ListaCampeonatosService {
     return this.http.post<Campeonato>(`${this.campeonatoUrl}`, campeonato);
   }
 
-  deletePlayer(idCamp: number): Observable<void> {
+  deleteCampeonato(idCamp: number): Observable<void> {
     return this.http.delete<void>(`${this.campeonatoUrl}/${idCamp}`);
   }
 

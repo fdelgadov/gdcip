@@ -1,10 +1,12 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
+import { EquipoCampeonato } from '../services/equipo-campeonato.service';
+
 
 
 @Component({
@@ -32,6 +34,7 @@ export class ListaCampeonatosComponent implements OnInit {
   isEditing: boolean = false;
   currentCampeonatoId?: number;
   equiposForm: FormGroup;
+  urlImagen: string = '';
   
 
   desplegablesCampeonatos: boolean[] = [];
@@ -46,14 +49,15 @@ export class ListaCampeonatosComponent implements OnInit {
     private equipoCampeonatoService: EquipoCampeonatoService,
   ) {
     this.campeonatoForm = this.fb.group({
-      tituloCampeonato: [''],
-      tipoCampeonato: [''],
-      fechaInicio: [''],
-      fechaFin: [''],
-      organizadorNombre: [''],
-      organizadorEmail: [''],
+      tituloCampeonato: ['', Validators.required],
+      tipoCampeonato: ['', Validators.required],
+      fechaInicio: ['', Validators.required],
+      fechaFin: ['', Validators.required],
+      organizadorNombre: ['', Validators.required],
+      organizadorEmail: ['', Validators.required, Validators.email],
       organizadorNumero: [''],
       tituloHonorifico: [''],
+      urlImagen: [''],
     });
 
     this.equiposForm = this.fb.group({
@@ -133,19 +137,28 @@ export class ListaCampeonatosComponent implements OnInit {
 
   //Manipulacion de Campeonatos
   saveCampeonato(): void {
-    if (this.isEditing && this.currentCampeonatoId !== undefined) {
-      const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
-      this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
-        this.loadCampeonato();
-        this.dialog.closeAll();
-      });
-    } else {
-      const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
-      this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
-        this.loadCampeonato();
-        this.dialog.closeAll();
-      });
-    }
+    console.log(this.campeonatoForm);
+      if (this.isEditing && this.currentCampeonatoId !== undefined) {
+        if (confirm('¿Estás seguro de que deseas editar este campeonato?')) {
+
+          const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
+          this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
+            this.loadCampeonato();
+            this.dialog.closeAll();
+
+          });
+        }
+      } else {
+        if (confirm('¿Estás seguro de que deseas crear este campeonato?')) {
+
+          const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
+          this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
+            this.loadCampeonato();
+            this.dialog.closeAll();
+          });
+        }
+      }
+    
   }
 
 
@@ -153,6 +166,22 @@ export class ListaCampeonatosComponent implements OnInit {
     this.filteredCampeonatos = this.campeonatos.filter(campeonato =>
       campeonato.tituloCampeonato.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
+  }
+
+  onCampeonatoChange(event: any) {
+    const tipoCampeonatoSeleccionado = event.target.value;
+
+    let imagenUrl = '';
+    if (tipoCampeonatoSeleccionado === '1') {
+      imagenUrl = '../../assets/portadaSoccer.jpg';
+    } else if (tipoCampeonatoSeleccionado === '2') {
+      imagenUrl = '../../assets/portadaVoley.jpg';
+    }
+
+    // Asignamos los valores al formulario reactivo
+    this.campeonatoForm.patchValue({
+      urlImagen: imagenUrl
+    });
   }
 
   //Dialog para seleccionar equipos
@@ -185,13 +214,42 @@ export class ListaCampeonatosComponent implements OnInit {
   }
 
   addEquiposToCampeonato(): void {
-    // Aquí obtienes los IDs de los equipos seleccionados desde el array
-    console.log('Equipos seleccionados:', this.selectedEquipos);
+    if (this.currentCampeonatoId !== undefined) {
+      // Crear una lista de objetos EquipoCampeonato para cada equipo seleccionado
+      const equiposCampeonato: EquipoCampeonato[] = this.selectedEquipos.map(equipoId => ({
+        id: 0, // Puedes usar 0 o null si el backend genera el ID automáticamente
+        equipoId: equipoId,
+        campeonato: this.currentCampeonatoId!
+      }));
+  
+      // Llamar al servicio para guardar los equipos asociados al campeonato
+      this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(() => {
+        console.log('Equipos añadidos al campeonato con éxito');
+        // Opcional: recargar la lista de equipos o campeonatos si es necesario
+        this.loadCampeonato();
+        this.closeSeleccionarEquiposDialog();
+      }, error => {
+        console.error('Error al añadir equipos al campeonato', error);
+      });
+    } else {
+      console.error('No se ha seleccionado ningún campeonato');
+    }
+  }
 
-    // Lógica para el service
-    //this.equipoCampeonatoService.saveAll
-
-    this.closeSeleccionarEquiposDialog();
+  deleteCampeonato(): void {
+    if (this.currentCampeonatoId !== undefined) {
+      if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
+        this.CampeonatoService.deleteCampeonato(this.currentCampeonatoId).subscribe(() => {
+          console.log('Campeonato eliminado con éxito');
+          this.loadCampeonato();  
+          this.dialog.closeAll(); 
+        }, (error) => {
+          console.error('Error al eliminar el campeonato', error);
+        });
+      }
+    } else {
+      console.error('No se ha seleccionado ningún campeonato para eliminar');
+    }
   }
 
 

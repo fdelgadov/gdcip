@@ -5,12 +5,8 @@
     </div>
     <div class="row mt-4 ">
         <div class="card " style="height: 300px">
-            <div *ngIf="campeonato.tipoCampeonato == 1">
-                <img src="../../assets/portadaSoccer.jpg" class="card-img" alt="..." style="height: 100%;">
-            </div>
-            <div *ngIf="campeonato.tipoCampeonato == 2">
-                <img src="../../assets/portadaVoley.jpg" class="card-img" alt="..." style="height: 100%;">
-            </div>
+            <img src={{campeonato.urlImagen}} class="card-img" alt="..." style="height: 100%;">
+
             <div class="card-img-overlay ">
                 <ul class="list-group list-group-horizontal ">
                     <li class="list-group-item bg-transparent text-light">
@@ -18,7 +14,7 @@
                         <br>
                         {{campeonato.fechaInicio}}
 
-                    </li>
+                    </li><
                     <li class="list-group-item bg-transparent text-light">
                         Finalizacion
                         <br>

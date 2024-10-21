@@ -121,12 +121,16 @@
                                 <div class="form-group col-md-6">
                                     <label for="tituloCampeonato">Titulo del Campeonato</label>
                                     <input id="tituloCampeonato" type="text" class="form-control"
-                                        formControlName="tituloCampeonato">
+                                        formControlName="tituloCampeonato" required>
+                                    <div *ngIf="campeonatoForm.controls['tituloCampeonato'].invalid && campeonatoForm.controls['tituloCampeonato'].touched"
+                                        class="text-danger">
+                                        El título es obligatorio.
+                                    </div>
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label for="organizadorNombre">Nombre del Organizador</label>
                                     <input id="organizadorNombre" type="text" class="form-control"
-                                        formControlName="organizadorNombre">
+                                        formControlName="organizadorNombre" required>
                                 </div>
                             </div>
                             <div class="form-row">
@@ -140,11 +144,12 @@
                                 <div class="form-group col-md-6">
                                     <label for="fechaInicio">Fecha de Inicio</label>
                                     <input id="fechaInicio" type="date" class="form-control"
-                                        formControlName="fechaInicio">
+                                        formControlName="fechaInicio" required>
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label for="fechaFin">Fecha de Finalizacion</label>
-                                    <input id="fechaFin" type="date" class="form-control" formControlName="fechaFin">
+                                    <input id="fechaFin" type="date" class="form-control" formControlName="fechaFin"
+                                        required>
                                 </div>
                             </div>
                             <div class="form-row">
@@ -156,14 +161,15 @@
                                 <div class="form-group col-md-6">
                                     <label for="organizadorEmail">Email del organizador</label>
                                     <input id="organizadorEmail" type="email" class="form-control"
-                                        formControlName="organizadorEmail">
+                                        formControlName="organizadorEmail" required>
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-md-12">
                                     <label for="tipoCampeonato">Tipo de Campeonato</label>
                                     <select id="tipoCampeonato" class="form-select" formControlName="tipoCampeonato"
-                                        aria-label="Seleccionar tipo de campeonato">
+                                        aria-label="Seleccionar tipo de campeonato"
+                                        (change)="onCampeonatoChange($event)" required>
                                         <option value="" disabled selected>Selecciona una opción</option>
                                         <option value="1">Fútbol</option>
                                         <option value="2">Voleibol</option>
@@ -175,8 +181,13 @@
                     </div>
                     <div class="modal-footer">
 
-                        <button type="button" class="btn btn-success" (click)="saveCampeonato()">
-                            Guardar</button>
+                        <button type="button" class="btn btn-success" [disabled]="campeonatoForm.valid" (click)="saveCampeonato()">
+                            Guardar
+                        </button>
+
+                        <button *ngIf="isEditing" type="button" class="btn btn-danger" (click)="deleteCampeonato()">
+                            Eliminar
+                        </button>
                     </div>
                 </div>
             </div>
