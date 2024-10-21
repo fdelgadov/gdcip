@@ -81,11 +81,14 @@ export class TablaPartidosComponent implements OnInit {
     this.partidosService.getPartido(this.campeonato.id).subscribe((data) => {
       console.log(data);
 
+      /*
       const filteredData = data.filter((match: any) => {
         return match.equipo1?.campeonatoId === this.campeonato.id || match.equipo2?.campeonatoId === this.campeonato.id;
       });
+      */
 
-      const processedData = filteredData.map((match: any) => {
+      //const processedData = filteredData.map((match: any) => {
+      const processedData = data.map((match: any) => {
         const defaultTeam: Team = {
           email: '',
           nombre: 'Equipo',

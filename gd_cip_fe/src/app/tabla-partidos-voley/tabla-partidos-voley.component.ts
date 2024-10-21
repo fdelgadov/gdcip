@@ -41,8 +41,24 @@ export class TablaPartidosVoleyComponent implements OnInit {
   loadMatches() {
     const campeonatoId = this.campeonato.id
     this.pvs.findByCampeonatoId(campeonatoId).subscribe((data) => {
-      //console.log(data);
-      this.matches = data
+      console.log(data);
+      this.matches = data.map((match) => {
+        return {
+          ...match,
+          puntaje11: match.puntaje11 ?? 0,
+          puntaje12: match.puntaje12 ?? 0,
+          puntaje21: match.puntaje21 ?? 0,
+          puntaje22: match.puntaje22 ?? 0,
+          puntaje31: match.puntaje31 ?? 0,
+          puntaje32: match.puntaje32 ?? 0,
+          puntaje41: match.puntaje41 ?? 0,
+          puntaje42: match.puntaje42 ?? 0,
+          puntaje51: match.puntaje51 ?? 0,
+          puntaje52: match.puntaje52 ?? 0,
+        };
+      });
+      
+
       this.matchDates = this.groupMatchesByDate(this.matches);
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
       this.filterMatchesByDate();
@@ -81,7 +97,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
 
   // Filtra los partidos mostrados según la fecha seleccionada
   private filterMatchesByDate(): void {
-    this.matches = this.matchDates.find((date) => date.fecha === this.selectedDate)?.partidos || [];
+    this.matches = this.matchDates.find(date => date.fecha === this.selectedDate)?.partidos || [];
   }
 
   // Remueve la fecha seleccionada y los partidos asociados
@@ -148,7 +164,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
     this.pvs.save(newMatch).subscribe(
       (response) => {
         const match: VoleyMatchDTO = { ...newMatch, id: response.id };
-        this.matches.push(match); 
+
         const selectedDateMatches = this.matchDates.find((date) => date.fecha === this.selectedDate);
 
         if (selectedDateMatches) {
