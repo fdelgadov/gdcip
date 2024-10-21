@@ -88,7 +88,7 @@ public class ClasificacionService {
         res.setClaDetCabeceraId(cabeceraId);
         res.setClaDetEquipoId(equipoId);
         
-        List<PartidoCabDTO> partidos = ps.getByCampeonatoId((long) 1);
+        List<PartidoCabDTO> partidos = ps.getByCampeonatoId(cabeceraId);
         if(partidos.size() == 0) return res;
         
         for(PartidoCabDTO p: partidos) {
