@@ -62,10 +62,10 @@ export class TablaPartidosVoleyComponent implements OnInit {
     
     data.forEach((item) => {
       const fecha = moment(item.fecha).format('YYYY-MM-DD');
-      if (!matchesByDate[item.fecha]) {
-        matchesByDate[item.fecha] = [];
+      if (!matchesByDate[fecha]) {
+        matchesByDate[fecha] = [];
       }
-      matchesByDate[item.fecha].push(item);
+      matchesByDate[fecha].push(item);
     });
 
     return Object.keys(matchesByDate).map((fecha) => ({
