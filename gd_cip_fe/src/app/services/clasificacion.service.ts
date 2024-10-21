@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { GlobalService } from './global.service';
 import { Observable,BehaviorSubject } from 'rxjs';
+import { GlobalService } from './global.service';
 
 
 interface ClasificacionDet {
