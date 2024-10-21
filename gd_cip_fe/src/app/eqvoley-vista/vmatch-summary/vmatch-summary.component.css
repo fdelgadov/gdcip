@@ -105,13 +105,14 @@ table, th, td {
   .score {
     display: flex;
     align-items: center;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
     padding: 5px;
     border: 1px solid #bdbcbc;
     background-color: #eee;
     color: black;
     justify-content: space-evenly;
+    min-width: 118px
   }
   
   .score span {

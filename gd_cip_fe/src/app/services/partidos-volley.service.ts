@@ -6,6 +6,8 @@ import { Observable } from 'rxjs';
 export interface VoleyMatchDTO {
   id: number;
   fecha: string;
+  equipo1Nombre: string;
+  equipo2Nombre: string;
   puntaje11: number;
   puntaje12: number;
   puntaje21: number;
@@ -20,6 +22,7 @@ export interface VoleyMatchDTO {
   estado: string;
   equipo1Id: number;
   equipo2Id: number;
+  numeroSets: number;
 }
 
 @Injectable({
@@ -43,7 +46,7 @@ export class PartidosVolleyService {
   }
 
   deleteById(id: number) {
-    this.http.delete(`${this.apiUrl}/${this.endpoint}/${id}`)
+    return this.http.delete(`${this.apiUrl}/${this.endpoint}/${id}`)
   }
 
   save(o: VoleyMatchDTO): Observable<VoleyMatchDTO>{

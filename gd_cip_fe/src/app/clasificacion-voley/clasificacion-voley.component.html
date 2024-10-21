@@ -49,7 +49,7 @@
       <div *ngIf="isGrouped; else allTeams">
         <div *ngFor="let group of groups">
           <h3  style="text-align: center;" >{{ group.name }}</h3>
-          <div class="scroll-container">
+          <div id="contenedor">
             <table mat-table [dataSource]="group.teams" class="mat-elevation-z8 mt-3">
               <!-- Columnas de la tabla POR GRUPOS -->
               <ng-container matColumnDef="position">
@@ -111,67 +111,48 @@
       </div>
 
       <ng-template #allTeams>
-        <h3 style="text-align: center;">Clasificación</h3>
-        <div class="scroll-container">
-          <table mat-table [dataSource]="allTeamsDataSource">
-            <!-- Columnas de la tabla CLASIFICACION -->
-            <ng-container matColumnDef="position">
-              <mat-header-cell *matHeaderCellDef class="mat-sticky pos-column color-letra-Pos">Pos</mat-header-cell>
-              <mat-cell *matCellDef="let element" class="mat-sticky pos-column" matRipple>{{ element.position }}</mat-cell>
-            </ng-container>
+        <h3 style="text-align: center;
+                    font-size: 20px;
+                    color: #04167a;
+                    font-weight:900;">Clasificación</h3>
 
-            <ng-container matColumnDef="team">
-              <mat-header-cell *matHeaderCellDef class="mat-sticky team-column">EQUIPOS</mat-header-cell>
-              <mat-cell *matCellDef="let element" class="mat-sticky team-column" matRipple> 
-                <img src="/assets/soccer-ball.jpg" alt="Equipo">{{ element.team }}</mat-cell>
-            </ng-container>
+        <div id="contenedor">
+          <table id="miTabla" class="tabla">
+            <!-- Cabecera de la tabla -->
+            <tr>
+                <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
+                <th class="columna-estatica header-estatica-eq">EQUIPOS</th>
+                <th class="head-dinamica" matTooltip="Puntos">Pts</th>
+                <th class="head-dinamica" matTooltip="Juegos">J</th>
+                <th class="head-dinamica" matTooltip="Ganados">G</th>
+                <th class="head-dinamica" matTooltip="Perdidos">P</th>
+                <th class="head-dinamica" matTooltip="Sets a favor">F</th>
+                <th class="head-dinamica" matTooltip="Sets en contra">C</th>
+                <th class="head-dinamica" matTooltip="Diferencia de sets">DS</th>
+                <th class="head-dinamica" matTooltip="Diferencia de puntos">DP</th>
+            </tr>
 
-            <ng-container matColumnDef="pts">
-              <mat-header-cell *matHeaderCellDef class="header-cell">Pts</mat-header-cell>
-              <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.pts }}</mat-cell>
-            </ng-container>
-
-            <ng-container matColumnDef="j">
-              <mat-header-cell *matHeaderCellDef class="header-cell">J</mat-header-cell>
-              <mat-cell *matCellDef="let element" matRipple class="column">{{ element.j }}</mat-cell>
-            </ng-container>
-
-            <ng-container matColumnDef="g">
-              <mat-header-cell *matHeaderCellDef class="header-cell">G</mat-header-cell>
-              <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.g }}</mat-cell>
-            </ng-container>
-
-            <ng-container matColumnDef="p">
-              <mat-header-cell *matHeaderCellDef class="header-cell">P</mat-header-cell>
-              <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.p }}</mat-cell>
-            </ng-container>
-
-            <ng-container matColumnDef="f">
-              <mat-header-cell *matHeaderCellDef class="header-cell">F</mat-header-cell>
-              <mat-cell *matCellDef="let element" matRipple class="column">{{ element.f }}</mat-cell>
-            </ng-container>
-
-            <ng-container matColumnDef="c">
-              <mat-header-cell *matHeaderCellDef class="header-cell">C</mat-header-cell>
-              <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.c }}</mat-cell>
-            </ng-container>
-
-            <ng-container matColumnDef="ds">
-                <mat-header-cell *matHeaderCellDef class="header-cell">DS</mat-header-cell>
-                <mat-cell *matCellDef="let element" matRipple class="column">{{ element.ds }}</mat-cell>
-              </ng-container>
-
-            <ng-container matColumnDef="dp">
-              <mat-header-cell *matHeaderCellDef class="header-cell">DP</mat-header-cell>
-              <mat-cell *matCellDef="let element" matRipple class="column">{{ element.dp }}</mat-cell>
-            </ng-container>
-
-            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-            <mat-row *matRowDef="let row; columns: displayedColumns;" class="custom-row" matRipple (click)="onRowClick(row)"></mat-row>
-          </table>
+            <!-- Fila -->
+            <tr *ngFor="let element of allTeamsDataSource" (click)="onRowClick(element)">
+                <td class="columna-estatica fila-estatica-pos">{{ element.position }}</td>
+                <td class="columna-estatica fila-estatica-eq">
+                  <div><img src="/assets/soccer-ball.jpg" alt="Equipo" width="40" height="40"></div>
+                  <div>{{ element.team }}</div>
+                </td>
+                <td class="dinamica">{{ element.pts }}</td>
+                <td class="dinamica">{{ element.j }}</td>
+                <td class="dinamica">{{ element.g }}</td>
+                <td class="dinamica">{{ element.p }}</td>
+                <td class="dinamica">{{ element.f }}</td>
+                <td class="dinamica">{{ element.c }}</td>
+                <td class="dinamica">{{ element.ds }}</td>
+                <td class="dinamica">{{ element.dp }}</td>
+            </tr>
+          </table>    
         </div>
       </ng-template>
     </ng-container>
+
     
     <!-- FASE 2 -->
     <ng-template #phase2Content>

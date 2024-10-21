@@ -4,7 +4,7 @@ import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
 
 export interface Equipo {
-  id?: number,
+  id: number,
   email: string,
   nombre: string,
   entrenador: string,

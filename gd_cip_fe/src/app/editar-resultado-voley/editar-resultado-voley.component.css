@@ -1,5 +1,5 @@
 ::ng-deep .selectTeam.ng-select.ng-select-single {
-  width: 100%; /* Asegura que mantenga el ancho del contenedor padre */
+  width: 100%; /* Mantiene el ancho del contenedor padre */
 }
 
 /* Ocultar la "x" */
@@ -13,55 +13,55 @@
   border: none;
   box-shadow: none;
   padding: 0;
-  background-color: #f8f9fa; /* Color de fondo más suave */
-  color: #333;
+  background-color: #e9ecef; /* Color de fondo más suave */
+  color: #495057;
   font-size: 16px;
   cursor: pointer;
-  text-align: center; /* Centrar el texto */
-  display: flex;      /* Asegurar que el contenedor use flexbox */
-  justify-content: center; /* Centrar contenido horizontalmente */
-  align-items: center; /* Centrar contenido verticalmente */
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Centrar el texto seleccionado y placeholder en el contenedor del select */
 ::ng-deep .selectTeam.ng-select .ng-select-container {
   display: flex;
-  justify-content: center; /* Centrar horizontalmente */
-  align-items: center;     /* Centrar verticalmente */
+  justify-content: center;
+  align-items: center;
   border: none;
   background: none;
   color: inherit;
   padding: 0;
-  border-bottom: 1px dotted #cccccc; /* Líneas punteadas para el texto camuflado */
+  border-bottom: 1px dotted #adb5bd; /* Líneas punteadas más claras */
   text-align: center;
 }
 
-/* Al hacer clic en el select, agregamos el borde de activación */
+/* Al hacer clic en el select, agregar borde de activación */
 ::ng-deep .selectTeam.ng-select.ng-select-focused .ng-select-container {
-  border-bottom: 2px solid #007bff; /* Color de activación */
-  background-color: #ffffff; /* Color de fondo al enfocar */
+  border-bottom: 2px solid #0d6efd; /* Color de activación más claro */
+  background-color: #ffffff; /* Fondo blanco al enfocar */
 }
 
-/* Ajustes de esto en el texto " | " */
+/* Ajustes en el texto " | " */
 ::ng-deep .selectTeam.ng-select .ng-select-container input {
-  text-align: center; /* Centrar el texto y el caret */
+  text-align: center; /* Centrar texto y cursor */
 }
 
-/* Centrar el placeholder cuando no hay selección */
+/* Placeholder centrado cuando no hay selección */
 ::ng-deep .selectTeam.ng-select .ng-value-container {
   display: flex;
-  justify-content: center; /* Centrar horizontalmente */
-  align-items: center;     /* Centrar verticalmente */
+  justify-content: center;
+  align-items: center;
   padding: 0;
-  height: 100%; /* Asegurar que ocupe toda la altura del contenedor */
-  margin: 0 10px; /* Ajustar márgenes */
+  height: 100%; /* Ocupa toda la altura */
+  margin: 0 10px;
   font-size: 18px;
-  color: #666; /* Color más suave para el placeholder */
+  color: #6c757d; /* Placeholder con un color más suave */
 }
 
-/* Ajustar el caret (puntero de texto) para que esté centrado */
+/* Centrar el caret (cursor de texto) */
 ::ng-deep .selectTeam.ng-select .ng-input:focus {
-  text-align: center; /* Asegura que el caret esté centrado */
+  text-align: center;
 }
 
 ::ng-deep .selectTeam.ng-select .ng-input {
@@ -165,4 +165,45 @@
   border: 1px solid #ccc; /* Borde del campo de entrada */
   border-radius: 4px; /* Bordes redondeados */
   text-align: center; /* Centra el texto en el campo */
+}
+
+.sets-container {
+  display: flex;
+  justify-content: center;
+  
+}
+
+.set-row {
+  display: flex;
+  justify-content: center;
+}
+
+.set-box {
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 5px;
+  text-align: center;
+  font-size: 1.25rem;
+  width: 40px; /* Tamaño fijo para alineación */
+  margin: 0; /* Elimina los márgenes */
+  margin-bottom: 30px;
+}
+
+.set-box-btn {
+  background-color: #4caf50;
+  border: 1px solid #ddd;
+  color: white;
+  border-radius: 5px;
+  padding: 5px;
+  text-align: center;
+  font-size: 1.25rem;
+  width: 40px;
+  margin: 0;
+  cursor: pointer;
+  
+}
+
+.set-box-btn:hover {
+  background-color: #e9ecef;
 }

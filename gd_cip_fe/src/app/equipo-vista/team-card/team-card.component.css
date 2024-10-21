@@ -27,6 +27,7 @@ h2 {
   padding-right: 35px; /* Añade un espacio interno de 35px a la derecha */
   border-radius: 5px; /* Aplica un borde redondeado de 5px */
   text-align: center; /* Centra el texto horizontalmente */
+  width: 300px;
 }
 
 .team-stats {

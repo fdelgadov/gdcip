@@ -61,6 +61,7 @@ import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasifica
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
 import { BotonNuevoCampeonatoComponent } from './boton-nuevo-campeonato/boton-nuevo-campeonato.component';
 import { GestionUsuariosComponent } from './gestion-usuarios/gestion-usuarios.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 // angular select
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -148,7 +149,8 @@ import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-vol
     MatIconModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    NgSelectModule
+    NgSelectModule,
+    MatTooltipModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -26,6 +26,7 @@ button {
     border-radius: 20px;
    
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agrega una sombra */
+    overflow: auto;
   }
   /*----------Editar la tabla--------*/
   table {
@@ -49,7 +50,8 @@ button {
   
   .player-details{
     display: flex;
-    flex-direction: center;
+    flex-direction: row;
+    align-items: center;
   }
   .player-name{
     margin-top: 10px;
@@ -66,10 +68,6 @@ button {
   .player-position {
       margin: 0; /* Elimina el margen predeterminado de los párrafos */
       color: rgb(0, 0, 0);
-      flex-direction: column;
-      margin-top: 10px;
-      margin-left: 1px;
-      margin-right: 8px;
       /* Otros estilos personalizados aquí */
   }
   
