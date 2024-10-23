@@ -119,7 +119,7 @@
                         <form [formGroup]="campeonatoForm" class="form-horizontal">
                             <div class="form-row">
                                 <div class="form-group col-md-6">
-                                    <label for="tituloCampeonato">Titulo del Campeonato</label>
+                                    <label for="tituloCampeonato">Titulo del Campeonato*</label>
                                     <input id="tituloCampeonato" type="text" class="form-control"
                                         formControlName="tituloCampeonato" required>
                                     <div *ngIf="campeonatoForm.controls['tituloCampeonato'].invalid && campeonatoForm.controls['tituloCampeonato'].touched"
@@ -128,9 +128,13 @@
                                     </div>
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="organizadorNombre">Nombre del Organizador</label>
+                                    <label for="organizadorNombre">Nombre del Organizador*</label>
                                     <input id="organizadorNombre" type="text" class="form-control"
                                         formControlName="organizadorNombre" required>
+                                        <div *ngIf="campeonatoForm.controls['organizadorNombre'].invalid && campeonatoForm.controls['organizadorNombre'].touched"
+                                        class="text-danger">
+                                        El nombre del organizador es obligatorio.
+                                    </div>
                                 </div>
                             </div>
                             <div class="form-row">
@@ -142,14 +146,22 @@
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-md-6">
-                                    <label for="fechaInicio">Fecha de Inicio</label>
+                                    <label for="fechaInicio">Fecha de Inicio*</label>
                                     <input id="fechaInicio" type="date" class="form-control"
                                         formControlName="fechaInicio" required>
+                                    <div *ngIf="campeonatoForm.controls['fechaInicio'].invalid && campeonatoForm.controls['fechaInicio'].touched"
+                                        class="text-danger">
+                                        La fecha de inicio es obligatorio
+                                    </div>
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="fechaFin">Fecha de Finalizacion</label>
+                                    <label for="fechaFin">Fecha de Finalizacion*</label>
                                     <input id="fechaFin" type="date" class="form-control" formControlName="fechaFin"
                                         required>
+                                    <div *ngIf="campeonatoForm.controls['fechaFin'].invalid && campeonatoForm.controls['fechaFin'].touched"
+                                        class="text-danger">
+                                        La fecha de finalizacion es obligatorio
+                                    </div>
                                 </div>
                             </div>
                             <div class="form-row">
@@ -159,20 +171,28 @@
                                         formControlName="organizadorNumero">
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="organizadorEmail">Email del organizador</label>
+                                    <label for="organizadorEmail">Email del organizador*</label>
                                     <input id="organizadorEmail" type="email" class="form-control"
                                         formControlName="organizadorEmail" required>
+                                    <div *ngIf="campeonatoForm.controls['organizadorEmail'].invalid && campeonatoForm.controls['organizadorEmail'].touched"
+                                        class="text-danger">
+                                        El email del organizador es obligatorio
+                                    </div>
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-md-12" *ngIf="!isEditing">
-                                    <label for="tipoCampeonato">Tipo de Campeonato</label>
+                                    <label for="tipoCampeonato">Tipo de Campeonato*</label>
                                     <select id="tipoCampeonato" class="form-select" formControlName="tipoCampeonato"
                                         aria-label="Seleccionar tipo de campeonato" required>
                                         <option value="" disabled selected>Selecciona una opción</option>
                                         <option value="1">Fútbol</option>
                                         <option value="2">Voleibol</option>
                                     </select>
+                                    <div *ngIf="campeonatoForm.controls['tipoCampeonato'].invalid && campeonatoForm.controls['tipoCampeonato'].touched"
+                                        class="text-danger">
+                                        El tipo de campeonato es obligatorio
+                                    </div>
                                 </div>
                             </div>
 
@@ -184,6 +204,7 @@
                             (click)="saveCampeonato()">
                             Guardar
                         </button>
+                        <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente'" [type]="'info'"></app-confirmation>
 
                         <button *ngIf="isEditing" type="button" class="btn btn-danger" (click)="deleteCampeonato()">
                             Eliminar
