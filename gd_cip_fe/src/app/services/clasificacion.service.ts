@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable,BehaviorSubject } from 'rxjs';
+import { GlobalService } from './global.service';
 
 
 interface ClasificacionDet {
@@ -45,7 +46,7 @@ export class ClasificacionService {
   private selectedTeamSource = new BehaviorSubject<any>(null);
   selectedTeam$ = this.selectedTeamSource.asObservable();
   
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private gs:GlobalService) { }
 
   getClasificacionData(campeonatoId:number): Observable<ClasificacionData> {
     const url = `${this.apiUrl}/${campeonatoId}`

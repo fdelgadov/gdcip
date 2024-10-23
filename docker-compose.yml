@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  gd_cip_be:
+#    image: gestiondeportivacip/springboot
+    build: gd_cip_be
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://awseb-e-fwb22mknjs-stack-awsebrdsdatabase-xfkg35jaym7t.c10q8uekklih.us-east-1.rds.amazonaws.com:3306/gd-cip
+      DB_USER_NAME: root
+      DB_PASSWORD: Pronombres999$
+    restart: always
+#    depends_on:
+#      gestioncip:
+#          condition: service_healthy
+
+#  angular:
+#    image: gestiondeportivacip/angular
+#    build:
+#      context: ./gd_cip_fe
+#      dockerfile: Dockerfile
+#    ports:
+#      - "80:80"
+ 
+#  gestioncip:
+#    image: mysql:8
+#    environment:
+#      MYSQL_DATABASE: gd-cip
+#      MYSQL_USER: stitch
+#      MYSQL_ROOT_PASSWORD: Pronombres999
+#      MYSQL_PASSWORD: Pronombres999
+#    restart: always
+#    ports:
+#      - "3307:3306"
+#    volumes:
+#      - mysql-data:/var/lib/mysql
+#    healthcheck:
+#      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+#      timeout: 10s
+#      retries: 10
+
+#volumes:
+#  mysql-data:
