@@ -6,7 +6,7 @@ import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
-
+import { ConfirmationComponent } from '../confirmation/confirmation.component';
 
 
 
@@ -18,6 +18,7 @@ import { EquipoCampeonato } from '../services/equipo-campeonato.service';
 export class ListaCampeonatosComponent implements OnInit {
   @ViewChild('campeonatoDialog') campeonatoDialog!: TemplateRef<any>;
   @ViewChild('seleccionarEquiposDialog') seleccionarEquiposDialog!: TemplateRef<any>;
+  @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
   @Input() esAdministrador: boolean = true;
   nuevoCampeonatoOpen = false;
@@ -170,8 +171,8 @@ export class ListaCampeonatosComponent implements OnInit {
     console.log('URL de imagen asignada a urlImagen:', imagenUrl);
 
     if (this.isEditing && this.currentCampeonatoId !== undefined) {
-      if (confirm('¿Estás seguro de que deseas editar este campeonato?')) {
-        const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
+      const confirmation = window.confirm(`¿Estás seguro de que deseas editar este campeonato?`);
+      const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
         console.log('Actualizando campeonato con ID:', this.currentCampeonatoId, 'Con datos:', updateCampeonato);
 
         this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
@@ -179,10 +180,12 @@ export class ListaCampeonatosComponent implements OnInit {
           this.loadCampeonato();
           this.dialog.closeAll();
         });
-      }
+        this.confirmation.show();
+
+      
     } else {
-      if (confirm('¿Estás seguro de que deseas crear este campeonato?')) {
-        const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
+      const confirmation = window.confirm(`¿Estás seguro de que deseas agregar este campeonato?`);
+      const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
         console.log('Creando nuevo campeonato con datos:', newCampeonato);
 
         this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
@@ -190,8 +193,11 @@ export class ListaCampeonatosComponent implements OnInit {
           this.loadCampeonato();
           this.dialog.closeAll();
         });
+        
+
       }
-    }
+      this.confirmation.show();
+    
   }
 
 

@@ -204,7 +204,6 @@
                             (click)="saveCampeonato()">
                             Guardar
                         </button>
-                        <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente'" [type]="'info'"></app-confirmation>
 
                         <button *ngIf="isEditing" type="button" class="btn btn-danger" (click)="deleteCampeonato()">
                             Eliminar
@@ -213,6 +212,7 @@
                 </div>
             </div>
         </ng-template>
+        <app-confirmation #confirmation [message]="'Campeonato Guardado'" [type]="'info'"></app-confirmation>
 
         <!-- Dialog Template para seleccionar equipos -->
         <ng-template #seleccionarEquiposDialog class="modal" tabindex="-1">
