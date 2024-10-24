@@ -158,11 +158,13 @@ export class ListaCampeonatosComponent implements OnInit {
 
     let imagenUrl = '';
 
-    if (tipoCampeonatoSeleccionado === '1') {
+    if (tipoCampeonatoSeleccionado == '1') {
       imagenUrl = '../../assets/portadaSoccer.jpg';
-    } else if (tipoCampeonatoSeleccionado === '2') {
+    } else if (tipoCampeonatoSeleccionado == '2') {
       imagenUrl = '../../assets/portadaVoley.jpg';
     }
+    console.log('Imagen URL:', imagenUrl);
+
 
     // Actualizar el campo urlImagen en el formulario
     this.campeonatoForm.patchValue({
