@@ -1,10 +1,13 @@
 <div class="container">
-    <div class="row mt-4">
-        <h2>{{campeonato.tituloCampeonato}}</h2>
-        <h4>{{campeonato.organizadorNombre}}</h4>
-        <h4>{{campeonato.tituloHonorifico}}</h4>
-
-    </div>
+    <div class="container mt-1">
+        <div class="row justify-content-center">
+          <div class="col-md-8 text-center bg-light p-4 rounded">
+            <h2 class="text-success">{{campeonato.tituloCampeonato}}</h2>
+            <h4 class="text-secondary">{{campeonato.organizadorNombre}}</h4>
+            <h5 class="text-secondary">{{campeonato.tituloHonorifico}}</h5>
+          </div>
+        </div>
+      </div>
     <div class="row mt-4 ">
         <div class="card " style="height: 300px">
             <img src={{campeonato.urlImagen}} class="card-img" alt="..." style="height: 100%;">
