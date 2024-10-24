@@ -7,7 +7,7 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
-import { combineLatest, Subject, takeUntil } from 'rxjs';
+import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-lista-campeonatos',
@@ -288,6 +288,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     .subscribe(([equipoCampeonatoData, partidosData]) => {
       //this.getEquiposJuegan(equipoCampeonatoData, partidosData)
       let equiposEnCampeonato = this.CampeonatoService.getEquiposEnCampeonato(this.equipos, equipoCampeonatoData)
+      this.selectedEquipos = equiposEnCampeonato
+
       let equiposJugaron = this.getEquiposJugaron(equiposEnCampeonato, partidosData)
       console.log("equiposJugaron", equiposJugaron)
     })
