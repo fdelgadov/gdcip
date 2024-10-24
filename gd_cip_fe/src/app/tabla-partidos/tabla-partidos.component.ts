@@ -181,6 +181,7 @@ export class TablaPartidosComponent implements OnInit {
     });
 
     this.fechaSeleccionadaParaEliminar = null; // Reinicia la variable
+    this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : ''; // Actualiza la fecha seleccionada
   }
 
   // Se ejecuta si se cancela la eliminación
