@@ -2,6 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { GlobalService } from './global.service';
 import { Observable } from 'rxjs';
+import { Equipo } from './equipo.service';
+import { PartidoDTO } from './partidos.service';
+import { EquipoCampeonato } from './equipo-campeonato.service';
 
 export interface Campeonato {
   id: number
@@ -52,5 +55,16 @@ export class CampeonatoService {
     return this.http.delete<void>(`${this.campeonatoUrl}`, {
       body: campeonato
     })
+  }
+
+  getEquiposEnCampeonato(equipos: Equipo[], equiposCampeonato: EquipoCampeonato[]): Equipo[]{
+    //console.log("equipoCampeonato", equipoCampeonatoData)
+    //console.log("equiposData", equiposData)
+    let equiposRes: any[] = []
+    equiposCampeonato.forEach(element => {
+      equiposRes.push(equipos.filter(equipo => equipo.id == element.equipoId)[0])
+    })
+
+    return equiposRes
   }
 }
