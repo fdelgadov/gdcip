@@ -18,8 +18,8 @@ public class Partido {
     @Column(name = "parId", nullable = false)
     private Long id;
     
-    @Column(name = "parFaseId")
-    private Long faseId;
+    @Column(name = "parCampeonatoId")
+    private Long campeonatoId;
       
     @Column(name = "parEquipoId1")
     private Long equipo1Id;

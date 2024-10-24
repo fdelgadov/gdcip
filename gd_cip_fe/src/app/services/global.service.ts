@@ -7,6 +7,7 @@ import { Equipo } from './equipo.service';
   providedIn: 'root'
 })
 export class GlobalService {
+  //public rootPath = "https://springboot-2-0.onrender.com"
   public rootPath = "http://localhost:8080"
   public adminView = false
   public nombreUsuario = "Usuario"
@@ -36,7 +37,7 @@ export class GlobalService {
   equiposEnCampeonato$: Observable<Map<number, Equipo>> = this.equiposEnCampeonatoSubject.asObservable()
   */
 
-  private equiposEnCampeonatoSubject = new BehaviorSubject<any>([])
+  private equiposEnCampeonatoSubject = new BehaviorSubject<Equipo[]>([])
   equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
 
   public partidoFutbolEstado = {

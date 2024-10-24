@@ -1,45 +1,26 @@
 package com.example.gd_cip_be.dto;
 
+import org.springframework.beans.BeanUtils;
+
 import com.example.gd_cip_be.entity.Equipo;
+import com.example.gd_cip_be.entity.Partido;
 
 import lombok.Data;
 
 @Data
-public class PartidoCabDTO {
+public class PartidoCabDTO extends Partido {
 
-    private Long Id;  
-    private Long faseId;     
-    private Equipo equipo1;   
-    private Equipo equipo2;   
-    private String fecha;   
-    private String tipoResultado;   
-    private Integer marcadorEquipo1;
-    private Integer marcadorEquipo2;
-    private Long mejorJugadorId;
-    private Long mejorPorteroId;
-    
+    Equipo equipo1;
+    Equipo equipo2;
+
     public PartidoCabDTO(
-            Long id,
-            Long faseId,
+            Partido p,
             Equipo equipo1,
-            Equipo equipo2,
-            String fecha,
-            String tipoResultado,
-            Integer marcadorEquipo1,
-            Integer marcadorEquipo2,
-            Long mejorJugadorId,
-            Long mejorPorteroId
+            Equipo equipo2
     ) {
         super();
-        Id = id;
-        this.faseId = faseId;
+        BeanUtils.copyProperties(p, this);
         this.equipo1 = equipo1;
         this.equipo2 = equipo2;
-        this.fecha = fecha;
-        this.tipoResultado = tipoResultado;
-        this.marcadorEquipo1 = marcadorEquipo1;
-        this.marcadorEquipo2 = marcadorEquipo2;
-        this.mejorJugadorId = mejorJugadorId;
-        this.mejorPorteroId = mejorPorteroId;
     }
 }

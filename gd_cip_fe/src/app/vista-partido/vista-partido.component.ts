@@ -67,7 +67,7 @@ export class VistaPartidoComponent implements OnInit{
     const equipo1Id = 1;
     const equipo2Id = 2;
 
-    this.partidosService.getPartido(partidoId).subscribe(data => {
+    this.partidosService.getPartidoById(partidoId).subscribe(data => {
       this.partido = data;
       this.loadTeamsDetails(partidoId, equipo1Id, equipo2Id);
     });
@@ -75,7 +75,7 @@ export class VistaPartidoComponent implements OnInit{
     // Obtener datos del equipo 1
     this.equipoVistaService.getPartidoData(partidoId, equipo1Id).subscribe(data => {
       if (data) {
-        console.log('Datos equipo 1:', data);
+        //console.log('Datos equipo 1:', data);
         this.processPlayerData(data, this.playersEquip1);
       }
     });
@@ -83,7 +83,7 @@ export class VistaPartidoComponent implements OnInit{
     // Obtener datos del equipo 2
     this.equipoVistaService.getPartidoData(partidoId, equipo2Id).subscribe(data => {
       if (data) {
-        console.log('Datos equipo 2:', data);
+        //console.log('Datos equipo 2:', data);
         this.processPlayerData(data, this.playersEquip2);
       }
     });
@@ -91,7 +91,7 @@ export class VistaPartidoComponent implements OnInit{
   }
 
   loadTeamsDetails(partidoId: number, equipo1Id: number, equipo2Id: number): void {
-    this.partidosService.getPartido(partidoId).subscribe((data: any) => {
+    this.partidosService.getPartidoById(partidoId).subscribe((data: any) => {
       if (data && data.length > 0) {
         const partido = data[partidoId];
         this.numPartido = partido.id;
@@ -109,13 +109,13 @@ export class VistaPartidoComponent implements OnInit{
         this.tarjetasRojasE1 = data.tarjetasRojas;
         this.tarjetasAzulesE1 = data.tarjetasAzules;
 
-        console.log('Goles Equipo 1:', this.golesE1);  // Verificar los datos de goles
+        //console.log('Goles Equipo 1:', this.golesE1);  // Verificar los datos de goles
 
         // Obtener detalles de jugadores involucrados en goles
         this.golesE1.forEach(gol => {
           this.playerService.getPlayer(gol.jugadorId).subscribe(player => {
             this.jugadoresE1[gol.jugadorId] = player.name;
-            console.log('Jugador Equipo 1:', player);  // Verificar los datos del jugador
+            //console.log('Jugador Equipo 1:', player);  // Verificar los datos del jugador
           });
         });
         
@@ -194,13 +194,13 @@ export class VistaPartidoComponent implements OnInit{
         this.tarjetasRojasE2 = data.tarjetasRojas;
         this.tarjetasAzulesE2 = data.tarjetasAzules;
         
-        console.log('Goles Equipo 2:', this.golesE2);  // Verificar los datos de goles
+        //console.log('Goles Equipo 2:', this.golesE2);  // Verificar los datos de goles
         
         // Obtener detalles de jugadores involucrados en goles
         this.golesE2.forEach(gol => {
           this.playerService.getPlayer(gol.jugadorId).subscribe(player => {
             this.jugadoresE2[gol.jugadorId] = player.name;
-            console.log('Jugador Equipo 2:', player);  // Verificar los datos del jugador
+            //console.log('Jugador Equipo 2:', player);  // Verificar los datos del jugador
           });
         });
 
@@ -271,7 +271,7 @@ export class VistaPartidoComponent implements OnInit{
       });
     
     }, error => {
-      console.error('Error al obtener los datos del partido:', error);
+      //console.error('Error al obtener los datos del partido:', error);
     });
     
   }
@@ -281,7 +281,7 @@ export class VistaPartidoComponent implements OnInit{
     // Procesar goles
     data.goles.forEach(gol => {
       this.playerService.getPlayer(gol.jugadorId).subscribe(player => {
-        console.log('Jugador de goles:', player);  // Verifica el jugador
+        //console.log('Jugador de goles:', player);  // Verifica el jugador
         let playerData = playersArray.find(p => p.numero === player.number);
         if (!playerData) {
           playerData = {
@@ -298,7 +298,7 @@ export class VistaPartidoComponent implements OnInit{
           playersArray.push(playerData);
         }
         playerData.goles += 1;
-        console.log('Jugador con goles actualizados:', playerData);  // Verifica el jugador con goles actualizados
+        //console.log('Jugador con goles actualizados:', playerData);  // Verifica el jugador con goles actualizados
       });
     });
 
