@@ -23,12 +23,14 @@ export interface Campeonato {
 export class CampeonatoService {
   private campeonatoUrl = this.gs.rootPath + '/campeonato'; // Deberías obtener esta URL de tu servicio global o directamente en el constructor
 
-  constructor(private http: HttpClient, private gs:GlobalService) { }
+  constructor(
+    private http: HttpClient,
+    private gs: GlobalService,
+  ) { }
 
   getCampeonatos(): Observable<Campeonato[]> {
     return this.http.get<Campeonato[]>(this.campeonatoUrl);
   }
-
 
   getCampeonato(id: number): Observable<Campeonato> {
     return this.http.get<Campeonato>(`${this.campeonatoUrl}/${id}`);
@@ -42,8 +44,16 @@ export class CampeonatoService {
     return this.http.post<Campeonato>(`${this.campeonatoUrl}`, campeonato);
   }
 
-  deleteCampeonato(campeonatoId: number): Observable<void> {
+  //NO IMPLEMENTADO
+  /*
+  deleteCampeonatoById(campeonatoId: number): Observable<void> {
     return this.http.delete<void>(`${this.campeonatoUrl}/${campeonatoId}`);
   }
+  */
 
+  deleteCampeonato(campeonato: Campeonato): Observable<void> {
+    return this.http.delete<void>(`${this.campeonatoUrl}`, {
+      body: campeonato
+    })
+  }
 }
