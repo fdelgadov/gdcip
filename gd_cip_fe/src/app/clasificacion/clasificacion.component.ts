@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';
 import { ClasificacionService } from '../services/clasificacion.service';
@@ -6,14 +6,14 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
-import { Subject, takeUntil } from 'rxjs';
+import { combineLatest, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-clasificacion',
   templateUrl: './clasificacion.component.html',
   styleUrls: ['./clasificacion.component.css']
 })
-export class ClasificacionComponent implements OnInit {
+export class ClasificacionComponent implements OnInit, OnDestroy {
 
   @Input() campeonato!: Campeonato
 
@@ -27,7 +27,7 @@ export class ClasificacionComponent implements OnInit {
   allTeamsDataSource: any[] = [];//array de todos los equipos
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
-  equipos: { [key: number]: string } = {}; //tabla equipos
+  equipos!: Map<number, string>
 
   destroy$ = new Subject<void>()
 
@@ -40,6 +40,7 @@ export class ClasificacionComponent implements OnInit {
 
   ngOnInit(): void {
     console.log("clasificacionComponent.ngOnInit()")
+    this.loadClasificacionDataNuevo()
     /*
     this.loadClasificacionData()
     
@@ -48,18 +49,46 @@ export class ClasificacionComponent implements OnInit {
     })
     */
   }
+
+  ngOnDestroy(): void {
+    console.log("ClasificacionComponent.onDetroy()")
+    this.destroy$.next()
+    this.destroy$.complete()
+  }
   
   //Nueva implementacion de loadClasificacionData
   loadClasificacionDataNuevo(){
+    console.log("loadClasificacionDataNuevo()")
     this.selectedCampeonatoId = this.campeonato.id
 
-    this.gs.equiposEnCampeonato$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(data => {
-        this.equipos = data.reduce((map: Map<number, Equipo>, equipo: Equipo) => {
-          map.set(equipo.id, equipo)
-        }, new Map<number, Equipo>())
-      })
+    combineLatest([
+      this.gs.equiposEnCampeonato$,
+      this.clasificacionService.getClasificacionData(this.selectedCampeonatoId)
+    ])
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(([equiposEnCampeonatoData, clasificacionData]) => {
+      console.log("combineObserver")
+      this.equipos = equiposEnCampeonatoData.reduce((map, equipo) => {
+        map.set(equipo.id, equipo.nombre)
+        return map
+      }, new Map<number, string>())
+
+      this.allTeamsDataSource = clasificacionData.detalle.map(d => ({
+        id: d.clasificacionDet.claDetEquipoId,
+        position: d.posicion,
+        team: this.equipos.get(d.clasificacionDet.claDetEquipoId),
+        pts: d.clasificacionDet.claDetPuntos ?? 0,
+        j: d.clasificacionDet.claDetJuegos ?? 0,
+        g: d.clasificacionDet.claDetGanados ?? 0,
+        e: d.clasificacionDet.claDetEmpates ?? 0,
+        p: d.clasificacionDet.claDetPerdidos ?? 0,
+        gf: d.clasificacionDet.claDetGolesFavor ?? 0,
+        gc: d.clasificacionDet.claDetGolesContra ?? 0,
+        dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0
+      }))
+
+      console.log("allTeamsDataSource", this.allTeamsDataSource)
+    })
   }
   
   //Carga datos de clasificacion
@@ -91,7 +120,7 @@ export class ClasificacionComponent implements OnInit {
           .map(d => ({
             id: d.clasificacionDet.claDetEquipoId,
             position: d.posicion,
-            team: this.equipos[d.clasificacionDet.claDetEquipoId] || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
+            team: this.equipos.get(d.clasificacionDet.claDetEquipoId) || `Equipo ${d.clasificacionDet.claDetEquipoId}`,
             pts: d.clasificacionDet.claDetPuntos ?? 0,
             j: d.clasificacionDet.claDetJuegos ?? 0,
             g: d.clasificacionDet.claDetGanados ?? 0,
