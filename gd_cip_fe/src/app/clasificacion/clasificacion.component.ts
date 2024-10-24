@@ -7,6 +7,7 @@ import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { combineLatest, Subject, takeUntil } from 'rxjs';
+import { PartidoDTO } from '../services/partidos.service';
 
 @Component({
   selector: 'app-clasificacion',
@@ -194,7 +195,8 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     });
     this.router.navigate(['/equipo-vista']);//esto navegabilidad, debe arreglarse en front
   }
-//envia los datos al momento de seleccionar el equipo en la tabla clasificacion
+
+  //envia los datos al momento de seleccionar el equipo en la tabla clasificacion
   onRowClick(row: any): void {
     this.setTeamData(row);
   }
