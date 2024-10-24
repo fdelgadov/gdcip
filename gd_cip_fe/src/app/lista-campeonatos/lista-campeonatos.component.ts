@@ -335,21 +335,22 @@ export class ListaCampeonatosComponent implements OnInit {
 }
 
 
-  deleteCampeonato(): void {
-    if (this.currentCampeonatoId !== undefined) {
-      if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
-        this.CampeonatoService.deleteCampeonatoById(this.currentCampeonatoId).subscribe(() => {
-          console.log('Campeonato eliminado con éxito');
-          this.loadCampeonato();
-          this.dialog.closeAll();
-        }, (error) => {
-          console.error('Error al eliminar el campeonato', error);
-        });
-      }
-    } else {
-      console.error('No se ha seleccionado ningún campeonato para eliminar');
+deleteCampeonato(): void {
+  if (this.currentCampeonatoId !== undefined) {
+    if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
+      this.CampeonatoService.deleteCampeonatoById(this.currentCampeonatoId).subscribe(() => {
+        console.log('Campeonato eliminado con éxito');
+        this.loadCampeonato();
+        this.dialog.closeAll();
+      }, (error) => {
+        console.error('Error al eliminar el campeonato:', error);
+        console.log('Error completo:', error.message, error.status, error.error);
+      });
     }
+  } else {
+    console.error('No se ha seleccionado ningún campeonato para eliminar');
   }
+}
   loadEquiposPorCampeonato(campeonatoId: number): void {
     this.equipoCampeonatoService.findByCampeonatoId(campeonatoId).subscribe({
         next: (equiposCampeonato) => {
