@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-clasificacion',
@@ -28,7 +29,7 @@ export class ClasificacionComponent implements OnInit {
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
   equipos: { [key: number]: string } = {}; //tabla equipos
 
-
+  destroy$ = new Subject<void>()
 
   constructor(
     public dialog: MatDialog, 
@@ -38,31 +39,35 @@ export class ClasificacionComponent implements OnInit {
   {}
 
   ngOnInit(): void {
+    console.log("clasificacionComponent.ngOnInit()")
     /*
-    this.gs.campeonatoSelected$.subscribe(idCampeonato =>{
-      if (idCampeonato !== -1) { 
-        this.selectedCampeonatoId = idCampeonato; 
-        this.loadClasificacionData(); 
-      }
-    });
-    */
     this.loadClasificacionData()
     
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
     })
+    */
   }
   
+  //Nueva implementacion de loadClasificacionData
+  loadClasificacionDataNuevo(){
+    this.selectedCampeonatoId = this.campeonato.id
+
+    this.gs.equiposEnCampeonato$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        this.equipos = data.reduce((map: Map<number, Equipo>, equipo: Equipo) => {
+          map.set(equipo.id, equipo)
+        }, new Map<number, Equipo>())
+      })
+  }
   
   //Carga datos de clasificacion
   loadClasificacionData(): void {
     this.selectedCampeonatoId = this.campeonato.id
     console.log("Cargando clasificación", this.selectedCampeonatoId);
   
-    /*
-    this.clasificacionService.getAllEquipos().subscribe(equiposData => {
-      const equiposFiltrados = equiposData.filter(e => e.campeonatoId === this.selectedCampeonatoId);
-    */
+    //IMPLEMENTACION ANTERIOR
     this.gs.equiposEnCampeonato$.subscribe(data => {
       const equiposFiltrados = data
       this.equipos = equiposFiltrados.reduce((acc: any, equipo: any) => {
