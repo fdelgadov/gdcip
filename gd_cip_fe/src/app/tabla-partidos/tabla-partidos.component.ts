@@ -79,7 +79,7 @@ export class TablaPartidosComponent implements OnInit {
   loadMatches(): void {
 
     this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe((data) => {
-      console.log(data);
+      console.log('Partidos de campeonato',data);
 
       /*
       const filteredData = data.filter((match: any) => {

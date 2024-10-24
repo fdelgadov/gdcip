@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { ClasificacionService } from '../services/clasificacion.service';
 import { EquipoVistaService } from '../services/equipo-vista.service';
 import { PartidosService } from 'src/app/services/partidos.service';
 import { group } from '@angular/animations';
+import { Campeonato } from '../services/campeonato.service';
 import { forkJoin } from 'rxjs';
+
 
 
 @Component({
@@ -15,10 +17,13 @@ import { forkJoin } from 'rxjs';
 })
 export class EquipoVistaComponent {
 
+  @Input() campeonato!: Campeonato
+
   constructor(
     private clasificacionService: ClasificacionService,
     private location: Location,
     private equipoVistaService: EquipoVistaService,
+    private partidosService: PartidosService,
   ) {}
   selectedView: string = 'admin';
 
@@ -119,9 +124,13 @@ export class EquipoVistaComponent {
   //Filtramos los partidos en relacion al nombre del equipo
 loadPartidoData(): void {
   const selectedTeam = this.clasificacionService.getSelectedTeam();
+  console.log('Equipo', selectedTeam);
   if (selectedTeam) {
     const equipoNombre = selectedTeam.name;
-    this.equipoVistaService.getAllPartidos().subscribe((data: any[]) => {
+    
+    this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe((data) => {
+      console.log('Lista de partidos', data);
+
       this.matches = data
         .filter(match =>
           match.equipo1 && match.equipo2 &&
