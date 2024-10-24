@@ -19,7 +19,7 @@ interface Team {
 }
 
 interface Match {
-  faseId: number;
+  campeonatoId: number;
   fecha: string;
   tipoResultado: string;
   team1: string;
@@ -78,14 +78,17 @@ export class TablaPartidosComponent implements OnInit {
 
   loadMatches(): void {
 
-    this.partidosService.getPartido(this.campeonato.id).subscribe((data) => {
+    this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe((data) => {
       console.log(data);
 
+      /*
       const filteredData = data.filter((match: any) => {
         return match.equipo1?.campeonatoId === this.campeonato.id || match.equipo2?.campeonatoId === this.campeonato.id;
       });
+      */
 
-      const processedData = filteredData.map((match: any) => {
+      //const processedData = filteredData.map((match: any) => {
+      const processedData = data.map((match: any) => {
         const defaultTeam: Team = {
           email: '',
           nombre: 'Equipo',
@@ -95,7 +98,7 @@ export class TablaPartidosComponent implements OnInit {
         };
 
         return {
-          faseId: match.faseId || 0,
+          campeonatoId: match.campeonatoId || 0,
           fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
           tipoResultado: match.tipoResultado || 'PREPARACION',
           team1: match.equipo1?.nombre || defaultTeam.nombre,
@@ -195,7 +198,7 @@ export class TablaPartidosComponent implements OnInit {
 
   addMatch(): void {
     const newMatch = {
-      faseId: 1,
+      campeonatoId: this.campeonato.id,
       fecha: this.selectedDate,
       tipoResultado: 'PREPARACION',
       marcadorEquipo1: 0,

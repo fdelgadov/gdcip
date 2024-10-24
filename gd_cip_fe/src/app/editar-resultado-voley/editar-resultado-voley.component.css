@@ -170,6 +170,7 @@
 .sets-container {
   display: flex;
   justify-content: center;
+  
 }
 
 .set-row {
@@ -186,6 +187,7 @@
   font-size: 1.25rem;
   width: 40px; /* Tamaño fijo para alineación */
   margin: 0; /* Elimina los márgenes */
+  margin-bottom: 30px;
 }
 
 .set-box-btn {
@@ -199,6 +201,7 @@
   width: 40px;
   margin: 0;
   cursor: pointer;
+  
 }
 
 .set-box-btn:hover {

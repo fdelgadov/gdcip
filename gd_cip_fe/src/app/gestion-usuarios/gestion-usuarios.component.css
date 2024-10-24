@@ -76,3 +76,49 @@ label {
       font-size: 14px;
   }
 }
+/* Estilos adicionales para el formulario responsive */
+.modal-dialog {
+  max-width: 600px;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.form-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.form-control, .form-select {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.modal-footer {
+  padding: 1rem;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+  
+  .col-md-6 {
+    width: 100%;
+  }
+  
+  .modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  
+  .modal-footer > * {
+    margin: 0.25rem 0;
+  }
+}

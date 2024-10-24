@@ -5,6 +5,7 @@ import { ClasificacionService } from '../services/clasificacion.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
+import { Equipo } from '../services/equipo.service';
 
 @Component({
   selector: 'app-clasificacion',
@@ -19,7 +20,7 @@ export class ClasificacionComponent implements OnInit {
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
   selectedPhase: string = '1';
-  selectedCampeonatoId: number = 1;//para el filtrado por campeonato
+  selectedCampeonatoId: number = -1;//para el filtrado por campeonato
 
   groups: { name: string, teams: any[] }[] = [];//por grupos
   allTeamsDataSource: any[] = [];//array de todos los equipos
@@ -58,15 +59,19 @@ export class ClasificacionComponent implements OnInit {
     this.selectedCampeonatoId = this.campeonato.id
     console.log("Cargando clasificación", this.selectedCampeonatoId);
   
+    /*
     this.clasificacionService.getAllEquipos().subscribe(equiposData => {
       const equiposFiltrados = equiposData.filter(e => e.campeonatoId === this.selectedCampeonatoId);
-  
-      this.equipos = equiposFiltrados.reduce((acc, equipo) => {
+    */
+    this.gs.equiposEnCampeonato$.subscribe(data => {
+      const equiposFiltrados = data
+      this.equipos = equiposFiltrados.reduce((acc: any, equipo: any) => {
         acc[equipo.id] = equipo.nombre;
         return acc;
       }, {});
   
       this.clasificacionService.getClasificacionData(this.selectedCampeonatoId).subscribe(data => {
+        console.log("ClasificacionData", data)
         // Asignar el claCabId correctamente
         data.cabecera.claCabId = this.selectedCampeonatoId;
   
@@ -77,7 +82,7 @@ export class ClasificacionComponent implements OnInit {
         const clasificacionEquiposIds = data.detalle.map(d => d.clasificacionDet.claDetEquipoId);
   
         this.allTeamsDataSource = data.detalle
-          .filter(d => equiposFiltrados.some(e => e.id === d.clasificacionDet.claDetEquipoId))
+          .filter(d => equiposFiltrados.some((e: Equipo) => e.id === d.clasificacionDet.claDetEquipoId))
           .map(d => ({
             id: d.clasificacionDet.claDetEquipoId,
             position: d.posicion,
@@ -94,7 +99,7 @@ export class ClasificacionComponent implements OnInit {
   
         let lastPosition = this.allTeamsDataSource.length;
   
-        equiposFiltrados.forEach(equipo => {
+        equiposFiltrados.forEach((equipo: Equipo) => {
           if (!clasificacionEquiposIds.includes(equipo.id)) {
             lastPosition++;
             this.allTeamsDataSource.push({

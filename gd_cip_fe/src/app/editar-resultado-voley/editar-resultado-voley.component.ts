@@ -7,7 +7,9 @@ import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
 
-import { Component, EventEmitter, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges} from '@angular/core';
+import { VoleyMatchDTO } from '../services/partidos-volley.service';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-editar-resultado-voley',
@@ -18,14 +20,14 @@ import { Component, EventEmitter, OnInit, Output} from '@angular/core';
 //declare var $: any;
 
 
-export class EditarResultadoVoleyComponent implements OnInit{
+export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestroy{
+
+  @Input() partido!: VoleyMatchDTO
 
   // Definir las opciones de sets
   setsOptions = [1, 3, 5];
   
   numeroDeSets: number = 1; // Valor inicial predeterminado
-
- 
 
   equipo1: any = {
     nombre: 'Equipo 1',
@@ -62,16 +64,17 @@ export class EditarResultadoVoleyComponent implements OnInit{
     equipo2: 0
   };
 
-
   //Equipos
   allTeams: { id: number, name: string }[] = [];
 
   selectedTeam1: number | undefined;
   selectedTeam2: number | undefined;  
 
-    estado = this.gs.partidoFutbolEstado
-    equipo1Id = -1
-    equipo2Id = -1
+  estado = this.gs.partidoFutbolEstado
+  equipo1Id = -1
+  equipo2Id = -1
+
+  destroy$ = new Subject<void>()
 
   constructor(
     private partidoService: PartidosService,
@@ -82,16 +85,25 @@ export class EditarResultadoVoleyComponent implements OnInit{
 
   ngOnInit() {
     console.log("ngOnInit()");
+    this.loadEquiposEnCampeonato()
+    /*
     this.initializeGoles();
     this.onSetsChange();
     this.inicializarEliminarDetalles();
     this.loadPartido(this.gs.partidoId);
     this.loadAllPlayers();
     this.loadAllTeams();
-    
-    
+    */
   }
-  
+
+  ngOnChanges(changes: SimpleChanges): void {
+    //ACTUALIZA LA INFORMACION DEL PARTIDO
+    if (changes['partido']){
+      this.partido = changes['partido'].currentValue
+      this.reloadPartidoData()
+    }
+  }
+
   get setsArray(): number[] {
     return Array(this.numeroDeSets).fill(0).map((_, i) => i + 1); // Genera el número de sets
   }
@@ -105,6 +117,19 @@ export class EditarResultadoVoleyComponent implements OnInit{
     this.equipo2.goles = Array(this.numeroDeSets).fill(0); // Inicializa los goles
   }
 
+  loadEquiposEnCampeonato(){
+    this.gs.equiposEnCampeonato$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((data: Equipo[]) => {
+        this.allTeams = data.map((equipo: Equipo) => ({
+          id: equipo.id,
+          name: equipo.nombre
+        }))
+        console.log("equipos-en-campeonato", this.allTeams)
+      })
+  }
+
+  /*
   loadAllTeams(){
     this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
       this.allTeams = equipos.map(equipo => ({
@@ -113,6 +138,7 @@ export class EditarResultadoVoleyComponent implements OnInit{
       }));
     });
   }
+  */
 
   loadAllPlayers() {
     /* Julio
@@ -134,7 +160,18 @@ export class EditarResultadoVoleyComponent implements OnInit{
     })
   }
 
+  //CARGA LA INFORMACION ASOCIADA AL PARTIDO
+  reloadPartidoData(){
+    console.log("editar resultado partido", this.partido)
+    if(!this.partido)
+      return
+    this.numeroDeSets = this.partido.numeroSets
 
+    this.selectedTeam1 = this.partido.equipo1Id
+    this.selectedTeam2 = this.partido.equipo2Id
+  }
+
+  /*
   loadPartido(partidoId: number) {
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
@@ -184,6 +221,7 @@ export class EditarResultadoVoleyComponent implements OnInit{
       }
     );
   }
+  */
   
   inicializarPartidoVacio() {
     this.equipo1 = {
@@ -276,12 +314,14 @@ export class EditarResultadoVoleyComponent implements OnInit{
 
   onItemSelected(flag: number, equipoId: number){
     console.log("onItemSelected")
+    /*
     if (flag == 1) {
       this.gs.updateEquipo1Id(equipoId)
     }
     else {
       this.gs.updateEquipo2Id(equipoId)
     }
+    */
   }
   
 
@@ -611,6 +651,11 @@ export class EditarResultadoVoleyComponent implements OnInit{
       sustituciones: [],
       golesContra: [],
     }
+  }
+
+  ngOnDestroy(): void {
+      this.destroy$.next()
+      this.destroy$.complete()
   }
 }
 

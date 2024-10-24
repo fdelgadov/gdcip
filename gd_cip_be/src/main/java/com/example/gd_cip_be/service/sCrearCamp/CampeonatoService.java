@@ -30,4 +30,9 @@ public class CampeonatoService {
         ccr.save(new ClasificacionCab(campeonato.getId()));
         return campeonatoRepository.save(campeonato);
     }
+
+    public void deleteCampeonato(Campeonato campeonato){
+        ccr.delete(new ClasificacionCab(campeonato.getId()));
+        campeonatoRepository.delete(campeonato);
+    }
 }
