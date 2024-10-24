@@ -330,7 +330,7 @@ export class ListaCampeonatosComponent implements OnInit {
   deleteCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
       if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
-        this.CampeonatoService.deleteCampeonato(this.currentCampeonatoId).subscribe(() => {
+        this.CampeonatoService.deleteCampeonatoById(this.currentCampeonatoId).subscribe(() => {
           console.log('Campeonato eliminado con éxito');
           this.loadCampeonato();
           this.dialog.closeAll();

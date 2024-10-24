@@ -44,12 +44,9 @@ export class CampeonatoService {
     return this.http.post<Campeonato>(`${this.campeonatoUrl}`, campeonato);
   }
 
-  //NO IMPLEMENTADO
-  /*
   deleteCampeonatoById(campeonatoId: number): Observable<void> {
     return this.http.delete<void>(`${this.campeonatoUrl}/${campeonatoId}`);
   }
-  */
 
   deleteCampeonato(campeonato: Campeonato): Observable<void> {
     return this.http.delete<void>(`${this.campeonatoUrl}`, {
