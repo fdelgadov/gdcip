@@ -1,4 +1,6 @@
 <div class="container player-management">
+    <app-confirmation #confirmationSuccess [message]="'¡Jugador guardado exitosamente!'" [type]="'success'"></app-confirmation>
+    <app-confirmation #confirmationDeleteSuccess [message]="'¡Jugador removido exitosamente!'" [type]="'error'"></app-confirmation>
     <div class="container bg-success rounded-4 m-3">
         <h1 class="title bg-success text-white p-2">Jugadores</h1>
     </div>
@@ -77,7 +79,10 @@
                         <div class="form-row">
                             <div class="form-group col-md-6">
                                 <label for="position">Posición de jugador</label>
-                                <input id="position" type="text" class="form-control" formControlName="position" />
+                                <ng-select class="w-100" [items]="posiciones" bindLabel="label" bindValue="value"
+                                    formControlName="position" placeholder="Selecciona una posición"
+                                    [searchable]="false">
+                                </ng-select>
                             </div>
 
                             <div class="form-group col-md-6">
@@ -103,10 +108,13 @@
                             <div class="form-group col-md-6">
                                 <label for="email">Email *</label>
                                 <input id="email" type="email" class="form-control" formControlName="email" />
-                                <div *ngIf="playerForm.get('email')?.invalid && playerForm.get('email')?.touched" class="text-danger">
-                                    <span *ngIf="playerForm.get('email')?.errors?.['required']">Campo obligatorio.</span>
-                                    <span *ngIf="playerForm.get('email')?.errors?.['email']">Formato de email no válido.</span>
-                                  </div>
+                                <div *ngIf="playerForm.get('email')?.invalid && playerForm.get('email')?.touched"
+                                    class="text-danger">
+                                    <span *ngIf="playerForm.get('email')?.errors?.['required']">Campo
+                                        obligatorio.</span>
+                                    <span *ngIf="playerForm.get('email')?.errors?.['email']">Formato de email no
+                                        válido.</span>
+                                </div>
                             </div>
                         </div>
 
@@ -134,6 +142,16 @@
                         <button type="button" class="btn btn-success" (click)="savePlayer()">
                             {{ isEditing ? "Actualizar" : "Guardar" }}
                         </button>
+                        <!-- Popup de Confirmación de Guardar -->
+                        <app-confirmation-popup #confirmationPopup
+                            [message]="'¿Estás seguro de que deseas guardar los cambios?'"
+                            (confirmAction)="onConfirmSave()" (cancelAction)="onCancelSave()">
+                        </app-confirmation-popup>
+                        <!-- Popup de Confirmación de Eliminar -->
+                        <app-confirmation-popup #confirmationDelete
+                            [message]="'¿Estás seguro de que deseas eliminar este jugador?'"
+                            (confirmAction)="onConfirmDelete()" (cancelAction)="onCancelDelete()">
+                        </app-confirmation-popup>
                     </div>
                 </div>
             </div>

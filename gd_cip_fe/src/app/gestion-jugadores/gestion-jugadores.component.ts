@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
 import { EquipoService, Equipo } from '../services/equipo.service';
+import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
+import { ConfirmationComponent } from '../confirmation/confirmation.component';
 
 interface Player {
   id?: number;
@@ -27,6 +29,22 @@ interface Player {
 
 export class GestionJugadoresComponent implements OnInit {
   @ViewChild('playerDialog') playerDialog!: TemplateRef<any>;
+  //Confirmación de guardado
+  @ViewChild('confirmationPopup') confirmationPopup!: ConfirmationPopupComponent;
+  @ViewChild('confirmationSuccess') confirmationSuccess!: ConfirmationComponent;
+
+  //Confirmación de eliminación
+  @ViewChild('confirmationDelete') confirmationDelete!: ConfirmationPopupComponent;
+  @ViewChild('confirmationDeleteSuccess') confirmationDeleteSuccess!: ConfirmationComponent;
+
+  posiciones = [
+    { label: 'Delantero', value: 'delantero' },
+    { label: 'Centrocampista', value: 'centrocampista' },
+    { label: 'Defensa', value: 'defensa' },
+    { label: 'Portero', value: 'portero' }
+  ];
+
+  selectedPlayer: any;
 
   @Input() esAdministrador: boolean = true;
 
@@ -102,37 +120,53 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
   savePlayer(): void {
-    if (this.playerForm.invalid) {
-      // Si el formulario no es válido, marcar todos los campos como tocados para mostrar errores
-      this.playerForm.markAllAsTouched();
-      return;
-    }
+    this.confirmationPopup.show();  // Muestra el popup de confirmación
+  }
+
+  onConfirmSave(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
       const updatedPlayer: Player = { id: this.currentPlayerId, ...this.playerForm.value };
       this.playerService.updatePlayer(updatedPlayer).subscribe(() => {
         this.loadPlayers();
         this.dialog.closeAll();
+        this.confirmationSuccess.show();
       });
     } else {
       const newPlayer: Player = { ...this.playerForm.value };
       this.playerService.addPlayer(newPlayer).subscribe(() => {
         this.loadPlayers();
         this.dialog.closeAll();
+        this.confirmationSuccess.show();
       });
     }
   }
 
-  closeDialog(): void {
-    this.dialog.closeAll();
+  onCancelSave(): void {
+    console.log('Cancelado');
   }
 
   deletePlayer(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
+      this.confirmationDelete.show();  // Muestra el popup de confirmación para eliminar
+    }
+  }
+  
+  onConfirmDelete(): void {
+    if (this.isEditing && this.currentPlayerId !== undefined) {
       this.playerService.deletePlayer(this.currentPlayerId).subscribe(() => {
         this.loadPlayers();
         this.dialog.closeAll();
+        this.confirmationDeleteSuccess.show();  // Muestra popup de éxito después de eliminar
       });
     }
+  }
+
+  onCancelDelete(): void {
+    console.log('  cancelado');
+  }
+
+  closeDialog(): void {
+    this.dialog.closeAll();
   }
 
   filterPlayers(): void {
