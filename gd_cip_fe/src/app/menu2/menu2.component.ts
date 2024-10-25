@@ -61,7 +61,6 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
-
       //Get Campeonato de forma asíncrona
       this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
 
@@ -98,13 +97,7 @@ export class Menu2Component implements OnInit {
     ])
     .pipe(takeUntil(this.destroy$))
     .subscribe(([equipoCampeonatoData, equiposData]) => {
-      //console.log("equipoCampeonato", equipoCampeonatoData)
-      //console.log("equiposData", equiposData)
-      let equipos: any[] = []
-      equipoCampeonatoData.forEach(element => {
-        equipos.push(equiposData.filter(equipo => equipo.id == element.equipoId)[0])
-      })
-      //console.log("equipos", equipos)
+      let equipos = this.campeonatoService.getEquiposEnCampeonato(equiposData, equipoCampeonatoData)
       this.gs.updateEquipoCampeonato(equipos)
     });
   }
