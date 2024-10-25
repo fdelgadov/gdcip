@@ -38,4 +38,9 @@ public class CampeonatoController {
     public void deleteCampeonato(@RequestBody Campeonato campeonato){
         campeonatoService.deleteCampeonato(campeonato);
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteCampeonatoById(@PathVariable Long id){
+        campeonatoService.deleteCampeonatoById(id);
+    }
 }

@@ -43,7 +43,7 @@ export class ClasificacionVoleyComponent {
         this.loadClasificacionData(); 
       }
     });*/
-    this.selectedCampeonatoId = this.campeonato.id
+    this.selectedCampeonatoId = this.campeonato.id;
     this.loadClasificacionData()
     this.gs.updatePartido$.subscribe(() => {
       this.loadClasificacionData();
@@ -84,7 +84,7 @@ export class ClasificacionVoleyComponent {
           f: d.clasificacionDet.claDetGolesFavor ?? 0,
           c: d.clasificacionDet.claDetGolesContra ?? 0,
           ds: d.clasificacionDet.claDetEmpates ?? 0,//Diferencia de sets
-          dp: d.clasificacionDet.claDetDiferenciaGoles ?? 0//Diferencia de puntos
+          dp: d.clasificacionDet.claDetDiferenciaPuntos ?? 0//Diferencia de puntos
         }));
 
         let lastPosition = this.allTeamsDataSource.length;
