@@ -3,6 +3,7 @@ import { PartidosService, PartidoDTO } from '../services/partidos.service';
 import { GlobalService } from '../services/global.service';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
+import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 import { take } from 'rxjs';
 
 import * as moment from 'moment';
@@ -56,8 +57,10 @@ export class TablaPartidosComponent implements OnInit {
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
+  @ViewChild('confirmationPopup') confirmationPopup!: ConfirmationPopupComponent;
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
+  fechaSeleccionadaParaEliminar: string | null = null;
 
   constructor(
     private partidosService: PartidosService,
@@ -79,7 +82,7 @@ export class TablaPartidosComponent implements OnInit {
   loadMatches(): void {
 
     this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe((data) => {
-      console.log(data);
+      console.log('Partidos de campeonato',data);
 
       /*
       const filteredData = data.filter((match: any) => {
@@ -140,42 +143,51 @@ export class TablaPartidosComponent implements OnInit {
 
   // Método para remover la fecha seleccionada y los partidos asociados
   removeFecha(fechaSeleccionada: string): void {
-    const index = this.matchDates.findIndex(date => date.fecha === fechaSeleccionada);
+    this.fechaSeleccionadaParaEliminar = fechaSeleccionada;
+    this.confirmationPopup.show(); // Muestra el popup de confirmación
+  }
+
+  // Se ejecuta cuando se confirma la eliminación de una fecha
+  handleConfirmDelete(): void {
+    if (!this.fechaSeleccionadaParaEliminar) {
+      return;
+    }
+
+    const index = this.matchDates.findIndex(date => date.fecha === this.fechaSeleccionadaParaEliminar);
 
     if (index < 0) {
       console.error('Fecha no encontrada o no hay fechas para eliminar.');
       return;
     }
 
-    const confirmation = window.confirm(`¿Estás seguro de que deseas eliminar la fecha ${fechaSeleccionada} y todos los partidos asociados?`);
+    const partidosIds = this.matchDates[index].partidos
+      .map(partido => partido.id)
+      .filter(id => id !== undefined);
 
-    if (confirmation) {
-      const partidosIds = this.matchDates[index].partidos
-        .map(partido => partido.id)
-        .filter(id => id !== undefined);
-
-      if (partidosIds.length === 0) {
-        console.error('No hay partidos con ID válido para eliminar.');
-        return;
-      }
-
-      partidosIds.forEach(partidoId => {
-        this.partidosService.deletePartido(partidoId as number).subscribe(
-          (response) => {
-            console.log(`Partido con ID ${partidoId} eliminado de la base de datos:`, response);
-            this.matchDates.splice(index, 1);
-            // Asegúrate de limpiar selectedDate si es necesario
-            if (this.selectedDate === fechaSeleccionada) {
-              this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
-            }
-          },
-          (error) => {
-            console.error(`Error eliminando partido con ID ${partidoId}:`, error);
+    partidosIds.forEach(partidoId => {
+      this.partidosService.deletePartido(partidoId as number).subscribe(
+        () => {
+          console.log(`Partido con ID ${partidoId} eliminado de la base de datos.`);
+          this.matchDates.splice(index, 1);
+          if (this.selectedDate === this.fechaSeleccionadaParaEliminar) {
+            this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
           }
-        );
-      });
-    }
-    this.confirmation.show();
+          this.confirmation.show(); // Muestra el mensaje de confirmación de eliminación
+        },
+        (error) => {
+          console.error(`Error eliminando partido con ID ${partidoId}:`, error);
+        }
+      );
+    });
+
+    this.fechaSeleccionadaParaEliminar = null; // Reinicia la variable
+    this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : ''; // Actualiza la fecha seleccionada
+  }
+
+  // Se ejecuta si se cancela la eliminación
+  handleCancelDelete(): void {
+    this.fechaSeleccionadaParaEliminar = null;
+    console.log('Eliminación cancelada.');
   }
 
   // Maneja el cambio en el input de tipo date para modificar la fecha de los partidos
@@ -203,8 +215,8 @@ export class TablaPartidosComponent implements OnInit {
       tipoResultado: 'PREPARACION',
       marcadorEquipo1: 0,
       marcadorEquipo2: 0,
-      equipo1: null,
-      equipo2: null,
+      equipo1: 0,
+      equipo2: 0,
     };
 
     this.partidosService.addPartido(newMatch).subscribe(
@@ -241,7 +253,6 @@ export class TablaPartidosComponent implements OnInit {
       }
     );
   }
-
 
   openOptions(match: Match): void {
     const modalElement = document.getElementById('matchModal');

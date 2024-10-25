@@ -37,7 +37,7 @@ export class GlobalService {
   equiposEnCampeonato$: Observable<Map<number, Equipo>> = this.equiposEnCampeonatoSubject.asObservable()
   */
 
-  private equiposEnCampeonatoSubject = new BehaviorSubject<any>([])
+  private equiposEnCampeonatoSubject = new BehaviorSubject<Equipo[]>([])
   equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
 
   public partidoFutbolEstado = {

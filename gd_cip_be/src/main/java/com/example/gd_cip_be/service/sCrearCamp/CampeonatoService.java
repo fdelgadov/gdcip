@@ -35,4 +35,9 @@ public class CampeonatoService {
         ccr.delete(new ClasificacionCab(campeonato.getId()));
         campeonatoRepository.delete(campeonato);
     }
+
+    public void deleteCampeonatoById(Long id){
+        ccr.deleteById(id);
+        campeonatoRepository.deleteById(id);
+    }
 }
