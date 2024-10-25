@@ -16,42 +16,36 @@
           <!-- Selección de fecha -->
           <select class="form-select me-2" [(ngModel)]="selectedDate" (change)="onDateSelectChange($event)">
             <option *ngFor="let date of matchDates; let i = index" [value]="date.fecha">
-              {{ matchDates.indexOf(date) + 1 }}°   fecha
+              {{ matchDates.indexOf(date) + 1 }}° fecha
             </option>
           </select>
           <!-- Input de fecha formateada -->
-          <input type="date" class="form-control me-2" [(ngModel)]="selectedDate" (change)="onDateChange($event)"/>
+          <input type="date" class="form-control me-2" [(ngModel)]="selectedDate" (change)="onDateChange($event)" />
           <!-- Botón para eliminar fecha -->
-          <button *ngIf="matchDates.length > 0" class="btn btn-danger me-2" (click)="removeFecha(selectedDate)" style="font-weight: bold;">
-            <i class="bi bi-dash-lg"></i>
+          <button *ngIf="matchDates.length > 0" class="btn btn-danger me-2" (click)="removeFecha(selectedDate)">
+            <i class="bi bi-dash"></i>
           </button>
-          <!-- Componente de confirmación -->
-          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente'" [type]="'info'"></app-confirmation>
+          <!-- Popup de confirmación para eliminar fecha -->
+          <app-confirmation-popup #confirmationPopup [message]="'¿Estás seguro de eliminar la fecha y todos sus partidos?'"
+            (confirmAction)="handleConfirmDelete()" (cancelAction)="handleCancelDelete()">
+          </app-confirmation-popup>
+
+          <!-- Mensaje de confirmación tras eliminar -->
+          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente!'"
+            type="success"></app-confirmation>
         </div>
       </div>
     </div>
   </div>
-  <button
-    *ngIf="selectedDate"
-    class="btn btn-success w-100 mb-2"
-    (click)="addMatch()"
-  >
+  <button *ngIf="selectedDate" class="btn btn-success w-100 mb-2" (click)="addMatch()">
     AGREGAR PARTIDO
   </button>
   <div *ngIf="matchDates.length === 0" class="no-matches">No hay partidos</div>
   <div *ngFor="let date of matchDates">
     <div *ngIf="date.fecha === selectedDate">
-      <div
-        *ngFor="let match of date.partidos"
-        class="match row align-items-center mb-3"
-      >
+      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
         <div class="team col text-center" (click)="openTeamModal()">
-          <img
-            *ngIf="match.team1Icon"
-            [src]="match.team1Icon"
-            alt="Team Icon"
-            class="img-fluid"
-          />
+          <img *ngIf="match.team1Icon" [src]="match.team1Icon" alt="Team Icon" class="img-fluid" />
           <i *ngIf="!match.team1Icon" class="bi bi-trophy-fill"></i>
           <div class="align-middle">
             <span class="align-middle">{{ match.team1 }}</span>
@@ -61,12 +55,7 @@
           {{ match.score1 }} : {{ match.score2 }}
         </div>
         <div class="team col text-center" (click)="openTeamModal()">
-          <img
-            *ngIf="match.team2Icon"
-            [src]="match.team2Icon"
-            alt="Team Icon"
-            class="img-fluid"
-          />
+          <img *ngIf="match.team2Icon" [src]="match.team2Icon" alt="Team Icon" class="img-fluid" />
           <i *ngIf="!match.team2Icon" class="bi bi-trophy-fill"></i>
           <div class="align-middle">
             <span class="align-middle">{{ match.team2 }}</span>
@@ -75,14 +64,11 @@
         <!-- <div class="group col-12 text-center mt-2">
           {{ match.group }}
         </div> -->
-        <div
-          class="status col-12 text-center mt-2"
-          [ngClass]="{
+        <div class="status col-12 text-center mt-2" [ngClass]="{
             finalized: match.status === partidoFutbolEstado.REALIZADO,
             'in-progress': match.status === partidoFutbolEstado.EN_VIVO,
             'not-started': match.status === partidoFutbolEstado.NO_REALIZADO
-          }"
-        >
+          }">
           {{ match.status }}
         </div>
       </div>
@@ -90,31 +76,18 @@
   </div>
 
   <!-- Modal para opciones-->
-  <div
-    class="modal fade"
-    id="matchModal"
-    tabindex="-1"
-    aria-labelledby="modalLabel"
-    aria-hidden="true"
-  >
+  <div class="modal fade" id="matchModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-body">
-          <app-editar-resultado (onGuardarExitoso)="handleGuardarExitoso($event)"
-            [campeonato]="campeonato"/>
+          <app-editar-resultado (onGuardarExitoso)="handleGuardarExitoso($event)" [campeonato]="campeonato" />
         </div>
       </div>
     </div>
   </div>
 
   <!-- Modal para elegir equipo-->
-  <div
-    class="modal fade"
-    id="teamModal"
-    tabindex="-1"
-    aria-labelledby="modalLabel"
-    aria-hidden="true"
-  >
+  <div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-body">

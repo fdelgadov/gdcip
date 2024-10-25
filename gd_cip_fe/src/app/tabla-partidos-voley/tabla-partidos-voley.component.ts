@@ -2,6 +2,7 @@ import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from '../services/global.service';
 import { PartidosVolleyService, VoleyMatchDTO } from '../services/partidos-volley.service';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
+import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 
 import * as moment from 'moment';
 import { Campeonato } from '../services/campeonato.service';
@@ -25,9 +26,11 @@ export class TablaPartidosVoleyComponent implements OnInit {
   isEditarPartidoModalOpen = false
 
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
+  @ViewChild('confirmationPopup') confirmationPopup!: ConfirmationPopupComponent;
   @ViewChild(EditarResultadoVoleyComponent) editarResultadoVoley!: EditarResultadoVoleyComponent
 
   partidoVoleyEstado = this.gs.partidoFutbolEstado;
+  fechaSeleccionadaParaEliminar: string | null = null;  
 
   constructor (
     private gs: GlobalService,
@@ -58,7 +61,6 @@ export class TablaPartidosVoleyComponent implements OnInit {
         };
       });
       
-
       this.matchDates = this.groupMatchesByDate(this.matches);
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
       this.filterMatchesByDate();
@@ -100,41 +102,61 @@ export class TablaPartidosVoleyComponent implements OnInit {
     this.matches = this.matchDates.find(date => date.fecha === this.selectedDate)?.partidos || [];
   }
 
-  // Remueve la fecha seleccionada y los partidos asociados
+  // Método para remover la fecha seleccionada y mostrar el popup de confirmación
   removeFecha(fechaSeleccionada: string): void {
-    const index = this.matchDates.findIndex((date) => date.fecha === fechaSeleccionada);
+    this.fechaSeleccionadaParaEliminar = fechaSeleccionada;
+    this.confirmationPopup.show(); // Muestra el popup de confirmación
+  }
+
+  // Se ejecuta cuando se confirma la eliminación de una fecha
+  handleConfirmDelete(): void {
+    if (!this.fechaSeleccionadaParaEliminar) {
+      return;
+    }
+
+    const index = this.matchDates.findIndex(date => date.fecha === this.fechaSeleccionadaParaEliminar);
 
     if (index < 0) {
       console.error('Fecha no encontrada o no hay fechas para eliminar.');
       return;
     }
 
-    const confirmation = window.confirm(`¿Estás seguro de que deseas eliminar la fecha ${fechaSeleccionada} y todos los partidos asociados?`);
-    if (confirmation) {
-      const partidosIds = this.matchDates[index].partidos
-        .map(partido => partido.id)
-        .filter(id => id !== undefined);
+    const partidosIds = this.matchDates[index].partidos
+      .map(partido => partido.id)
+      .filter(id => id !== undefined);
 
-      if (partidosIds.length === 0) {
-        console.error('No hay partidos con ID válido para eliminar.');
-        return;
-      }
-
-      partidosIds.forEach((partidoId) => {
-        this.pvs.deleteById(partidoId as number).subscribe(
-          () => {
-            console.log(`Partido con ID ${partidoId} eliminado.`);
-            this.matchDates.splice(index, 1);
-            this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
-            this.filterMatchesByDate();
-          },
-          (error) => {
-            console.error(`Error eliminando partido con ID ${partidoId}:`, error);
-          }
-        );
-      });
+    if (partidosIds.length === 0) {
+      console.error('No hay partidos con ID válido para eliminar.');
+      return;
     }
-    this.confirmation.show();
+
+    // Eliminar los partidos uno por uno
+    partidosIds.forEach(partidoId => {
+      this.pvs.deleteById(partidoId as number).subscribe(
+        () => {
+          console.log(`Partido con ID ${partidoId} eliminado.`);
+
+          // Después de eliminar todos los partidos, eliminar la fecha
+          if (partidoId === partidosIds[partidosIds.length - 1]) {
+            this.matchDates.splice(index, 1); // Elimina la fecha
+            this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : ''; // Actualiza la fecha seleccionada
+            this.filterMatchesByDate();
+            console.log(`Fecha ${this.fechaSeleccionadaParaEliminar} eliminada.`);
+          }
+        },
+        (error) => {
+          console.error(`Error eliminando partido con ID ${partidoId}:`, error);
+        }
+      );
+    });
+
+    this.fechaSeleccionadaParaEliminar = null; // Reinicia la variable
+  }
+
+  // Se ejecuta si se cancela la eliminación
+  handleCancelDelete(): void {
+    this.fechaSeleccionadaParaEliminar = null;
+    console.log('Eliminación cancelada.');
   }
 
   // Agregar un nuevo partido
@@ -158,7 +180,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
       estado: 'PREPARACION',
       equipo1Id: 0,
       equipo2Id: 0,
-      numeroSets: 1,
+      numeroSets: 3,
     };
 
     this.pvs.save(newMatch).subscribe(
@@ -185,40 +207,31 @@ export class TablaPartidosVoleyComponent implements OnInit {
   }
 
   shouldDisplaySet(setNumber: number, match: VoleyMatchDTO): boolean {
-    // Contamos cuántos sets ha ganado cada equipo
-    let equipo1Wins = 0;
-    let equipo2Wins = 0;
-
-    if (setNumber === 3) {
-      if (match.puntaje11 > match.puntaje12) equipo1Wins++;
-      else if (match.puntaje12 > match.puntaje11) equipo2Wins++;
-  
-      if (match.puntaje21 > match.puntaje22) equipo1Wins++;
-      else if (match.puntaje22 > match.puntaje21) equipo2Wins++;
-  
-      // Si alguno de los dos equipos ha ganado al menos 2 sets, mostramos el tercer set con marcador 0-0 si no se ha jugado
-      return equipo1Wins >= 2 || equipo2Wins >= 2 || match.puntaje31 > 0;
-    }
-    if (setNumber === 5) {
-      if (match.puntaje11 > match.puntaje12) equipo1Wins++;
-      else if (match.puntaje12 > match.puntaje11) equipo2Wins++;
-  
-      if (match.puntaje21 > match.puntaje22) equipo1Wins++;
-      else if (match.puntaje22 > match.puntaje21) equipo2Wins++;
-  
-      if (match.puntaje31 > match.puntaje32) equipo1Wins++;
-      else if (match.puntaje32 > match.puntaje31) equipo2Wins++;
-  
-      if (match.puntaje41 > match.puntaje42) equipo1Wins++;
-      else if (match.puntaje42 > match.puntaje41) equipo2Wins++;
-  
-      // Si alguno de los dos equipos ha ganado al menos 3 sets, mostramos el quinto set con marcador 0-0 si no se ha jugado
-      return equipo1Wins >= 3 || equipo2Wins >= 3 || match.puntaje51 > 0;
-    }
-    return true; // Siempre mostrar el set 1 y set 2
+    // Simplemente muestra el set si el número del set es menor o igual al número de sets configurados en el partido
+    return setNumber <= match.numeroSets;
   }
-  
 
+  // Calcula la cantidad de sets ganados por un equipo en el partido
+  calculateSetsWon(match: VoleyMatchDTO, equipo: 'equipo1' | 'equipo2'): number {
+    let setsWon = 0;
+    
+    if (equipo === 'equipo1') {
+      if (match.puntaje11 > match.puntaje12) setsWon++;
+      if (match.puntaje21 > match.puntaje22) setsWon++;
+      if (match.puntaje31 > match.puntaje32) setsWon++;
+      if (match.puntaje41 > match.puntaje42) setsWon++;
+      if (match.puntaje51 > match.puntaje52) setsWon++;
+    } else {
+      if (match.puntaje12 > match.puntaje11) setsWon++;
+      if (match.puntaje22 > match.puntaje21) setsWon++;
+      if (match.puntaje32 > match.puntaje31) setsWon++;
+      if (match.puntaje42 > match.puntaje41) setsWon++;
+      if (match.puntaje52 > match.puntaje51) setsWon++;
+    }
+
+    return setsWon;
+  }
+    
   openOptions(match: any): void {
     const modal = new bootstrap.Modal(document.getElementById('matchModal'), {
       keyboard: false,

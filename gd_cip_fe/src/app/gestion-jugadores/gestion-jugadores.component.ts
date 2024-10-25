@@ -1,9 +1,10 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
 import { EquipoService, Equipo } from '../services/equipo.service';
-
+import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
+import { ConfirmationComponent } from '../confirmation/confirmation.component';
 
 interface Player {
   id?: number;
@@ -28,6 +29,22 @@ interface Player {
 
 export class GestionJugadoresComponent implements OnInit {
   @ViewChild('playerDialog') playerDialog!: TemplateRef<any>;
+  //Confirmación de guardado
+  @ViewChild('confirmationPopup') confirmationPopup!: ConfirmationPopupComponent;
+  @ViewChild('confirmationSuccess') confirmationSuccess!: ConfirmationComponent;
+
+  //Confirmación de eliminación
+  @ViewChild('confirmationDelete') confirmationDelete!: ConfirmationPopupComponent;
+  @ViewChild('confirmationDeleteSuccess') confirmationDeleteSuccess!: ConfirmationComponent;
+
+  posiciones = [
+    { label: 'Delantero', value: 'delantero' },
+    { label: 'Centrocampista', value: 'centrocampista' },
+    { label: 'Defensa', value: 'defensa' },
+    { label: 'Portero', value: 'portero' }
+  ];
+
+  selectedPlayer: any;
 
   @Input() esAdministrador: boolean = true;
 
@@ -50,22 +67,22 @@ export class GestionJugadoresComponent implements OnInit {
     private equipoService: EquipoService
   ) {
     this.playerForm = this.fb.group({
-      name: [''],
+      name: ['', Validators.required],
       shortName: [''], // BORRAR
-      codCIP: [''],
+      codCIP: ['', Validators.required],
       position: [''],
       number: [''], // BORRAR
       codFam: [''],
       document: [''],
       birthDate: [''],
       phone: [''],
-      email: [''],  // Añadir email al formulario
-      equipoID: ['']  // Añadir equipoID al formulario
+      email: ['', [Validators.required, Validators.email]],  // Añadir email al formulario
+      equipoID: [null, Validators.required]  // Añadir equipoID al formulario
     });
   }
 
   ngOnInit(): void {
-    this.selectedTeam = 0;  // Inicializar con 'Todos' seleccionado
+    this.selectedTeam = null;  // Inicializar con 'Todos' seleccionado
     this.loadPlayers();
     this.loadEquipos();
   }
@@ -87,7 +104,6 @@ export class GestionJugadoresComponent implements OnInit {
       this.equipos.sort((a, b) => a.nombre.localeCompare(b.nombre));
       
     });
-
   }
 
   openAddPlayerDialog(): void {
@@ -104,32 +120,53 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
   savePlayer(): void {
+    this.confirmationPopup.show();  // Muestra el popup de confirmación
+  }
+
+  onConfirmSave(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
       const updatedPlayer: Player = { id: this.currentPlayerId, ...this.playerForm.value };
       this.playerService.updatePlayer(updatedPlayer).subscribe(() => {
         this.loadPlayers();
         this.dialog.closeAll();
+        this.confirmationSuccess.show();
       });
     } else {
       const newPlayer: Player = { ...this.playerForm.value };
       this.playerService.addPlayer(newPlayer).subscribe(() => {
         this.loadPlayers();
         this.dialog.closeAll();
+        this.confirmationSuccess.show();
       });
     }
   }
 
-  closeDialog(): void {
-    this.dialog.closeAll();
+  onCancelSave(): void {
+    console.log('Cancelado');
   }
 
   deletePlayer(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
+      this.confirmationDelete.show();  // Muestra el popup de confirmación para eliminar
+    }
+  }
+  
+  onConfirmDelete(): void {
+    if (this.isEditing && this.currentPlayerId !== undefined) {
       this.playerService.deletePlayer(this.currentPlayerId).subscribe(() => {
         this.loadPlayers();
         this.dialog.closeAll();
+        this.confirmationDeleteSuccess.show();  // Muestra popup de éxito después de eliminar
       });
     }
+  }
+
+  onCancelDelete(): void {
+    console.log('  cancelado');
+  }
+
+  closeDialog(): void {
+    this.dialog.closeAll();
   }
 
   filterPlayers(): void {
@@ -147,9 +184,4 @@ export class GestionJugadoresComponent implements OnInit {
       this.filteredPlayers = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
   }
-  
-  
-
-
 }
-
