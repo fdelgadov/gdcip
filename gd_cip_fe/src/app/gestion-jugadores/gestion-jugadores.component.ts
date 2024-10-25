@@ -120,7 +120,12 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
   savePlayer(): void {
-    this.confirmationPopup.show();  // Muestra el popup de confirmación
+    if (this.playerForm.invalid) {
+      this.playerForm.markAllAsTouched();
+      return;
+    }
+    
+    this.confirmationPopup.show(); 
   }
 
   onConfirmSave(): void {
