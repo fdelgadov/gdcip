@@ -11,22 +11,14 @@
                     </span>
                 </div>
                 <input type="text" class="form-control" placeholder="Buscar jugador" [(ngModel)]="searchTerm"
-                    (ngModelChange)="filterPlayers()">
+                    (ngModelChange)="filterPlayers()" />
             </div>
         </div>
 
         <!-- Columna para el selector de equipos -->
         <div class="col-md-4 d-flex">
-            <ng-select class="w-100"
-                       [items]="equipos"
-                       bindLabel="nombre"
-                       bindValue="id"
-                       [(ngModel)]="selectedTeam"
-                       placeholder="Selecciona un equipo"
-                       (change)="filterByTeam()"
-                       [searchable]="true">
-                <!-- Opción para listar todos los jugadores -->
-                <ng-option [value]="0">Todos los equipos</ng-option>
+            <ng-select class="w-100" [items]="equipos" bindLabel="nombre" bindValue="id" [(ngModel)]="selectedTeam"
+                placeholder="Selecciona un equipo" (change)="filterByTeam()" [searchable]="true">
             </ng-select>
         </div>
 
@@ -36,9 +28,8 @@
                 <i class="bi bi-plus"></i> Añadir un jugador
             </button>
         </div>
-
     </div>
-    
+
     <div class="row">
         <div class="col-md-6">
             <p>Total: {{ filteredPlayers.length }}</p>
@@ -56,7 +47,9 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title">{{ isEditing ? 'Editar Jugador' : 'Añadir Jugador' }}</h1>
+                    <h1 class="modal-title">
+                        {{ isEditing ? "Editar Jugador" : "Añadir Jugador" }}
+                    </h1>
                     <button type="button" class="close" (click)="closeDialog()">
                         <span>&times;</span>
                     </button>
@@ -65,68 +58,82 @@
                     <form [formGroup]="playerForm" class="form-horizontal">
                         <div class="form-row">
                             <div class="form-group col-md-6">
-                                <label for="name">Nombre del jugador</label>
-                                <input id="name" type="text" class="form-control" formControlName="name">
+                                <label for="name">Nombre del jugador *</label>
+                                <input id="name" type="text" class="form-control" formControlName="name" />
+                                <div *ngIf="playerForm.get('name')?.invalid && playerForm.get('name')?.touched"
+                                    class="text-danger">
+                                    Campo obligatorio
+                                </div>
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="codCIP">COD. CIP / COD. INVITADO</label>
-                                <input id="codCIP" type="text" class="form-control" formControlName="codCIP">
+                                <label for="codCIP">COD. CIP / COD. INVITADO *</label>
+                                <input id="codCIP" type="text" class="form-control" formControlName="codCIP" />
+                                <div *ngIf="playerForm.get('codCIP')?.invalid && playerForm.get('codCIP')?.touched"
+                                    class="text-danger">
+                                    Campo obligatorio.
+                                </div>
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-6">
                                 <label for="position">Posición de jugador</label>
-                                <input id="position" type="text" class="form-control" formControlName="position">
+                                <input id="position" type="text" class="form-control" formControlName="position" />
                             </div>
-                            
+
                             <div class="form-group col-md-6">
                                 <label for="codFam">COD. FAMILIAR</label>
-                                <input id="codFam" type="text" class="form-control" formControlName="codFam">
+                                <input id="codFam" type="text" class="form-control" formControlName="codFam" />
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-6">
                                 <label for="document">Documento</label>
-                                <input id="document" type="text" class="form-control" formControlName="document">
+                                <input id="document" type="text" class="form-control" formControlName="document" />
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="birthDate">Fecha de nacimiento</label>
-                                <input id="birthDate" type="date" class="form-control" formControlName="birthDate">
+                                <input id="birthDate" type="date" class="form-control" formControlName="birthDate" />
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-6">
                                 <label for="phone">Teléfono</label>
-                                <input id="phone" type="text" class="form-control" formControlName="phone">
+                                <input id="phone" type="text" class="form-control" formControlName="phone" />
                             </div>
                             <div class="form-group col-md-6">
-                                <label for="email">Email</label>
-                                <input id="email" type="email" class="form-control" formControlName="email">
+                                <label for="email">Email *</label>
+                                <input id="email" type="email" class="form-control" formControlName="email" />
+                                <div *ngIf="playerForm.get('email')?.invalid && playerForm.get('email')?.touched" class="text-danger">
+                                    <span *ngIf="playerForm.get('email')?.errors?.['required']">Campo obligatorio.</span>
+                                    <span *ngIf="playerForm.get('email')?.errors?.['email']">Formato de email no válido.</span>
+                                  </div>
                             </div>
                         </div>
-                        
+
                         <div class="form-row">
                             <div class="form-group col-md-12">
-                                <label for="equipoID">Equipo</label>
-                                <ng-select class="w-100"
-                                           [items]="equipos"
-                                           bindLabel="nombre"
-                                           bindValue="id"
-                                           formControlName="equipoID"
-                                           placeholder="Selecciona un equipo"
-                                           [searchable]="true">
+                                <label for="equipoID">Equipo *</label>
+                                <ng-select class="w-100" [items]="equipos" bindLabel="nombre" bindValue="id"
+                                    formControlName="equipoID" placeholder="Selecciona un equipo" [searchable]="true">
                                     <!-- Opción para listar todos los equipos -->
                                     <ng-option [value]="0">Todos los equipos</ng-option>
                                 </ng-select>
+                                <div *ngIf="playerForm.get('equipoID')?.invalid && playerForm.get('equipoID')?.touched"
+                                    class="text-danger">
+                                    Campo obligatorio.
+                                </div>
                             </div>
                         </div>
                     </form>
                 </div>
                 <div *ngIf="esAdministrador">
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" (click)="deletePlayer()">Quitar</button>
-                        <button type="button" class="btn btn-success" (click)="savePlayer()">{{ isEditing ? 'Actualizar' :
-                            'Guardar' }}</button>
+                        <button type="button" class="btn btn-secondary" (click)="deletePlayer()">
+                            Quitar
+                        </button>
+                        <button type="button" class="btn btn-success" (click)="savePlayer()">
+                            {{ isEditing ? "Actualizar" : "Guardar" }}
+                        </button>
                     </div>
                 </div>
             </div>

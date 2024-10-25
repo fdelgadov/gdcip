@@ -1,9 +1,8 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
 import { EquipoService, Equipo } from '../services/equipo.service';
-
 
 interface Player {
   id?: number;
@@ -50,22 +49,22 @@ export class GestionJugadoresComponent implements OnInit {
     private equipoService: EquipoService
   ) {
     this.playerForm = this.fb.group({
-      name: [''],
+      name: ['', Validators.required],
       shortName: [''], // BORRAR
-      codCIP: [''],
+      codCIP: ['', Validators.required],
       position: [''],
       number: [''], // BORRAR
       codFam: [''],
       document: [''],
       birthDate: [''],
       phone: [''],
-      email: [''],  // Añadir email al formulario
-      equipoID: ['']  // Añadir equipoID al formulario
+      email: ['', [Validators.required, Validators.email]],  // Añadir email al formulario
+      equipoID: [null, Validators.required]  // Añadir equipoID al formulario
     });
   }
 
   ngOnInit(): void {
-    this.selectedTeam = 0;  // Inicializar con 'Todos' seleccionado
+    this.selectedTeam = null;  // Inicializar con 'Todos' seleccionado
     this.loadPlayers();
     this.loadEquipos();
   }
@@ -87,7 +86,6 @@ export class GestionJugadoresComponent implements OnInit {
       this.equipos.sort((a, b) => a.nombre.localeCompare(b.nombre));
       
     });
-
   }
 
   openAddPlayerDialog(): void {
@@ -104,6 +102,11 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
   savePlayer(): void {
+    if (this.playerForm.invalid) {
+      // Si el formulario no es válido, marcar todos los campos como tocados para mostrar errores
+      this.playerForm.markAllAsTouched();
+      return;
+    }
     if (this.isEditing && this.currentPlayerId !== undefined) {
       const updatedPlayer: Player = { id: this.currentPlayerId, ...this.playerForm.value };
       this.playerService.updatePlayer(updatedPlayer).subscribe(() => {
@@ -147,9 +150,4 @@ export class GestionJugadoresComponent implements OnInit {
       this.filteredPlayers = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
   }
-  
-  
-
-
 }
-
