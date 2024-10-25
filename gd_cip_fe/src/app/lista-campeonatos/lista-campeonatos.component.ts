@@ -8,6 +8,7 @@ import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
 import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
+import { ConfirmationComponent } from '../confirmation/confirmation.component';
 
 @Component({
   selector: 'app-lista-campeonatos',
@@ -17,6 +18,7 @@ import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
 export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   @ViewChild('campeonatoDialog') campeonatoDialog!: TemplateRef<any>;
   @ViewChild('seleccionarEquiposDialog') seleccionarEquiposDialog!: TemplateRef<any>;
+  @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
   @Input() esAdministrador: boolean = true;
   nuevoCampeonatoOpen = false;
@@ -161,11 +163,13 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
     let imagenUrl = '';
 
-    if (tipoCampeonatoSeleccionado === '1') {
+    if (tipoCampeonatoSeleccionado == '1') {
       imagenUrl = '../../assets/portadaSoccer.jpg';
-    } else if (tipoCampeonatoSeleccionado === '2') {
+    } else if (tipoCampeonatoSeleccionado == '2') {
       imagenUrl = '../../assets/portadaVoley.jpg';
     }
+    console.log('Imagen URL:', imagenUrl);
+
 
     // Actualizar el campo urlImagen en el formulario
     this.campeonatoForm.patchValue({
@@ -174,8 +178,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     console.log('URL de imagen asignada a urlImagen:', imagenUrl);
 
     if (this.isEditing && this.currentCampeonatoId !== undefined) {
-      if (confirm('¿Estás seguro de que deseas editar este campeonato?')) {
-        const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
+      const confirmation = window.confirm(`¿Estás seguro de que deseas editar este campeonato?`);
+      const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
         console.log('Actualizando campeonato con ID:', this.currentCampeonatoId, 'Con datos:', updateCampeonato);
 
         this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
@@ -183,10 +187,12 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
           this.loadCampeonato();
           this.dialog.closeAll();
         });
-      }
+        this.confirmation.show();
+
+      
     } else {
-      if (confirm('¿Estás seguro de que deseas crear este campeonato?')) {
-        const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
+      const confirmation = window.confirm(`¿Estás seguro de que deseas agregar este campeonato?`);
+      const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
         console.log('Creando nuevo campeonato con datos:', newCampeonato);
 
         this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
@@ -194,8 +200,11 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
           this.loadCampeonato();
           this.dialog.closeAll();
         });
+        
+
       }
-    }
+      this.confirmation.show();
+    
   }
 
 
@@ -354,7 +363,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
           this.loadCampeonato();
           this.dialog.closeAll();
         }, (error) => {
-          console.error('Error al eliminar el campeonato', error);
+          console.error('Error al eliminar el campeonato:', error);
+          console.log('Error completo:', error.message, error.status, error.error);
         });
       }
     } else {
