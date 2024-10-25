@@ -7,7 +7,7 @@ import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { Campeonato } from '../services/campeonato.service';
-import { Subject, takeUntil } from 'rxjs';
+import { combineLatest, Subject, takeUntil } from 'rxjs';
 
 //declare var $: any;
 
@@ -297,13 +297,8 @@ export class EditarResultadoComponent implements OnInit, OnDestroy{
   
 
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton
-  
- 
 
   guardar() {
-    
-    
-
     //Por mientras un condicional para evitar equipo repetidos
     if (this.selectedTeam1 === undefined || this.selectedTeam2 === undefined) {
       console.error('Ambos equipos deben ser seleccionados.');
@@ -338,10 +333,6 @@ export class EditarResultadoComponent implements OnInit, OnDestroy{
 
     console.log('Guardando partido:', partido);
 
-    this.partidoService.savePartido(1, partido).subscribe(response => {
-      console.log('Marcador guardado:', response);
-    });
-
     const detallePartido = {
       goles: this.getNuevosGoles(this.equipo1.goles, this.equipo2.goles),
       tarjetasAmarillas: this.getNuevaTarjetaAmarilla(this.equipo1.tarjetas, this.equipo2.tarjetas),
@@ -357,13 +348,6 @@ export class EditarResultadoComponent implements OnInit, OnDestroy{
 
     console.log('Guardando detalles del partido:', detallePartido);
 
-    this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
-      console.log("Detalles guardados", data)
-
-      this.onGuardarExitoso.emit();//parte de guardar
-      this.gs.emitUpdatePartidos()
-    })
-  
     const eliminarDetallePartido = {
       goles: this.getNuevosGoles(this.partidoEquipo1DetDel.goles, this.partidoEquipo2DetDel.goles),
       tarjetasAmarillas: this.getNuevaTarjetaAmarilla(this.partidoEquipo1DetDel.tarjetas,this.partidoEquipo2DetDel.tarjetas),
@@ -377,9 +361,36 @@ export class EditarResultadoComponent implements OnInit, OnDestroy{
     }
 
     console.log("eliminarDetPar", eliminarDetallePartido)
+
+    /*
     this.partidoService.deletePartidoDet(eliminarDetallePartido).subscribe((data) => {
       console.log("Detalles eliminados", data)
       this.inicializarEliminarDetalles()
+    })
+
+    this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
+      console.log("Detalles guardados", data)
+
+      this.onGuardarExitoso.emit();//parte de guardar
+      this.gs.emitUpdatePartidos()
+    })
+
+    this.partidoService.savePartido(1, partido).subscribe(response => {
+      console.log('Marcador guardado:', response);
+    });
+    */
+
+    combineLatest([
+      this.partidoService.deletePartidoDet(eliminarDetallePartido),
+      this.partidoService.savePartidoDet(detallePartido),
+      this.partidoService.savePartido(1, partido)
+    ])
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(([deletePartidoData, savePartidoDet, savePartido]) => {
+      this.onGuardarExitoso.emit()
+      this.inicializarEliminarDetalles()
+      console.log("emitUpdatePartidos()")
+      this.gs.emitUpdatePartidos()
     })
   }
 

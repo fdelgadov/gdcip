@@ -1,12 +1,12 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';
-import { ClasificacionService } from '../services/clasificacion.service';
+import { ClasificacionService, ClasificacionData } from '../services/clasificacion.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
-import { combineLatest, Subject, takeUntil } from 'rxjs';
+import { combineLatest, Subject, take, takeUntil } from 'rxjs';
 import { PartidoDTO } from '../services/partidos.service';
 
 @Component({
@@ -64,32 +64,52 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
 
     combineLatest([
       this.gs.equiposEnCampeonato$,
-      this.clasificacionService.getClasificacionData(this.selectedCampeonatoId)
+      this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
     ])
-    .pipe(takeUntil(this.destroy$))
+    .pipe(take(1))
     .subscribe(([equiposEnCampeonatoData, clasificacionData]) => {
-      console.log("combineObserver")
-      this.equipos = equiposEnCampeonatoData.reduce((map, equipo) => {
-        map.set(equipo.id, equipo.nombre)
-        return map
-      }, new Map<number, string>())
-
-      this.allTeamsDataSource = clasificacionData.detalle.map(d => ({
-        id: d.clasificacionDet.claDetEquipoId,
-        position: d.posicion,
-        team: this.equipos.get(d.clasificacionDet.claDetEquipoId),
-        pts: d.clasificacionDet.claDetPuntos ?? 0,
-        j: d.clasificacionDet.claDetJuegos ?? 0,
-        g: d.clasificacionDet.claDetGanados ?? 0,
-        e: d.clasificacionDet.claDetEmpates ?? 0,
-        p: d.clasificacionDet.claDetPerdidos ?? 0,
-        gf: d.clasificacionDet.claDetGolesFavor ?? 0,
-        gc: d.clasificacionDet.claDetGolesContra ?? 0,
-        dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0
-      }))
-
-      console.log("allTeamsDataSource", this.allTeamsDataSource)
+      this.loadClasificacion(equiposEnCampeonatoData, clasificacionData)
     })
+
+    this.gs.updatePartido$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(data => {
+      //Los equiposEnCampeonato se cargan mas de una vez, posteriormente debe cambiarse
+      combineLatest([
+        this.gs.equiposEnCampeonato$,
+        this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
+      ])
+      .pipe(take(1))
+      .subscribe(([equiposEnCampeonatoData, clasificacionData]) => {
+        this.loadClasificacion(equiposEnCampeonatoData, clasificacionData)
+      })
+    })
+  }
+
+  loadClasificacion(equiposEnCampeonato: Equipo[], clasificacionData: ClasificacionData){
+    console.log("combineObserver")
+    console.log("equiposEnCampeonato", equiposEnCampeonato)
+    console.log("clasificacionData", clasificacionData)
+    this.equipos = equiposEnCampeonato.reduce((map, equipo) => {
+      map.set(equipo.id, equipo.nombre)
+      return map
+    }, new Map<number, string>())
+
+    this.allTeamsDataSource = clasificacionData.detalle.map(d => ({
+      id: d.clasificacionDet.claDetEquipoId,
+      position: d.posicion,
+      team: this.equipos.get(d.clasificacionDet.claDetEquipoId),
+      pts: d.clasificacionDet.claDetPuntos ?? 0,
+      j: d.clasificacionDet.claDetJuegos ?? 0,
+      g: d.clasificacionDet.claDetGanados ?? 0,
+      e: d.clasificacionDet.claDetEmpates ?? 0,
+      p: d.clasificacionDet.claDetPerdidos ?? 0,
+      gf: d.clasificacionDet.claDetGolesFavor ?? 0,
+      gc: d.clasificacionDet.claDetGolesContra ?? 0,
+      dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0
+    }))
+
+    console.log("allTeamsDataSource", this.allTeamsDataSource)
   }
   
   //Carga datos de clasificacion
