@@ -78,16 +78,24 @@ export class EditarResultadoComponent implements OnInit, OnDestroy{
   ) { }
 
   ngOnInit() {
-    /*
-    this.gs.campeonatoSelected$.subscribe(id => {
+    
+    /*this.gs.campeonatoSelected$.subscribe(id => {
       this.idCampeonato = id;
       //console.log("idCampeonato recibido del GlobalService:", this.idCampeonato);
       this.loadAllTeams(); // Cargamos los equipos una vez que obtenemos el idCampeonato
-    });
-    */
+    });*/
+    
 
     //Carga los equipos agregados al campeonato
-    this.equiposEnCampeonato$
+    /*this.equiposEnCampeonato$.subscribe((equipos: Equipo[]) => {
+      this.allTeams = equipos
+        .map(equipo => ({
+          id: equipo.id,
+          name: equipo.nombre
+        }))
+    })*/
+
+   this.equiposEnCampeonato$
       .pipe(takeUntil(this.destroy$))
       .subscribe((equipos: Equipo[]) => {
         this.allTeams = equipos
@@ -659,8 +667,3 @@ export class EditarResultadoComponent implements OnInit, OnDestroy{
   }
 }
 
-/*Observaciones: 
-- Sin alineaciones, al asignar detalles intercambian datos
-- Las asistencias las puse como jugadas del partido
-- 
-*/ 

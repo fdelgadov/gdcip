@@ -61,7 +61,6 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
-
       //Get Campeonato de forma asíncrona
       this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
 

@@ -104,7 +104,8 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
         acc[equipo.id] = equipo.nombre;
         return acc;
       }, {});
-  
+      
+      
       this.clasificacionService.getClasificacionData(this.selectedCampeonatoId).subscribe(data => {
         console.log("ClasificacionData", data)
         // Asignar el claCabId correctamente
