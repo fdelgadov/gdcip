@@ -4,6 +4,7 @@ import { Location } from '@angular/common';
 import { ClasificacionService } from '../services/clasificacion.service';
 import { EquipoVistaService } from '../services/equipo-vista.service';
 import { PartidosService } from 'src/app/services/partidos.service';
+import { GlobalService } from '../services/global.service';
 import { group } from '@angular/animations';
 import { Campeonato } from '../services/campeonato.service';
 import { forkJoin } from 'rxjs';
@@ -18,10 +19,14 @@ import { forkJoin } from 'rxjs';
 export class EquipoVistaComponent {
 
   @Input() campeonato!: Campeonato
+  private campeonatoId!: number;
 
   constructor(
+    private route: ActivatedRoute, 
     private clasificacionService: ClasificacionService,
+    private gs: GlobalService,
     private location: Location,
+
     private equipoVistaService: EquipoVistaService,
     private partidosService: PartidosService,
   ) {}
@@ -46,11 +51,21 @@ export class EquipoVistaComponent {
   
   matches: any[] = [];
 
+  
+
 
   ngOnInit(): void {
-    this.loadEquipoData();
-    this.loadJugadorData();
-    this.loadPartidoData();
+    this.gs.campeonatoSelected$.subscribe((id) => {
+      if (id !== -1) {  // 
+        this.campeonatoId= id;
+        console.log('ID recibido en EquipoVistaComponent:', this.campeonatoId);
+        this.loadEquipoData();
+        this.loadJugadorData();
+        this.loadPartidoData();
+      } else {
+        console.warn('ID de campeonato no disponible');
+      }
+    });
   }
 
   loadEquipoData():void{
@@ -122,35 +137,27 @@ export class EquipoVistaComponent {
   
   
   //Filtramos los partidos en relacion al nombre del equipo
-loadPartidoData(): void {
-  const selectedTeam = this.clasificacionService.getSelectedTeam();
-  console.log('Equipo', selectedTeam);
-  if (selectedTeam) {
-    const equipoNombre = selectedTeam.name;
-    
-    this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe((data) => {
-      console.log('Lista de partidos', data);
+  loadPartidoData(): void {
+    const selectedTeam = this.clasificacionService.getSelectedTeam();
+    console.log('Equipo:', selectedTeam);
+    if (selectedTeam) {
+      const equipoNombre = selectedTeam.name;
+      this.partidosService.getPartidosByCampeonato(this.campeonatoId).subscribe(data => {
+        console.log('Lista de partidos:', data);
 
-      this.matches = data
-        .filter(match =>
-          match.equipo1 && match.equipo2 &&
-          (match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre),
-        )
-        .map(match => ({
-          ...match,
-          equipo1:match.equipo1 ? {
-            ...match.equipo1,
-            icon1: '/assets/team1-icon.png' 
-          }: {},
-          equipo2: match.equipo2 ?{
-            ...match.equipo2,
-            icon2: '/assets/team2-icon.png'
-          }: {}
-
-        }));
-    });
+        this.matches = data
+          .filter(match =>
+            match.equipo1 && match.equipo2 &&
+            (match.equipo1.nombre === equipoNombre || match.equipo2.nombre === equipoNombre)
+          )
+          .map(match => ({
+            ...match,
+            equipo1: match.equipo1 ? { ...match.equipo1, icon1: '/assets/team1-icon.png' } : {},
+            equipo2: match.equipo2 ? { ...match.equipo2, icon2: '/assets/team2-icon.png' } : {}
+          }));
+      });
+    }
   }
-}
 
   //boton para regresar, debe mejorarse.
   goBack(): void{

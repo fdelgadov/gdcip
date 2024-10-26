@@ -63,35 +63,10 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
+      this.gs.setCampeonatoSelected(this.idCampeonato);//obetner id
       //Get observador Campeonato de forma asíncrona
       //Este observador es usado en el primer bloque del HTML
       this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
-
-      /*
-      this.campeonato$.subscribe(data => {
-        //Get relacion de EquipoCampeonato (equipos en campeonato)
-        this.equipoCampeonatoService.findByCampeonatoId(this.idCampeonato).subscribe(data => {
-          this.equipoCampeonato_ = data
-        })
-      })
-
-      //Get todos los equipos
-      this.equipoService.getEquipos().subscribe(data => {
-        //List -> Map
-        this.equiposMap = data.reduce((map, equipo) => {
-          map.set(equipo.id, equipo)
-          return map
-        }, new Map<number, Equipo>())
-
-      })
-
-      this.equipoCampeonato_.forEach(element => {
-        let equipo = this.equiposMap.get(element.equipoId)
-        if (equipo)
-          this.gs.addEquipoEnCampeonato(equipo)
-      });
-      //this.cargarCampeonatos(this.idCampeonato);
-      */
     });
 
     combineLatest([
