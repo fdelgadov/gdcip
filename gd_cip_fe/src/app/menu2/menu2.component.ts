@@ -28,6 +28,8 @@ export class Menu2Component implements OnInit {
 
   deporte = this.gs.Deporte;
 
+  equiposEnCampeonato: Equipo[] = []
+
   private subscription!: Subscription;
 
   vistapartidoisopen = false;
@@ -61,7 +63,8 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
-      //Get Campeonato de forma asíncrona
+      //Get observador Campeonato de forma asíncrona
+      //Este observador es usado en el primer bloque del HTML
       this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
 
       /*
@@ -98,6 +101,7 @@ export class Menu2Component implements OnInit {
     .pipe(takeUntil(this.destroy$))
     .subscribe(([equipoCampeonatoData, equiposData]) => {
       let equipos = this.campeonatoService.getEquiposEnCampeonato(equiposData, equipoCampeonatoData)
+      this.equiposEnCampeonato = equipos
       this.gs.updateEquipoCampeonato(equipos)
     });
   }

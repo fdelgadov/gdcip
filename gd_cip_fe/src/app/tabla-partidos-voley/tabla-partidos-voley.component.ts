@@ -38,6 +38,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    console.log("Campeonato", this.campeonato)
     this.loadMatches();
   }
 

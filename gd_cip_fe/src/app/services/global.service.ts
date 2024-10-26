@@ -52,6 +52,11 @@ export class GlobalService {
     BALONCESTO: 3
   }
 
+  tipoEditableBox = {
+    ALINEACION: 1,
+    GENERAL: 2,
+  }
+
   constructor() { }
 
   setCampeonatoSelected(idCampeonato:number):void{
