@@ -47,12 +47,16 @@
   
       <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
         <div *ngIf="isGrouped; else allTeams">
-          <div *ngFor="let group of groups">
-            
-            <h3 style="text-align: center;
+          <h3 style="text-align: center;
                     font-size: 20px;
                     color: #04167a;
-                    font-weight:900;">{{ group.name }}</h3>
+                    font-weight:900;">Clasificación</h3>
+          <div *ngFor="let group of groups">
+            <h3 style="text-align: center;
+                    font-size: 15px;
+                    color: #04167a;
+                    font-weight:900;
+                    margin: 16px 0px 16px;">{{ group.name }}</h3>
             <div id="contenedor">
               <table id="miTabla" class="tabla">
                 <!-- Cabecera de la tabla para clasificacion por grupos-->
