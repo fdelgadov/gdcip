@@ -90,6 +90,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     console.log("combineObserver")
     console.log("equiposEnCampeonato", equiposEnCampeonato)
     console.log("clasificacionData", clasificacionData)
+
     this.equipos = equiposEnCampeonato.reduce((map, equipo) => {
       map.set(equipo.id, equipo.nombre)
       return map
@@ -107,13 +108,32 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
       gf: d.clasificacionDet.claDetGolesFavor ?? 0,
       gc: d.clasificacionDet.claDetGolesContra ?? 0,
       dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0
-    }))
+    }));
+    console.log("allTeamsDataSource", this.allTeamsDataSource);
 
-    console.log("allTeamsDataSource", this.allTeamsDataSource)
+     // Habilitar la opción de grupos si hay más de 6 equipos
+    if (this.allTeamsDataSource.length > 6) {
+      this.isGrouped = true;
+      this.divideTeamsIntoGroups();
+    } else {
+      this.isGrouped = false;
+    }
+  }
+
+  // Dividir equipos en dos grupos: A y B
+  divideTeamsIntoGroups() {
+    const half = Math.ceil(this.allTeamsDataSource.length / 2);
+
+    this.groups = [
+      { name: 'Grupo A', teams: this.allTeamsDataSource.slice(0, half) },
+      { name: 'Grupo B', teams: this.allTeamsDataSource.slice(half) },
+    ];
+
+    console.log("Grupos formados:", this.groups);
   }
   
   //Carga datos de clasificacion
-  loadClasificacionData(): void {
+  /*loadClasificacionData(): void {
     this.selectedCampeonatoId = this.campeonato.id
     console.log("Cargando clasificación", this.selectedCampeonatoId);
   
@@ -177,7 +197,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
         this.updatePhaseData();
       });
     });
-  }
+  }*/
   
   
 
