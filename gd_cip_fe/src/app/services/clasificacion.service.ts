@@ -26,7 +26,7 @@ interface ClasificacionDetalle {
   clasificacionDet: ClasificacionDet;
 }
 
-interface ClasificacionData {
+export interface ClasificacionData {
   cabecera: {
     claCabId: number;
     claCabGrupoId: number;

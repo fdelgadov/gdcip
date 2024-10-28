@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GlobalService } from '../services/global.service';
 import { PartidosVolleyService, VoleyMatchDTO } from '../services/partidos-volley.service';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
@@ -7,15 +7,16 @@ import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-p
 import * as moment from 'moment';
 import { Campeonato } from '../services/campeonato.service';
 import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
+import { Subject, take, takeUntil } from 'rxjs';
 
-declare var bootstrap : any;
+declare var bootstrap: any
 
 @Component({
   selector: 'app-tabla-partidos-voley',
   templateUrl: './tabla-partidos-voley.component.html',
   styleUrls: ['./tabla-partidos-voley.component.css']
 })
-export class TablaPartidosVoleyComponent implements OnInit {
+export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   @Input() campeonato!: Campeonato
 
   selectedDate: string = moment().format('YYYY-MM-DD');
@@ -32,39 +33,49 @@ export class TablaPartidosVoleyComponent implements OnInit {
   partidoVoleyEstado = this.gs.partidoFutbolEstado;
   fechaSeleccionadaParaEliminar: string | null = null;  
 
+  destroy$ = new Subject<void>()
+
   constructor (
     private gs: GlobalService,
     private pvs: PartidosVolleyService,
   ) {}
 
   ngOnInit(): void {
+    console.log("Campeonato", this.campeonato)
+    //Carga los partidos de voley
     this.loadMatches();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next()
+    this.destroy$.complete()
   }
 
   loadMatches() {
     const campeonatoId = this.campeonato.id
-    this.pvs.findByCampeonatoId(campeonatoId).subscribe((data) => {
-      console.log(data);
-      this.matches = data.map((match) => {
-        return {
-          ...match,
-          puntaje11: match.puntaje11 ?? 0,
-          puntaje12: match.puntaje12 ?? 0,
-          puntaje21: match.puntaje21 ?? 0,
-          puntaje22: match.puntaje22 ?? 0,
-          puntaje31: match.puntaje31 ?? 0,
-          puntaje32: match.puntaje32 ?? 0,
-          puntaje41: match.puntaje41 ?? 0,
-          puntaje42: match.puntaje42 ?? 0,
-          puntaje51: match.puntaje51 ?? 0,
-          puntaje52: match.puntaje52 ?? 0,
-        };
-      });
-      
-      this.matchDates = this.groupMatchesByDate(this.matches);
-      this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
-      this.filterMatchesByDate();
-    })
+    this.gs.partidosSubject$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        this.matches = data.map((match: any) => {
+          return {
+            ...match,
+            puntaje11: match.puntaje11 ?? 0,
+            puntaje12: match.puntaje12 ?? 0,
+            puntaje21: match.puntaje21 ?? 0,
+            puntaje22: match.puntaje22 ?? 0,
+            puntaje31: match.puntaje31 ?? 0,
+            puntaje32: match.puntaje32 ?? 0,
+            puntaje41: match.puntaje41 ?? 0,
+            puntaje42: match.puntaje42 ?? 0,
+            puntaje51: match.puntaje51 ?? 0,
+            puntaje52: match.puntaje52 ?? 0,
+          };
+        });
+        
+        this.matchDates = this.groupMatchesByDate(this.matches);
+        this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
+        this.filterMatchesByDate();
+      })
   }
 
   // Agrupa los partidos por fecha
@@ -141,7 +152,7 @@ export class TablaPartidosVoleyComponent implements OnInit {
             this.matchDates.splice(index, 1); // Elimina la fecha
             this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : ''; // Actualiza la fecha seleccionada
             this.filterMatchesByDate();
-            console.log(`Fecha ${this.fechaSeleccionadaParaEliminar} eliminada.`);
+            this.confirmation.show();
           }
         },
         (error) => {
@@ -232,14 +243,6 @@ export class TablaPartidosVoleyComponent implements OnInit {
     return setsWon;
   }
     
-  openOptions(match: any): void {
-    const modal = new bootstrap.Modal(document.getElementById('matchModal'), {
-      keyboard: false,
-    });
-    modal.show();
-    // this.editarResultadoComponent.openForEdit(match.id);
-  }
-
   openTeamModal(): void {
     const modal = new bootstrap.Modal(document.getElementById('teamModal'), {
       keyboard: false,
@@ -249,7 +252,17 @@ export class TablaPartidosVoleyComponent implements OnInit {
   }
 
   showEditarPartidoModal(match: VoleyMatchDTO){
+    const element = document.getElementById("matchModal")
+    const modal = new bootstrap.Modal(element)
+    modal.show()
     if (this.selectedMatch != match) this.selectedMatch = match
     else this.editarResultadoVoley.reloadPartidoData()
+  }
+
+  handleEliminarPartido(){
+    console.log("handleEliminarPartido")
+    const element = document.getElementById("matchModal")
+    const modal = bootstrap.Modal.getInstance(element)
+    modal.hide()
   }
 }

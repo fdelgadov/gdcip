@@ -69,7 +69,6 @@
   text-align: center;
   font-size: 1.25rem;
   width: 40px; /* Tamaño fijo para alineación */
-  margin: 0; /* Elimina los márgenes */
   border-radius: 3px;
 }
 
@@ -122,9 +121,27 @@
   font-weight: bold;
   text-align: center;
   margin: 10px 0;
+  flex-grow: 1;
 }
 
 .set-box.winning {
   background-color: #009fcf; /* Color para el equipo ganador */
   color: white;
+}
+
+@media (max-width: 768px) {
+  .team-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .set-box {
+    font-size: 1rem;
+    padding: 5px;
+    width: 30px;
+  }
+
+  .matches-header h2 {
+    font-size: 1.25rem;
+  }
 }

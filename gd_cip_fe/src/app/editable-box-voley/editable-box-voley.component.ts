@@ -1,4 +1,4 @@
-import { Component , Input, Output, EventEmitter, OnInit} from '@angular/core';
+import { Component , Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges} from '@angular/core';
 import { Player } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 
@@ -7,7 +7,7 @@ import { GlobalService } from '../services/global.service';
   templateUrl: './editable-box-voley.component.html',
   styleUrls: ['./editable-box-voley.component.css']
 })
-export class EditableBoxVoleyComponent {
+export class EditableBoxVoleyComponent implements OnInit, OnChanges {
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() itemsEliminar: any[] = []
@@ -15,7 +15,7 @@ export class EditableBoxVoleyComponent {
   @Input() golContra = 0;
   @Input() cambiaPuntaje = false; 
   @Input() numeroEquipo = 1
-  @Input() flag = 0
+  @Input() tipoEditable = 0
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
   @Output() onDisminuirPuntaje = new EventEmitter<number>();
@@ -25,16 +25,25 @@ export class EditableBoxVoleyComponent {
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
   equipoId = -1 
+  tipoEditableBox = this.gs.tipoEditableBox
   
   constructor(
     private gs: GlobalService,
   ) {}
-  ngOnInit() {
-    this.equipoId = this.numeroEquipo
-    this.loadPlayers();
+
+  ngOnInit(): void {
+    console.log("EditableBoxVoleyComponent.ngOnInit()", this.items)
+    //this.loadTestPlayers();
   }
 
-  loadPlayers() {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['items']){
+      this.items = changes['items'].currentValue || []
+      console.log("ngOnChanges", this.items)
+    }
+  }
+
+  loadTestPlayers() {
     const TestPlayers : Player [] = [{
       id: 1,
       email: "juan.perez@example.com",
@@ -79,7 +88,6 @@ export class EditableBoxVoleyComponent {
     }]
 
     this.players = TestPlayers
-      
   }
   
   addItem() {

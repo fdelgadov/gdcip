@@ -47,65 +47,49 @@
   
       <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
         <div *ngIf="isGrouped; else allTeams">
+          <h3 style="text-align: center;
+                    font-size: 20px;
+                    color: #04167a;
+                    font-weight:900;">Clasificación</h3>
           <div *ngFor="let group of groups">
-            <h3  style="text-align: center;" >{{ group.name }}</h3>
-            <div class="scroll-container">
-              <table mat-table [dataSource]="group.teams" class="mat-elevation-z8 mt-3">
-                <!-- Columnas de la tabla POR GRUPOS -->
-                <ng-container matColumnDef="position">
-                  <mat-header-cell *matHeaderCellDef class="mat-sticky pos-header header-cell">Pos</mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="mat-sticky pos-column" matRipple>{{ element.position }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="team">
-                  <mat-header-cell *matHeaderCellDef class="mat-sticky team-column header-cell">EQUIPOS</mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="mat-sticky team-column" matRipple >
-                    <img src="/assets/soccer-ball.jpg" alt="Equipo">{{ element.team }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="pts">
-                  <mat-header-cell *matHeaderCellDef class="header-cell" >Pts</mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.pts }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="j">
-                  <mat-header-cell *matHeaderCellDef class="header-cell">J</mat-header-cell>
-                  <mat-cell *matCellDef="let element" matRipple class="column">{{ element.j }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="g">
-                  <mat-header-cell *matHeaderCellDef class="header-cell">G</mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.g }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="e">
-                  <mat-header-cell *matHeaderCellDef class="header-cell">E</mat-header-cell>
-                  <mat-cell *matCellDef="let element" matRipple class="column">{{ element.e }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="p">
-                  <mat-header-cell *matHeaderCellDef class="header-cell">P</mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.p }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="gf">
-                  <mat-header-cell *matHeaderCellDef class="header-cell">GF</mat-header-cell>
-                  <mat-cell *matCellDef="let element" matRipple class="column">{{ element.gf }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="gc">
-                  <mat-header-cell *matHeaderCellDef class="header-cell">GC</mat-header-cell>
-                  <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.gc }}</mat-cell>
-                </ng-container>
-  
-                <ng-container matColumnDef="dif">
-                  <mat-header-cell *matHeaderCellDef class="header-cell">DIF</mat-header-cell>
-                  <mat-cell *matCellDef="let element" matRipple class="column">{{ element.dif }}</mat-cell>
-                </ng-container>
-  
-                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedColumns;" class="custom-row" matRipple (click)="onRowClick(row)"></mat-row>
-              </table>
+            <h3 style="text-align: center;
+                    font-size: 15px;
+                    color: #04167a;
+                    font-weight:900;
+                    margin: 16px 0px 16px;">{{ group.name }}</h3>
+            <div id="contenedor">
+              <table id="miTabla" class="tabla">
+                <!-- Cabecera de la tabla para clasificacion por grupos-->
+                <tr>
+                    <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
+                    <th class="columna-estatica header-estatica-eq">EQUIPOS</th>
+                    <th class="head-dinamica" matTooltip="Puntos">Pts</th>
+                    <th class="head-dinamica" matTooltip="Juegos">J</th>
+                    <th class="head-dinamica" matTooltip="Ganados">G</th>
+                    <th class="head-dinamica" matTooltip="Empatados">E</th>
+                    <th class="head-dinamica" matTooltip="Perdidos">P</th>
+                    <th class="head-dinamica" matTooltip="Goles a Favor">GF</th>
+                    <th class="head-dinamica" matTooltip="Goles en contra">GC</th>
+                    <th class="head-dinamica" matTooltip="Diferencia de Goles">DIF</th>
+                </tr>
+    
+                <!-- Fila -->
+                <tr *ngFor="let element of allTeamsDataSource" (click)="onRowClick(element)">
+                    <td class="columna-estatica fila-estatica-pos">{{ element.position }}</td>
+                    <td class="columna-estatica fila-estatica-eq">
+                        <div><img src="/assets/soccer-ball.jpg" alt="Equipo" width="40" height="40"></div> 
+                        <div>{{ element.team }}</div>
+                    </td>
+                    <td class="dinamica">{{ element.pts }}</td>
+                    <td class="dinamica">{{ element.j }}</td>
+                    <td class="dinamica">{{ element.g }}</td>
+                    <td class="dinamica">{{ element.e }}</td>
+                    <td class="dinamica">{{ element.p }}</td>
+                    <td class="dinamica">{{ element.gf }}</td>
+                    <td class="dinamica">{{ element.gc }}</td>
+                    <td class="dinamica">{{ element.dif }}</td>
+                </tr>
+              </table> 
             </div>
           </div>
         </div>
@@ -118,7 +102,7 @@
           <div id="contenedor">
 
             <table id="miTabla" class="tabla">
-              <!-- Cabecera de la tabla -->
+              <!-- Cabecera de la tabla  para clasificacion todos contra todos-->
               <tr>
                   <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
                   <th class="columna-estatica header-estatica-eq">EQUIPOS</th>
@@ -153,7 +137,7 @@
         </ng-template>
       </ng-container>
       
-      <!-- FASE 2 -->
+      <!-- FASE 2 aun debe ignorarse-->
       <ng-template #phase2Content>
         <div class="bracket">
           <div class="round">

@@ -32,6 +32,9 @@ export class GlobalService {
   private campeonatoSource = new BehaviorSubject<number>(-1);
   campeonatoSelected$ = this.campeonatoSource.asObservable();
 
+  private partidosSubject = new BehaviorSubject<any>(null)
+  partidosSubject$ = this.partidosSubject.asObservable()
+
   /*
   private equiposEnCampeonatoSubject = new BehaviorSubject<Map<number, Equipo>>(new Map<number, Equipo>)
   equiposEnCampeonato$: Observable<Map<number, Equipo>> = this.equiposEnCampeonatoSubject.asObservable()
@@ -50,6 +53,11 @@ export class GlobalService {
     FUTBOL: 1,
     VOLEY: 2,
     BALONCESTO: 3
+  }
+
+  tipoEditableBox = {
+    ALINEACION: 1,
+    GENERAL: 2,
   }
 
   constructor() { }
@@ -83,5 +91,9 @@ export class GlobalService {
   // Método para agregar o actualizar equipos
   updateEquipoCampeonato(equipoCampeonato_: Equipo[]): void {
     this.equiposEnCampeonatoSubject.next(equipoCampeonato_)
+  }
+
+  updatePartidos(partidos: any){
+    this.partidosSubject.next(partidos)
   }
 }
