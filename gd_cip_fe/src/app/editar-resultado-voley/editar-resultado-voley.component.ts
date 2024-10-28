@@ -8,8 +8,8 @@ import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.compone
 import { Equipo, EquipoService } from '../services/equipo.service';
 
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges} from '@angular/core';
-import { VoleyMatchDetail, VoleyMatchDTO } from '../services/partidos-volley.service';
-import { combineLatest, Subject, take, takeUntil } from 'rxjs';
+import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../services/partidos-volley.service';
+import { combineLatest, pipe, Subject, take, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-editar-resultado-voley',
@@ -19,6 +19,9 @@ import { combineLatest, Subject, take, takeUntil } from 'rxjs';
 export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestroy{
 
   @Input() partido!: VoleyMatchDTO
+  @Input() campeonatoId!: number
+
+  @Output() onEliminar = new Subject<void>()
 
   // Definir las opciones de sets
   setsOptions = [1, 3, 5];
@@ -65,8 +68,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
-    private equipoService: EquipoService,
-    private gs: GlobalService
+    private partidoVoleyService: PartidosVolleyService,
+    private gs: GlobalService,
   ) { }
 
   ngOnInit() {
@@ -94,6 +97,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   get setsArray(): number[] {
     return Array(this.numeroDeSets).fill(0).map((_, i) => i + 1); // Genera el número de sets
   }
+
   onSetsChange() {
     console.log(`Número de sets actualizado a: ${this.numeroDeSets}`);
     this.initializeGoles(); // Actualiza los goles al cambiar el número de sets
@@ -347,20 +351,12 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       return;
     }
     
-    this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
-    this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
-
     const partido = {
       id: this.gs.partidoId,
       faseId: 1,
       equipo1Id: this.gs.partidoFutbolDTO.equipo1Id,
       equipo2Id: this.gs.partidoFutbolDTO.equipo2Id,
       fecha: this.gs.partidoFutbolDTO.fecha,
-      /* Cambios de JULIO
-      equipo1: this.equipo1,
-      equipo2: this.equipo2,
-      fecha: new Date().toISOString().split('T')[0], // Reemplazar con la fecha
-      */
       tipoResultado: this.selectedStatus,
       marcadorEquipo1: this.marcador.equipo1,
       marcadorEquipo2: this.marcador.equipo2,
@@ -622,14 +618,6 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     else this.incrementScore("equipo2")
   }
 
-  eliminarPartido() {
-    console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`)
-    this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
-      this.onGuardarExitoso.emit()
-      this.gs.emitUpdatePartidos()
-    })
-  }
-
   inicializarEliminarDetalles(){
     this.partidoEquipo1DetDel = {
       goles: [],
@@ -654,6 +642,21 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       sustituciones: [],
       golesContra: [],
     }
+  }
+  
+  eliminarPartido(){
+    this.partidoVoleyService.deleteById(this.partido.id)
+    .pipe(take(1))
+    .subscribe(data => {
+      this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
+      .pipe(take(1))
+      .subscribe(data => {
+        this.gs.updatePartidos(data)
+      })
+      this.onEliminar.next()
+      this.inicializarPartidoVacio()
+      this.inicializarEliminarDetalles()
+    })
   }
 
   ngOnDestroy(): void {

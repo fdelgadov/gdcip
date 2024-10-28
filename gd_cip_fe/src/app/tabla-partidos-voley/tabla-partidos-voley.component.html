@@ -52,8 +52,7 @@
           <!-- Matches Loop -->
           <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
             <!--CONTENEDOR DE UN PARTIDO-->
-            <div class="match-container" (click)="showEditarPartidoModal(match)" data-bs-target="#matchModal"
-              data-bs-toggle="modal">
+            <div class="match-container" (click)="showEditarPartidoModal(match)">
               <div class="team-info row justify-content-around">
                 <div class="title team"
                 [ngClass]="{
@@ -171,7 +170,11 @@
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-body">
-          <app-editar-resultado-voley [partido]="selectedMatch" />
+          <app-editar-resultado-voley
+            [partido]="selectedMatch"
+            [campeonatoId]="campeonato.id"
+            (onEliminar)="handleEliminarPartido()"
+          />
         </div>
       </div>
     </div>
