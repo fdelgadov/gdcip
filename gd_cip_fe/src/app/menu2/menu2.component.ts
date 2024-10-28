@@ -66,6 +66,7 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
+      this.gs.setCampeonatoSelected(this.idCampeonato);//obetner id
       //Get observador Campeonato de forma asíncrona
       //Este observador es usado en el primer bloque del HTML
       this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
