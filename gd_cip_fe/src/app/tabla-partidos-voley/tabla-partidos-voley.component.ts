@@ -152,7 +152,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
             this.matchDates.splice(index, 1); // Elimina la fecha
             this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : ''; // Actualiza la fecha seleccionada
             this.filterMatchesByDate();
-            console.log(`Fecha ${this.fechaSeleccionadaParaEliminar} eliminada.`);
+            this.confirmation.show();
           }
         },
         (error) => {
