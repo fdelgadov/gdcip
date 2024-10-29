@@ -207,6 +207,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
             this.dialog.closeAll();
         });
     }
+    this.confirmation.show();
 }
 
 
