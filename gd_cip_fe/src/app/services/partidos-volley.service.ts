@@ -25,6 +25,11 @@ export interface VoleyMatchDTO {
   numeroSets: number;
 }
 
+export interface VoleyMatchDetail {
+  goles: any[]
+  alineacion: any[]
+}
+
 @Injectable({
   providedIn: 'root'
 })
