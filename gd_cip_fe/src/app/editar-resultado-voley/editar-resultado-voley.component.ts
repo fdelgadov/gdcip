@@ -351,64 +351,30 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       return;
     }
     
-    const partido = {
-      id: this.gs.partidoId,
-      faseId: 1,
-      equipo1Id: this.gs.partidoFutbolDTO.equipo1Id,
-      equipo2Id: this.gs.partidoFutbolDTO.equipo2Id,
-      fecha: this.gs.partidoFutbolDTO.fecha,
-      tipoResultado: this.selectedStatus,
-      marcadorEquipo1: this.marcador.equipo1,
-      marcadorEquipo2: this.marcador.equipo2,
-      mejorJugadorId: this.mejorJugadorId,
-      mejorPorteroId: this.mejorPorteroId
-    };
-
-    console.log('Guardando partido:', partido);
-
-    this.partidoService.savePartido(1, partido).subscribe(response => {
-      console.log('Marcador guardado:', response);
-    });
-
-    /*
-    const detallePartido = {
-      goles: this.getNuevosGoles(this.equipo1.goles, this.equipo2.goles),
-      tarjetasAmarillas: this.getNuevaTarjetaAmarilla(this.equipo1.tarjetas, this.equipo2.tarjetas),
-      tarjetasRojas: this.getNuevaTarjetaRoja(this.equipo1.tarjetas, this.equipo2.tarjetas),
-      tarjetasAzules: this.getNuevaTarjetaAzul(this.equipo1.tarjetas, this.equipo2.tarjetas),
-      faltas: this.getNuevasFaltas(this.equipo1.faltas, this.equipo2.faltas),
-      alineacion: this.getNuevaAlineacion(this.equipo1.alineacion, this.equipo2.alineacion),
-      sustituciones: this.getNuevaSustitucion(this.equipo1.sustituciones, this.equipo2.sustituciones),
-      golesContra: this.getNuevoGolEnContra(this.equipo1.golEnContra, this.equipo2.golEnContra),
-      portero: [],
-      jugadasPartido: []
+    const partido: VoleyMatchDTO = {
+      id: this.partido.id,
+      fecha: this.partido.fecha,
+      puntaje11: 0,
+      puntaje12: 0,
+      puntaje21: 0,
+      puntaje22: 0,
+      puntaje31: 0,
+      puntaje32: 0,
+      puntaje41: 0,
+      puntaje42: 0,
+      puntaje51: 0,
+      puntaje52: 0,
+      campeonatoId: this.partido.campeonatoId,
+      estado: this.selectedStatus,
+      equipo1Id: this.selectedTeam1,
+      equipo2Id: this.selectedTeam2,
+      numeroSets: this.numeroDeSets
     }
 
-    console.log('Guardando detalles del partido:', detallePartido);
-
-    this.partidoService.savePartidoDet(detallePartido).subscribe((data) => {
-      console.log("Detalles guardados", data)
-
-      this.onGuardarExitoso.emit();
-      this.gs.emitUpdatePartidos()
-    })
-    */
-  
-    const eliminarDetallePartido = {
-      goles: this.getNuevosGoles(this.partidoEquipo1DetDel.goles, this.partidoEquipo2DetDel.goles),
-      tarjetasAmarillas: this.getNuevaTarjetaAmarilla(this.partidoEquipo1DetDel.tarjetas,this.partidoEquipo2DetDel.tarjetas),
-      tarjetasRojas: this.getNuevaTarjetaRoja(this.partidoEquipo1DetDel.tarjetas,this.partidoEquipo2DetDel.tarjetas),
-      tarjetasAzules: this.getNuevaTarjetaAzul(this.partidoEquipo1DetDel.tarjetas,this.partidoEquipo2DetDel.tarjetas),
-      faltas: this.getNuevasFaltas(this.partidoEquipo1DetDel.faltas, this.partidoEquipo2DetDel.faltas),
-      alineacion: this.getNuevaAlineacion(this.partidoEquipo1DetDel.alineacion, this.partidoEquipo2DetDel.alineacion),
-      sustituciones: this.getNuevaSustitucion(this.partidoEquipo1DetDel.sustituciones, this.partidoEquipo2DetDel.sustituciones),
-      golesContra: this.getNuevoGolEnContra(this.partidoEquipo1DetDel.golesContra, this.partidoEquipo2DetDel.golesContra)
-    }
-
-    console.log("eliminarDetPar", eliminarDetallePartido)
-    this.partidoService.deletePartidoDet(eliminarDetallePartido).subscribe((data) => {
-      console.log("Detalles eliminados", data)
-      this.inicializarEliminarDetalles()
+    this.partidoVoleyService.save(partido)
+    .pipe(take(1))
+    .subscribe(data => {
+      console.log("partido guardado", data)
     })
   }
 
