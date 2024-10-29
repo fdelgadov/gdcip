@@ -153,8 +153,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
     // Agregar el nuevo campo solo una vez para evitar que se agregue cada vez que se guarda
     if (!this.campeonatoForm.contains('urlImagen')) {
-      this.campeonatoForm.addControl('urlImagen', this.fb.control(''));
-      console.log('Campo "urlImagen" agregado al formulario.');
+        this.campeonatoForm.addControl('urlImagen', this.fb.control(''));
+        console.log('Campo "urlImagen" agregado al formulario.');
     }
 
     // Obtener el valor de tipoCampeonato directamente desde el formulario
@@ -164,48 +164,50 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     let imagenUrl = '';
 
     if (tipoCampeonatoSeleccionado == '1') {
-      imagenUrl = '../../assets/portadaSoccer.jpg';
+        imagenUrl = '../../assets/portadaSoccer.jpg';
     } else if (tipoCampeonatoSeleccionado == '2') {
-      imagenUrl = '../../assets/portadaVoley.jpg';
+        imagenUrl = '../../assets/portadaVoley.jpg';
     }
     console.log('Imagen URL:', imagenUrl);
 
-
     // Actualizar el campo urlImagen en el formulario
     this.campeonatoForm.patchValue({
-      urlImagen: imagenUrl
+        urlImagen: imagenUrl
     });
     console.log('URL de imagen asignada a urlImagen:', imagenUrl);
 
+    // Confirmación de edición o creación
+    const confirmation = this.isEditing
+        ? window.confirm(`¿Estás seguro de que deseas editar este campeonato?`)
+        : window.confirm(`¿Estás seguro de que deseas agregar este campeonato?`);
+
+    // Verificar la respuesta de la confirmación
+    if (!confirmation) {
+        console.log('Operación cancelada por el usuario.');
+        return;
+    }
+
     if (this.isEditing && this.currentCampeonatoId !== undefined) {
-      const confirmation = window.confirm(`¿Estás seguro de que deseas editar este campeonato?`);
-      const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
+        const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
         console.log('Actualizando campeonato con ID:', this.currentCampeonatoId, 'Con datos:', updateCampeonato);
 
         this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
-          console.log('Campeonato actualizado correctamente.');
-          this.loadCampeonato();
-          this.dialog.closeAll();
+            console.log('Campeonato actualizado correctamente.');
+            this.loadCampeonato();
+            this.dialog.closeAll();
         });
-        this.confirmation.show();
 
-      
     } else {
-      const confirmation = window.confirm(`¿Estás seguro de que deseas agregar este campeonato?`);
-      const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
+        const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
         console.log('Creando nuevo campeonato con datos:', newCampeonato);
 
         this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
-          console.log('Nuevo campeonato creado correctamente.');
-          this.loadCampeonato();
-          this.dialog.closeAll();
+            console.log('Nuevo campeonato creado correctamente.');
+            this.loadCampeonato();
+            this.dialog.closeAll();
         });
-        
-
-      }
-      this.confirmation.show();
-    
-  }
+    }
+}
 
 
 
