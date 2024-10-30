@@ -32,6 +32,7 @@ export class MatchSummaryComponent {
   getStateClass(state: string) {
     return {
       'no-realizado': state === 'NO REALIZADO',
+      'preparacion':state === 'PREPARACION',
       'en-vivo': state === 'EN VIVO',
       'finalizado': state === 'REALIZADO'
     };
