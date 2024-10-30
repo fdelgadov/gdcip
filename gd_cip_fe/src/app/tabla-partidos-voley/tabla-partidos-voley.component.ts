@@ -265,4 +265,11 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     const modal = bootstrap.Modal.getInstance(element)
     modal.hide()
   }
+
+  handleGuardarPartido(){
+    console.log("handleOnGuardarPartido")
+    const element = document.getElementById("matchModal")
+    const modal = bootstrap.Modal.getInstance(element)
+    modal.hide()
+  }
 }

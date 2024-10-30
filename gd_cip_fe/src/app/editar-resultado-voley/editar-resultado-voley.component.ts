@@ -22,6 +22,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   @Input() campeonatoId!: number
 
   @Output() onEliminar = new Subject<void>()
+  @Output() onGuardar = new Subject<void>()
 
   // Definir las opciones de sets
   setsOptions = [1, 3, 5];
@@ -375,6 +376,17 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     .pipe(take(1))
     .subscribe(data => {
       console.log("partido guardado", data)
+
+      //Cargar partido en la vista
+      this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
+      .pipe(take(1))
+      .subscribe(data => {
+        this.gs.updatePartidos(data)
+      })
+
+      this.onGuardar.next()
+      this.inicializarPartidoVacio()
+      this.inicializarEliminarDetalles()
     })
   }
 
