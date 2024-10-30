@@ -264,7 +264,7 @@
                                             {{ equipo.nombre }}
                                             <button type="button" class="btn btn-danger btn-sm"
                                                 (click)="removeFromSelected(equipo)">
-                                                <i *ngIf="equiposJugaron.has(equipo.id); else playedIcon" class="bi bi-trash3-fill"></i>
+                                                <i *ngIf="!equiposJugaron.get(equipo.id); else playedIcon" class="bi bi-trash3-fill"></i>
                                                 <ng-template #playedIcon>
                                                     <i class="bi bi-shield-x"></i>
                                                 </ng-template>
@@ -275,6 +275,7 @@
                             </div>
                         </form>
                     </div>
+                    
                     <div class="modal-footer">
                         <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Añadir
                             Equipos</button>
