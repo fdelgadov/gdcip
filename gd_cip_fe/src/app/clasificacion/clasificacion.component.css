@@ -3,7 +3,7 @@ table, th, td {
   border-collapse: collapse;
 }
 th, td {
-  padding: 10px;
+  padding: 0px;
   text-align: center;
 }
 #contenedor {
@@ -26,7 +26,8 @@ th, td {
 }
 
 .head-dinamica{
-width: auto;
+  width: auto;
+  padding-inline: 10px;
 }
 
 .header-estatica-pos {
@@ -34,6 +35,7 @@ width: auto;
   color: #04167a;
   width: 60px;
   height: 40px;
+  padding-inline: 10px;
 }
 .header-estatica-eq {
   background-color: #f0f0f0;
