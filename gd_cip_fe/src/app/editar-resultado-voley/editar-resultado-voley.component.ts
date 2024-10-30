@@ -83,6 +83,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     //ACTUALIZA LA INFORMACION DEL PARTIDO
     if (changes['partido']){
       this.partido = changes['partido'].currentValue
+      this.gs.updatePartidoVoleyId(this.partido.id)
       this.reloadPartidoData()
     }
   }

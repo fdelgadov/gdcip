@@ -132,7 +132,7 @@ export class EditableBoxComponent implements OnInit {
 
     console.log("items", this.items)
 
-    this.updateItems();
+    //this.updateItems();
   }
 
   removeItem(index: number) {

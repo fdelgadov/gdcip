@@ -35,6 +35,9 @@ export class GlobalService {
   private partidosSubject = new BehaviorSubject<any>(null)
   partidosSubject$ = this.partidosSubject.asObservable()
 
+  private partidoVoleyIdSubject = new BehaviorSubject<number>(0)
+  partidoVoleyId$ = this.partidoVoleyIdSubject.asObservable()
+
   /*
   private equiposEnCampeonatoSubject = new BehaviorSubject<Map<number, Equipo>>(new Map<number, Equipo>)
   equiposEnCampeonato$: Observable<Map<number, Equipo>> = this.equiposEnCampeonatoSubject.asObservable()
@@ -95,5 +98,9 @@ export class GlobalService {
 
   updatePartidos(partidos: any){
     this.partidosSubject.next(partidos)
+  }
+
+  updatePartidoVoleyId(id: number){
+    this.partidoVoleyIdSubject.next(id)
   }
 }
