@@ -314,27 +314,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   inicializarEliminarDetalles(){
     this.partidoEquipo1DetDel = {
-      goles: [],
-      tarjetas: [],
-      /*tarjetasAmarillas: [],
-      tarjetasRojas: [],
-      tarjetasAzules: [],*/
-      faltas: [],
       alineacion: [],
-      sustituciones: [],
-      golesContra: [],
     }
 
     this.partidoEquipo2DetDel = {
-      goles: [],
-      tarjetas: [],
-      /*tarjetasAmarillas: [],
-      tarjetasRojas: [],
-      tarjetasAzules: [],*/
-      faltas: [],
       alineacion: [],
-      sustituciones: [],
-      golesContra: [],
     }
   }
   

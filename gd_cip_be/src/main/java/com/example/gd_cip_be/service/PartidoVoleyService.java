@@ -10,8 +10,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.gd_cip_be.dto.PartidoVoleyDTO;
+import com.example.gd_cip_be.dto.PartidoVoleyDetDTO;
+import com.example.gd_cip_be.entity.Alineacion;
 import com.example.gd_cip_be.entity.Equipo;
 import com.example.gd_cip_be.entity.PartidoVoley;
+import com.example.gd_cip_be.entity.repository.AlineacionRepository;
 import com.example.gd_cip_be.entity.repository.EquipoRepository;
 import com.example.gd_cip_be.entity.repository.PartidoVoleyRepository;
 
@@ -23,6 +26,9 @@ public class PartidoVoleyService {
 
 	@Autowired
 	EquipoRepository er;
+
+	@Autowired
+	AlineacionRepository ar;
 	
 	public void deleteById(Long id) {
 		r.deleteById(id);
@@ -58,5 +64,24 @@ public class PartidoVoleyService {
 
 	public PartidoVoley findById(Long id){
 		return r.findById(id).orElseThrow();
+	}
+
+	public PartidoVoleyDetDTO savePartidoVoleyDet(PartidoVoleyDetDTO o){
+		ar.saveAll(o.getAlineacion());
+
+		return o;
+	}
+
+	public void deletePartidoVoleyDet(PartidoVoleyDetDTO o){
+		ar.deleteAll(o.getAlineacion());
+	}
+
+	public PartidoVoleyDetDTO getPartidoVoleyDet(Long partidoId, Long equipoId){
+		PartidoVoleyDetDTO res = new PartidoVoleyDetDTO();
+
+		List<Alineacion> alineacion = ar.findByPartidoIdAndEquipoId(partidoId, equipoId);
+		res.setAlineacion(alineacion);
+
+		return res;
 	}
 }
