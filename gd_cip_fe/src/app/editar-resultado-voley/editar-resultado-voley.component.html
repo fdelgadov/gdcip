@@ -124,7 +124,6 @@
           placeholder="Selecciona al Equipo 1"
           [(ngModel)]="selectedTeam1"
           [searchable]="true"
-          (ngModelChange)="onItemSelected(1, $event)"
         >
         </ng-select>
         <div class="details w-100">
@@ -201,7 +200,6 @@
           placeholder="Selecciona al Equipo 2"
           [(ngModel)]="selectedTeam2"
           [searchable]="true"
-          (ngModelChange)="onItemSelected(2, $event)"
         >
         </ng-select>
         <div class="details w-100">

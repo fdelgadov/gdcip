@@ -6,8 +6,8 @@ import { Observable } from 'rxjs';
 export interface VoleyMatchDTO {
   id: number;
   fecha: string;
-  equipo1Nombre: string;
-  equipo2Nombre: string;
+  equipo1Nombre?: string;
+  equipo2Nombre?: string;
   puntaje11: number;
   puntaje12: number;
   puntaje21: number;
