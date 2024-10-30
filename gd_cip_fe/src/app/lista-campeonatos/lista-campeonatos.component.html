@@ -225,7 +225,7 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title">Añadir Equipos al Campeonato</h1>
+                        <h1 class="modal-title">Modificar Equipos del Campeonato</h1>
                         <button type="button" class="close" (click)="closeSeleccionarEquiposDialog()">
                             <span>&times;</span>
                         </button>
@@ -264,7 +264,10 @@
                                             {{ equipo.nombre }}
                                             <button type="button" class="btn btn-danger btn-sm"
                                                 (click)="removeFromSelected(equipo)">
-                                                <i class="bi bi-trash3-fill"></i>
+                                                <i *ngIf="!equiposJugaron.get(equipo.id); else playedIcon" class="bi bi-trash3-fill"></i>
+                                                <ng-template #playedIcon>
+                                                    <i class="bi bi-shield-x"></i>
+                                                </ng-template>
                                             </button>
                                         </li>
                                     </ul>
@@ -272,9 +275,9 @@
                             </div>
                         </form>
                     </div>
+                    
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Añadir
-                            Equipos</button>
+                        <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Guardar Cambios</button>
                         <button type="button" class="btn btn-secondary"
                             (click)="closeSeleccionarEquiposDialog()">Cerrar</button>
                     </div>
