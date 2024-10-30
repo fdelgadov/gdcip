@@ -39,6 +39,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   currentCampeonatoId?: number;
   equiposForm: FormGroup;
   urlImagen: string = '';
+  equiposJugaron = new Map<number, boolean>();
   
   desplegablesCampeonatos: boolean[] = [];
 
@@ -268,18 +269,44 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
   // Método para eliminar equipo de la lista seleccionada
   removeFromSelected(equipo: any): void {
-    // Loguear el equipo que se está eliminando
-    console.log('Eliminando el equipo:', equipo, 'del campeonato con id:', this.currentCampeonatoId);
+    console.log('Estado actual de selectedEquipos:', this.selectedEquipos);
+    console.log('Intentando eliminar el equipo:', equipo, 'del campeonato con id:', this.currentCampeonatoId);
+    
+    const haJugado = this.equiposJugaron.get(equipo.id);
+    
+    if (haJugado === false) {
+        console.log('El equipo no ha jugado. Procediendo a buscar el EquipoCampeonato...');
 
-    
-    
-    // Filtrar la lista de equipos seleccionados para eliminar el equipo
-    this.selectedEquipos = this.selectedEquipos.filter(e => e !== equipo);
-    
-    // Loguear la nueva lista de equipos seleccionados
-    console.log('Equipos seleccionados después de eliminar:', this.selectedEquipos);
-  }
-
+        this.equipoCampeonatoService.findByCampeonatoId(this.currentCampeonatoId!).subscribe({
+            next: (equiposCampeonato) => {
+                const equipoCampeonato = equiposCampeonato.find(ec => ec.equipoId === equipo.id && ec.campeonatoId === this.currentCampeonatoId);
+                
+                if (equipoCampeonato) {
+                    console.log('EquipoCampeonato encontrado para eliminar:', equipoCampeonato);
+                    this.equipoCampeonatoService.delete(equipoCampeonato).subscribe({
+                        next: (response) => {
+                            console.log('Equipo eliminado de la base de datos:', response);
+                            this.selectedEquipos = this.selectedEquipos.filter(e => e.id !== equipo.id);
+                            console.log('Equipos seleccionados después de eliminar:', this.selectedEquipos);
+                        },
+                        error: (err) => {
+                            console.error('Error al eliminar el equipo:', err);
+                        }
+                    });
+                } else {
+                    console.error('No se encontró el EquipoCampeonato para el equipo:', equipo);
+                }
+            },
+            error: (error) => {
+                console.error('Error al cargar equipos del campeonato', error);
+            }
+        });
+    } else {
+        // Usar una alerta simple para informar que no se puede eliminar
+        alert('No se puede quitar el equipo porque ha jugado un partido.');
+        console.log('El equipo ha jugado y no se puede eliminar.');
+    }
+}
   // Método para abrir el diálogo de selección de equipos
   openSeleccionarEquiposDialog(campeonato: Campeonato): void {
     this.isEditing = true;
@@ -302,8 +329,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       let equiposEnCampeonato = this.CampeonatoService.getEquiposEnCampeonato(this.equipos, equipoCampeonatoData)
       this.selectedEquipos = equiposEnCampeonato
 
-      let equiposJugaron = this.getEquiposJugaron(equiposEnCampeonato, partidosData)
-      console.log("equiposJugaron", equiposJugaron)
+      this.equiposJugaron = this.getEquiposJugaron(equiposEnCampeonato, partidosData)
+      console.log("equiposJugaron", this.equiposJugaron)
     })
 
     if (this.currentCampeonatoId !== undefined) {
@@ -327,7 +354,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     if (confirm('¿Estás seguro de que deseas añadir estos equipos al campeonato?')) {
       if (this.currentCampeonatoId !== undefined) {
         // Filtrar solo los equipos nuevos (que no están en la base de datos)
-        const equiposNuevos = this.selectedEquipos.filter(equipo => !equipo.isExisting);
+        const equiposNuevos = this.selectedEquipos.filter(equipo => !this.equiposJugaron.has(equipo.id)); // Verifica si el equipo no está en el Map
         
         if (equiposNuevos.length > 0) {
             const equiposCampeonato: EquipoCampeonato[] = equiposNuevos.map(equipo => ({
@@ -378,6 +405,9 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   loadEquiposPorCampeonato(campeonatoId: number): void {
     this.equipoCampeonatoService.findByCampeonatoId(campeonatoId).subscribe({
         next: (equiposCampeonato) => {
+            // Imprimir en consola lo que retorna findByCampeonatoId
+            console.log('Datos retornados por findByCampeonatoId:', equiposCampeonato);
+
             // Llenar selectedEquipos con la marca de equipos existentes
             this.selectedEquipos = equiposCampeonato.map(ec => {
                 const equipo = this.equipos.find(equipo => equipo.id === ec.equipoId);
@@ -387,13 +417,14 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
                 return undefined;
             }).filter(equipo => equipo !== undefined);
 
-            console.log('Equipos seleccionados con isExisting:', this.selectedEquipos);
+            // Mostrar el contenido de selectedEquipos con el campo isExisting añadido
+            console.log('Contenido de selectedEquipos después de agregar isExisting:', this.selectedEquipos);
         },
         error: (error) => {
             console.error('Error al cargar los equipos del campeonato', error);
         }
     });
-  }
+}
   
   getEquiposJugaron(equipos: Equipo[], partidos: PartidoDTO[]): Map<number, boolean>{
     //map => {key: <equipoId>, value: <siJuega>}
@@ -409,5 +440,19 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     })    
 
     return res
+  }
+
+  eliminarEquipoCampeonato(equipoCampeonato: EquipoCampeonato): void {
+    this.equipoCampeonatoService.delete(equipoCampeonato).subscribe({
+      next: (response) => {
+        // Aquí puedes manejar la respuesta si es necesario
+        console.log('Equipo eliminado:', response);
+        // Actualiza tu lista de equipos después de la eliminación
+        this.loadEquiposPorCampeonato(equipoCampeonato.campeonatoId);
+      },
+      error: (err) => {
+        console.error('Error al eliminar el equipo:', err);
+      }
+    });
   }
 }
