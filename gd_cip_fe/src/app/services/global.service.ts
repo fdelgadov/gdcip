@@ -12,7 +12,7 @@ export class GlobalService {
   public adminView = false
   public nombreUsuario = "Usuario"
   public partidoId = 0
-  public partidoFutbolDTO: any
+  public partidoFutbolDTO: any = {}
 
   public alineacion1: any[] = []
   public alineacion2: any[] = []

@@ -55,8 +55,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   //Equipos
   allTeams: Equipo[] = []
 
-  selectedTeam1: number | undefined;
-  selectedTeam2: number | undefined;  
+  selectedTeam1!: number | undefined
+  selectedTeam2!: number | undefined  
 
   estado = this.gs.partidoFutbolEstado
   equipo1Id = -1
@@ -83,8 +83,10 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     //ACTUALIZA LA INFORMACION DEL PARTIDO
     if (changes['partido']){
       this.partido = changes['partido'].currentValue
-      this.gs.updatePartidoVoleyId(this.partido.id)
-      this.reloadPartidoData()
+      if (this.partido){
+        this.gs.updatePartidoVoleyId(this.partido.id)
+        this.reloadPartidoData()
+      }
     }
   }
 
@@ -211,6 +213,19 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   onStatusChange(newStatus: string) {
     this.selectedStatus = newStatus;
     console.log('Estado del partido cambiado a:', newStatus);
+  }
+
+  onEquipoSeleccionado(numeroEquipo: number){
+    switch (numeroEquipo) {
+      case 1:
+        if (this.selectedTeam1)
+          this.gs.updateEquipo1Id(this.selectedTeam1)
+        break
+      case 2:
+        if (this.selectedTeam2)
+          this.gs.updateEquipo2Id(this.selectedTeam2)
+        break
+    }
   }
 
   guardar() {

@@ -1,7 +1,7 @@
 import { Component , Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges, OnDestroy} from '@angular/core';
 import { Player } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
-import { pipe, Subject, takeUntil } from 'rxjs';
+import { Observable, pipe, Subject, take, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-editable-box-voley',
@@ -38,11 +38,22 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   ngOnInit(): void {
     console.log("EditableBoxVoleyComponent.ngOnInit()", this.items)
 
+    //Cargar ID partido
     this.gs.partidoVoleyId$
     .pipe(takeUntil(this.destroy$))
     .subscribe(data => {
       this.partidoId = data
     })
+
+    //Cargar ID equipos
+    if (this.numeroEquipo == 1)
+      this.subscribeEquipoId("equipo1Id", this.gs.equipo1Id$)
+    else
+      this.subscribeEquipoId("equipo2Id", this.gs.equipo2Id$)
+
+    if (this.tipoEditable == this.tipoEditableBox.ALINEACION){
+
+    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -56,6 +67,14 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     console.log("EditableBoxComponent.onDestroy()")
     this.destroy$.next()
     this.destroy$.complete()
+  }
+
+  subscribeEquipoId(equipoIdProp: "equipo1Id" | "equipo2Id", equipoId$: Observable<void>){
+    equipoId$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(data => {
+      this.equipoId = this.gs.partidoFutbolDTO[equipoIdProp]
+    })
   }
 
   loadTestPlayers() {
@@ -115,7 +134,6 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     })
 
     console.log("addItem()", this.items)
-    console.log("tipoEditable", this.tipoEditable)
   }
 
   removeItem(index: number) {

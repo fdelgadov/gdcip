@@ -123,6 +123,7 @@
           bindValue="id"
           placeholder="Selecciona al Equipo 1"
           [(ngModel)]="selectedTeam1"
+          (ngModelChange)="onEquipoSeleccionado(1)"
           [searchable]="true"
         >
         </ng-select>
@@ -199,6 +200,7 @@
           bindValue="id"
           placeholder="Selecciona al Equipo 2"
           [(ngModel)]="selectedTeam2"
+          (ngModelChange)="onEquipoSeleccionado(2)"
           [searchable]="true"
         >
         </ng-select>
