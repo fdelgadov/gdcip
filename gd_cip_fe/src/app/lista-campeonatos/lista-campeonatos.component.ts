@@ -351,7 +351,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
   // Método para añadir los equipos seleccionados al campeonato
   addEquiposToCampeonato(): void {
-    if (confirm('¿Estás seguro de que deseas añadir estos equipos al campeonato?')) {
+    if (confirm('¿Estás seguro de que deseas realizar estos cambios en los equipos del campeonato?')) {
       if (this.currentCampeonatoId !== undefined) {
         // Filtrar solo los equipos nuevos (que no están en la base de datos)
         const equiposNuevos = this.selectedEquipos.filter(equipo => !this.equiposJugaron.has(equipo.id)); // Verifica si el equipo no está en el Map
