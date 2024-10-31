@@ -61,8 +61,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       fechaInicio: ['', Validators.required],
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
-      organizadorEmail: ['', Validators.required],
-      organizadorNumero: [''],
+  organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
+      organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
       tituloHonorifico: [''],
     });
 
