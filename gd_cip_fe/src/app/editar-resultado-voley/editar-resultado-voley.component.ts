@@ -226,6 +226,10 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     }
   }
 
+  onSetSeleccionado(idx: number, numeroEquipo: number){
+    console.log("set seleccionado", idx, numeroEquipo)
+  }
+
   guardar() {
     //Por mientras un condicional para evitar equipo repetidos
     if (this.selectedTeam1 === undefined || this.selectedTeam2 === undefined) {

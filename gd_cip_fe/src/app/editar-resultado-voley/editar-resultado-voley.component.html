@@ -132,7 +132,7 @@
           <div class="sets-container col">
             <div class="set-row">
               <!-- Botones del set para el Equipo 1 -->
-              <span class="set-box-btn" *ngFor="let set of setsArray; let i = index">
+              <span class="set-box-btn" *ngFor="let set of setsArray; let i = index" (click)="onSetSeleccionado(i, 1)">
                 {{ i + 1 }}°
               </span>
             </div>
@@ -215,10 +215,11 @@
           <!-- Grilla -->
           <div class="sets-container col">
             <div class="set-row">
-              <!-- Botones del set para el Equipo 1 -->
+              <!-- Botones del set para el Equipo 2 -->
               <span
                 class="set-box-btn"
                 *ngFor="let set of setsArray; let i = index"
+                (click)="onSetSeleccionado(i, 2)"
               >
                 {{ i + 1 }}°
               </span>
