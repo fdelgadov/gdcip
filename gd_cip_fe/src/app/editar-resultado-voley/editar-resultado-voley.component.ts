@@ -66,6 +66,9 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   tipoEditableBox = this.gs.tipoEditableBox
 
+  puntosPorSet1!: any[][]
+  puntosPorSet2!: any[][]
+
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
@@ -218,6 +221,15 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     console.log("nueva alineacion", res.alineacion)
 
     return res
+  }
+
+  getDetallePorSet(detalle: any[]){
+    const detalleFiltrado: any[][] = [[],[],[],[],[]]
+    detalle.forEach(e => {
+      detalleFiltrado[e.set-1].push(e)
+    })
+
+    return detalleFiltrado
   }
 
   incrementScore(equipo: 'equipo1' | 'equipo2') {
