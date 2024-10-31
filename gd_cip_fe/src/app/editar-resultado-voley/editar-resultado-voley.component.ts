@@ -220,10 +220,12 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       case 1:
         if (this.selectedTeam1)
           this.gs.updateEquipo1Id(this.selectedTeam1)
+        this.equipo1.alineacion = []
         break
       case 2:
         if (this.selectedTeam2)
           this.gs.updateEquipo2Id(this.selectedTeam2)
+        this.equipo2.alineacion = []
         break
     }
   }
