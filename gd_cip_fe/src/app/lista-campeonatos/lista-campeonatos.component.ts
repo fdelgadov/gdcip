@@ -273,14 +273,17 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     console.log('Intentando eliminar el equipo:', equipo, 'del campeonato con id:', this.currentCampeonatoId);
     
     const haJugado = this.equiposJugaron.get(equipo.id);
+    console.log('Valor de haJugado para el equipo:', haJugado); // Log para ver el valor de haJugado
+
     
-    if (haJugado === false) {
+    if (haJugado === false || haJugado == undefined) {
         console.log('El equipo no ha jugado. Procediendo a buscar el EquipoCampeonato...');
 
         this.equipoCampeonatoService.findByCampeonatoId(this.currentCampeonatoId!).subscribe({
             next: (equiposCampeonato) => {
                 const equipoCampeonato = equiposCampeonato.find(ec => ec.equipoId === equipo.id && ec.campeonatoId === this.currentCampeonatoId);
-                
+                console.log('Valor de equipoCampeonato para el equipo:', equipoCampeonato); // Log para ver el valor de haJugado
+
                 if (equipoCampeonato) {
                     console.log('EquipoCampeonato encontrado para eliminar:', equipoCampeonato);
                     this.equipoCampeonatoService.delete(equipoCampeonato).subscribe({
@@ -294,7 +297,9 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
                         }
                     });
                 } else {
-                    console.error('No se encontró el EquipoCampeonato para el equipo:', equipo);
+                  console.log('El equipo es nuevo, eliminando de selectedEquipos.');
+                  this.selectedEquipos = this.selectedEquipos.filter(e => e.id !== equipo.id);
+                  console.log('Equipos seleccionados después de eliminar (equipo nuevo):', this.selectedEquipos);
                 }
             },
             error: (error) => {
