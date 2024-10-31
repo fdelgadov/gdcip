@@ -26,7 +26,7 @@ export interface VoleyMatchDTO {
 }
 
 export interface VoleyMatchDetail {
-  goles: any[]
+  puntos: any[]
   alineacion: any[]
 }
 
@@ -56,5 +56,9 @@ export class PartidosVolleyService {
 
   save(o: VoleyMatchDTO): Observable<VoleyMatchDTO>{
     return this.http.post<VoleyMatchDTO>(`${this.apiUrl}/${this.endpoint}`, o)
+  }
+
+  savePartidoDetalle(o: VoleyMatchDetail): Observable<VoleyMatchDetail> {
+    return this.http.post<VoleyMatchDetail>(`${this.apiUrl}/${this.endpoint}/detalle`, o)
   }
 }

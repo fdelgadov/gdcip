@@ -165,7 +165,7 @@
             />
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo1.goles"
+              [items]="equipo1.puntos"
               [itemsEliminar]="partidoEquipo1DetDel.goles"
               [cambiaPuntaje]="true"
               (onCambiarPuntaje)="handleCambiarPuntaje($event)"
@@ -182,7 +182,7 @@
             />
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo1.goles"
+              [items]="equipo1.puntos"
               [isDisabled]="true"
             />
           </ng-container>
@@ -249,7 +249,7 @@
             ></app-editable-box-voley>
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo2.goles"
+              [items]="equipo2.puntos"
               [itemsEliminar]="partidoEquipo2DetDel.goles"
               [numeroEquipo]="2"
               [cambiaPuntaje]="true"
@@ -267,7 +267,7 @@
             ></app-editable-box-voley>
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo2.goles"
+              [items]="equipo2.puntos"
               [numeroEquipo]="2"
               [isDisabled]="true"
             ></app-editable-box-voley>

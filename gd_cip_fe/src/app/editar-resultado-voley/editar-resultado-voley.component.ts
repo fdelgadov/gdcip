@@ -29,13 +29,13 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   
   numeroDeSets: number = 1; // Valor inicial predeterminado
 
-  equipo1: any = {
-    goles: [],
+  equipo1: VoleyMatchDetail = {
+    puntos: [],
     alineacion: []
   };
 
-  equipo2: any = {
-    goles: [],
+  equipo2: VoleyMatchDetail = {
+    puntos: [],
     alineacion: []
   };
 
@@ -96,12 +96,6 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   onSetsChange() {
     console.log(`Número de sets actualizado a: ${this.numeroDeSets}`);
-    this.initializeGoles(); // Actualiza los goles al cambiar el número de sets
-  }
-
-  private initializeGoles() {
-    this.equipo1.goles = Array(this.numeroDeSets).fill(0); // Inicializa los goles
-    this.equipo2.goles = Array(this.numeroDeSets).fill(0); // Inicializa los goles
   }
 
   loadEquiposEnCampeonato(){
@@ -133,6 +127,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     this.selectedTeam1 = this.partido.equipo1Id
     this.selectedTeam2 = this.partido.equipo2Id
+    this.gs.updateEquipo1Id(this.partido.equipo1Id)
+    this.gs.updateEquipo2Id(this.partido.equipo2Id)
 
     this.selectedStatus = this.partido.estado
 
@@ -157,25 +153,13 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   
   inicializarPartidoVacio() {
     this.equipo1 = {
-      nombre: 'Equipo 1',
-      goles: [],
-      tarjetas: [],
-      faltas: [],
+      puntos: [],
       alineacion: [],
-      sustituciones: [],
-      golEnContra: [],
-      asistencias: []
     };
   
     this.equipo2 = {
-      nombre: 'Equipo 2',
-      goles: [],
-      tarjetas: [],
-      faltas: [],
+      puntos: [],
       alineacion: [],
-      sustituciones: [],
-      golEnContra: [],
-      asistencias: []
     };
   
     this.marcador = {
@@ -190,10 +174,22 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   }
   
   mapResponseToTeam(response: any){
-    let res: VoleyMatchDetail = {
+    const res: VoleyMatchDetail = {
       alineacion: response.alineacion,
-      goles: response.goles
+      puntos: response.goles
     }
+
+    //Completar informacion de alineacion
+    const players = this.gs.jugadoresEnCampeonato
+    const equipoId = res.alineacion[0]?.equipoId
+    res.alineacion.forEach(element => {
+      const jugador = players.get(equipoId)?.find((jugador) => jugador.id == element.jugadorId)
+      if (jugador){
+        element.codCIP = jugador.codCIP
+        element.nombre = jugador.name
+      }
+    })
+    console.log("nueva alineacion", res.alineacion)
 
     return res
   }
@@ -277,6 +273,16 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       this.onGuardar.next()
       this.inicializarPartidoVacio()
       this.inicializarEliminarDetalles()
+    })
+
+    const detalle: VoleyMatchDetail = {
+      alineacion: this.getNuevaAlineacion(this.equipo1.alineacion, this.equipo2.alineacion),
+      puntos: []
+    }
+    this.partidoVoleyService.savePartidoDetalle(detalle)
+    .pipe(take(1))
+    .subscribe(data => {
+      console.log("detalle guardado", data)
     })
   }
 

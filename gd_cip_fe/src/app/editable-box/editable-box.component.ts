@@ -67,7 +67,7 @@ export class EditableBoxComponent implements OnInit {
       this.subscribeEquipoId('equipo2Id', this.gs.equipo2Id$)
   }
   
-  subscribeEquipoId(equiopIdProp: 'equipo1Id' | 'equipo2Id', equipoId$: Observable<void>){
+  subscribeEquipoId(equiopIdProp: 'equipo1Id' | 'equipo2Id', equipoId$: Observable<number>){
     this.equipoId = this.gs.partidoFutbolDTO[equiopIdProp]
     equipoId$.subscribe(() => {
       this.equipoId = this.gs.partidoFutbolDTO[equiopIdProp]

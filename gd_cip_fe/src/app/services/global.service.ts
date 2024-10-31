@@ -21,10 +21,10 @@ export class GlobalService {
   private jugadoresSubject = new BehaviorSubject<any>([]);
   jugadores$ = this.jugadoresSubject.asObservable();
 
-  private equipo1IdSubject = new Subject<void>()
+  private equipo1IdSubject = new BehaviorSubject<number>(0)
   equipo1Id$ = this.equipo1IdSubject.asObservable()
 
-  private equipo2IdSubject = new Subject<void>()
+  private equipo2IdSubject = new BehaviorSubject<number>(0)
   equipo2Id$ = this.equipo2IdSubject.asObservable()
 
   private updatePartidoSubject = new Subject<void>()
@@ -81,12 +81,12 @@ export class GlobalService {
 
   updateEquipo1Id(value: number){
     this.partidoFutbolDTO.equipo1Id = value
-    this.equipo1IdSubject.next()
+    this.equipo1IdSubject.next(value)
   }
 
   updateEquipo2Id(value: number) {
     this.partidoFutbolDTO.equipo2Id = value
-    this.equipo2IdSubject.next()
+    this.equipo2IdSubject.next(value)
   }
 
   // Método para agregar o actualizar equipos
