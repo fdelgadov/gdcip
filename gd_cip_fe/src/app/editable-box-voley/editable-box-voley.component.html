@@ -15,7 +15,7 @@
           <ng-container *ngTemplateOutlet="alineacionTemplate; context: {items: items, i: i}"/>
         </div>
         
-        <div *ngIf="tipoEditable == this.tipoEditableBox.GENERAL">
+        <div *ngIf="tipoEditable == this.tipoEditableBox.GENERAL" class="d-flex align-items-center">
           <ng-container *ngTemplateOutlet="simpleTemplate; context: {items: items, i: i}"/>
         </div>
       </div>     
@@ -38,7 +38,7 @@
 
       <!-- Campo Select, Selecciona Jugadores (General)-->
       <ng-template #simpleTemplate let-items="items" let-it="i">
-        <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline me-2">
+        <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" class="form-select d-inline me-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
 

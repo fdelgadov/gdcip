@@ -176,7 +176,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   mapResponseToTeam(response: any){
     const res: VoleyMatchDetail = {
       alineacion: response.alineacion,
-      puntos: response.goles
+      puntos: response.puntos
     }
 
     //Completar informacion de alineacion
@@ -276,8 +276,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     })
 
     const detalle: VoleyMatchDetail = {
-      alineacion: this.getNuevaAlineacion(this.equipo1.alineacion, this.equipo2.alineacion),
-      puntos: []
+      alineacion: [...this.equipo1.alineacion, ...this.equipo2.alineacion],
+      puntos: [...this.equipo1.puntos, ...this.equipo2.puntos]
     }
     this.partidoVoleyService.savePartidoDetalle(detalle)
     .pipe(take(1))
@@ -286,51 +286,6 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     })
   }
 
-  getNuevaAlineacion(alineacion1: any[], alineacion2: any[]){
-    const nuevaAlineacion = [
-      ...alineacion1.map((jugador:any) => ({
-        ...jugador,
-      })),
-      ...alineacion2.map((jugador:any) => ({
-        ...jugador,
-      }))
-    ];
-
-    console.log("Nueva Alineacion", nuevaAlineacion)
-
-    return nuevaAlineacion
-  }
-
-  getNuevosGoles(gol1: any[], gol2: any[]) {
-    const nuevosGoles = [
-      ...gol1.map((gol:any) => ({
-        ...gol,
-      })),
-      ...gol2.map((gol:any) => ({
-        ...gol,
-      }))
-    ];
-    console.log("Nuevos goles", nuevosGoles)
-
-    return nuevosGoles
-  }
-
-  getNuevaSustitucion(sustituciones1: any[], sustituciones2: any[]){
-    const nuevaSustitucion = [
-      ...sustituciones1.map((sustitucion:any) => ({
-        ...sustitucion,
-        equipoId: this.equipo1Id
-      })),
-      ...sustituciones2.map((sustitucion:any) => ({
-        ...sustitucion,
-        equipoId: this.equipo2Id
-      }))
-    ];
-    console.log("Nueva Sustitucion", nuevaSustitucion)
-
-    return nuevaSustitucion
-  }
-  
   handleCambiarPuntaje(equipoId: number) {
     if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
     else this.incrementScore("equipo2")
@@ -339,10 +294,12 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   inicializarEliminarDetalles(){
     this.partidoEquipo1DetDel = {
       alineacion: [],
+      puntos: []
     }
 
     this.partidoEquipo2DetDel = {
       alineacion: [],
+      puntos: []
     }
   }
   

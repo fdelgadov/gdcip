@@ -45,7 +45,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       this.partidoId = data
     })
 
-    //Cargar ID equipos
+    //Cargar ID equipos y jugadores en alineacion
     if (this.numeroEquipo == 1)
       this.subscribeEquipoId(this.gs.equipo1Id$)
     else
@@ -73,10 +73,8 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       console.log("equipoId$", this.equipoId)
 
       //Cargar jugadores en alineacion
-      if (this.tipoEditable == this.tipoEditableBox.ALINEACION){
-        //console.log("jugadoresEnCampeonato", this.gs.jugadoresEnCampeonato)
-        this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
-      }
+      //console.log("jugadoresEnCampeonato", this.gs.jugadoresEnCampeonato)
+      this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
     })
   }
 
@@ -142,12 +140,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   removeItem(index: number) {
     this.itemsEliminar.push(this.items[index])
     this.items.splice(index, 1);
-    this.updateItems();
     console.log(`items eliminados`, this.itemsEliminar)
-  }
-
-  updateItems() {
-    this.itemsChange.emit(this.items);
   }
 
   onCipChange(idx: number){

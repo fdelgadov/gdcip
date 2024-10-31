@@ -168,11 +168,12 @@
             <app-editable-box-voley
               title="Puntos"
               [items]="equipo1.puntos"
-              [itemsEliminar]="partidoEquipo1DetDel.goles"
+              [itemsEliminar]="partidoEquipo1DetDel.puntos"
               [cambiaPuntaje]="true"
               (onCambiarPuntaje)="handleCambiarPuntaje($event)"
               [numeroEquipo]="1"
               [isDisabled]="false"
+              [tipoEditable]="tipoEditableBox.GENERAL"
             />
           </ng-container>
       
@@ -189,6 +190,7 @@
               [items]="equipo1.puntos"
               [isDisabled]="true"
               [numeroEquipo]="1"
+              [tipoEditable]="tipoEditableBox.GENERAL"
             />
           </ng-container>
         </div>
@@ -257,12 +259,13 @@
             <app-editable-box-voley
               title="Puntos"
               [items]="equipo2.puntos"
-              [itemsEliminar]="partidoEquipo2DetDel.goles"
+              [itemsEliminar]="partidoEquipo2DetDel.puntos"
               [numeroEquipo]="2"
               [cambiaPuntaje]="true"
               (onCambiarPuntaje)="handleCambiarPuntaje($event)"
               [isDisabled]="false"
               [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.GENERAL"
             ></app-editable-box-voley>
           </ng-container>
 
@@ -279,6 +282,7 @@
               [items]="equipo2.puntos"
               [isDisabled]="true"
               [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.GENERAL"
             ></app-editable-box-voley>
           </ng-container>
         </div>
