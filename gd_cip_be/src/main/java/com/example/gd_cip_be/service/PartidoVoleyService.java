@@ -11,12 +11,13 @@ import org.springframework.stereotype.Service;
 
 import com.example.gd_cip_be.dto.PartidoVoleyDTO;
 import com.example.gd_cip_be.dto.PartidoVoleyDetDTO;
-import com.example.gd_cip_be.entity.Alineacion;
+import com.example.gd_cip_be.entity.AlineacionVoley;
 import com.example.gd_cip_be.entity.Equipo;
 import com.example.gd_cip_be.entity.PartidoVoley;
-import com.example.gd_cip_be.entity.repository.AlineacionRepository;
+import com.example.gd_cip_be.entity.PuntoVoley;
 import com.example.gd_cip_be.entity.repository.EquipoRepository;
 import com.example.gd_cip_be.entity.repository.PartidoVoleyRepository;
+import com.example.gd_cip_be.entity.repository.PuntoVoleyRepository;
 
 @Service
 public class PartidoVoleyService {
@@ -28,7 +29,10 @@ public class PartidoVoleyService {
 	EquipoRepository er;
 
 	@Autowired
-	AlineacionRepository ar;
+	AlineacionVoleyService avs;
+	
+	@Autowired
+	PuntoVoleyRepository pvr;
 	
 	public void deleteById(Long id) {
 		r.deleteById(id);
@@ -67,20 +71,25 @@ public class PartidoVoleyService {
 	}
 
 	public PartidoVoleyDetDTO savePartidoVoleyDet(PartidoVoleyDetDTO o){
-		ar.saveAll(o.getAlineacion());
+		avs.saveAll(o.getAlineacion());
+		pvr.saveAll(o.getPuntos());
 
 		return o;
 	}
 
 	public void deletePartidoVoleyDet(PartidoVoleyDetDTO o){
-		ar.deleteAll(o.getAlineacion());
+		avs.deleteAll(o.getAlineacion());
+		pvr.deleteAll(o.getPuntos());
 	}
 
 	public PartidoVoleyDetDTO getPartidoVoleyDet(Long partidoId, Long equipoId){
 		PartidoVoleyDetDTO res = new PartidoVoleyDetDTO();
 
-		List<Alineacion> alineacion = ar.findByPartidoIdAndEquipoId(partidoId, equipoId);
+		List<AlineacionVoley> alineacion = avs.findByPartidoIdAndEquipoId(partidoId, equipoId);
 		res.setAlineacion(alineacion);
+
+		List<PuntoVoley> puntos = pvr.findByPartidoIdAndEquipoId(partidoId, equipoId);
+		res.setPuntos(puntos);
 
 		return res;
 	}
