@@ -1,6 +1,6 @@
 
 import { PartidoDetalleRequestDTO, PartidoDTO, PartidoResponseDTO, PartidosService } from '../services/partidos.service';
-import { PlayerService } from '../services/player.service';
+import { Player, PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { RegisterUserComponent } from '../register-user/register-user.component';
 import { Tarjeta } from '../services/equipo-vista.service';
@@ -137,6 +137,24 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.loadPartidoDetalle()
   }
 
+  getJugadoresEnAlineacion(alineacion: any[], equipoId: number){
+    const jugadorEnAlineacion: Player[] = []
+    const jugadoresEnEquipo = new Map<number, Player>()
+    this.gs.jugadoresEnCampeonato.get(equipoId)?.forEach(element => {
+      if (element.id)
+        jugadoresEnEquipo.set(element.id, element)
+    })
+    alineacion.forEach(element => {
+      const player = jugadoresEnEquipo.get(element.jugadorId)
+      if (player)
+        jugadorEnAlineacion.push(player)
+    })
+
+    console.log("jugadoresEnAlineacion", jugadorEnAlineacion)
+
+    return jugadorEnAlineacion
+  }
+
   loadPartidoDetalle(){
     combineLatest([
       this.partidoVoleyService.findPartidoDetalle(this.partido.id, this.partido.equipo1Id),
@@ -148,6 +166,14 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       this.equipo2 = this.mapResponseToTeam(partidoEquipo2Data)
       console.log("equipo1Detalle", this.equipo1)
       console.log("equipo2Detalle", this.equipo2)
+
+      //Si el partido no esta preparacion, es necesario filtrar por alineacion
+      if (this.selectedStatus != this.gs.partidoFutbolEstado.NO_REALIZADO){
+        if (this.selectedTeam1 && this.selectedTeam2){
+          this.gs.updateJugadoresEnAlineacion1(this.getJugadoresEnAlineacion(this.equipo1.alineacion, this.selectedTeam1))
+          this.gs.updateJugadoresEnAlineacion2(this.getJugadoresEnAlineacion(this.equipo2.alineacion, this.selectedTeam2))
+        }
+      }
     })
   }
   

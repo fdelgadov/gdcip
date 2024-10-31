@@ -42,7 +42,14 @@ export class GlobalService {
   private equiposEnCampeonatoSubject = new BehaviorSubject<Equipo[]>([])
   equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
 
+  //<equipoId => listaJugadores>
   jugadoresEnCampeonato = new Map<number, Player[]>()
+
+  private jugadoresEnAlineacion1Subject = new BehaviorSubject<Player[]>([])
+  jugadoresEnAlineacion1$ = this.jugadoresEnAlineacion1Subject.asObservable()
+
+  private jugadoresEnAlineacion2Subject = new BehaviorSubject<Player[]>([])
+  jugadoresEnAlineacion2$ = this.jugadoresEnAlineacion2Subject.asObservable()
 
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",
@@ -100,5 +107,13 @@ export class GlobalService {
 
   updatePartidoVoleyId(id: number){
     this.partidoVoleyIdSubject.next(id)
+  }
+
+  updateJugadoresEnAlineacion1(jugadores: Player[]){
+    this.jugadoresEnAlineacion1Subject.next(jugadores)
+  }
+
+  updateJugadoresEnAlineacion2(jugadores: Player[]){
+    this.jugadoresEnAlineacion2Subject.next(jugadores)
   }
 }
