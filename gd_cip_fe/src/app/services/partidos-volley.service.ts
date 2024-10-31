@@ -67,7 +67,7 @@ export class PartidosVolleyService {
   }
 
   deletePartidoDetalle(o: VoleyMatchDetail): Observable<void>{
-    return this.http.delete<void>(`${this.apiUrl}/${this.endpoint}`, {
+    return this.http.delete<void>(`${this.apiUrl}/${this.endpoint}/detalle`, {
       body: o
     })
   }

@@ -284,6 +284,14 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     .subscribe(data => {
       console.log("detalle guardado", data)
     })
+
+    const detalleEliminar: VoleyMatchDetail = {
+      alineacion: [...this.partidoEquipo1DetDel.alineacion, ...this.partidoEquipo2DetDel.alineacion],
+      puntos: [...this.partidoEquipo1DetDel.puntos, ...this.partidoEquipo2DetDel.puntos]
+    }
+    this.partidoVoleyService.deletePartidoDetalle(detalleEliminar)
+    .pipe(take(1))
+    .subscribe()
   }
 
   handleCambiarPuntaje(equipoId: number) {
