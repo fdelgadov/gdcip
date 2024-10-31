@@ -16,7 +16,7 @@
         </div>
         
         <div *ngIf="tipoEditable == this.tipoEditableBox.GENERAL">
-          <ng-container #simpleTemplate/>
+          <ng-container *ngTemplateOutlet="simpleTemplate; context: {items: items, i: i}"/>
         </div>
       </div>     
 
@@ -37,7 +37,7 @@
       </ng-template>
 
       <!-- Campo Select, Selecciona Jugadores (General)-->
-      <ng-template #simpleTemplate>
+      <ng-template #simpleTemplate let-items="items" let-it="i">
         <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline me-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>

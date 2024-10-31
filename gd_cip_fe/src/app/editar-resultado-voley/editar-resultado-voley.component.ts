@@ -139,8 +139,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   loadPartidoDetalle(){
     combineLatest([
-      this.partidoService.getPartidoEquipo(this.partido.id, this.partido.equipo1Id),
-      this.partidoService.getPartidoEquipo(this.partido.id, this.partido.equipo2Id),
+      this.partidoVoleyService.findPartidoDetalle(this.partido.id, this.partido.equipo1Id),
+      this.partidoVoleyService.findPartidoDetalle(this.partido.id, this.partido.equipo2Id),
     ])
     .pipe(take(1))
     .subscribe(([partidoEquipo1Data, partidoEquipo2Data]) => {

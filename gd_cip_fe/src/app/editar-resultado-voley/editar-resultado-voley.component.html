@@ -162,6 +162,8 @@
               [items]="equipo1.alineacion"
               [itemsEliminar]="partidoEquipo1DetDel.alineacion"
               [isDisabled]="true"
+              [numeroEquipo]="1"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
             />
             <app-editable-box-voley
               title="Puntos"
@@ -179,11 +181,14 @@
               title="Alineación"
               [items]="equipo1.alineacion"
               [isDisabled]="true"
+              [numeroEquipo]="1"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
             />
             <app-editable-box-voley
               title="Puntos"
               [items]="equipo1.puntos"
               [isDisabled]="true"
+              [numeroEquipo]="1"
             />
           </ng-container>
         </div>
@@ -236,7 +241,7 @@
             [itemsEliminar]="partidoEquipo2DetDel.alineacion"
             [isDisabled]="false"
             [numeroEquipo]="2"
-            [tipoEditable]="1"
+            [tipoEditable]="tipoEditableBox.ALINEACION"
           >
           </app-editable-box-voley>
 
@@ -246,6 +251,8 @@
               [items]="equipo2.alineacion"
               [itemsEliminar]="partidoEquipo2DetDel.alineacion"
               [isDisabled]="true"
+              [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
             ></app-editable-box-voley>
             <app-editable-box-voley
               title="Puntos"
@@ -255,6 +262,7 @@
               [cambiaPuntaje]="true"
               (onCambiarPuntaje)="handleCambiarPuntaje($event)"
               [isDisabled]="false"
+              [numeroEquipo]="2"
             ></app-editable-box-voley>
           </ng-container>
 
@@ -264,12 +272,13 @@
               [items]="equipo2.alineacion"
               [isDisabled]="true"
               [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
             ></app-editable-box-voley>
             <app-editable-box-voley
               title="Puntos"
               [items]="equipo2.puntos"
-              [numeroEquipo]="2"
               [isDisabled]="true"
+              [numeroEquipo]="2"
             ></app-editable-box-voley>
           </ng-container>
         </div>

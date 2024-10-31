@@ -61,4 +61,14 @@ export class PartidosVolleyService {
   savePartidoDetalle(o: VoleyMatchDetail): Observable<VoleyMatchDetail> {
     return this.http.post<VoleyMatchDetail>(`${this.apiUrl}/${this.endpoint}/detalle`, o)
   }
+
+  findPartidoDetalle(partidoId: number, equipoId: number): Observable<VoleyMatchDetail>{
+    return this.http.get<VoleyMatchDetail>(`${this.apiUrl}/${this.endpoint}/detalle?partidoId=${partidoId}&equipoId=${equipoId}`)
+  }
+
+  deletePartidoDetalle(o: VoleyMatchDetail): Observable<void>{
+    return this.http.delete<void>(`${this.apiUrl}/${this.endpoint}`, {
+      body: o
+    })
+  }
 }
