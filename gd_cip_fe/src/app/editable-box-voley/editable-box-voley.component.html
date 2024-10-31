@@ -22,7 +22,7 @@
 
       <ng-template #alineacionTemplate let-items="items" let-i="i">
         <!-- Campo CIP-->
-        <input [(ngModel)]="items[i].cip" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)" />
+        <input [(ngModel)]="items[i].codCIP" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)" />
 
         <!-- Campo Input, muestra el jugdaor del CIP (Alineación)-->
         <input [(ngModel)]="items[i].nombre" [disabled]="true" placeholder="Nombre del Jugador" class="form-control d-inline-flex me-2" />

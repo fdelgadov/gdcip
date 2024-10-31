@@ -2,6 +2,7 @@ import { EventEmitter, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { PartidoDTO } from './partidos.service';
 import { Equipo } from './equipo.service';
+import { Player } from './player.service';
 
 @Injectable({
   providedIn: 'root'
@@ -38,13 +39,10 @@ export class GlobalService {
   private partidoVoleyIdSubject = new BehaviorSubject<number>(0)
   partidoVoleyId$ = this.partidoVoleyIdSubject.asObservable()
 
-  /*
-  private equiposEnCampeonatoSubject = new BehaviorSubject<Map<number, Equipo>>(new Map<number, Equipo>)
-  equiposEnCampeonato$: Observable<Map<number, Equipo>> = this.equiposEnCampeonatoSubject.asObservable()
-  */
-
   private equiposEnCampeonatoSubject = new BehaviorSubject<Equipo[]>([])
   equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
+
+  jugadoresEnCampeonato = new Map<number, Player[]>()
 
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",

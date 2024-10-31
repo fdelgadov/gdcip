@@ -51,9 +51,6 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     else
       this.subscribeEquipoId("equipo2Id", this.gs.equipo2Id$)
 
-    if (this.tipoEditable == this.tipoEditableBox.ALINEACION){
-
-    }
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -74,6 +71,13 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     .pipe(takeUntil(this.destroy$))
     .subscribe(data => {
       this.equipoId = this.gs.partidoFutbolDTO[equipoIdProp]
+      console.log("equipoId$", this.equipoId)
+
+      //Cargar jugadores en alineacion
+      if (this.tipoEditable == this.tipoEditableBox.ALINEACION){
+        //console.log("jugadoresEnCampeonato", this.gs.jugadoresEnCampeonato)
+        this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
+      }
     })
   }
 
