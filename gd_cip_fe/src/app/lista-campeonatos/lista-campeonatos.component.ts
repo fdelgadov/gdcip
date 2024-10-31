@@ -61,7 +61,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       fechaInicio: ['', Validators.required],
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
-  organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
+      organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
       organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
       tituloHonorifico: [''],
     });
@@ -151,6 +151,15 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   //Manipulacion de Campeonatos
   saveCampeonato(): void {
     console.log('Estado actual del formulario:', this.campeonatoForm.value);
+
+    // Verificar si el título del campeonato ya existe
+    const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
+    const tituloDuplicado = this.campeonatos.some(campeonato => campeonato.tituloCampeonato === tituloCampeonato);
+
+    if (tituloDuplicado) {
+        alert('El título del campeonato ya está en uso. Por favor, elige otro título.');
+        return; // Detener el guardado si el título está duplicado
+    }
 
     // Agregar el nuevo campo solo una vez para evitar que se agregue cada vez que se guarda
     if (!this.campeonatoForm.contains('urlImagen')) {
