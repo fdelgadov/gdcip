@@ -7,6 +7,7 @@ import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { combineLatest, Subject, take, takeUntil } from 'rxjs';
+import { VoleyMatchDTO } from '../services/partidos-volley.service';
 
 @Component({
   selector: 'app-clasificacion-voley',
@@ -39,21 +40,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
   {}
 
   ngOnInit(): void {
-
     console.log("clasificacionComponent.ngOnInit()")
     this.loadClasificacionDataNuevo()
-
-    /*this.gs.campeonatoSelected$.subscribe(idCampeonato =>{
-      if (idCampeonato !== -1) { 
-        this.selectedCampeonatoId = idCampeonato; 
-        this.loadClasificacionData(); 
-      }
-    });*/
-    /*this.selectedCampeonatoId = this.campeonato.id;
-    this.loadClasificacionData()
-    this.gs.updatePartido$.subscribe(() => {
-      this.loadClasificacionData();
-    })*/
   }
   ngOnDestroy(): void {
     console.log("ClasificacionComponent.onDetroy()")
@@ -63,34 +51,20 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
   //Nueva implementacion de loadClasificacionData
   loadClasificacionDataNuevo(){
-    console.log("loadClasificacionDataNuevo()")
-    this.selectedCampeonatoId = this.campeonato.id
+    this.selectedCampeonatoId = this.campeonato.id;
 
     combineLatest([
       this.gs.equiposEnCampeonato$,
-      this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
+      this.gs.partidosSubject$,
     ])
     .pipe(take(1))
-    .subscribe(([equiposEnCampeonatoData, clasificacionData]) => {
-      this.loadClasificacion(equiposEnCampeonatoData, clasificacionData)
-    })
+    .subscribe(([equiposEnCampeonatoData, partidos]) => {
+      this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+    });
+}
 
-    this.gs.updatePartido$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(data => {
-      //Los equiposEnCampeonato se cargan mas de una vez, posteriormente debe cambiarse
-      combineLatest([
-        this.gs.equiposEnCampeonato$,
-        this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
-      ])
-      .pipe(take(1))
-      .subscribe(([equiposEnCampeonatoData, clasificacionData]) => {
-        this.loadClasificacion(equiposEnCampeonatoData, clasificacionData)
-      })
-    })
-  }
 
-  loadClasificacion(equiposEnCampeonato: Equipo[], clasificacionData: ClasificacionData){
+  /*loadClasificacion(equiposEnCampeonato: Equipo[], clasificacionData: ClasificacionData){
     console.log("combineObserver")
     console.log("equiposEnCampeonato", equiposEnCampeonato)
     console.log("clasificacionData", clasificacionData)
@@ -142,7 +116,108 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         });
       }
     });
-  }
+  }*/
+
+  calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: VoleyMatchDTO[]) {
+    const equipoStats = new Map<number, any>();
+
+    // Inicializa estadísticas para cada equipo
+    equiposEnCampeonato.forEach(equipo => {
+        equipoStats.set(equipo.id, {
+            id: equipo.id,
+            team: equipo.nombre,
+            pts: 0,
+            j: 0,
+            g: 0,
+            p: 0,
+            f: 0,
+            c: 0,
+            ds: 0,
+            dp: 0,
+        });
+    });
+
+    // Procesa cada partido para actualizar estadísticas
+    partidos.forEach(match => {
+        const equipo1 = equipoStats.get(match.equipo1Id);
+        const equipo2 = equipoStats.get(match.equipo2Id);
+
+        if (!equipo1 || !equipo2) return;
+
+        let setsGanadosEquipo1 = 0;
+        let setsGanadosEquipo2 = 0;
+        const setsEquipo1 = [match.puntaje11, match.puntaje21, match.puntaje31, match.puntaje41, match.puntaje51];
+        const setsEquipo2 = [match.puntaje12, match.puntaje22, match.puntaje32, match.puntaje42, match.puntaje52];
+
+        // Cuenta los sets ganados por cada equipo
+        for (let i = 0; i < setsEquipo1.length; i++) {
+            if (setsEquipo1[i] > setsEquipo2[i]) setsGanadosEquipo1++;
+            else if (setsEquipo2[i] > setsEquipo1[i]) setsGanadosEquipo2++;
+        }
+
+        // Actualiza juegos jugados
+        equipo1.j++;
+        equipo2.j++;
+
+        // Actualiza ganados y perdidos
+        if (setsGanadosEquipo1 > setsGanadosEquipo2) {
+            equipo1.g++;
+            equipo2.p++;
+            equipo1.pts += 3; // 3 puntos por victoria
+        } else if (setsGanadosEquipo2 > setsGanadosEquipo1) {
+            equipo2.g++;
+            equipo1.p++;
+            equipo2.pts += 3;
+        } else {
+            equipo1.pts += 1; // 1 punto por empate
+            equipo2.pts += 1;
+        }
+
+        // Actualiza sets a favor y en contra
+        equipo1.f += setsGanadosEquipo1;
+        equipo1.c += setsGanadosEquipo2;
+        equipo2.f += setsGanadosEquipo2;
+        equipo2.c += setsGanadosEquipo1;
+
+        // Calcula diferencias
+        equipo1.ds = equipo1.f - equipo1.c;
+        equipo2.ds = equipo2.f - equipo2.c;
+        equipo1.dp += setsEquipo1.reduce((a, b) => a + b, 0) - setsEquipo2.reduce((a, b) => a + b, 0);
+        equipo2.dp += setsEquipo2.reduce((a, b) => a + b, 0) - setsEquipo1.reduce((a, b) => a + b, 0);
+    });
+
+    // Convierte Map a Array y ordena según los criterios de clasificación
+    this.allTeamsDataSource = Array.from(equipoStats.values()).sort((a, b) => {
+        return b.pts - a.pts || b.ds - a.ds || b.dp - a.dp;
+    });
+
+    this.allTeamsDataSource.forEach((team, index) => {
+      team.position = index + 1;
+  });
+}
+
+  
+  // Calcula la cantidad de sets ganados por un equipo en el partido
+  /*calculateSetsWon(match: VoleyMatchDTO, equipo: 'equipo1' | 'equipo2'): number {
+    let setsWon = 0;
+    
+    if (equipo === 'equipo1') {
+      if (match.puntaje11 > match.puntaje12) setsWon++;
+      if (match.puntaje21 > match.puntaje22) setsWon++;
+      if (match.puntaje31 > match.puntaje32) setsWon++;
+      if (match.puntaje41 > match.puntaje42) setsWon++;
+      if (match.puntaje51 > match.puntaje52) setsWon++;
+    } else {
+      if (match.puntaje12 > match.puntaje11) setsWon++;
+      if (match.puntaje22 > match.puntaje21) setsWon++;
+      if (match.puntaje32 > match.puntaje31) setsWon++;
+      if (match.puntaje42 > match.puntaje41) setsWon++;
+      if (match.puntaje52 > match.puntaje51) setsWon++;
+    }
+
+    return setsWon;
+  }*/
+
   
 
   onPhaseChange(event: any): void {
