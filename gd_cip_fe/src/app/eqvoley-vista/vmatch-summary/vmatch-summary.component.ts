@@ -10,48 +10,64 @@ import { GestInfoCampComponent } from 'src/app/gest-info-camp/gest-info-camp.com
 export class VmatchSummaryComponent {
 
   @Input() match: any;
-  
   @Input()
   viewMode: string = 'user'; //Variable para cambiar de entre user y admin
+ 
 
-  numColumnas: number = 5;
-  columnas: number[] = [];
+  //numColumnas: number = 5;
+  //columnas: number[] = [];
 
   constructor(
     public dialog: MatDialog)
      {
-      this.ajustarColumnas();
+      //this.ajustarColumnas();
      }
 
 
-  ajustarColumnas(): void {
+  /*ajustarColumnas(): void {
       // Generar columnas dinámicas
       this.columnas = Array(this.numColumnas).fill(0).map((x, i) => i + 1);
-  }
+  }*/
 
   getColumnClass(index: number): string {
     // Alterna entre las clases 'columna-blanca' y 'columna-gris' dependiendo del índice
     return index % 2 === 0 ? 'columna-blanca' : 'columna-gris';
   }
 
-  openModal() { //Solo abre el modal de cambiar estado (gest-info-camp), se supone que ahi debe de ir el modal hecho para editar los resultados del partido
-    const dialogRef = this.dialog.open(GestInfoCampComponent, {
-      width: '250px',
-      data: { state: this.match.state }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        this.match.state = result;
-      }
-    });
-  }
 //Tambien pertenece al cambio de estado, que pertenece  a gest-info-camp
   getStateClass(state: string) {
     return {
       'no-realizado': state === 'NO REALIZADO',
+      'preparacion':state === 'PREPARACION',
       'en-vivo': state === 'EN VIVO',
       'finalizado': state === 'REALIZADO'
     };
   }
+
+   // Método para obtener el puntaje de cada set dinámicamente
+   getSetScore(setNumber: number, team: 'equipo1' | 'equipo2'): number | null {
+    return this.match ? this.match[`puntaje${setNumber}${team === 'equipo1' ? '1' : '2'}`] : null;
+  }
+
+   // Por ahora replique el metodo de calculo, debo hallar una forma para returilzar el otro valor que esta en tabla-partidos
+   calculateSetsWon(match: any, equipo: 'equipo1' | 'equipo2'): number {
+    let setsWon = 0;
+
+    if (equipo === 'equipo1') {
+      if (match.puntaje11 > match.puntaje12) setsWon++;
+      if (match.puntaje21 > match.puntaje22) setsWon++;
+      if (match.puntaje31 > match.puntaje32) setsWon++;
+      if (match.puntaje41 > match.puntaje42) setsWon++;
+      if (match.puntaje51 > match.puntaje52) setsWon++;
+    } else {
+      if (match.puntaje12 > match.puntaje11) setsWon++;
+      if (match.puntaje22 > match.puntaje21) setsWon++;
+      if (match.puntaje32 > match.puntaje31) setsWon++;
+      if (match.puntaje42 > match.puntaje41) setsWon++;
+      if (match.puntaje52 > match.puntaje51) setsWon++;
+    }
+
+    return setsWon;
+  }
+
 }

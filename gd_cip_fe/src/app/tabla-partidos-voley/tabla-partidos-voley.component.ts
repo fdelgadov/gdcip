@@ -57,6 +57,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(data => {
         this.matches = data.map((match: any) => {
+          //console.log("partidos de voley", match);
           return {
             ...match,
             puntaje11: match.puntaje11 ?? 0,
@@ -70,8 +71,9 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
             puntaje51: match.puntaje51 ?? 0,
             puntaje52: match.puntaje52 ?? 0,
           };
+          
         });
-        
+      
         this.matchDates = this.groupMatchesByDate(this.matches);
         this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
         this.filterMatchesByDate();

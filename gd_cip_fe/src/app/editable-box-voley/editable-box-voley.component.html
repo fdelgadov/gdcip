@@ -8,27 +8,27 @@
 
   <!--  Contenido de la caja -->
   <ul *ngIf="isOpen" class="list-unstyled mt-3">
-    <li *ngFor="let item of this.items; let i = index" class="align-items-center mb-2">
+    <li *ngFor="let item of items; let i = index" class="align-items-center mb-2">
       <!-- Elemento -->
       <div class="d-flex align-items-center">
-        <div *ngIf="tipoEditable == this.tipoEditableBox.ALINEACION">
-          <ng-container #alineacionTemplate/>
+        <div *ngIf="tipoEditable == this.tipoEditableBox.ALINEACION" class="d-flex align-items-center">
+          <ng-container *ngTemplateOutlet="alineacionTemplate; context: {items: items, i: i}"/>
         </div>
         
-        <div *ngIf="tipoEditable == this.tipoEditableBox.GENERAL">
-          <ng-container #simpleTemplate/>
+        <div *ngIf="tipoEditable == this.tipoEditableBox.GENERAL" class="d-flex align-items-center">
+          <ng-container *ngTemplateOutlet="simpleTemplate; context: {items: items, i: i}"/>
         </div>
       </div>     
 
-      <ng-template #alineacionTemplate>
+      <ng-template #alineacionTemplate let-items="items" let-i="i">
         <!-- Campo CIP-->
-        <input *ngIf="tipoEditable == this.tipoEditableBox.ALINEACION" [(ngModel)]="items[i].codCIP" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)" />
+        <input [(ngModel)]="items[i].codCIP" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP" class="form-control d-inline-flex me-2" maxlength="8" pattern="[0-9]{8}" type="number" min="0"  oninput="if (this.value.length > 8) this.value = this.value.slice(0, 8)" />
 
         <!-- Campo Input, muestra el jugdaor del CIP (Alineación)-->
         <input [(ngModel)]="items[i].nombre" [disabled]="true" placeholder="Nombre del Jugador" class="form-control d-inline-flex me-2" />
 
         <!-- Campo Número de Camiseta (Alineación) -->
-        <input *ngIf="title === 'Alineación'" [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto me-2" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)" />
+        <input [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto me-2" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)" />
 
         <!-- Botón para remover item -->
         <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
@@ -37,8 +37,8 @@
       </ng-template>
 
       <!-- Campo Select, Selecciona Jugadores (General)-->
-      <ng-template #simpleTemplate>
-        <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" (ngModelChange)="updateItems()" class="form-select d-inline me-2">
+      <ng-template #simpleTemplate let-items="items" let-it="i">
+        <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" class="form-select d-inline me-2">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
 

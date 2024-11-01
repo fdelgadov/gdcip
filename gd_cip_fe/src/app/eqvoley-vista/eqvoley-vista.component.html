@@ -13,6 +13,6 @@
   
   <!--Este es el listado de partidos que se tiene-->
   <div class="match-content" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
-    <app-vmatch-summary *ngFor="let match of matches" [match]="match"  [viewMode]="selectedView"></app-vmatch-summary>
+    <app-vmatch-summary   *ngFor="let match of matches" [match]="match"  [viewMode]="selectedView"></app-vmatch-summary>
   
   
