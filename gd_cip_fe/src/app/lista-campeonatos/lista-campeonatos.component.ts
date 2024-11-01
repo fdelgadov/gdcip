@@ -61,8 +61,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       fechaInicio: ['', Validators.required],
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
-      organizadorEmail: ['', Validators.required],
-      organizadorNumero: [''],
+      organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
+      organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
       tituloHonorifico: [''],
     });
 
@@ -151,6 +151,15 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   //Manipulacion de Campeonatos
   saveCampeonato(): void {
     console.log('Estado actual del formulario:', this.campeonatoForm.value);
+
+    // Verificar si el título del campeonato ya existe
+    const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
+    const tituloDuplicado = this.campeonatos.some(campeonato => campeonato.tituloCampeonato === tituloCampeonato);
+
+    if (tituloDuplicado) {
+        alert('El título del campeonato ya está en uso. Por favor, elige otro título.');
+        return; // Detener el guardado si el título está duplicado
+    }
 
     // Agregar el nuevo campo solo una vez para evitar que se agregue cada vez que se guarda
     if (!this.campeonatoForm.contains('urlImagen')) {
@@ -273,14 +282,17 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     console.log('Intentando eliminar el equipo:', equipo, 'del campeonato con id:', this.currentCampeonatoId);
     
     const haJugado = this.equiposJugaron.get(equipo.id);
+    console.log('Valor de haJugado para el equipo:', haJugado); // Log para ver el valor de haJugado
+
     
-    if (haJugado === false) {
+    if (haJugado === false || haJugado == undefined) {
         console.log('El equipo no ha jugado. Procediendo a buscar el EquipoCampeonato...');
 
         this.equipoCampeonatoService.findByCampeonatoId(this.currentCampeonatoId!).subscribe({
             next: (equiposCampeonato) => {
                 const equipoCampeonato = equiposCampeonato.find(ec => ec.equipoId === equipo.id && ec.campeonatoId === this.currentCampeonatoId);
-                
+                console.log('Valor de equipoCampeonato para el equipo:', equipoCampeonato); // Log para ver el valor de haJugado
+
                 if (equipoCampeonato) {
                     console.log('EquipoCampeonato encontrado para eliminar:', equipoCampeonato);
                     this.equipoCampeonatoService.delete(equipoCampeonato).subscribe({
@@ -294,7 +306,9 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
                         }
                     });
                 } else {
-                    console.error('No se encontró el EquipoCampeonato para el equipo:', equipo);
+                  console.log('El equipo es nuevo, eliminando de selectedEquipos.');
+                  this.selectedEquipos = this.selectedEquipos.filter(e => e.id !== equipo.id);
+                  console.log('Equipos seleccionados después de eliminar (equipo nuevo):', this.selectedEquipos);
                 }
             },
             error: (error) => {
