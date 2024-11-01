@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../menu-campeonato/menu-campeonato.component';//
 import { ClasificacionService, ClasificacionData } from '../services/clasificacion.service';//Por ahora usa el servicio de futbol
@@ -6,8 +6,9 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
-import { combineLatest, Subject, take, takeUntil } from 'rxjs';
+import { combineLatest, Subject, Subscription, take, takeUntil } from 'rxjs';
 import { VoleyMatchDTO } from '../services/partidos-volley.service';
+import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
 
 @Component({
   selector: 'app-clasificacion-voley',
@@ -17,6 +18,7 @@ import { VoleyMatchDTO } from '../services/partidos-volley.service';
 export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
   @Input() campeonato!: Campeonato
+  @Input() partido!: VoleyMatchDTO;
 
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'p', 'f', 'c', 'ds', 'dp'];
@@ -41,13 +43,15 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     console.log("clasificacionComponent.ngOnInit()")
-    this.loadClasificacionDataNuevo()
+    this.loadClasificacionDataNuevo();
   }
+
   ngOnDestroy(): void {
     console.log("ClasificacionComponent.onDetroy()")
     this.destroy$.next()
     this.destroy$.complete()
   }
+
 
   //Nueva implementacion de loadClasificacionData
   loadClasificacionDataNuevo(){
@@ -61,7 +65,20 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     .subscribe(([equiposEnCampeonatoData, partidos]) => {
       this.calculateClasificacion(equiposEnCampeonatoData, partidos);
     });
-}
+    
+    this.gs.updatePartido$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(data => {
+      combineLatest([
+        this.gs.equiposEnCampeonato$,
+        this.gs.partidosSubject$,
+      ])
+      .pipe(take(1))
+      .subscribe(([equiposEnCampeonatoData, partidos]) => {
+        this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+      });
+    });
+  }
 
 
   /*loadClasificacion(equiposEnCampeonato: Equipo[], clasificacionData: ClasificacionData){

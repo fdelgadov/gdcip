@@ -42,13 +42,6 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     console.log("clasificacionComponent.ngOnInit()")
     this.loadClasificacionDataNuevo()
-    /*
-    this.loadClasificacionData()
-    
-    this.gs.updatePartido$.subscribe(() => {
-      this.loadClasificacionData();
-    })
-    */
   }
 
   ngOnDestroy(): void {

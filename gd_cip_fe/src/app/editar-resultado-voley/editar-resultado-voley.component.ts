@@ -253,7 +253,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
       .pipe(take(1))
       .subscribe(data => {
-        this.gs.updatePartidos(data)
+        this.gs.updatePartidos(data) 
       })
 
       this.onGuardar.next()
