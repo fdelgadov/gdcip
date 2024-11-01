@@ -246,7 +246,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   onStatusChange(newStatus: string) {
     this.selectedStatus = newStatus;
-    console.log('Estado del partido cambiado a:', newStatus);
+
+    if (this.selectedTeam1 && this.selectedTeam2){
+      this.gs.updateJugadoresEnAlineacion1(this.getJugadoresEnAlineacion(this.equipo1.alineacion, this.selectedTeam1))
+      this.gs.updateJugadoresEnAlineacion2(this.getJugadoresEnAlineacion(this.equipo2.alineacion, this.selectedTeam2))
+    }
   }
 
   onEquipoSeleccionado(numeroEquipo: number){
