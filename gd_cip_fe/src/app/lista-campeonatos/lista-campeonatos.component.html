@@ -173,18 +173,19 @@
                             <div class="form-row">
                                 <div class="form-group col-md-6">
                                     <label for="organizadorNumero">Teléfono del Organizador</label>
-                                    <input id="organizadorNumero" type="text" class="form-control"
-                                        formControlName="organizadorNumero">
-                                </div>
+                                    <input id="organizadorNumero" type="text" class="form-control" formControlName="organizadorNumero">
+                                    <div *ngIf="campeonatoForm.controls['organizadorNumero'].invalid && campeonatoForm.controls['organizadorNumero'].touched" class="text-danger">
+                                      <div *ngIf="campeonatoForm.controls['organizadorNumero'].errors?.['pattern']">El teléfono debe ser un número de 9 dígitos.</div>
+                                    </div>
+                                  </div>
                                 <div class="form-group col-md-6">
                                     <label for="organizadorEmail">Email del organizador*</label>
-                                    <input id="organizadorEmail" type="email" class="form-control"
-                                        formControlName="organizadorEmail" required>
-                                    <div *ngIf="campeonatoForm.controls['organizadorEmail'].invalid && campeonatoForm.controls['organizadorEmail'].touched"
-                                        class="text-danger">
-                                        El email del organizador es obligatorio
+                                    <input id="organizadorEmail" type="email" class="form-control" formControlName="organizadorEmail" required>
+                                    <div *ngIf="campeonatoForm.controls['organizadorEmail'].invalid && campeonatoForm.controls['organizadorEmail'].touched" class="text-danger">
+                                      <div *ngIf="campeonatoForm.controls['organizadorEmail'].errors?.['required']">El email es obligatorio.</div>
+                                      <div *ngIf="campeonatoForm.controls['organizadorEmail'].errors?.['email']">El formato del email es incorrecto.</div>
                                     </div>
-                                </div>
+                                  </div>
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-md-12" *ngIf="!isEditing">
@@ -225,7 +226,7 @@
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title">Añadir Equipos al Campeonato</h1>
+                        <h1 class="modal-title">Modificar Equipos del Campeonato</h1>
                         <button type="button" class="close" (click)="closeSeleccionarEquiposDialog()">
                             <span>&times;</span>
                         </button>
@@ -264,7 +265,10 @@
                                             {{ equipo.nombre }}
                                             <button type="button" class="btn btn-danger btn-sm"
                                                 (click)="removeFromSelected(equipo)">
-                                                <i class="bi bi-trash3-fill"></i>
+                                                <i *ngIf="!equiposJugaron.get(equipo.id); else playedIcon" class="bi bi-trash3-fill"></i>
+                                                <ng-template #playedIcon>
+                                                    <i class="bi bi-shield-x"></i>
+                                                </ng-template>
                                             </button>
                                         </li>
                                     </ul>
@@ -272,9 +276,9 @@
                             </div>
                         </form>
                     </div>
+                    
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Añadir
-                            Equipos</button>
+                        <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Añadir Equipos</button>
                         <button type="button" class="btn btn-secondary"
                             (click)="closeSeleccionarEquiposDialog()">Cerrar</button>
                     </div>

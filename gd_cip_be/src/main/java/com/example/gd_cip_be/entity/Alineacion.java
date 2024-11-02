@@ -6,7 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Data;
 
+@Data
 @Entity
 @Table(name = "alineacion")
 public class Alineacion {
@@ -30,53 +32,4 @@ public class Alineacion {
     
     @Column(name = "aliNumeroCamiseta")
     private Integer numeroCamiseta;
-
-    public Integer getNumeroCamiseta() {
-        return numeroCamiseta;
-    }
-
-    public void setNumeroCamiseta(Integer numeroCamiseta) {
-        this.numeroCamiseta = numeroCamiseta;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getJugadorId() {
-        return jugadorId;
-    }
-
-    public void setJugadorId(Long jugadorId) {
-        this.jugadorId = jugadorId;
-    }
-
-    public String getPosicion() {
-        return posicion;
-    }
-
-    public void setPosicion(String posicion) {
-        this.posicion = posicion;
-    }
-
-    public Long getPartidoId() {
-        return partidoId;
-    }
-
-    public void setPartidoId(Long partidoId) {
-        this.partidoId = partidoId;
-    }
-
-    public Long getEquipoId() {
-        return equipoId;
-    }
-
-    public void setEquipoId(Long equipoId) {
-        this.equipoId = equipoId;
-    }
-
 }

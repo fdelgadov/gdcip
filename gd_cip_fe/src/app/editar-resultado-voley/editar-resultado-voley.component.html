@@ -111,18 +111,20 @@
     </div> -->
 
     <div class="teams row mt-4 justify-content-center">
-      <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light mb-4 mb-md-0 me-md-4">
+      <!--COLUMNA 1-->
+      <div #columna1
+        class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light mb-4 mb-md-0 me-md-4">
         <i class="bi bi-trophy-fill text-warning" style="font-size: 100px"></i>
         <ng-select
           class="selectTeam"
           style="margin-bottom: 20px; margin-top: 20px"
           [items]="allTeams"
-          bindLabel="name"
+          bindLabel="nombre"
           bindValue="id"
           placeholder="Selecciona al Equipo 1"
           [(ngModel)]="selectedTeam1"
+          (ngModelChange)="onEquipoSeleccionado(1)"
           [searchable]="true"
-          (ngModelChange)="onItemSelected(1, $event)"
         >
         </ng-select>
         <div class="details w-100">
@@ -130,7 +132,7 @@
           <div class="sets-container col">
             <div class="set-row">
               <!-- Botones del set para el Equipo 1 -->
-              <span class="set-box-btn" *ngFor="let set of setsArray; let i = index">
+              <span class="set-box-btn" *ngFor="let set of setsArray; let i = index" (click)="onSetSeleccionado(i, 1)">
                 {{ i + 1 }}°
               </span>
             </div>
@@ -143,16 +145,16 @@
               </span>
             </div>
           </div>
+
           <app-editable-box-voley
-            *ngIf="selectedStatus === estado.NO_REALIZADO"
             title="Alineación"
+            *ngIf="selectedStatus === estado.NO_REALIZADO"
             [items]="equipo1.alineacion"
             [itemsEliminar]="partidoEquipo1DetDel.alineacion"
             [isDisabled]="false"
             [numeroEquipo]="1"
-            [flag]="1"
-          >
-          </app-editable-box-voley>
+            [tipoEditable]="tipoEditableBox.ALINEACION"
+          />
       
           <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
             <app-editable-box-voley
@@ -160,16 +162,19 @@
               [items]="equipo1.alineacion"
               [itemsEliminar]="partidoEquipo1DetDel.alineacion"
               [isDisabled]="true"
-            ></app-editable-box-voley>
+              [numeroEquipo]="1"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
+            />
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo1.goles"
-              [itemsEliminar]="partidoEquipo1DetDel.goles"
+              [items]="equipo1.puntos"
+              [itemsEliminar]="partidoEquipo1DetDel.puntos"
               [cambiaPuntaje]="true"
               (onCambiarPuntaje)="handleCambiarPuntaje($event)"
               [numeroEquipo]="1"
               [isDisabled]="false"
-            ></app-editable-box-voley>
+              [tipoEditable]="tipoEditableBox.GENERAL"
+            />
           </ng-container>
       
           <ng-container *ngIf="selectedStatus === estado.REALIZADO">
@@ -177,38 +182,44 @@
               title="Alineación"
               [items]="equipo1.alineacion"
               [isDisabled]="true"
-            ></app-editable-box-voley>
+              [numeroEquipo]="1"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
+            />
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo1.goles"
+              [items]="equipo1.puntos"
               [isDisabled]="true"
-            ></app-editable-box-voley>
+              [numeroEquipo]="1"
+              [tipoEditable]="tipoEditableBox.GENERAL"
+            />
           </ng-container>
         </div>
       </div>
 
+      <!--COLUMNA 2-->
       <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
         <i class="bi bi-trophy-fill text-warning" style="font-size: 100px"></i>
         <ng-select
           class="selectTeam"
           style="margin-bottom: 20px; margin-top: 20px"
           [items]="allTeams"
-          bindLabel="name"
+          bindLabel="nombre"
           bindValue="id"
           placeholder="Selecciona al Equipo 2"
           [(ngModel)]="selectedTeam2"
+          (ngModelChange)="onEquipoSeleccionado(2)"
           [searchable]="true"
-          (ngModelChange)="onItemSelected(2, $event)"
         >
         </ng-select>
         <div class="details w-100">
           <!-- Grilla -->
           <div class="sets-container col">
             <div class="set-row">
-              <!-- Botones del set para el Equipo 1 -->
+              <!-- Botones del set para el Equipo 2 -->
               <span
                 class="set-box-btn"
                 *ngFor="let set of setsArray; let i = index"
+                (click)="onSetSeleccionado(i, 2)"
               >
                 {{ i + 1 }}°
               </span>
@@ -225,14 +236,15 @@
               </span>
             </div>
           </div>
+
           <app-editable-box-voley
-            *ngIf="selectedStatus === estado.NO_REALIZADO"
             title="Alineación"
+            *ngIf="selectedStatus === estado.NO_REALIZADO"
             [items]="equipo2.alineacion"
             [itemsEliminar]="partidoEquipo2DetDel.alineacion"
             [isDisabled]="false"
             [numeroEquipo]="2"
-            [flag]="1"
+            [tipoEditable]="tipoEditableBox.ALINEACION"
           >
           </app-editable-box-voley>
 
@@ -242,15 +254,19 @@
               [items]="equipo2.alineacion"
               [itemsEliminar]="partidoEquipo2DetDel.alineacion"
               [isDisabled]="true"
+              [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
             ></app-editable-box-voley>
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo2.goles"
-              [itemsEliminar]="partidoEquipo2DetDel.goles"
+              [items]="equipo2.puntos"
+              [itemsEliminar]="partidoEquipo2DetDel.puntos"
               [numeroEquipo]="2"
               [cambiaPuntaje]="true"
               (onCambiarPuntaje)="handleCambiarPuntaje($event)"
               [isDisabled]="false"
+              [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.GENERAL"
             ></app-editable-box-voley>
           </ng-container>
 
@@ -260,12 +276,14 @@
               [items]="equipo2.alineacion"
               [isDisabled]="true"
               [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.ALINEACION"
             ></app-editable-box-voley>
             <app-editable-box-voley
               title="Puntos"
-              [items]="equipo2.goles"
-              [numeroEquipo]="2"
+              [items]="equipo2.puntos"
               [isDisabled]="true"
+              [numeroEquipo]="2"
+              [tipoEditable]="tipoEditableBox.GENERAL"
             ></app-editable-box-voley>
           </ng-container>
         </div>

@@ -3,11 +3,14 @@ import { Route, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
-import { combineLatest, Observable, Subject, Subscription, takeUntil } from 'rxjs'; // Importa Subscription de rxjs
+import { combineLatest, Observable, Subject, Subscription, take, takeUntil } from 'rxjs'; // Importa Subscription de rxjs
 import { RolUsuarioService } from '../rol-usuario.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
+import { PartidosVolleyService } from '../services/partidos-volley.service';
+import { PartidosService } from '../services/partidos.service';
+import { PlayerService } from '../services/player.service';
 
 @Component({
   selector: 'app-menu2',
@@ -21,12 +24,13 @@ export class Menu2Component implements OnInit {
   campeonato$!: Observable<Campeonato>;
   private destroy$ = new Subject<void>()
 
-  campeonato!: Campeonato;
   nuevoCampeonatoOpen= true;
   isLoggedIn= true;
   esAdministrador = false;
 
   deporte = this.gs.Deporte;
+
+  equiposEnCampeonato: Equipo[] = []
 
   private subscription!: Subscription;
 
@@ -43,6 +47,9 @@ export class Menu2Component implements OnInit {
     private campeonatoService: CampeonatoService,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private equipoService: EquipoService,
+    private partidoVoleyService: PartidosVolleyService,
+    private partidoFutbolService: PartidosService,
+    private jugadorService: PlayerService,
     private router: Router,
     private gs: GlobalService,
   ) {}
@@ -61,55 +68,62 @@ export class Menu2Component implements OnInit {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
       this.idCampeonato = Number(id);
-      //Get Campeonato de forma asíncrona
+      this.gs.setCampeonatoSelected(this.idCampeonato);//obetner id
+      //Get observador Campeonato de forma asíncrona
+      //Este observador es usado en el primer bloque del HTML
       this.campeonato$ = this.campeonatoService.getCampeonato(this.idCampeonato)
 
-      /*
-      this.campeonato$.subscribe(data => {
-        //Get relacion de EquipoCampeonato (equipos en campeonato)
-        this.equipoCampeonatoService.findByCampeonatoId(this.idCampeonato).subscribe(data => {
-          this.equipoCampeonato_ = data
+      //Precargar partidos
+      this.campeonato$
+        .pipe(take(1))
+        .subscribe(data => {
+          let tipoCampeonato = data.tipoCampeonato
+
+          if (tipoCampeonato == this.gs.Deporte.FUTBOL)
+            this.precargarPartidosFutbol()
+          if (tipoCampeonato == this.gs.Deporte.VOLEY)
+            this.precargarPartidosVoley()
         })
-      })
 
-      //Get todos los equipos
-      this.equipoService.getEquipos().subscribe(data => {
-        //List -> Map
-        this.equiposMap = data.reduce((map, equipo) => {
-          map.set(equipo.id, equipo)
-          return map
-        }, new Map<number, Equipo>())
-
-      })
-
-      this.equipoCampeonato_.forEach(element => {
-        let equipo = this.equiposMap.get(element.equipoId)
-        if (equipo)
-          this.gs.addEquipoEnCampeonato(equipo)
+      //Cargar equipos en campeonato
+      combineLatest([
+        this.equipoCampeonatoService.findByCampeonatoId(this.idCampeonato),
+        this.equipoService.getEquipos()
+      ])
+      .pipe(take(1))
+      .subscribe(([equipoCampeonatoData, equiposData]) => {
+        console.log("equipos de campeonato observer")
+        let equipos = this.campeonatoService.getEquiposEnCampeonato(equiposData, equipoCampeonatoData)
+        this.equiposEnCampeonato = equipos
+        this.gs.updateEquipoCampeonato(equipos)
+        this.precargarJugadoresEnCampeonato()
       });
-      //this.cargarCampeonatos(this.idCampeonato);
-      */
-    });
-
-    combineLatest([
-      this.equipoCampeonatoService.findByCampeonatoId(this.idCampeonato),
-      this.equipoService.getEquipos()
-    ])
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(([equipoCampeonatoData, equiposData]) => {
-      let equipos = this.campeonatoService.getEquiposEnCampeonato(equiposData, equipoCampeonatoData)
-      this.gs.updateEquipoCampeonato(equipos)
     });
   }
 
-  cargarCampeonatos(idCampeonato: number): void {
-    this.campeonatoService.getCampeonato(idCampeonato).subscribe((campeonato) => {
-      this.campeonato = campeonato;
-      this.gs.setCampeonatoSelected(this.idCampeonato);
-      console.log(this.campeonato); // Verifica los datos recibidos en la consola
-    }, error => {
-      console.error('Error al cargar campeonatos:', error);
-    });
+  precargarPartidosFutbol(){
+    this.partidoFutbolService.getPartidosByCampeonato(this.idCampeonato)
+      .pipe(take(1))
+      .subscribe(data => {
+        this.gs.updatePartidos(data)
+      })
+  }
+
+  precargarPartidosVoley(){
+    this.partidoVoleyService.findByCampeonatoId(this.idCampeonato)
+      .pipe(take(1))
+      .subscribe(data => {
+        this.gs.updatePartidos(data)
+      })
+  }
+
+  precargarJugadoresEnCampeonato(){
+    //Precargar jugadores en campeonato
+    this.jugadorService.getPlayers()
+    .pipe(take(1))
+    .subscribe(data => {
+      this.gs.jugadoresEnCampeonato = this.campeonatoService.getJugadoresEnCampeonato(this.equiposEnCampeonato, data)
+    })
   }
 
   resetMenuItems() {
