@@ -145,7 +145,7 @@
             <div class="set-row">
               <!-- Score del set generado dinámicamente -->
               <span class="set-box" *ngFor="let set of setsArray; let i = index">
-                <span class="set-score">0</span>
+                <span class="set-score">{{puntosSet1[i]}}</span>
               </span>
             </div>
           </div>
@@ -237,7 +237,7 @@
                 class="set-box"
                 *ngFor="let set of setsArray; let i = index"
               >
-                <span class="set-score">0</span>
+                <span class="set-score">{{this.puntosSet2[i]}}</span>
               </span>
             </div>
           </div>

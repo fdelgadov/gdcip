@@ -78,7 +78,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     puntosPorSet: []
   }
 
+  //Usado para definir el set seleccionado (el único con valor true)
   setsSeleccionados!: boolean[]
+
+  puntosSet1 = [0,0,0,0,0]
+  puntosSet2 = [0,0,0,0,0]
 
   constructor(
     private partidoService: PartidosService,
@@ -179,6 +183,10 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     .subscribe(([partidoEquipo1Data, partidoEquipo2Data]) => {
       this.equipo1 = this.mapResponseToTeam(partidoEquipo1Data, this.detallesPorSet1)
       this.equipo2 = this.mapResponseToTeam(partidoEquipo2Data, this.detallesPorSet2)
+      
+      this.puntosSet1 = this.getPuntosTotalesPorSet(this.detallesPorSet1)
+      this.puntosSet2 = this.getPuntosTotalesPorSet(this.detallesPorSet2)
+
       console.log("equipo1Detalle", this.equipo1)
       console.log("equipo2Detalle", this.equipo2)
 
@@ -235,6 +243,16 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     console.log("nueva alineacion", res.alineacion)
 
     return res
+  }
+
+  getPuntosTotalesPorSet(detallesPorSet: DetallesPorSet){
+    const puntosTotalesPorSet: number[] = []
+
+    detallesPorSet.puntosPorSet.forEach((e_) => {
+      puntosTotalesPorSet.push(e_.length)
+    })
+
+    return puntosTotalesPorSet
   }
 
   getDetallePorSet(detalle: any[]){
