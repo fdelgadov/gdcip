@@ -30,6 +30,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   equipoId = -1 
   tipoEditableBox = this.gs.tipoEditableBox
   partidoId!: number
+  setSeleccionado!: number
   destroy$ = new Subject<void>()
   
   constructor(
@@ -55,6 +56,13 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       this.subscribeEquipoId(this.gs.equipo2Id$)
       this.subscribeJugadoresEnAlineacion(this.gs.jugadoresEnAlineacion2$)
     }
+
+    //Cargar set seleccionado
+    this.gs.setSeleccionado$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(data => {
+      this.setSeleccionado = data
+    })
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -86,7 +94,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   subscribeJugadoresEnAlineacion(jugadoresEnAlineacion$: Observable<Player[]>){
-    if (this.tipoEditable == this.tipoEditableBox.GENERAL)
+    if (this.tipoEditable != this.tipoEditableBox.ALINEACION)
       jugadoresEnAlineacion$
       .pipe(takeUntil(this.destroy$))
       .subscribe(data => {
@@ -148,6 +156,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     this.items.push({
       equipoId: this.equipoId,
       partidoId: this.partidoId,
+      set: this.setSeleccionado
     })
 
     console.log("addItem()", this.items)
@@ -168,6 +177,10 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       this.items[idx].jugadorId = jugador.id
     }
     else this.items[idx].nombre = ''
+  }
+
+  onPuntosChange(){
+    this.onCambiarPuntaje.emit()
   }
 
   toggle() {

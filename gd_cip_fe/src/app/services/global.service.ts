@@ -51,6 +51,9 @@ export class GlobalService {
   private jugadoresEnAlineacion2Subject = new BehaviorSubject<Player[]>([])
   jugadoresEnAlineacion2$ = this.jugadoresEnAlineacion2Subject.asObservable()
 
+  private setSeleccionadoSubject = new BehaviorSubject<number>(1) //sets[1 -1] -> primer set
+  setSeleccionado$ = this.setSeleccionadoSubject.asObservable()
+
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",
     NO_REALIZADO: "PREPARACION",
@@ -66,6 +69,7 @@ export class GlobalService {
   tipoEditableBox = {
     ALINEACION: 1,
     GENERAL: 2,
+    PUNTOS_VOLEY: 3,
   }
 
   constructor() { }
@@ -115,5 +119,9 @@ export class GlobalService {
 
   updateJugadoresEnAlineacion2(jugadores: Player[]){
     this.jugadoresEnAlineacion2Subject.next(jugadores)
+  }
+
+  updateSetSeleccionado(set: number){
+    this.setSeleccionadoSubject.next(set)
   }
 }
