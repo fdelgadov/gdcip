@@ -17,6 +17,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   @Input() cambiaPuntaje = false; 
   @Input() numeroEquipo = 1
   @Input() tipoEditable = 0
+  @Input() isHidden = false
 
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();

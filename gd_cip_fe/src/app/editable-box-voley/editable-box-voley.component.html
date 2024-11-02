@@ -3,7 +3,7 @@
   <!--  Título de la caja -->
   <div class="title-container d-flex justify-content-between align-items-center" (click)="toggle()">
     <h3 class="m-0">{{ title }}</h3>
-    <button class="btn btn-success btn-sm" (click)="addItem()"><i class="bi bi-plus-lg"></i></button>
+    <button class="btn btn-success btn-sm" (click)="addItem()" [hidden]="isHidden"><i class="bi bi-plus-lg"></i></button>
   </div>
 
   <!--  Contenido de la caja -->
@@ -31,7 +31,7 @@
         <input [(ngModel)]="items[i].numeroCamiseta" [disabled]="isDisabled" placeholder="N°" class="form-control w-auto me-2" pattern="[0-9]{3}" type="number" min="0" max="999" oninput="if (this.value.length > 3) this.value = this.value.slice(0, 3)" />
 
         <!-- Botón para remover item -->
-        <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
+        <button class="btn btn-danger btn-sm" (click)="removeItem(i)" [hidden]="isHidden">
           <i class="bi bi-dash-lg"></i>
         </button>        
       </ng-template>
@@ -43,7 +43,7 @@
         </select>
 
         <!-- Botón para remover item -->
-        <button class="btn btn-danger btn-sm" (click)="removeItem(i)">
+        <button class="btn btn-danger btn-sm" (click)="removeItem(i)" [hidden]="isHidden">
           <i class="bi bi-dash-lg"></i>
         </button>        
       </ng-template>
