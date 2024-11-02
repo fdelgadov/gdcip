@@ -178,6 +178,10 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     else this.items[idx].nombre = ''
   }
 
+  onPuntosChange(){
+    this.onCambiarPuntaje.emit()
+  }
+
   toggle() {
     this.isOpen = !this.isOpen;
   }

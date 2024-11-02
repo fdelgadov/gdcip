@@ -403,9 +403,9 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     .subscribe()
   }
 
-  handleCambiarPuntaje(equipoId: number) {
-    if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
-    else this.incrementScore("equipo2")
+  handleCambiarPuntaje() {
+    this.puntosSet1 = this.getPuntosTotalesPorSet(this.detallesPorSet1)
+    this.puntosSet2 = this.getPuntosTotalesPorSet(this.detallesPorSet2)
   }
 
   inicializarEliminarDetalles(){
