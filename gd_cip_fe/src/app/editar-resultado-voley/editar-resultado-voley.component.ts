@@ -184,8 +184,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       this.equipo1 = this.mapResponseToTeam(partidoEquipo1Data, this.detallesPorSet1)
       this.equipo2 = this.mapResponseToTeam(partidoEquipo2Data, this.detallesPorSet2)
       
-      this.puntosSet1 = this.getPuntosTotalesPorSet(this.detallesPorSet1)
-      this.puntosSet2 = this.getPuntosTotalesPorSet(this.detallesPorSet2)
+      this.setPuntajes()
 
       console.log("equipo1Detalle", this.equipo1)
       console.log("equipo2Detalle", this.equipo2)
@@ -245,6 +244,16 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     return res
   }
 
+  setPuntajes(){
+    this.puntosSet1 = this.getPuntosTotalesPorSet(this.detallesPorSet1)
+    this.puntosSet2 = this.getPuntosTotalesPorSet(this.detallesPorSet2)
+
+    let setsVersus = this.getSetsGanados(this.puntosSet1, this.puntosSet2)
+
+    this.marcador.equipo1 = setsVersus[0]
+    this.marcador.equipo2 = setsVersus[1]
+  }
+  
   getPuntosTotalesPorSet(detallesPorSet: DetallesPorSet){
     const puntosTotalesPorSet: number[] = []
 
@@ -257,6 +266,17 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     })
 
     return puntosTotalesPorSet
+  }
+
+  getSetsGanados(puntosPorSet1: number[], puntosPorSet2: number[]){
+    let setsVersus = [0,0]
+
+    for(let i=0; i<this.numeroDeSets; i++){
+      if(puntosPorSet1[i]>puntosPorSet2[i]) setsVersus[0]++
+      else if(puntosPorSet1[i]<puntosPorSet2[i]) setsVersus[1]++
+    }
+
+    return setsVersus
   }
 
   getDetallePorSet(detalle: any[]){
@@ -404,8 +424,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   }
 
   handleCambiarPuntaje() {
-    this.puntosSet1 = this.getPuntosTotalesPorSet(this.detallesPorSet1)
-    this.puntosSet2 = this.getPuntosTotalesPorSet(this.detallesPorSet2)
+    this.setPuntajes()
   }
 
   inicializarEliminarDetalles(){
