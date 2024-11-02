@@ -21,6 +21,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() cambiaPuntaje = false; 
   @Input() numeroEquipo = 1
   @Input() flag = 0
+  @Input() isHidden = false;
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
   @Output() onDisminuirPuntaje = new EventEmitter<number>();
