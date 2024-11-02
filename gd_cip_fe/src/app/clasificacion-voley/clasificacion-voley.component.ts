@@ -8,7 +8,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { combineLatest, Subject, Subscription, take, takeUntil } from 'rxjs';
 import { VoleyMatchDTO } from '../services/partidos-volley.service';
-import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
+
 
 @Component({
   selector: 'app-clasificacion-voley',
@@ -19,6 +19,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
   @Input() campeonato!: Campeonato
   @Input() partido!: VoleyMatchDTO;
+
+  
 
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'p', 'f', 'c', 'ds', 'dp'];
@@ -66,7 +68,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
       this.calculateClasificacion(equiposEnCampeonatoData, partidos);
     });
     
-    this.gs.updatePartido$
+    this.gs.partidosSubject$
     .pipe(takeUntil(this.destroy$))
     .subscribe(data => {
       combineLatest([
@@ -155,7 +157,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     });
 
     // Procesa cada partido para actualizar estadísticas
-    partidos.forEach(match => {
+    partidos.filter(match => match.estado === 'REALIZADO').forEach(match => {
         const equipo1 = equipoStats.get(match.equipo1Id);
         const equipo2 = equipoStats.get(match.equipo2Id);
 
@@ -210,31 +212,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
     this.allTeamsDataSource.forEach((team, index) => {
       team.position = index + 1;
-  });
-}
-
-  
-  // Calcula la cantidad de sets ganados por un equipo en el partido
-  /*calculateSetsWon(match: VoleyMatchDTO, equipo: 'equipo1' | 'equipo2'): number {
-    let setsWon = 0;
-    
-    if (equipo === 'equipo1') {
-      if (match.puntaje11 > match.puntaje12) setsWon++;
-      if (match.puntaje21 > match.puntaje22) setsWon++;
-      if (match.puntaje31 > match.puntaje32) setsWon++;
-      if (match.puntaje41 > match.puntaje42) setsWon++;
-      if (match.puntaje51 > match.puntaje52) setsWon++;
-    } else {
-      if (match.puntaje12 > match.puntaje11) setsWon++;
-      if (match.puntaje22 > match.puntaje21) setsWon++;
-      if (match.puntaje32 > match.puntaje31) setsWon++;
-      if (match.puntaje42 > match.puntaje41) setsWon++;
-      if (match.puntaje52 > match.puntaje51) setsWon++;
-    }
-
-    return setsWon;
-  }*/
-
+    });
+  }
   
 
   onPhaseChange(event: any): void {
