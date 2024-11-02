@@ -46,7 +46,7 @@
           [(ngModel)]="mejorJugadorId"
           class="form-select"
         >
-          <option *ngFor="let player of allPlayers" [value]="player.id">
+          <option *ngFor="let player of jugadoresEnTodaAlineacion" [value]="player.id">
             {{ player.name }}
           </option>
         </select>

@@ -9,7 +9,7 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges} from '@angular/core';
 import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../services/partidos-volley.service';
-import { combineLatest, pipe, Subject, take, takeUntil } from 'rxjs';
+import { combineLatest, Observable, pipe, Subject, take, takeUntil } from 'rxjs';
 
 interface DetallesPorSet {
   puntosPorSet: any[][]
@@ -48,7 +48,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   //mejorJugador: string | null = null;
   mejorJugadorId: number | null = null;
   mejorPorteroId: number | null = null
-  allPlayers: any[] = [];
+  jugadoresEnTodaAlineacion: Player[] = []
 
   selectedStatus = ""
   marcador = {
@@ -126,17 +126,6 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       })
   }
 
-  loadAllPlayers() {
-    this.playerService.getPlayers().subscribe(players => {
-      this.gs.updateJugadores(players)
-      this.allPlayers = players
-      this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId
-      this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId
-
-      console.log("GS jugadores", players)
-    })
-  }
-
   //CARGA LA INFORMACION ASOCIADA AL PARTIDO
   reloadPartidoData(){
     console.log("editar resultado partido", this.partido)
@@ -190,13 +179,20 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       console.log("equipo2Detalle", this.equipo2)
 
       //Si el partido no esta preparacion, es necesario filtrar por alineacion
-      if (this.selectedStatus != this.gs.partidoFutbolEstado.NO_REALIZADO){
-        if (this.selectedTeam1 && this.selectedTeam2){
-          this.gs.updateJugadoresEnAlineacion1(this.getJugadoresEnAlineacion(this.equipo1.alineacion, this.selectedTeam1))
-          this.gs.updateJugadoresEnAlineacion2(this.getJugadoresEnAlineacion(this.equipo2.alineacion, this.selectedTeam2))
-        }
-      }
+      this.updateAlineaciones()
     })
+  }
+
+  updateAlineaciones(){
+    if (this.selectedTeam1 && this.selectedTeam2){
+      const jugadoresEnAlineacion1 = this.getJugadoresEnAlineacion(this.equipo1.alineacion, this.selectedTeam1)
+      const jugadoresEnAlineacion2 = this.getJugadoresEnAlineacion(this.equipo2.alineacion, this.selectedTeam2)
+
+      this.gs.updateJugadoresEnAlineacion1(jugadoresEnAlineacion1)
+      this.gs.updateJugadoresEnAlineacion2(jugadoresEnAlineacion2)
+
+      this.jugadoresEnTodaAlineacion = [...jugadoresEnAlineacion1, ...jugadoresEnAlineacion2]
+    }
   }
   
   inicializarPartidoVacio() {
@@ -299,7 +295,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     return detalleFusionado
   }
-
+  
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
     //this.updateGoles(equipo);
@@ -317,10 +313,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     //Actualizar lista de jugadores en alineacion al cambiar estado
     //PROBABLEMENTE SE ELIMINE: es mejor cargar la lista de alineacion en cualquiera estado
-    if (this.selectedTeam1 && this.selectedTeam2){
-      this.gs.updateJugadoresEnAlineacion1(this.getJugadoresEnAlineacion(this.equipo1.alineacion, this.selectedTeam1))
-      this.gs.updateJugadoresEnAlineacion2(this.getJugadoresEnAlineacion(this.equipo2.alineacion, this.selectedTeam2))
-    }
+    this.updateAlineaciones()
   }
 
   onEquipoSeleccionado(numeroEquipo: number){
