@@ -249,7 +249,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     const puntosTotalesPorSet: number[] = []
 
     detallesPorSet.puntosPorSet.forEach((e_) => {
-      puntosTotalesPorSet.push(e_.length)
+      let total = 0
+      e_.forEach(ee_ => {
+        total += ee_.puntos || 0
+      })
+      puntosTotalesPorSet.push(total)
     })
 
     return puntosTotalesPorSet
