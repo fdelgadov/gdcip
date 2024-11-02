@@ -132,7 +132,11 @@
           <div class="sets-container col">
             <div class="set-row">
               <!-- Botones del set para el Equipo 1 -->
-              <span class="set-box-btn" *ngFor="let set of setsArray; let i = index" (click)="onSetSeleccionado(i, 1)">
+              <span class="set-box-btn"
+                *ngFor="let set of setsArray; let i = index"
+                (click)="onSetSeleccionado(i, 1)"
+                [ngClass]="{'set-seleccionado': setsSeleccionados[i]}"
+              >
                 {{ i + 1 }}°
               </span>
             </div>
@@ -220,6 +224,7 @@
                 class="set-box-btn"
                 *ngFor="let set of setsArray; let i = index"
                 (click)="onSetSeleccionado(i, 2)"
+                [ngClass]="{'set-seleccionado': setsSeleccionados[i]}"
               >
                 {{ i + 1 }}°
               </span>

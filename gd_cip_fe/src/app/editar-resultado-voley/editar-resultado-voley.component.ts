@@ -78,6 +78,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     puntosPorSet: []
   }
 
+  setsSeleccionados!: boolean[]
+
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
@@ -89,6 +91,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     console.log("ngOnInit()");
     this.inicializarEliminarDetalles()
     this.loadEquiposEnCampeonato()
+    this.seleccionarSet(0)
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -295,10 +298,19 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   onSetSeleccionado(idx: number, numeroEquipo: number){
     this.gs.updateSetSeleccionado(idx+1)
+    this.seleccionarSet(idx)
     console.log("set seleccionado", idx, numeroEquipo)
 
     this.equipo1.puntos = this.detallesPorSet1.puntosPorSet[idx]
     this.equipo2.puntos = this.detallesPorSet2.puntosPorSet[idx]
+  }
+
+  seleccionarSet(idx: number){
+    const seleccionarSets_: boolean[] = []
+    for(let i=0; i<5; i++)
+      seleccionarSets_.push(false)
+    seleccionarSets_[idx] = true
+    this.setsSeleccionados = seleccionarSets_
   }
 
   guardar() {
