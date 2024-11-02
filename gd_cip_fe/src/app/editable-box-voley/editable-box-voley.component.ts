@@ -93,7 +93,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   subscribeJugadoresEnAlineacion(jugadoresEnAlineacion$: Observable<Player[]>){
-    if (this.tipoEditable == this.tipoEditableBox.GENERAL)
+    if (this.tipoEditable != this.tipoEditableBox.ALINEACION)
       jugadoresEnAlineacion$
       .pipe(takeUntil(this.destroy$))
       .subscribe(data => {

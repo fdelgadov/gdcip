@@ -69,6 +69,7 @@ export class GlobalService {
   tipoEditableBox = {
     ALINEACION: 1,
     GENERAL: 2,
+    PUNTOS_VOLEY: 3,
   }
 
   constructor() { }
