@@ -11,6 +11,10 @@ import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, S
 import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../services/partidos-volley.service';
 import { combineLatest, pipe, Subject, take, takeUntil } from 'rxjs';
 
+interface DetallesPorSet {
+  puntosPorSet: any[][]
+}
+
 @Component({
   selector: 'app-editar-resultado-voley',
   templateUrl: './editar-resultado-voley.component.html',
@@ -66,8 +70,13 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   tipoEditableBox = this.gs.tipoEditableBox
 
-  puntosPorSet1!: any[][]
-  puntosPorSet2!: any[][]
+  detallesPorSet1: DetallesPorSet = {
+    puntosPorSet: []
+  }
+
+  detallesPorSet2: DetallesPorSet = {
+    puntosPorSet: []
+  }
 
   constructor(
     private partidoService: PartidosService,
@@ -165,8 +174,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     ])
     .pipe(take(1))
     .subscribe(([partidoEquipo1Data, partidoEquipo2Data]) => {
-      this.equipo1 = this.mapResponseToTeam(partidoEquipo1Data)
-      this.equipo2 = this.mapResponseToTeam(partidoEquipo2Data)
+      this.equipo1 = this.mapResponseToTeam(partidoEquipo1Data, this.detallesPorSet1)
+      this.equipo2 = this.mapResponseToTeam(partidoEquipo2Data, this.detallesPorSet2)
       console.log("equipo1Detalle", this.equipo1)
       console.log("equipo2Detalle", this.equipo2)
 
@@ -202,10 +211,12 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     console.log("Partido inicializado sin equipos.");
   }
   
-  mapResponseToTeam(response: any){
+  mapResponseToTeam(response: any, detallesPorSet: DetallesPorSet){
+    detallesPorSet.puntosPorSet = this.getDetallePorSet(response.puntos)
+
     const res: VoleyMatchDetail = {
       alineacion: response.alineacion,
-      puntos: response.puntos
+      puntos: detallesPorSet.puntosPorSet[0]
     }
 
     //Completar informacion de alineacion
@@ -232,6 +243,18 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     return detalleFiltrado
   }
 
+  fusionarDetallesPorSet(detalle1: any[][], detalle2: any[][]){
+    const detalleFusionado: any[] = []
+    detalle1.forEach(e => {
+      detalleFusionado.push(...e)
+    })
+    detalle2.forEach(e => {
+      detalleFusionado.push(...e)
+    })
+
+    return detalleFusionado
+  }
+
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
     //this.updateGoles(equipo);
@@ -247,6 +270,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   onStatusChange(newStatus: string) {
     this.selectedStatus = newStatus;
 
+    //Actualizar lista de jugadores en alineacion al cambiar estado
+    //PROBABLEMENTE SE ELIMINE: es mejor cargar la lista de alineacion en cualquiera estado
     if (this.selectedTeam1 && this.selectedTeam2){
       this.gs.updateJugadoresEnAlineacion1(this.getJugadoresEnAlineacion(this.equipo1.alineacion, this.selectedTeam1))
       this.gs.updateJugadoresEnAlineacion2(this.getJugadoresEnAlineacion(this.equipo2.alineacion, this.selectedTeam2))
@@ -269,7 +294,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   }
 
   onSetSeleccionado(idx: number, numeroEquipo: number){
+    this.gs.updateSetSeleccionado(idx+1)
     console.log("set seleccionado", idx, numeroEquipo)
+
+    this.equipo1.puntos = this.detallesPorSet1.puntosPorSet[idx]
+    this.equipo2.puntos = this.detallesPorSet2.puntosPorSet[idx]
   }
 
   guardar() {
@@ -323,7 +352,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     const detalle: VoleyMatchDetail = {
       alineacion: [...this.equipo1.alineacion, ...this.equipo2.alineacion],
-      puntos: [...this.equipo1.puntos, ...this.equipo2.puntos]
+      puntos: this.fusionarDetallesPorSet(this.detallesPorSet1.puntosPorSet, this.detallesPorSet2.puntosPorSet)
     }
     this.partidoVoleyService.savePartidoDetalle(detalle)
     .pipe(take(1))
