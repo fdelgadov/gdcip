@@ -7,7 +7,7 @@ import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-p
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { MatPaginator } from '@angular/material/paginator';  // Importar MatPaginator
 import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
-
+import {  ViewEncapsulation } from '@angular/core';
 interface Player {
   id?: number;
   name: string;
@@ -26,7 +26,8 @@ interface Player {
 @Component({
   selector: 'app-gestion-jugadores',
   templateUrl: './gestion-jugadores.component.html',
-  styleUrls: ['./gestion-jugadores.component.css']
+  styleUrls: ['./gestion-jugadores.component.css'],
+  encapsulation: ViewEncapsulation.None,
 })
 
 export class GestionJugadoresComponent implements OnInit {
@@ -158,6 +159,10 @@ export class GestionJugadoresComponent implements OnInit {
 
   onCancelSave(): void {
     console.log('Cancelado');
+    this.dialog.closeAll(); // Cierra todos los diálogos abiertos
+    this.playerForm.reset(); // Restablece el formulario
+    this.isEditing = false; // Resetea el estado de edición
+
   }
 
   deletePlayer(): void {
