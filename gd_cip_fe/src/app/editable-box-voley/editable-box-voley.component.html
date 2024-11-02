@@ -10,15 +10,13 @@
   <ul *ngIf="isOpen" class="list-unstyled mt-3">
     <li *ngFor="let item of items; let i = index" class="align-items-center mb-2">
       <!-- Elemento -->
-      <div class="d-flex align-items-center">
-        <div *ngIf="tipoEditable == this.tipoEditableBox.ALINEACION" class="d-flex align-items-center">
-          <ng-container *ngTemplateOutlet="alineacionTemplate; context: {items: items, i: i}"/>
-        </div>
-        
-        <div *ngIf="tipoEditable == this.tipoEditableBox.GENERAL" class="d-flex align-items-center">
-          <ng-container *ngTemplateOutlet="simpleTemplate; context: {items: items, i: i}"/>
-        </div>
-      </div>     
+      <div *ngIf="tipoEditable == this.tipoEditableBox.ALINEACION" class="d-flex align-items-center">
+        <ng-container *ngTemplateOutlet="alineacionTemplate; context: {items: items, i: i}"/>
+      </div>
+      
+      <div *ngIf="tipoEditable == this.tipoEditableBox.GENERAL" class="d-flex align-items-center">
+        <ng-container *ngTemplateOutlet="simpleTemplate; context: {items: items, i: i}"/>
+      </div>
 
       <ng-template #alineacionTemplate let-items="items" let-i="i">
         <!-- Campo CIP-->
