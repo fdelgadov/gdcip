@@ -21,6 +21,12 @@ export class Comentario {
 })
 export class InicioMenu2Component implements OnInit {
 
+  Grupos = [
+    { label: 'Grupo A', value: 1 },
+    { label: 'Grupo B', value: 2 }
+  ];
+
+  campeonato$!: Observable<Campeonato>;
   idCampeonato = -1;
   @Input() campeonato!: Campeonato;
 
@@ -43,7 +49,6 @@ export class InicioMenu2Component implements OnInit {
 
   ngOnInit(): void {
     this.loadEquiposEnCampeonato();
-    //this.cargarCampeonatos(this.idCampeonato);
   }
 
   loadEquiposEnCampeonato(){
@@ -53,22 +58,6 @@ export class InicioMenu2Component implements OnInit {
         this.equipos = data
         this.equiposEnGrupos = this.getEquiposEnGrupos(5)
       })
-  }
-
-  loadEquipos(): void {
-    this.equipoService.getEquipos().subscribe(equipos => {
-      this.equipos = equipos.filter(equipo => equipo.campeonatoId == this.campeonato.id);
-      console.log('Equipos del campeonato',this.equipos);
-    });
-  }
-
-  cargarCampeonatos(idCampeonato: number): void {
-    this.campeonatoService.getCampeonato(idCampeonato).subscribe((campeonato) => {
-      this.campeonato = campeonato;
-      console.log(this.campeonato); // Verifica los datos recibidos en la consola
-    }, error => {
-      console.error('Error al cargar campeonatos:', error);
-    });
   }
 
   // Función para dividir los equipos en grupos
@@ -87,6 +76,20 @@ export class InicioMenu2Component implements OnInit {
     new Comentario('Usuario 1', 'Este es un gran producto.', "17/06/2023"),
     new Comentario('Usuario 2', 'Me encanta su servicio al cliente.', "17/06/2023"),
   ];
+
+
+  getGrupoNombre(grupoId: number | null): string {
+    const grupo = this.Grupos.find(g => g.value === grupoId);
+    return grupo ? grupo.label : 'Equipo sin grupo';
+  }
+
+  // Función para manejar el cambio en ng-select
+  onGrupoChange(equipo: any) {
+    this.equipoService.updateEquipo(equipo).subscribe({
+      next: (actualizado) => console.log(`Equipo actualizado: ${actualizado.nombre} con grupoId ${actualizado.grupoId}`),
+      error: (error) => console.error('Error al actualizar el equipo', error),
+    });
+  }
 
   ngOnDestroy(){
     this.destroy$.next()

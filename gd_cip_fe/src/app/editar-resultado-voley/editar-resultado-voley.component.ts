@@ -384,12 +384,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     .pipe(take(1))
     .subscribe(data => {
       console.log("partido guardado", data)
-
       //Cargar partido en la vista
       this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
       .pipe(take(1))
       .subscribe(data => {
-        this.gs.updatePartidos(data)
+        this.gs.updatePartidos(data) 
       })
 
       this.onGuardar.next()
