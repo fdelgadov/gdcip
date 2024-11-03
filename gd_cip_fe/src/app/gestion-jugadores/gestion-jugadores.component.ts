@@ -7,7 +7,6 @@ import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-p
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { MatPaginator } from '@angular/material/paginator';  // Importar MatPaginator
 import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
-import {  ViewEncapsulation } from '@angular/core';
 interface Player {
   id?: number;
   name: string;
@@ -27,7 +26,6 @@ interface Player {
   selector: 'app-gestion-jugadores',
   templateUrl: './gestion-jugadores.component.html',
   styleUrls: ['./gestion-jugadores.component.css'],
-  encapsulation: ViewEncapsulation.None,
 })
 
 export class GestionJugadoresComponent implements OnInit {
