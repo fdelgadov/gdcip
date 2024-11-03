@@ -33,18 +33,36 @@
             </button>
         </div>
     </div>
+    <!-- Popup de Confirmación de Guardar -->
+    <app-confirmation-popup #confirmationPopup class="popup-overlay"
+        [message]="'¿Estás seguro de que deseas guardar los cambios?'" (confirmAction)="onConfirmSave()"
+        (cancelAction)="onCancelSave()">
+    </app-confirmation-popup>
 
+    <!-- Popup de Confirmación de Eliminar -->
+    <app-confirmation-popup #confirmationDelete class="popup-overlay"
+        [message]="'¿Estás seguro de que deseas eliminar este jugador?'" (confirmAction)="onConfirmDelete()"
+        (cancelAction)="onCancelDelete()">
+    </app-confirmation-popup>
+    
     <div class="row">
-        <div class="col-md-6">
-            <p>Total: {{ filteredPlayers.length }}</p>
-            <ul class="list-group">
-                <li class="list-group-item" *ngFor="let player of filteredPlayers"
-                    (click)="openEditPlayerDialog(player)">
-                    <span>{{ player.name }}</span>
-                </li>
-            </ul>
-        </div>
+        <table mat-table [dataSource]="dataSource" class="demo-table mat-mdc-table mat-elevation-z8">
+            <!-- Columna para el nombre del jugador -->
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef> LISTADO DE JUGADORES </th>
+                <td mat-cell *matCellDef="let player" (click)="openEditPlayerDialog(player)" class="clickable name-cell">
+                    <span class="player-name">{{ player.name }}</span>
+                    <mat-icon class="view-icon">visibility</mat-icon>
+                </td>
+            </ng-container>
+            <!-- Renglones de la tabla -->
+            <tr mat-header-row *matHeaderRowDef="['name']"></tr>
+            <tr mat-row *matRowDef="let player; columns: ['name'];" (click)="openEditPlayerDialog(player)"></tr>
+        </table>
+        <!-- Paginador -->
+        <mat-paginator class="mat-paginator" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
     </div>
+    
 
     <!-- Dialog Template -->
     <ng-template #playerDialog class="modal" tabindex="-1">
@@ -138,24 +156,16 @@
                 </div>
                 <div *ngIf="esAdministrador">
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" (click)="deletePlayer()">
+                        <button type="button" class="btn btn-secondary" *ngIf="isEditing" (click)="deletePlayer()">
                             Quitar
+                        </button>
+                        <button type="button" class="btn btn-secondary" *ngIf="!isEditing" (click)="onCancelSave()">
+                            Cancelar
                         </button>
                         <button type="button" class="btn btn-success" (click)="savePlayer()">
                             {{ isEditing ? "Actualizar" : "Guardar" }}
-                        </button>
-
+                        </button> 
                     </div>
-                    <!-- Popup de Confirmación de Guardar -->
-                    <app-confirmation-popup #confirmationPopup
-                        [message]="'¿Estás seguro de que deseas guardar los cambios?'" (confirmAction)="onConfirmSave()"
-                        (cancelAction)="onCancelSave()">
-                    </app-confirmation-popup>
-                    <!-- Popup de Confirmación de Eliminar -->
-                    <app-confirmation-popup #confirmationDelete
-                        [message]="'¿Estás seguro de que deseas eliminar este jugador?'"
-                        (confirmAction)="onConfirmDelete()" (cancelAction)="onCancelDelete()">
-                    </app-confirmation-popup>
                 </div>
             </div>
         </div>

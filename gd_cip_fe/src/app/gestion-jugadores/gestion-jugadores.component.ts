@@ -5,7 +5,9 @@ import { PlayerService } from '../services/player.service';
 import { EquipoService, Equipo } from '../services/equipo.service';
 import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
-
+import { MatPaginator } from '@angular/material/paginator';  // Importar MatPaginator
+import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
+import {  ViewEncapsulation } from '@angular/core';
 interface Player {
   id?: number;
   name: string;
@@ -24,7 +26,8 @@ interface Player {
 @Component({
   selector: 'app-gestion-jugadores',
   templateUrl: './gestion-jugadores.component.html',
-  styleUrls: ['./gestion-jugadores.component.css']
+  styleUrls: ['./gestion-jugadores.component.css'],
+  encapsulation: ViewEncapsulation.None,
 })
 
 export class GestionJugadoresComponent implements OnInit {
@@ -36,6 +39,9 @@ export class GestionJugadoresComponent implements OnInit {
   //Confirmación de eliminación
   @ViewChild('confirmationDelete') confirmationDelete!: ConfirmationPopupComponent;
   @ViewChild('confirmationDeleteSuccess') confirmationDeleteSuccess!: ConfirmationComponent;
+  @ViewChild(MatPaginator) paginator!: MatPaginator;  // Referencia al paginador
+
+  dataSource = new MatTableDataSource<Player>([]); 
 
   posiciones = [
     { label: 'Delantero', value: 'delantero' },
@@ -86,12 +92,17 @@ export class GestionJugadoresComponent implements OnInit {
     this.loadPlayers();
     this.loadEquipos();
   }
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;  // Asigna el paginador después de que la vista ha sido inicializada
+  }
   
 
   loadPlayers(): void {
     this.playerService.getPlayers().subscribe(players => {
       console.log(players);
       this.players = players;
+      //this.players = players;
+      this.dataSource.data = players;
       this.filterPlayers();
     });
   }
@@ -148,6 +159,10 @@ export class GestionJugadoresComponent implements OnInit {
 
   onCancelSave(): void {
     console.log('Cancelado');
+    this.dialog.closeAll(); // Cierra todos los diálogos abiertos
+    this.playerForm.reset(); // Restablece el formulario
+    this.isEditing = false; // Resetea el estado de edición
+
   }
 
   deletePlayer(): void {
@@ -175,18 +190,30 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
   filterPlayers(): void {
-    this.filteredPlayers = this.players.filter(player =>
-      player.name.toLowerCase().includes(this.searchTerm.toLowerCase())
-    );
+    //this.filteredPlayers = this.players.filter(player =>
+      //player.name.toLowerCase().includes(this.searchTerm.toLowerCase())
+    //);
+    //this.dataSource.filter = this.searchTerm.trim().toLowerCase();
+    const filteredPlayers = this.players.filter(player => {
+      return (
+        player.name.toLowerCase().includes(this.searchTerm.toLowerCase()) &&
+        (this.selectedTeam ? player.equipoID === this.selectedTeam : true)
+      );
+    });
+    this.dataSource.data = filteredPlayers;
+    this.paginator.pageIndex = 0;  // Reinicia el índice de la página
   }
   
   filterByTeam(): void {
     if (this.selectedTeam === null) {
       // Mostrar todos los jugadores cuando se seleccione "Todos los equipos"
-      this.filteredPlayers = this.players;
+      //this.filteredPlayers = this.players;
+      this.dataSource.data = this.players;  // Mostrar todos los jugadores si no se filtra por equipo
     } else {
-      // Filtrar los jugadores por el equipo seleccionado
-      this.filteredPlayers = this.players.filter(player => player.equipoID === this.selectedTeam);
+// Filtrar los jugadores por el equipo seleccionado
+//this.filteredPlayers = this.players.filter(player => player.equipoID === this.selectedTeam);      
+   
+  this.dataSource.data = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
   }
 }

@@ -60,3 +60,64 @@
   border-color: #80bdff; /* Color del borde al enfocarse */
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Sombra suave al enfocarse */
 }
+.popup-overlay {
+  position: fixed; /* Asegúrate de que el posicionamiento sea fijo o absoluto */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50000; /* Un valor alto para que esté por encima de otros elementos */
+  background-color: white; /* Color de fondo para el popup */
+  border-radius: 10px; /* Esquinas redondeadas, opcional */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra opcional */
+}
+
+.demo-table {
+  table-layout: fixed; /* Establece el diseño de la tabla como fijo */
+  width: 100%;
+}
+.demo-table th {  
+  color: rgb(255, 255, 255); /* Cambia el color del texto del encabezado FUNCIONA*/  
+  padding: 8px;
+  text-align: center;
+}
+
+.demo-table td {
+  padding: 8px;
+   /* Estilo de borde inferior FUNCIONA*/
+}
+.demo-table tr:hover {  
+  color: #000000;
+}
+
+.demo-table tr {
+  background-color: #626966; /* COLOR DE FONDO DEL TABLE TR FUNCIONA*/
+  
+}
+/* Estilo del paginador */
+.mat-paginator {
+  background-color: #000000; /* Cambia el color de fondo del paginador NO FUNCIONA*/
+  color: rgb(231, 12, 12); /* Cambia el color del texto del paginador */
+}
+/* Estilo de la celda del nombre */
+.name-cell {
+  display: flex;
+  justify-content: space-between; /* Espacio entre el nombre y el icono */
+  align-items: center; /* Centra verticalmente */
+  padding: 8px; /* Espaciado interno */
+}
+/* Estilo del nombre del jugador */
+.player-name {
+  flex: 1; /* Permite que el nombre ocupe todo el espacio disponible */
+}
+
+/* Estilo del icono */
+.view-icon {
+  color: #aaa9a9; /* Color del icono */
+  margin-left: 8px; /* Espacio a la izquierda del icono */
+  cursor: pointer; /* Cambia el cursor al pasar sobre el icono */
+}
+
+/* Opcional: Cambia el color de fondo de la celda al hacer hover */
+.name-cell:hover {
+  background-color: #f0f0f0; /* Color de fondo al pasar el mouse */
+}
