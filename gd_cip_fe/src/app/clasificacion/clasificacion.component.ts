@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
-import { combineLatest, Subject, take, takeUntil } from 'rxjs';
+import { combineLatest, Observable, Subject, take, takeUntil } from 'rxjs';
 import { PartidoDTO } from '../services/partidos.service';
 
 @Component({
@@ -16,18 +16,26 @@ import { PartidoDTO } from '../services/partidos.service';
 })
 export class ClasificacionComponent implements OnInit, OnDestroy {
 
+  campeonato$!: Observable<Campeonato>;
   @Input() campeonato!: Campeonato
 
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
+  
   selectedPhase: string = '1';
   selectedCampeonatoId: number = -1;//para el filtrado por campeonato
+  campeonatoTipo: number = -1; //variable para simular si es todos contra todos(t+t) o por grupos(G). 1=T+T 2=G 
 
+  //Variables para clasificacion
   groups: { name: string, teams: any[] }[] = [];//por grupos
   allTeamsDataSource: any[] = [];//array de todos los equipos
+  grupoADataSource:any[] = [];//array de todos los equipos que pertenecen a un grupo
+  grupoBDataSource:any[] = [];
+
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
+  
   equipos!: Map<number, string>
 
   destroy$ = new Subject<void>()
@@ -42,13 +50,6 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     console.log("clasificacionComponent.ngOnInit()")
     this.loadClasificacionDataNuevo()
-    /*
-    this.loadClasificacionData()
-    
-    this.gs.updatePartido$.subscribe(() => {
-      this.loadClasificacionData();
-    })
-    */
   }
 
   ngOnDestroy(): void {
@@ -138,14 +139,8 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
         });
       }
     });
-
-    // Habilitar la opción de grupos si hay más de 6 equipos
-    if (this.allTeamsDataSource.length > 6) {
-      this.isGrouped = true;
-      this.divideTeamsIntoGroups();
-    } else {
-      this.isGrouped = false;
-    }
+    //Por ahora se ejecuta aqui la division
+    this.divideTeamsIntoGroups();
   }
 
   // Dividir equipos en dos grupos: A y B por el grupoId de cada equipo

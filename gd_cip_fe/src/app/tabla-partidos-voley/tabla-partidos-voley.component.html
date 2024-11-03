@@ -48,32 +48,32 @@
   <div *ngFor="let date of matchDates">
     <div *ngIf="date.fecha === selectedDate">
       <div class="container">
-        <div class="col text-center">
+        <div class="text-center">
           <!-- Matches Loop -->
           <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
             <!--CONTENEDOR DE UN PARTIDO-->
             <div class="match-container" (click)="showEditarPartidoModal(match)">
-              <div class="team-info row justify-content-around">
-                <div class="title team"
-                [ngClass]="{
-                  'col-4': match.numeroSets > 3,
-                  'col': match.numeroSets <= 3
-                }">
-                  <span class="match-number">Equipos</span>
+
+              <!--Encabezado de títulos-->
+              <div class="row team-info justify-content-center">
+                <div class="col">
+                  <strong>Equipos</strong>
                 </div>
-                <div class="col-md-auto title">
-                  <span class="match-number">Set</span>
+                <div class="col-md-auto">
+                  <strong>Set</strong>
                 </div>
-                <div class="title sets-container" [ngClass]="{
-                  'col-4': match.numeroSets > 3,
-                  'col': match.numeroSets <= 3
+                <div [ngClass]="{
+                  'score-title': match.numeroSets > 3,
+                  'col': match.numeroSets <= 3,
                 }">
-                  <span class="match-number">Puntajes</span>
+                  <strong>Puntajes</strong>
                 </div>
               </div>
+
+              <!--Info Equipo 1-->
               <div class="team-info row">
-                <!-- Equipo 1 -->
-                <div class="col team">
+                <!-- Título -->
+                <div class="col team align-middle">
                   <i class="bi bi-trophy-fill"></i>
                   <span class="ms-2">{{ match.equipo1Nombre }}</span>
                 </div>
@@ -85,9 +85,9 @@
                     {{ calculateSetsWon(match, 'equipo1') }}
                   </span>
                 </div>
+                <!-- Puntajes -->
                 <div class="sets-container col">
                   <div class="set-row">
-                    <!-- Equipo 1 puntajes -->
                     <span class="set-box" [ngClass]="{ winner: match.puntaje11 > match.puntaje12 }">
                       <span class="set-score">{{ match.puntaje11 }}</span>
                     </span>
@@ -110,10 +110,11 @@
                   </div>
                 </div>
               </div>
-              <!-- Equipo 2 -->
+              <!-- Info Equipo 2 -->
               <div class="team-info row">
-                <div class="col team">
-                  <i class="bi bi-trophy-fill"></i>
+                <!-- Título -->
+                <div class="col team align-middle">
+                  <img src="https://i.pinimg.com/736x/27/42/60/27426087ea31270b72f6e23e92e00bf6.jpg" alt="Team Icon" />
                   <span class="ms-2">{{ match.equipo2Nombre }}</span>
                 </div>
                 <!-- Sets -->
@@ -124,9 +125,9 @@
                     {{ calculateSetsWon(match, 'equipo2') }}
                   </span>
                 </div>
+                <!-- Puntajes -->
                 <div class="sets-container col">
                   <div class="set-row">
-                    <!-- Equipo 2 puntajes -->
                     <span class="set-box" [ngClass]="{ winner: match.puntaje11 < match.puntaje12 }">
                       <span class="set-score">{{ match.puntaje12 }}</span>
                     </span>
@@ -149,7 +150,7 @@
                   </div>
                 </div>
               </div>
-              <!-- Status Match-->
+              <!-- Estado del partido-->
               <div class="status" [ngClass]="{
                   'finalized': match.estado === partidoVoleyEstado.REALIZADO,
                   'in-progress': match.estado === partidoVoleyEstado.EN_VIVO,
@@ -170,12 +171,8 @@
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-body">
-          <app-editar-resultado-voley
-            [partido]="selectedMatch"
-            [campeonatoId]="campeonato.id"
-            (onEliminar)="handleEliminarPartido()"
-            (onGuardar)="handleGuardarPartido()"
-          />
+          <app-editar-resultado-voley [partido]="selectedMatch" [campeonatoId]="campeonato.id"
+            (onEliminar)="handleEliminarPartido()" (onGuardar)="handleGuardarPartido()" />
         </div>
       </div>
     </div>

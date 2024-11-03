@@ -219,7 +219,6 @@
                 </div>
             </div>
         </ng-template>
-        <app-confirmation #confirmation [message]="'Campeonato Guardado'" [type]="'info'"></app-confirmation>
 
         <!-- Dialog Template para seleccionar equipos -->
         <ng-template #seleccionarEquiposDialog class="modal" tabindex="-1">
@@ -285,6 +284,8 @@
                 </div>
             </div>
         </ng-template>
+        <app-confirmation #confirmation [message]="confirmationMessage" [type]="'info'"></app-confirmation>
+
 
 
 

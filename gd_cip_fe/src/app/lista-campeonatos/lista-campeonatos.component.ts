@@ -40,6 +40,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   equiposForm: FormGroup;
   urlImagen: string = '';
   equiposJugaron = new Map<number, boolean>();
+  confirmationMessage: string = '';
   
   desplegablesCampeonatos: boolean[] = [];
 
@@ -154,7 +155,9 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
     // Verificar si el título del campeonato ya existe
     const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
-    const tituloDuplicado = this.campeonatos.some(campeonato => campeonato.tituloCampeonato === tituloCampeonato);
+    const tituloDuplicado = this.campeonatos.some(
+      campeonato => campeonato.tituloCampeonato === tituloCampeonato && campeonato.id !== this.currentCampeonatoId
+  );
 
     if (tituloDuplicado) {
         alert('El título del campeonato ya está en uso. Por favor, elige otro título.');
@@ -205,6 +208,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
             console.log('Campeonato actualizado correctamente.');
             this.loadCampeonato();
             this.dialog.closeAll();
+            this.confirmationMessage = 'Campeonato Guardado';
+            this.currentCampeonatoId = undefined;
         });
 
     } else {
@@ -215,6 +220,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
             console.log('Nuevo campeonato creado correctamente.');
             this.loadCampeonato();
             this.dialog.closeAll();
+            this.currentCampeonatoId = undefined;
         });
     }
     this.confirmation.show();
@@ -397,6 +403,9 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       }
       this.dialog.closeAll();
     }
+    this.confirmationMessage = 'Equipos Añadidos';
+
+    this.confirmation.show();
   }
 
   deleteCampeonato(): void {
@@ -405,15 +414,19 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
         this.CampeonatoService.deleteCampeonatoById(this.currentCampeonatoId).subscribe(() => {
           console.log('Campeonato eliminado con éxito');
           this.loadCampeonato();
+          this.confirmationMessage = 'Campeonato Eliminado';
           this.dialog.closeAll();
         }, (error) => {
           console.error('Error al eliminar el campeonato:', error);
           console.log('Error completo:', error.message, error.status, error.error);
         });
       }
+      
     } else {
       console.error('No se ha seleccionado ningún campeonato para eliminar');
     }
+    this.confirmation.show();
+    
   }
 
   loadEquiposPorCampeonato(campeonatoId: number): void {
