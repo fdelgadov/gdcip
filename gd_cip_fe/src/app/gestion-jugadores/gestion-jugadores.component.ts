@@ -7,6 +7,8 @@ import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-p
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { MatPaginator } from '@angular/material/paginator';  // Importar MatPaginator
 import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
+//import * as XLSX from 'xlsx';
+
 interface Player {
   id?: number;
   name: string;
@@ -39,6 +41,9 @@ export class GestionJugadoresComponent implements OnInit {
   @ViewChild('confirmationDeleteSuccess') confirmationDeleteSuccess!: ConfirmationComponent;
   @ViewChild(MatPaginator) paginator!: MatPaginator;  // Referencia al paginador
 
+  @ViewChild('fileUploadDialog') fileUploadDialog!: TemplateRef<any>;
+  
+
   dataSource = new MatTableDataSource<Player>([]); 
 
   posiciones = [
@@ -63,6 +68,8 @@ export class GestionJugadoresComponent implements OnInit {
   playerForm: FormGroup;
   isEditing: boolean = false;
   currentPlayerId?: number;
+  fileUploadForm: FormGroup;
+  selectedFile: File | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -82,7 +89,12 @@ export class GestionJugadoresComponent implements OnInit {
       phone: [''],
       email: ['', [Validators.required, Validators.email]],  // Añadir email al formulario
       equipoID: [null, Validators.required]  // Añadir equipoID al formulario
+     
     });
+    this.fileUploadForm = this.fb.group({
+      fileName: ['Jugadores-' + this.getFormattedDate(), Validators.required],
+      comments: [''],
+    })
   }
 
   ngOnInit(): void {
@@ -90,6 +102,50 @@ export class GestionJugadoresComponent implements OnInit {
     this.loadPlayers();
     this.loadEquipos();
   }
+  // Método para abrir la ventana de carga de archivo
+  openFileUploadDialog(): void {
+    this.dialog.open(this.fileUploadDialog);
+  }
+
+  // Manejar selección de archivo
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+    }
+  }
+
+  // Formato de fecha para nombre del archivo
+  private getFormattedDate(): string {
+    const date = new Date();
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear().toString();
+    return `${day}-${month}-${year}`;
+  }
+  onFileUpload(): void {
+  //Método para cargar el archivo y manejar el formulario
+  
+    if (this.fileUploadForm.invalid || !this.selectedFile) {
+      return;
+    }
+
+  const fileData = new FormData();
+  fileData.append('file', this.selectedFile);
+  fileData.append('fileName', this.fileUploadForm.get('fileName')?.value);
+  fileData.append('comments', this.fileUploadForm.get('comments')?.value);
+
+  // Lógica para enviar `fileData` a tu servicio
+  // this.playerService.uploadPlayerFile(fileData).subscribe(() => {
+  //   this.dialog.closeAll();
+  //   // Cargar los jugadores de nuevo o actualizar la lista
+  // });
+
+  this.dialog.closeAll(); // Cierra la ventana emergente
+  this.fileUploadForm.reset(); // Reinicia el formulario*/
+  }
+  
+
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;  // Asigna el paginador después de que la vista ha sido inicializada
   }
