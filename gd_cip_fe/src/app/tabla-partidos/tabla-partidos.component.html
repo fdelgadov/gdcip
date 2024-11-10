@@ -6,7 +6,7 @@
       </div>
       <div class="col-auto">
         <button class="btn btn-success">
-          <i class="bi bi-three-dots-vertical"></i>
+          Finalizar Fase
         </button>
       </div>
     </div>
@@ -26,13 +26,13 @@
             <i class="bi bi-dash"></i>
           </button>
           <!-- Popup de confirmación para eliminar fecha -->
-          <app-confirmation-popup #confirmationPopup [message]="'¿Estás seguro de eliminar la fecha y todos sus partidos?'"
+          <app-confirmation-popup #confirmationPopup
+            [message]="'¿Estás seguro de eliminar la fecha y todos sus partidos?'"
             (confirmAction)="handleConfirmDelete()" (cancelAction)="handleCancelDelete()">
           </app-confirmation-popup>
 
           <!-- Mensaje de confirmación tras eliminar -->
-          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente!'"
-            type="success"></app-confirmation>
+          <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente!'" type="success"></app-confirmation>
         </div>
       </div>
     </div>
@@ -55,7 +55,8 @@
           {{ match.score1 }} : {{ match.score2 }}
         </div>
         <div class="team col text-center" (click)="openTeamModal()">
-          <img src="https://i.pinimg.com/736x/27/42/60/27426087ea31270b72f6e23e92e00bf6.jpg" alt="Team Icon" class="img-fluid" />
+          <img src="https://i.pinimg.com/736x/27/42/60/27426087ea31270b72f6e23e92e00bf6.jpg" alt="Team Icon"
+            class="img-fluid" />
           <div class="align-middle">
             <span class="align-middle">{{ match.team2 }}</span>
           </div>
@@ -69,6 +70,9 @@
             'not-started': match.status === partidoFutbolEstado.NO_REALIZADO
           }">
           {{ match.status }}
+        </div>
+        <div class="group-stage text-center">
+          Grupo X
         </div>
       </div>
     </div>
