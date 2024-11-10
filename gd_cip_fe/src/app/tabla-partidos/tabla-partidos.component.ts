@@ -48,16 +48,21 @@ interface MatchDate {
   styleUrls: ['./tabla-partidos.component.css'],
 })
 export class TablaPartidosComponent implements OnInit {
-  
   @Input() campeonato!: Campeonato
+  @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
   matchDates: MatchDate[] = [];
   matches: any[] = [];
-  selectedDate: string = moment().format('YYYY-MM-DD'); // Fecha seleccionada por defecto, hoy en formato 'YYYY-MM-DD'
-  @Output() onVistaPartidoOpen = new EventEmitter<void>();
+  selectedDate: string = moment().format('YYYY-MM-DD'); 
+  phase: string = 'grupos';
+  eliminatoriaPhases = ['Octavos', 'Cuartos', 'Semifinal', 'Final'];
+  isEliminatorias: boolean = false; // Estado para mostrar el select adecuado
+  selectedPhase: string = '';
+
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
   @ViewChild('confirmationPopup') confirmationPopup!: ConfirmationPopupComponent;
+  @ViewChild('phaseChanged') phaseChanged!: ConfirmationComponent;
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
   fechaSeleccionadaParaEliminar: string | null = null;
@@ -198,9 +203,9 @@ export class TablaPartidosComponent implements OnInit {
   }
 
   // Maneja el cambio en el select y actualiza la lista de partidos
-  onDateSelectChange(event: any): void {
-    this.selectedDate = event.target.value; // Obtiene la fecha seleccionada
-    this.filterMatchesByDate(); // Actualiza los partidos mostrados según la fecha seleccionada
+  onDateSelectChange(event: Event): void {
+    const selectedPhase = (event.target as HTMLSelectElement).value;
+    this.selectedDate = selectedPhase;
   }
 
   // Actualiza la lista de partidos a mostrar basados en la fecha seleccionada
@@ -252,6 +257,122 @@ export class TablaPartidosComponent implements OnInit {
         console.error('Error al agregar partido:', error);
       }
     );
+  }
+
+  // Método para finalizar la fase
+  finalizarFase(): void {
+    const partidosSinFinalizar = this.matchDates
+      .flatMap(date => date.partidos)
+      .filter(partido => partido.status !== 'REALIZADO');
+  
+    if (partidosSinFinalizar.length > 0) {
+      this.phaseChanged.message = 'Partidos Sin Finalizar';
+      this.phaseChanged.type = 'warning';
+      this.phaseChanged.show();
+      return;
+    }
+  
+    // Cambiar a la fase de eliminatorias
+    this.phaseChanged.message = 'Fase Cambiada';
+    this.phaseChanged.type = 'success';
+    this.phaseChanged.show();
+    this.handleConfirmarFinalizacion();
+  }
+
+  // Método de confirmación del popup para finalizar fase
+  handleConfirmarFinalizacion(): void {
+    this.phase = 'eliminatorias'; // Cambiar la fase a eliminatorias
+    this.selectedDate = 'Octavos'; // Seleccionar la primera fase de eliminatorias por defecto
+    this.isEliminatorias = true;
+    this.generarPartidosEliminatorias();
+  }
+
+  // Método para generar los partidos de eliminatorias dependiendo de la fase actual
+  generarPartidosEliminatorias(): void {
+    const fasesEliminatorias =  {
+      'Octavos': 8,       // 8 partidos en octavos
+      'Cuartos': 4,       // 4 partidos en cuartos
+      'Semifinal': 2,     // 2 partidos en semifinales
+      'Final': 1          // 1 partido en la final
+    };
+
+    const partidosPorFase = fasesEliminatorias[this.selectedDate as keyof typeof fasesEliminatorias];
+
+    if (partidosPorFase) {
+      const partidosGenerados: Match[] = [];
+      
+      // Generar los partidos según la fase
+      for (let i = 0; i < partidosPorFase; i++) {
+        const match: Match = {
+          campeonatoId: this.campeonato.id,
+          fecha: this.selectedDate,
+          tipoResultado: 'PREPARACION',
+          team1: `Equipo ${i * 2 + 1}`, // Ejemplo: Equipo 1, Equipo 3, etc.
+          team1Icon: '',
+          score1: 0,
+          team2: `Equipo ${i * 2 + 2}`, // Ejemplo: Equipo 2, Equipo 4, etc.
+          team2Icon: '',
+          score2: 0,
+          status: 'PREPARACION',
+          id: i + 1, // Un ID único para cada partido
+        };
+
+        partidosGenerados.push(match);
+      }
+
+      // Agregar los partidos generados a la fecha seleccionada
+      this.matchDates.push({
+        fecha: this.selectedDate,
+        partidos: partidosGenerados
+      });
+
+      // Establecer la fecha seleccionada como la actual
+      this.selectedDate = this.selectedDate;
+    }
+  }
+
+  // Método para regresar a la fase de grupos
+  regresarAFaseGrupos(): void {
+    this.phase = 'grupos';
+    this.isEliminatorias = false;
+    this.selectedDate = ''; // Reiniciar la fecha seleccionada
+    
+    // Llamada al servicio para obtener las fechas de grupos desde el backend
+    this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe((data) => {
+      const processedData = data.map((match: any) => {
+        const defaultTeam: Team = {
+          email: '',
+          nombre: 'Equipo',
+          entrenador: '',
+          grupoId: 0,
+          campeonatoId: 0,
+        };
+
+        return {
+          campeonatoId: match.campeonatoId || 0,
+          fecha: moment(match.fecha).format('YYYY-MM-DD') || '',
+          tipoResultado: match.tipoResultado || 'PREPARACION',
+          team1: match.equipo1?.nombre || defaultTeam.nombre,
+          team1Icon: '',
+          score1: match.marcadorEquipo1 || 0,
+          team2: match.equipo2?.nombre || defaultTeam.nombre,
+          team2Icon: '',
+          score2: match.marcadorEquipo2 || 0,
+          status: match.tipoResultado || 'PREPARACION',
+          equipo1Id: match.equipo1?.id || 0,
+          equipo2Id: match.equipo2?.id || 0,
+          id: match.id || 0,
+          mejorJugadorId: match.mejorJugadorId,
+          mejorPorteroId: match.mejorPorteroId
+        };
+      });
+
+      // Agrupar los partidos por fecha y asignar el resultado a `matchDates`
+      this.matchDates = this.groupMatchesByDate(processedData);
+      console.log("Regresaste a la fase de grupos y se restablecieron las fechas de grupos desde el backend.");
+      this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
+      this.filterMatchesByDate();
+    });
   }
 
   openOptions(match: Match): void {
