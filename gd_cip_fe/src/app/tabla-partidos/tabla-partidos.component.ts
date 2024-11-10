@@ -58,10 +58,12 @@ export class TablaPartidosComponent implements OnInit {
   eliminatoriaPhases = ['Octavos', 'Cuartos', 'Semifinal', 'Final'];
   isEliminatorias: boolean = false; // Estado para mostrar el select adecuado
   selectedPhase: string = '';
+  eliminatoriasCreated: boolean = false;
 
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
   @ViewChild('confirmationPopup') confirmationPopup!: ConfirmationPopupComponent;
+  @ViewChild('phaseChange') phaseChange!: ConfirmationComponent;
   @ViewChild('phaseChanged') phaseChanged!: ConfirmationComponent;
 
   partidoFutbolEstado = this.gs.partidoFutbolEstado
@@ -271,12 +273,11 @@ export class TablaPartidosComponent implements OnInit {
       this.phaseChanged.show();
       return;
     }
-  
-    // Cambiar a la fase de eliminatorias
-    this.phaseChanged.message = 'Fase Cambiada';
-    this.phaseChanged.type = 'success';
-    this.phaseChanged.show();
-    this.handleConfirmarFinalizacion();
+    if(this.eliminatoriasCreated === false) {
+      this.phaseChange.show();
+    } else {
+      this.handleConfirmarFinalizacion();
+    }
   }
 
   // Método de confirmación del popup para finalizar fase
@@ -284,6 +285,12 @@ export class TablaPartidosComponent implements OnInit {
     this.phase = 'eliminatorias'; // Cambiar la fase a eliminatorias
     this.selectedDate = 'Octavos'; // Seleccionar la primera fase de eliminatorias por defecto
     this.isEliminatorias = true;
+    if(this.eliminatoriasCreated === false) { 
+      this.phaseChanged.message = 'Fase Eliminatorias Creada';
+      this.phaseChanged.type = 'success';
+      this.phaseChanged.show();
+    }
+    this.eliminatoriasCreated = true;
     this.generarPartidosEliminatorias();
   }
 

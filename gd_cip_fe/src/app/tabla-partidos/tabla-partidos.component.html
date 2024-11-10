@@ -14,6 +14,10 @@
           Eliminatorias
         </button>
       </div>
+      <!-- Popup de confirmación para eliminar fecha -->
+      <app-confirmation-popup #phaseChange [message]="'¿Estás seguro de crear la fase Eliminatorias?'"
+        (confirmAction)="handleConfirmarFinalizacion()">
+      </app-confirmation-popup>
       <!-- Mensaje de confirmación tras cambiar fase -->
       <app-confirmation #phaseChanged></app-confirmation>
     </div>
@@ -38,10 +42,10 @@
           </select>
           <!-- Input de fecha formateada -->
           <input *ngIf="phase === 'grupos'" type="date" class="form-control me-2" [(ngModel)]="selectedDate"
-            (change)="onDateChange($event)" />
+            (change)="onDateChange($event)" [disabled]="eliminatoriasCreated === true" />
           <!-- Botón para eliminar fecha -->
           <button *ngIf="phase === 'grupos' && matchDates.length > 0" class="btn btn-danger me-2"
-            (click)="removeFecha(selectedDate)">
+            (click)="removeFecha(selectedDate)" [hidden]="eliminatoriasCreated === true">
             <i class="bi bi-dash"></i>
           </button>
           <!-- Popup de confirmación para eliminar fecha -->
@@ -56,7 +60,8 @@
       </div>
     </div>
   </div>
-  <button *ngIf="selectedDate && phase === 'grupos'" class="btn btn-success w-100 mb-2" (click)="addMatch()">
+  <button *ngIf="(selectedDate && phase === 'grupos') && eliminatoriasCreated === false"
+    class="btn btn-success w-100 mb-2" (click)="addMatch()">
     AGREGAR PARTIDO
   </button>
   <div *ngIf="matchDates.length === 0" class="no-matches">No hay partidos</div>
