@@ -377,7 +377,9 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       estado: this.selectedStatus,
       equipo1Id: this.selectedTeam1,
       equipo2Id: this.selectedTeam2,
-      numeroSets: this.numeroDeSets
+      numeroSets: this.numeroDeSets,
+      fase: 0, //revisar asignacion
+      grupo: "", //revisar asignacion
     }
 
     this.partidoVoleyService.save(partido)
