@@ -25,7 +25,7 @@
   width: auto;
 }
 
-.match-container:hover{
+.match-container:hover {
   cursor: pointer;
   background-color: aliceblue;
 }
@@ -71,7 +71,6 @@
 }
 
 .status {
-  margin-bottom: 10px;
   padding-top: 10px;
 }
 
@@ -109,6 +108,13 @@
   padding: 0;
 }
 
+.group-stage {
+  color: gray;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
 .bi {
   font-weight: bold;
 }
@@ -131,7 +137,7 @@
 }
 
 .set-box.winning {
-  background-color: #04167A; /* Color para el equipo ganador */
+  background-color: #04167a; /* Color para el equipo ganador */
   color: white;
 }
 
