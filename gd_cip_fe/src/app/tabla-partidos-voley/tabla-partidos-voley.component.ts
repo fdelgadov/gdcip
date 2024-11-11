@@ -202,6 +202,8 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       equipo1Id: 0,
       equipo2Id: 0,
       numeroSets: 3,
+      fase: 0, //revisar asignacion
+      grupo: "", //revisar asignacion
     };
 
     this.pvs.save(newMatch).subscribe(
@@ -322,6 +324,8 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
           numeroSets: 5, // Suponiendo que siempre sean 5 sets por partido
           equipo1Id: i * 2 + 1, // ID del equipo 1
           equipo2Id: i * 2 + 2, // ID del equipo 2
+          fase: 0, //falta asignar valor
+          grupo: "",//falta asignar valor
         };
 
         partidosGenerados.push(match);
