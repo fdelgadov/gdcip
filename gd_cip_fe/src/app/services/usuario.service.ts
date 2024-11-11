@@ -8,17 +8,6 @@ export interface UsuarioCIP{
   nombre: string
 }
 
-export interface Usuario {
-  id?: number;
-  email: string;
-  contraseña: string;
-  nombre: string;
-  apellidos: string;
-  fechaNacimiento: string;
-  dni: string;
-  rol: string;
-}
-
 @Injectable({
   providedIn: 'root'
 })
@@ -49,9 +38,5 @@ export class UsuarioService {
 
   deleteById(id: number){
     this.http.delete<UsuarioCIP>(`${this.usuarioCipEp}`)
-  }
-
-  getAll(){
-    return this.http.get<Usuario[]>(`${this.usuarioEp}`)
   }
 }

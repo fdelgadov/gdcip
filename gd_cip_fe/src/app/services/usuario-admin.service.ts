@@ -2,11 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { GlobalService } from './global.service';
 
-export interface Usuario{
-  id?: number,
-  contraseña: string,
-  email: string,
-  nombre: string
+export interface Usuario {
+  id?: number;
+  email: string;
+  contraseña: string;
+  nombre: string;
+  apellidos: string;
+  fechaNacimiento: string;
+  dni: string;
+  rol: string;
 }
 
 @Injectable({
@@ -31,5 +35,9 @@ export class UsuarioAdminService {
 
   getByEmail(v: any){
     return this.http.post(`${this.urlApi}/getEmail`, v)
+  }
+
+  getAll(){
+    return this.http.get<Usuario[]>(`${this.urlApi}`)
   }
 }
