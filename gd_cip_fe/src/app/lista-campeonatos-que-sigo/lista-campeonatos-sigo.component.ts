@@ -1,4 +1,11 @@
-import { Component, OnInit, TemplateRef, ViewChild, Input, OnDestroy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  TemplateRef,
+  ViewChild,
+  Input,
+  OnDestroy,
+} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
@@ -13,19 +20,18 @@ import { ConfirmationComponent } from '../confirmation/confirmation.component';
 @Component({
   selector: 'app-lista-campeonatos-sigo',
   templateUrl: './lista-campeonatos-sigo.component.html',
-  styleUrls: ['./lista-campeonatos-sigo.component.css']
+  styleUrls: ['./lista-campeonatos-sigo.component.css'],
 })
 export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   @ViewChild('campeonatoDialog') campeonatoDialog!: TemplateRef<any>;
-  @ViewChild('seleccionarEquiposDialog') seleccionarEquiposDialog!: TemplateRef<any>;
+  @ViewChild('seleccionarEquiposDialog')
+  seleccionarEquiposDialog!: TemplateRef<any>;
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
 
   @Input() esAdministrador: boolean = true;
   nuevoCampeonatoOpen = false;
 
-  nombreCamp = "Vacio";
-
-  //@Input() esAdministrador: boolean = true;
+  nombreCamp = 'Vacio';
 
   campeonatos: Campeonato[] = [];
   filteredCampeonatos: Campeonato[] = [];
@@ -40,10 +46,11 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   equiposForm: FormGroup;
   urlImagen: string = '';
   equiposJugaron = new Map<number, boolean>();
-  
+
   desplegablesCampeonatos: boolean[] = [];
 
-  destroy$ = new Subject<void>()
+  destroy$ = new Subject<void>();
+  likee:boolean;                      //PRUEBA LIKE
 
   constructor(
     private fb: FormBuilder,
@@ -53,8 +60,12 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     private CampeonatoService: CampeonatoService,
     private route: ActivatedRoute,
     private equipoCampeonatoService: EquipoCampeonatoService,
-    private partidoService: PartidosService,
+    private partidoService: PartidosService
+    
+   
   ) {
+    this.likee=false;                      //PRUEBA LIKE
+
     this.campeonatoForm = this.fb.group({
       tituloCampeonato: ['', Validators.required],
       tipoCampeonato: ['', Validators.required],
@@ -87,16 +98,20 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     });
   }
 
+  like() {
+    this.likee=!this.likee
+   }
+
   ngOnInit(): void {
-    console.log("ListaCampeonatosComponent.ngOnInit()")
+    console.log('ListaCampeonatosComponent.ngOnInit()');
     this.loadCampeonato();
     this.loadEquipos();
   }
 
   ngOnDestroy(): void {
-    console.log("ListaCampeonatosComponent.ngOnDestroy()")
-    this.destroy$.next()
-    this.destroy$.complete()
+    console.log('ListaCampeonatosComponent.ngOnDestroy()');
+    this.destroy$.next();
+    this.destroy$.complete();
   }
   navigateToMenu2(id: number) {
     console.log(id);
@@ -104,30 +119,38 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   }
 
   loadCampeonato(): void {
-    this.CampeonatoService.getCampeonatos().subscribe(campeonatos => {
+    this.CampeonatoService.getCampeonatos().subscribe((campeonatos) => {
       console.log(campeonatos);
       this.campeonatos = campeonatos;
 
-      this.desplegablesCampeonatos = new Array(this.campeonatos.length).fill(false);
+      this.desplegablesCampeonatos = new Array(this.campeonatos.length).fill(
+        false
+      );
       console.log(this.desplegablesCampeonatos);
-      this.filteredCampeonatos = campeonatos
+      this.filteredCampeonatos = campeonatos;
     });
   }
 
   loadEquipos(): void {
-    this.equipoService.getEquipos().subscribe(equipos => {
-      console.log(equipos);
-      this.equipos = equipos; // Asigna la respuesta a la lista de equipos
-      // Inicializar el FormGroup para cada equipo
-      this.equiposForm = this.fb.group({});
-      this.filteredEquipos = equipos
+    this.equipoService.getEquipos().subscribe(
+      (equipos) => {
+        console.log(equipos);
+        this.equipos = equipos; // Asigna la respuesta a la lista de equipos
+        // Inicializar el FormGroup para cada equipo
+        this.equiposForm = this.fb.group({});
+        this.filteredEquipos = equipos;
 
-      this.equipos.forEach(equipo => {
-        this.equiposForm.addControl(equipo.id!.toString(), this.fb.control(false)); // Asegúrate de que el ID sea una cadena
-      });
-    }, (error) => {
-      console.error('Error al cargar los equipos', error); // Manejo de errores
-    });
+        this.equipos.forEach((equipo) => {
+          this.equiposForm.addControl(
+            equipo.id!.toString(),
+            this.fb.control(false)
+          ); // Asegúrate de que el ID sea una cadena
+        });
+      },
+      (error) => {
+        console.error('Error al cargar los equipos', error); // Manejo de errores
+      }
+    );
   }
 
   //Metodos de Dialogo
@@ -154,90 +177,102 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
 
     // Verificar si el título del campeonato ya existe
     const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
-    const tituloDuplicado = this.campeonatos.some(campeonato => campeonato.tituloCampeonato === tituloCampeonato);
+    const tituloDuplicado = this.campeonatos.some(
+      (campeonato) => campeonato.tituloCampeonato === tituloCampeonato
+    );
 
     if (tituloDuplicado) {
-        alert('El título del campeonato ya está en uso. Por favor, elige otro título.');
-        return; // Detener el guardado si el título está duplicado
+      alert(
+        'El título del campeonato ya está en uso. Por favor, elige otro título.'
+      );
+      return; // Detener el guardado si el título está duplicado
     }
 
     // Agregar el nuevo campo solo una vez para evitar que se agregue cada vez que se guarda
     if (!this.campeonatoForm.contains('urlImagen')) {
-        this.campeonatoForm.addControl('urlImagen', this.fb.control(''));
-        console.log('Campo "urlImagen" agregado al formulario.');
+      this.campeonatoForm.addControl('urlImagen', this.fb.control(''));
+      console.log('Campo "urlImagen" agregado al formulario.');
     }
 
     // Obtener el valor de tipoCampeonato directamente desde el formulario
-    const tipoCampeonatoSeleccionado = this.campeonatoForm.get('tipoCampeonato')?.value;
+    const tipoCampeonatoSeleccionado =
+      this.campeonatoForm.get('tipoCampeonato')?.value;
     console.log('Tipo de Campeonato Seleccionado:', tipoCampeonatoSeleccionado);
 
     let imagenUrl = '';
 
     if (tipoCampeonatoSeleccionado == '1') {
-        imagenUrl = '../../assets/portadaSoccer.jpg';
+      imagenUrl = '../../assets/portadaSoccer.jpg';
     } else if (tipoCampeonatoSeleccionado == '2') {
-        imagenUrl = '../../assets/portadaVoley.jpg';
+      imagenUrl = '../../assets/portadaVoley.jpg';
     }
     console.log('Imagen URL:', imagenUrl);
 
     // Actualizar el campo urlImagen en el formulario
     this.campeonatoForm.patchValue({
-        urlImagen: imagenUrl
+      urlImagen: imagenUrl,
     });
     console.log('URL de imagen asignada a urlImagen:', imagenUrl);
 
     // Confirmación de edición o creación
     const confirmation = this.isEditing
-        ? window.confirm(`¿Estás seguro de que deseas editar este campeonato?`)
-        : window.confirm(`¿Estás seguro de que deseas agregar este campeonato?`);
+      ? window.confirm(`¿Estás seguro de que deseas editar este campeonato?`)
+      : window.confirm(`¿Estás seguro de que deseas agregar este campeonato?`);
 
     // Verificar la respuesta de la confirmación
     if (!confirmation) {
-        console.log('Operación cancelada por el usuario.');
-        return;
+      console.log('Operación cancelada por el usuario.');
+      return;
     }
 
     if (this.isEditing && this.currentCampeonatoId !== undefined) {
-        const updateCampeonato: Campeonato = { id: this.currentCampeonatoId, ...this.campeonatoForm.value };
-        console.log('Actualizando campeonato con ID:', this.currentCampeonatoId, 'Con datos:', updateCampeonato);
+      const updateCampeonato: Campeonato = {
+        id: this.currentCampeonatoId,
+        ...this.campeonatoForm.value,
+      };
+      console.log(
+        'Actualizando campeonato con ID:',
+        this.currentCampeonatoId,
+        'Con datos:',
+        updateCampeonato
+      );
 
-        this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
-            console.log('Campeonato actualizado correctamente.');
-            this.loadCampeonato();
-            this.dialog.closeAll();
-        });
-
+      this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(
+        () => {
+          console.log('Campeonato actualizado correctamente.');
+          this.loadCampeonato();
+          this.dialog.closeAll();
+        }
+      );
     } else {
-        const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
-        console.log('Creando nuevo campeonato con datos:', newCampeonato);
+      const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
+      console.log('Creando nuevo campeonato con datos:', newCampeonato);
 
-        this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
-            console.log('Nuevo campeonato creado correctamente.');
-            this.loadCampeonato();
-            this.dialog.closeAll();
-        });
+      this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
+        console.log('Nuevo campeonato creado correctamente.');
+        this.loadCampeonato();
+        this.dialog.closeAll();
+      });
     }
     this.confirmation.show();
-}
-
-
-
+  }
 
   filterCampeonatos(): void {
     console.log('Término de búsqueda:', this.searchTerm);
 
-    this.filteredCampeonatos = this.campeonatos.filter(campeonato =>
-      campeonato.tituloCampeonato.toLowerCase().includes(this.searchTerm.toLowerCase())
+    this.filteredCampeonatos = this.campeonatos.filter((campeonato) =>
+      campeonato.tituloCampeonato
+        .toLowerCase()
+        .includes(this.searchTerm.toLowerCase())
     );
   }
 
   filterEquipos(): void {
-
     // Imprimir el término de búsqueda
     console.log('Término de búsqueda:', this.equipoSearchTerm);
 
     // Filtrar los equipos
-    this.filteredEquipos = this.equipos.filter(equipo =>
+    this.filteredEquipos = this.equipos.filter((equipo) =>
       equipo.nombre.toLowerCase().includes(this.equipoSearchTerm.toLowerCase())
     );
 
@@ -256,7 +291,7 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
 
     // Asignamos los valores al formulario reactivo
     this.campeonatoForm.patchValue({
-      urlImagen: imagenUrl
+      urlImagen: imagenUrl,
     });
   }
 
@@ -267,8 +302,10 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   // Método para añadir equipo a la lista seleccionada
   addToSelected(equipo: any): void {
     // Verifica si ya existe un equipo con el mismo ID en selectedEquipos
-    const exists = this.selectedEquipos.some(selected => selected.id === equipo.id);
-    
+    const exists = this.selectedEquipos.some(
+      (selected) => selected.id === equipo.id
+    );
+
     if (!exists) {
       this.selectedEquipos.push(equipo);
     } else {
@@ -279,54 +316,87 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   // Método para eliminar equipo de la lista seleccionada
   removeFromSelected(equipo: any): void {
     console.log('Estado actual de selectedEquipos:', this.selectedEquipos);
-    console.log('Intentando eliminar el equipo:', equipo, 'del campeonato con id:', this.currentCampeonatoId);
-    
+    console.log(
+      'Intentando eliminar el equipo:',
+      equipo,
+      'del campeonato con id:',
+      this.currentCampeonatoId
+    );
+
     const haJugado = this.equiposJugaron.get(equipo.id);
     console.log('Valor de haJugado para el equipo:', haJugado); // Log para ver el valor de haJugado
 
-    
     if (haJugado === false || haJugado == undefined) {
-        console.log('El equipo no ha jugado. Procediendo a buscar el EquipoCampeonato...');
+      console.log(
+        'El equipo no ha jugado. Procediendo a buscar el EquipoCampeonato...'
+      );
 
-        this.equipoCampeonatoService.findByCampeonatoId(this.currentCampeonatoId!).subscribe({
-            next: (equiposCampeonato) => {
-                const equipoCampeonato = equiposCampeonato.find(ec => ec.equipoId === equipo.id && ec.campeonatoId === this.currentCampeonatoId);
-                console.log('Valor de equipoCampeonato para el equipo:', equipoCampeonato); // Log para ver el valor de haJugado
+      this.equipoCampeonatoService
+        .findByCampeonatoId(this.currentCampeonatoId!)
+        .subscribe({
+          next: (equiposCampeonato) => {
+            const equipoCampeonato = equiposCampeonato.find(
+              (ec) =>
+                ec.equipoId === equipo.id &&
+                ec.campeonatoId === this.currentCampeonatoId
+            );
+            console.log(
+              'Valor de equipoCampeonato para el equipo:',
+              equipoCampeonato
+            ); // Log para ver el valor de haJugado
 
-                if (equipoCampeonato) {
-                    console.log('EquipoCampeonato encontrado para eliminar:', equipoCampeonato);
-                    this.equipoCampeonatoService.delete(equipoCampeonato).subscribe({
-                        next: (response) => {
-                            console.log('Equipo eliminado de la base de datos:', response);
-                            this.selectedEquipos = this.selectedEquipos.filter(e => e.id !== equipo.id);
-                            console.log('Equipos seleccionados después de eliminar:', this.selectedEquipos);
-                        },
-                        error: (err) => {
-                            console.error('Error al eliminar el equipo:', err);
-                        }
-                    });
-                } else {
-                  console.log('El equipo es nuevo, eliminando de selectedEquipos.');
-                  this.selectedEquipos = this.selectedEquipos.filter(e => e.id !== equipo.id);
-                  console.log('Equipos seleccionados después de eliminar (equipo nuevo):', this.selectedEquipos);
-                }
-            },
-            error: (error) => {
-                console.error('Error al cargar equipos del campeonato', error);
+            if (equipoCampeonato) {
+              console.log(
+                'EquipoCampeonato encontrado para eliminar:',
+                equipoCampeonato
+              );
+              this.equipoCampeonatoService.delete(equipoCampeonato).subscribe({
+                next: (response) => {
+                  console.log(
+                    'Equipo eliminado de la base de datos:',
+                    response
+                  );
+                  this.selectedEquipos = this.selectedEquipos.filter(
+                    (e) => e.id !== equipo.id
+                  );
+                  console.log(
+                    'Equipos seleccionados después de eliminar:',
+                    this.selectedEquipos
+                  );
+                },
+                error: (err) => {
+                  console.error('Error al eliminar el equipo:', err);
+                },
+              });
+            } else {
+              console.log('El equipo es nuevo, eliminando de selectedEquipos.');
+              this.selectedEquipos = this.selectedEquipos.filter(
+                (e) => e.id !== equipo.id
+              );
+              console.log(
+                'Equipos seleccionados después de eliminar (equipo nuevo):',
+                this.selectedEquipos
+              );
             }
+          },
+          error: (error) => {
+            console.error('Error al cargar equipos del campeonato', error);
+          },
         });
     } else {
-        // Usar una alerta simple para informar que no se puede eliminar
-        alert('No se puede quitar el equipo porque ha jugado un partido.');
-        console.log('El equipo ha jugado y no se puede eliminar.');
+      // Usar una alerta simple para informar que no se puede eliminar
+      alert('No se puede quitar el equipo porque ha jugado un partido.');
+      console.log('El equipo ha jugado y no se puede eliminar.');
     }
-}
+  }
   // Método para abrir el diálogo de selección de equipos
   openSeleccionarEquiposDialog(campeonato: Campeonato): void {
     this.isEditing = true;
     this.currentCampeonatoId = campeonato.id;
     this.campeonatoForm.patchValue(campeonato);
-    console.log("El campeonato al que se añadirá tiene el id " + this.currentCampeonatoId);
+    console.log(
+      'El campeonato al que se añadirá tiene el id ' + this.currentCampeonatoId
+    );
 
     /*
     this.loadEquiposPorCampeonato(this.currentCampeonatoId);
@@ -335,65 +405,93 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
 
     combineLatest([
       this.equipoCampeonatoService.findByCampeonatoId(this.currentCampeonatoId),
-      this.partidoService.getPartidosByCampeonato(this.currentCampeonatoId)
+      this.partidoService.getPartidosByCampeonato(this.currentCampeonatoId),
     ])
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(([equipoCampeonatoData, partidosData]) => {
-      //this.getEquiposJuegan(equipoCampeonatoData, partidosData)
-      let equiposEnCampeonato = this.CampeonatoService.getEquiposEnCampeonato(this.equipos, equipoCampeonatoData)
-      this.selectedEquipos = equiposEnCampeonato
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(([equipoCampeonatoData, partidosData]) => {
+        //this.getEquiposJuegan(equipoCampeonatoData, partidosData)
+        let equiposEnCampeonato = this.CampeonatoService.getEquiposEnCampeonato(
+          this.equipos,
+          equipoCampeonatoData
+        );
+        this.selectedEquipos = equiposEnCampeonato;
 
-      this.equiposJugaron = this.getEquiposJugaron(equiposEnCampeonato, partidosData)
-      console.log("equiposJugaron", this.equiposJugaron)
-    })
+        this.equiposJugaron = this.getEquiposJugaron(
+          equiposEnCampeonato,
+          partidosData
+        );
+        console.log('equiposJugaron', this.equiposJugaron);
+      });
 
     if (this.currentCampeonatoId !== undefined) {
       this.dialog.open(this.seleccionarEquiposDialog, {
         width: '500px',
       });
     } else {
-      console.error('No se ha seleccionado ningún campeonato antes de abrir el diálogo');
+      console.error(
+        'No se ha seleccionado ningún campeonato antes de abrir el diálogo'
+      );
     }
   }
 
   // Método para cerrar el diálogo y reiniciar el formulario
   closeSeleccionarEquiposDialog(): void {
     this.equiposForm.reset();
-    this.selectedEquipos = [];  // Reiniciar el array de equipos seleccionados
+    this.selectedEquipos = []; // Reiniciar el array de equipos seleccionados
     this.dialog.closeAll();
   }
 
   // Método para añadir los equipos seleccionados al campeonato
   addEquiposToCampeonato(): void {
-    if (confirm('¿Estás seguro de que deseas realizar estos cambios en los equipos del campeonato?')) {
+    if (
+      confirm(
+        '¿Estás seguro de que deseas realizar estos cambios en los equipos del campeonato?'
+      )
+    ) {
       if (this.currentCampeonatoId !== undefined) {
         // Filtrar solo los equipos nuevos (que no están en la base de datos)
-        const equiposNuevos = this.selectedEquipos.filter(equipo => !this.equiposJugaron.has(equipo.id)); // Verifica si el equipo no está en el Map
-        
+        const equiposNuevos = this.selectedEquipos.filter(
+          (equipo) => !this.equiposJugaron.has(equipo.id)
+        ); // Verifica si el equipo no está en el Map
+
         if (equiposNuevos.length > 0) {
-            const equiposCampeonato: EquipoCampeonato[] = equiposNuevos.map(equipo => ({
-                id: 0,
-                equipoId: equipo.id, // Extraer solo el id del objeto equipo
-                campeonatoId: this.currentCampeonatoId!
-            }));
+          const equiposCampeonato: EquipoCampeonato[] = equiposNuevos.map(
+            (equipo) => ({
+              id: 0,
+              equipoId: equipo.id, // Extraer solo el id del objeto equipo
+              campeonatoId: this.currentCampeonatoId!,
+            })
+          );
 
-            console.log('IDs de equipos seleccionados para agregar:', this.selectedEquipos);
-            console.log('Equipos nuevos formateados para enviar:', equiposCampeonato); // Log para ver cómo queda el objeto
-            console.log('ID del campeonato al que se están agregando los equipos:', this.currentCampeonatoId);
+          console.log(
+            'IDs de equipos seleccionados para agregar:',
+            this.selectedEquipos
+          );
+          console.log(
+            'Equipos nuevos formateados para enviar:',
+            equiposCampeonato
+          ); // Log para ver cómo queda el objeto
+          console.log(
+            'ID del campeonato al que se están agregando los equipos:',
+            this.currentCampeonatoId
+          );
 
-            // Llamar al servicio para guardar los equipos asociados al campeonato
-            this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(() => {
-                console.log('Equipos añadidos al campeonato con éxito');
-                this.loadCampeonato();
-                this.closeSeleccionarEquiposDialog();
-            }, error => {
-                console.error('Error al añadir equipos al campeonato', error);
-            });
-          } else {
-              console.log('No hay equipos nuevos que añadir.');
-          }
+          // Llamar al servicio para guardar los equipos asociados al campeonato
+          this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(
+            () => {
+              console.log('Equipos añadidos al campeonato con éxito');
+              this.loadCampeonato();
+              this.closeSeleccionarEquiposDialog();
+            },
+            (error) => {
+              console.error('Error al añadir equipos al campeonato', error);
+            }
+          );
+        } else {
+          console.log('No hay equipos nuevos que añadir.');
+        }
       } else {
-          console.error('No se ha seleccionado ningún campeonato');
+        console.error('No se ha seleccionado ningún campeonato');
       }
       this.dialog.closeAll();
     }
@@ -402,14 +500,24 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   deleteCampeonato(): void {
     if (this.currentCampeonatoId !== undefined) {
       if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
-        this.CampeonatoService.deleteCampeonatoById(this.currentCampeonatoId).subscribe(() => {
-          console.log('Campeonato eliminado con éxito');
-          this.loadCampeonato();
-          this.dialog.closeAll();
-        }, (error) => {
-          console.error('Error al eliminar el campeonato:', error);
-          console.log('Error completo:', error.message, error.status, error.error);
-        });
+        this.CampeonatoService.deleteCampeonatoById(
+          this.currentCampeonatoId
+        ).subscribe(
+          () => {
+            console.log('Campeonato eliminado con éxito');
+            this.loadCampeonato();
+            this.dialog.closeAll();
+          },
+          (error) => {
+            console.error('Error al eliminar el campeonato:', error);
+            console.log(
+              'Error completo:',
+              error.message,
+              error.status,
+              error.error
+            );
+          }
+        );
       }
     } else {
       console.error('No se ha seleccionado ningún campeonato para eliminar');
@@ -418,42 +526,55 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
 
   loadEquiposPorCampeonato(campeonatoId: number): void {
     this.equipoCampeonatoService.findByCampeonatoId(campeonatoId).subscribe({
-        next: (equiposCampeonato) => {
-            // Imprimir en consola lo que retorna findByCampeonatoId
-            console.log('Datos retornados por findByCampeonatoId:', equiposCampeonato);
+      next: (equiposCampeonato) => {
+        // Imprimir en consola lo que retorna findByCampeonatoId
+        console.log(
+          'Datos retornados por findByCampeonatoId:',
+          equiposCampeonato
+        );
 
-            // Llenar selectedEquipos con la marca de equipos existentes
-            this.selectedEquipos = equiposCampeonato.map(ec => {
-                const equipo = this.equipos.find(equipo => equipo.id === ec.equipoId);
-                if (equipo) {
-                    return { ...equipo, isExisting: true }; // Añadir propiedad isExisting
-                }
-                return undefined;
-            }).filter(equipo => equipo !== undefined);
+        // Llenar selectedEquipos con la marca de equipos existentes
+        this.selectedEquipos = equiposCampeonato
+          .map((ec) => {
+            const equipo = this.equipos.find(
+              (equipo) => equipo.id === ec.equipoId
+            );
+            if (equipo) {
+              return { ...equipo, isExisting: true }; // Añadir propiedad isExisting
+            }
+            return undefined;
+          })
+          .filter((equipo) => equipo !== undefined);
 
-            // Mostrar el contenido de selectedEquipos con el campo isExisting añadido
-            console.log('Contenido de selectedEquipos después de agregar isExisting:', this.selectedEquipos);
-        },
-        error: (error) => {
-            console.error('Error al cargar los equipos del campeonato', error);
-        }
+        // Mostrar el contenido de selectedEquipos con el campo isExisting añadido
+        console.log(
+          'Contenido de selectedEquipos después de agregar isExisting:',
+          this.selectedEquipos
+        );
+      },
+      error: (error) => {
+        console.error('Error al cargar los equipos del campeonato', error);
+      },
     });
-}
-  
-  getEquiposJugaron(equipos: Equipo[], partidos: PartidoDTO[]): Map<number, boolean>{
+  }
+
+  getEquiposJugaron(
+    equipos: Equipo[],
+    partidos: PartidoDTO[]
+  ): Map<number, boolean> {
     //map => {key: <equipoId>, value: <siJuega>}
-    const res = new Map<number, boolean>()
+    const res = new Map<number, boolean>();
 
-    equipos.forEach(element => {
-      res.set(element.id, false) 
+    equipos.forEach((element) => {
+      res.set(element.id, false);
     });
 
-    partidos.forEach(element => {
-      if (element.equipo1Id) res.set(element.equipo1Id, true)
-      if (element.equipo2Id) res.set(element.equipo2Id, true)
-    })    
+    partidos.forEach((element) => {
+      if (element.equipo1Id) res.set(element.equipo1Id, true);
+      if (element.equipo2Id) res.set(element.equipo2Id, true);
+    });
 
-    return res
+    return res;
   }
 
   eliminarEquipoCampeonato(equipoCampeonato: EquipoCampeonato): void {
@@ -466,11 +587,9 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         console.error('Error al eliminar el equipo:', err);
-      }
+      },
     });
   }
+
+
 }
-
-
-
-

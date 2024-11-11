@@ -45,6 +45,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
   destroy$ = new Subject<void>()
 
+  likee:boolean;                      //PRUEBA LIKE
+
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
@@ -55,6 +57,11 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     private equipoCampeonatoService: EquipoCampeonatoService,
     private partidoService: PartidosService,
   ) {
+    
+    
+    this.likee=false;                      //PRUEBA LIKE
+    
+    
     this.campeonatoForm = this.fb.group({
       tituloCampeonato: ['', Validators.required],
       tipoCampeonato: ['', Validators.required],
@@ -86,6 +93,10 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       delegadoTelefono5: [''],
     });
   }
+
+  like() {
+    this.likee=!this.likee
+   }
 
   ngOnInit(): void {
     console.log("ListaCampeonatosComponent.ngOnInit()")

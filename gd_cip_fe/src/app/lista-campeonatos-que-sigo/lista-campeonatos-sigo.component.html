@@ -91,16 +91,18 @@
                                 <img  src="../../assets/iconoVoley.png" alt="Voleibol" width="30" height="30">
                             </div>
                         </div>
-                        <div *ngIf="true" class="col">
+                        <div class="col">
                             <div class="container-buttons-card">
-								<button class="favorite">
+								<button class="favorite" (click)="like()">
 									<i
 										class="fa-regular fa-heart"
 										id="favorite-regular"
+                                        *ngIf="!likee"
 									></i>
 									<i
 										class="fa-solid fa-heart"
-										id="added-favorite"
+										id="added-favorite.active"
+                                        *ngIf="likee"
 									></i>
 								</button>
 							</div>
