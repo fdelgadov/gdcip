@@ -84,7 +84,7 @@
                                 </button>
                             </li>
                             <li class="nav-item mt-4">
-                                <button (click)="resetMenuItems(); menuItems.registroJugadoresMenu= true" class="nav-link text-white list-group-item-action list-group-item-success"
+                                <button (click)="resetMenuItems(); menuItems.misCampeonatosQueSigoMenu= true" class="nav-link text-white list-group-item-action list-group-item-success"
                                                 aria-current="page" href="#">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                         class="bi bi-trophy-fill" viewBox="0 0 16 16">
@@ -131,13 +131,16 @@
                     <app-lista-campeonatos [esAdministrador]="true"/>
                 </div>
                 <div *ngIf="menuItems.registroEquiposMenu">
-                    <app-lista-equipos [esAdministrador]="true"/>
+                    <app-lista-equipos [esAdministrador]="false"/>
                 </div>
                 <div *ngIf="menuItems.registroJugadoresMenu">
                     <app-gestion-jugadores [esAdministrador]="true"/>
                 </div>
                 <div *ngIf="menuItems.registroUsuariosMenu">
                     <app-gestion-usuarios [esAdministrador]="true"/>
+                </div>
+                <div *ngIf="menuItems.misCampeonatosQueSigoMenu">
+                    <app-lista-campeonatos-sigo [esAdministrador]="true"/>
                 </div>
             </div>
         </div>

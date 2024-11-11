@@ -22,6 +22,7 @@ export class Menu1Component {
     registroEquiposMenu: false,
     registroJugadoresMenu: false,
     registroUsuariosMenu: false,
+    misCampeonatosQueSigoMenu: false,
   };
   constructor(
     private rolUsuarioService: RolUsuarioService,
