@@ -21,5 +21,5 @@ public class CampeonatosSeguidos {
     private Long campeonatoId;
 
     @Column(name = "camUsuarioCipId")
-    private Long usuarioCip;
+    private Long usuarioCipId;
 }
