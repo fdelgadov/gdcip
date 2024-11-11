@@ -28,14 +28,19 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   //@Input() esAdministrador: boolean = true;
 
   campeonatos: Campeonato[] = [];
+  //campeonatoWithCategories: CampeonatoWithCategories[] = [];
   filteredCampeonatos: Campeonato[] = [];
+  //filteredCampeonatosWithCategories: CampeonatoWithCategories[] = [];
   searchTerm: string = '';
   filteredEquipos: Equipo[] = [];
   equipoSearchTerm: string = '';
   campeonatoForm: FormGroup;
+  campeonatoCategoriasForm: FormGroup;
   equipoForm: FormGroup;
   equipos: Equipo[] = [];
   isEditing: boolean = false;
+  isCreatingWithCategories: boolean = false;
+  isEditingWithCategories: boolean = false;
   currentCampeonatoId?: number;
   equiposForm: FormGroup;
   urlImagen: string = '';
@@ -59,6 +64,16 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     this.campeonatoForm = this.fb.group({
       tituloCampeonato: ['', Validators.required],
       tipoCampeonato: ['', Validators.required],
+      fechaInicio: ['', Validators.required],
+      fechaFin: ['', Validators.required],
+      organizadorNombre: ['', Validators.required],
+      organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
+      organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
+      tituloHonorifico: [''],
+    });
+
+    this.campeonatoCategoriasForm = this.fb.group({
+      tituloCampeonato: ['', Validators.required],
       fechaInicio: ['', Validators.required],
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
@@ -114,6 +129,18 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       this.filteredCampeonatos = campeonatos
     });
   }
+  /*
+  loadCampeonatosWithCategories(): void {
+    this.CampeonatoService.getCampeonatosWithCategories().subscribe(campeonatosWithCategories => {
+      console.log(campeonatosWithCategories);
+      this.campeonatosWithCategories = campeonatosWithCategories;
+
+      this.desplegablesCampeonatos = new Array(this.campeonatos.length).fill(false);
+      console.log(this.desplegablesCampeonatos);
+      this.filteredCampeonatos = campeonatos
+    });
+  }
+    */
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
@@ -132,20 +159,66 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   }
 
   //Metodos de Dialogo
+  private ajustarValidacionTipoCampeonato(): void {
+    const tipoCampeonatoControl = this.campeonatoForm.get('tipoCampeonato');
+  
+    if (!this.isCreatingWithCategories && !this.isEditingWithCategories) {
+      // Si es un campeonato normal, el campo debe ser obligatorio
+      tipoCampeonatoControl?.setValidators([Validators.required]);
+    } else {
+      // Si es un campeonato con categorías, quitar el validador obligatorio
+      tipoCampeonatoControl?.clearValidators();
+    }
+  
+    // Asegurarse de que los cambios se apliquen
+    tipoCampeonatoControl?.updateValueAndValidity();
+  }
+
   openAddCampeonatoDialog(): void {
     this.isEditing = false;
+    this.isCreatingWithCategories = false;
+    this.isEditingWithCategories = false;
+    this.ajustarValidacionTipoCampeonato(); // Ajustar validación
     this.campeonatoForm.reset();
     this.dialog.open(this.campeonatoDialog);
   }
 
   openEditCampeonatoDialog(campeonato: Campeonato): void {
     this.isEditing = true;
+    this.isCreatingWithCategories = false;
+    this.isEditingWithCategories = false;
     this.currentCampeonatoId = campeonato.id;
     this.campeonatoForm.patchValue(campeonato);
+    this.ajustarValidacionTipoCampeonato(); // Ajustar validación
+
     this.dialog.open(this.campeonatoDialog);
   }
 
+  openAddCampeonatoWithCategoriesDialog(): void {
+    this.isEditing = false;
+    this.isCreatingWithCategories = true;
+    this.isEditingWithCategories = false;
+    this.ajustarValidacionTipoCampeonato(); // Ajustar validación
+
+    this.campeonatoCategoriasForm.reset();
+    this.dialog.open(this.campeonatoDialog);
+  }
+/*
+  openEditCampeonatoWithCategoriesDialog(campeonatoCategorias: CampeonatoCategorias): void {
+    this.isEditing = false;
+    this.isCreatingWithCategories = false;
+    this.isEditingWithCategories = true;
+    this.currentCampeonatoId = campeonatoCategorias.id;
+    this.campeonatoCategoriasForm.patchValue(campeonatoCategorias);
+    this.ajustarValidacionTipoCampeonato(); // Ajustar validación
+
+
+    // Cargar categorías existentes en el campeonato
+    this.dialog.open(this.campeonatoDialog);
+}
+  */
   closeDialog(): void {
+    this.isCreatingWithCategories = false;
     this.dialog.closeAll();
   }
 
@@ -225,6 +298,67 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     }
     this.confirmation.show();
 }
+saveCampeonatoWithCategories(): void {
+  console.log('Guardando campeonato con categorías. Estado actual del formulario:', this.campeonatoForm.value);
+
+  const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
+  const tituloDuplicado = this.campeonatos.some(
+      campeonato => campeonato.tituloCampeonato === tituloCampeonato && campeonato.id !== this.currentCampeonatoId
+  );
+
+  if (tituloDuplicado) {
+      alert('El título del campeonato ya está en uso. Por favor, elige otro título.');
+      return;
+  }
+
+  // Confirmación de creación o edición
+  const confirmation = this.isEditing
+      ? window.confirm(`¿Estás seguro de que deseas editar este campeonato con categorías?`)
+      : window.confirm(`¿Estás seguro de que deseas agregar este campeonato con categorías?`);
+
+  if (!confirmation) {
+      console.log('Operación cancelada por el usuario.');
+      return;
+  }
+
+//Logica para guardado y edicion de campeonato por categorias
+/*
+  if (this.isEditing && this.currentCampeonatoId !== undefined) {
+      // Actualización de un campeonato con categorías
+      const updateCampeonato: Campeonato = {
+          id: this.currentCampeonatoId,
+          ...this.campeonatoForm.value,
+          categorias: this.selectedCategories // Asegúrate de tener esta propiedad lista
+      };
+
+      console.log('Actualizando campeonato con categorías. ID:', this.currentCampeonatoId, 'Datos:', updateCampeonato);
+
+      this.CampeonatoService.updateCampeonatoWithCategories(updateCampeonato).subscribe(() => {
+          console.log('Campeonato con categorías actualizado correctamente.');
+          this.loadCampeonato();
+          this.dialog.closeAll();
+          this.currentCampeonatoId = undefined;
+      });
+
+  } else {
+      // Creación de un nuevo campeonato con categorías
+      const newCampeonato: Campeonato = {
+          ...this.campeonatoForm.value,
+          categorias: this.selectedCategories
+      };
+
+      console.log('Creando nuevo campeonato con categorías. Datos:', newCampeonato);
+
+      this.CampeonatoService.addCampeonatoWithCategories(newCampeonato).subscribe(() => {
+          console.log('Nuevo campeonato con categorías creado correctamente.');
+          this.loadCampeonato();
+          this.dialog.closeAll();
+          this.currentCampeonatoId = undefined;
+      });
+  }*/
+
+  this.confirmation.show();
+}
 
 
 
@@ -235,7 +369,19 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     this.filteredCampeonatos = this.campeonatos.filter(campeonato =>
       campeonato.tituloCampeonato.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
+    //this.filterCampeonatoWithCategories();
+
   }
+
+  /*
+  filterCampeonatosCategorias(): void {
+    console.log('Término de búsqueda:', this.searchTerm);
+
+    this.filteredCampeonatosCategorias = this.campeonatosWithCategories.filter(this.campeonatoCategorias =>
+      campeonatoCategorias.tituloCampeonato.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+  */
 
   filterEquipos(): void {
 
