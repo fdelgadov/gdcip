@@ -472,11 +472,5 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
 }
 
 
-let favorites: Favs[] = [];
-
-const updateFavoritesInLocalStorage = () => {
-	localStorage.setItem('favorites', JSON.stringify(favorites));
-};
-
 
 
