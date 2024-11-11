@@ -98,7 +98,7 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     });
   }
 
-  like() {
+  like() {                               //PRUEBA LIKE
     this.likee=!this.likee
    }
 
