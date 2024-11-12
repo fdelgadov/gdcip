@@ -17,7 +17,15 @@ public class CampeonatosSeguidosService {
         return r.findByUsuarioCipId(id);
     }
 
-    public List<CampeonatosSeguidos> saveAll(List<CampeonatosSeguidos> o_){
-        return r.saveAll(o_);
+    public CampeonatosSeguidos save(CampeonatosSeguidos o){
+        return r.save(o);
+    }
+
+    public void deleteById(Long id){
+        r.deleteById(id);
+    }
+
+    public void deleteAllById(List<Long> id_){
+        r.deleteAllById(id_);
     }
 }

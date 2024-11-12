@@ -5,6 +5,15 @@ import { HttpClient } from '@angular/common/http';
 
 export interface CampeonatoCategorias {
   id: number
+  tituloCampeonato: string
+  fechaInicio: string
+  fechaFin: string
+  campeonatoId?: number
+  organizadorNombre: string
+  organizadorEmail: string
+  organizadorNumero: string
+  tituloHonorifico: string
+  urlImagen: string
 }
 
 @Injectable({
