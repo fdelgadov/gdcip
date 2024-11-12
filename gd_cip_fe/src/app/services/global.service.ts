@@ -2,6 +2,7 @@ import { EventEmitter, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { PartidoDTO } from './partidos.service';
 import { Equipo } from './equipo.service';
+import { Player } from './player.service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class GlobalService {
   public adminView = false
   public nombreUsuario = "Usuario"
   public partidoId = 0
-  public partidoFutbolDTO: any
+  public partidoFutbolDTO: any = {}
 
   public alineacion1: any[] = []
   public alineacion2: any[] = []
@@ -20,10 +21,10 @@ export class GlobalService {
   private jugadoresSubject = new BehaviorSubject<any>([]);
   jugadores$ = this.jugadoresSubject.asObservable();
 
-  private equipo1IdSubject = new Subject<void>()
+  private equipo1IdSubject = new BehaviorSubject<number>(0)
   equipo1Id$ = this.equipo1IdSubject.asObservable()
 
-  private equipo2IdSubject = new Subject<void>()
+  private equipo2IdSubject = new BehaviorSubject<number>(0)
   equipo2Id$ = this.equipo2IdSubject.asObservable()
 
   private updatePartidoSubject = new Subject<void>()
@@ -35,13 +36,23 @@ export class GlobalService {
   private partidosSubject = new BehaviorSubject<any>(null)
   partidosSubject$ = this.partidosSubject.asObservable()
 
-  /*
-  private equiposEnCampeonatoSubject = new BehaviorSubject<Map<number, Equipo>>(new Map<number, Equipo>)
-  equiposEnCampeonato$: Observable<Map<number, Equipo>> = this.equiposEnCampeonatoSubject.asObservable()
-  */
+  private partidoVoleyIdSubject = new BehaviorSubject<number>(0)
+  partidoVoleyId$ = this.partidoVoleyIdSubject.asObservable()
 
   private equiposEnCampeonatoSubject = new BehaviorSubject<Equipo[]>([])
   equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
+
+  //<equipoId => listaJugadores>
+  jugadoresEnCampeonato = new Map<number, Player[]>()
+
+  private jugadoresEnAlineacion1Subject = new BehaviorSubject<Player[]>([])
+  jugadoresEnAlineacion1$ = this.jugadoresEnAlineacion1Subject.asObservable()
+
+  private jugadoresEnAlineacion2Subject = new BehaviorSubject<Player[]>([])
+  jugadoresEnAlineacion2$ = this.jugadoresEnAlineacion2Subject.asObservable()
+
+  private setSeleccionadoSubject = new BehaviorSubject<number>(1) //sets[1 -1] -> primer set
+  setSeleccionado$ = this.setSeleccionadoSubject.asObservable()
 
   public partidoFutbolEstado = {
     REALIZADO: "REALIZADO",
@@ -55,9 +66,18 @@ export class GlobalService {
     BALONCESTO: 3
   }
 
-  tipoEditableBox = {
+  public tipoEditableBox = {
     ALINEACION: 1,
     GENERAL: 2,
+    PUNTOS_VOLEY: 3,
+  }
+
+  public Fase = {
+    GRUPOS: 1,
+    FINAL: 2,
+    SEMIFINAL: 3,
+    CUARTOS: 4,
+    OCTAVOS: 5,
   }
 
   constructor() { }
@@ -80,12 +100,12 @@ export class GlobalService {
 
   updateEquipo1Id(value: number){
     this.partidoFutbolDTO.equipo1Id = value
-    this.equipo1IdSubject.next()
+    this.equipo1IdSubject.next(value)
   }
 
   updateEquipo2Id(value: number) {
     this.partidoFutbolDTO.equipo2Id = value
-    this.equipo2IdSubject.next()
+    this.equipo2IdSubject.next(value)
   }
 
   // Método para agregar o actualizar equipos
@@ -95,5 +115,21 @@ export class GlobalService {
 
   updatePartidos(partidos: any){
     this.partidosSubject.next(partidos)
+  }
+
+  updatePartidoVoleyId(id: number){
+    this.partidoVoleyIdSubject.next(id)
+  }
+
+  updateJugadoresEnAlineacion1(jugadores: Player[]){
+    this.jugadoresEnAlineacion1Subject.next(jugadores)
+  }
+
+  updateJugadoresEnAlineacion2(jugadores: Player[]){
+    this.jugadoresEnAlineacion2Subject.next(jugadores)
+  }
+
+  updateSetSeleccionado(set: number){
+    this.setSeleccionadoSubject.next(set)
   }
 }

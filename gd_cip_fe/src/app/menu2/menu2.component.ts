@@ -10,6 +10,7 @@ import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-ca
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { PartidosVolleyService } from '../services/partidos-volley.service';
 import { PartidosService } from '../services/partidos.service';
+import { PlayerService } from '../services/player.service';
 
 @Component({
   selector: 'app-menu2',
@@ -48,6 +49,7 @@ export class Menu2Component implements OnInit {
     private equipoService: EquipoService,
     private partidoVoleyService: PartidosVolleyService,
     private partidoFutbolService: PartidosService,
+    private jugadorService: PlayerService,
     private router: Router,
     private gs: GlobalService,
   ) {}
@@ -88,11 +90,13 @@ export class Menu2Component implements OnInit {
         this.equipoCampeonatoService.findByCampeonatoId(this.idCampeonato),
         this.equipoService.getEquipos()
       ])
+      .pipe(take(1))
       .subscribe(([equipoCampeonatoData, equiposData]) => {
         console.log("equipos de campeonato observer")
         let equipos = this.campeonatoService.getEquiposEnCampeonato(equiposData, equipoCampeonatoData)
         this.equiposEnCampeonato = equipos
         this.gs.updateEquipoCampeonato(equipos)
+        this.precargarJugadoresEnCampeonato()
       });
     });
   }
@@ -111,6 +115,15 @@ export class Menu2Component implements OnInit {
       .subscribe(data => {
         this.gs.updatePartidos(data)
       })
+  }
+
+  precargarJugadoresEnCampeonato(){
+    //Precargar jugadores en campeonato
+    this.jugadorService.getPlayers()
+    .pipe(take(1))
+    .subscribe(data => {
+      this.gs.jugadoresEnCampeonato = this.campeonatoService.getJugadoresEnCampeonato(this.equiposEnCampeonato, data)
+    })
   }
 
   resetMenuItems() {

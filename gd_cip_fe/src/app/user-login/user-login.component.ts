@@ -33,7 +33,7 @@ export class UserLoginComponent implements OnInit {
       console.log('Formulario de usuario válido', this.loginForm.value);
 
       let request;
-      request = this.service.loginCip(v.cip)
+      request = this.service.findByCip(v.cip)
       request.subscribe((data) => {
         console.log(data);
 

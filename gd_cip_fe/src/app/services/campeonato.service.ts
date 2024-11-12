@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { Equipo } from './equipo.service';
 import { PartidoDTO } from './partidos.service';
 import { EquipoCampeonato } from './equipo-campeonato.service';
+import { Player } from './player.service';
 
 export interface Campeonato {
   id: number
@@ -66,5 +67,19 @@ export class CampeonatoService {
     })
 
     return equiposRes
+  }
+
+  getJugadoresEnCampeonato(equiposEnCampeonato: Equipo[], jugadores: Player[]): Map<number, Player[]>{
+    const res = new Map<number, Player[]>()
+
+    equiposEnCampeonato.forEach(element => {
+      res.set(element.id, [])
+    });
+
+    jugadores.forEach(element => {
+      res.get(element.equipoID)?.push(element)
+    })
+
+    return res
   }
 }

@@ -1,6 +1,6 @@
 
 import { PartidoDetalleRequestDTO, PartidoDTO, PartidoResponseDTO, PartidosService } from '../services/partidos.service';
-import { PlayerService } from '../services/player.service';
+import { Player, PlayerService } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { RegisterUserComponent } from '../register-user/register-user.component';
 import { Tarjeta } from '../services/equipo-vista.service';
@@ -9,7 +9,11 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges} from '@angular/core';
 import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../services/partidos-volley.service';
-import { combineLatest, pipe, Subject, take, takeUntil } from 'rxjs';
+import { combineLatest, Observable, pipe, Subject, take, takeUntil } from 'rxjs';
+
+interface DetallesPorSet {
+  puntosPorSet: any[][]
+}
 
 @Component({
   selector: 'app-editar-resultado-voley',
@@ -29,13 +33,13 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   
   numeroDeSets: number = 1; // Valor inicial predeterminado
 
-  equipo1: any = {
-    goles: [],
+  equipo1: VoleyMatchDetail = {
+    puntos: [],
     alineacion: []
   };
 
-  equipo2: any = {
-    goles: [],
+  equipo2: VoleyMatchDetail = {
+    puntos: [],
     alineacion: []
   };
 
@@ -44,7 +48,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   //mejorJugador: string | null = null;
   mejorJugadorId: number | null = null;
   mejorPorteroId: number | null = null
-  allPlayers: any[] = [];
+  jugadoresEnTodaAlineacion: Player[] = []
 
   selectedStatus = ""
   marcador = {
@@ -55,8 +59,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   //Equipos
   allTeams: Equipo[] = []
 
-  selectedTeam1: number | undefined;
-  selectedTeam2: number | undefined;  
+  selectedTeam1!: number | undefined
+  selectedTeam2!: number | undefined  
 
   estado = this.gs.partidoFutbolEstado
   equipo1Id = -1
@@ -65,6 +69,20 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   destroy$ = new Subject<void>()
 
   tipoEditableBox = this.gs.tipoEditableBox
+
+  detallesPorSet1: DetallesPorSet = {
+    puntosPorSet: []
+  }
+
+  detallesPorSet2: DetallesPorSet = {
+    puntosPorSet: []
+  }
+
+  //Usado para definir el set seleccionado (el único con valor true)
+  setsSeleccionados!: boolean[]
+
+  puntosSet1 = [0,0,0,0,0]
+  puntosSet2 = [0,0,0,0,0]
 
   constructor(
     private partidoService: PartidosService,
@@ -77,13 +95,17 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     console.log("ngOnInit()");
     this.inicializarEliminarDetalles()
     this.loadEquiposEnCampeonato()
+    this.seleccionarSet(0)
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     //ACTUALIZA LA INFORMACION DEL PARTIDO
     if (changes['partido']){
       this.partido = changes['partido'].currentValue
-      this.reloadPartidoData()
+      if (this.partido){
+        this.gs.updatePartidoVoleyId(this.partido.id)
+        this.reloadPartidoData()
+      }
     }
   }
 
@@ -93,12 +115,6 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   onSetsChange() {
     console.log(`Número de sets actualizado a: ${this.numeroDeSets}`);
-    this.initializeGoles(); // Actualiza los goles al cambiar el número de sets
-  }
-
-  private initializeGoles() {
-    this.equipo1.goles = Array(this.numeroDeSets).fill(0); // Inicializa los goles
-    this.equipo2.goles = Array(this.numeroDeSets).fill(0); // Inicializa los goles
   }
 
   loadEquiposEnCampeonato(){
@@ -110,17 +126,6 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       })
   }
 
-  loadAllPlayers() {
-    this.playerService.getPlayers().subscribe(players => {
-      this.gs.updateJugadores(players)
-      this.allPlayers = players
-      this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId
-      this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId
-
-      console.log("GS jugadores", players)
-    })
-  }
-
   //CARGA LA INFORMACION ASOCIADA AL PARTIDO
   reloadPartidoData(){
     console.log("editar resultado partido", this.partido)
@@ -130,6 +135,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     this.selectedTeam1 = this.partido.equipo1Id
     this.selectedTeam2 = this.partido.equipo2Id
+    this.gs.updateEquipo1Id(this.partido.equipo1Id)
+    this.gs.updateEquipo2Id(this.partido.equipo2Id)
 
     this.selectedStatus = this.partido.estado
 
@@ -138,41 +145,65 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.loadPartidoDetalle()
   }
 
+  getJugadoresEnAlineacion(alineacion: any[], equipoId: number){
+    const jugadorEnAlineacion: Player[] = []
+    const jugadoresEnEquipo = new Map<number, Player>()
+    this.gs.jugadoresEnCampeonato.get(equipoId)?.forEach(element => {
+      if (element.id)
+        jugadoresEnEquipo.set(element.id, element)
+    })
+    alineacion.forEach(element => {
+      const player = jugadoresEnEquipo.get(element.jugadorId)
+      if (player)
+        jugadorEnAlineacion.push(player)
+    })
+
+    console.log("jugadoresEnAlineacion", jugadorEnAlineacion)
+
+    return jugadorEnAlineacion
+  }
+
   loadPartidoDetalle(){
     combineLatest([
-      this.partidoService.getPartidoEquipo(this.partido.id, this.partido.equipo1Id),
-      this.partidoService.getPartidoEquipo(this.partido.id, this.partido.equipo2Id),
+      this.partidoVoleyService.findPartidoDetalle(this.partido.id, this.partido.equipo1Id),
+      this.partidoVoleyService.findPartidoDetalle(this.partido.id, this.partido.equipo2Id),
     ])
     .pipe(take(1))
     .subscribe(([partidoEquipo1Data, partidoEquipo2Data]) => {
-      this.equipo1 = this.mapResponseToTeam(partidoEquipo1Data)
-      this.equipo2 = this.mapResponseToTeam(partidoEquipo2Data)
+      this.equipo1 = this.mapResponseToTeam(partidoEquipo1Data, this.detallesPorSet1)
+      this.equipo2 = this.mapResponseToTeam(partidoEquipo2Data, this.detallesPorSet2)
+      
+      this.setPuntajes()
+
       console.log("equipo1Detalle", this.equipo1)
       console.log("equipo2Detalle", this.equipo2)
+
+      //Si el partido no esta preparacion, es necesario filtrar por alineacion
+      this.updateAlineaciones()
     })
+  }
+
+  updateAlineaciones(){
+    if (this.selectedTeam1 && this.selectedTeam2){
+      const jugadoresEnAlineacion1 = this.getJugadoresEnAlineacion(this.equipo1.alineacion, this.selectedTeam1)
+      const jugadoresEnAlineacion2 = this.getJugadoresEnAlineacion(this.equipo2.alineacion, this.selectedTeam2)
+
+      this.gs.updateJugadoresEnAlineacion1(jugadoresEnAlineacion1)
+      this.gs.updateJugadoresEnAlineacion2(jugadoresEnAlineacion2)
+
+      this.jugadoresEnTodaAlineacion = [...jugadoresEnAlineacion1, ...jugadoresEnAlineacion2]
+    }
   }
   
   inicializarPartidoVacio() {
     this.equipo1 = {
-      nombre: 'Equipo 1',
-      goles: [],
-      tarjetas: [],
-      faltas: [],
+      puntos: [],
       alineacion: [],
-      sustituciones: [],
-      golEnContra: [],
-      asistencias: []
     };
   
     this.equipo2 = {
-      nombre: 'Equipo 2',
-      goles: [],
-      tarjetas: [],
-      faltas: [],
+      puntos: [],
       alineacion: [],
-      sustituciones: [],
-      golEnContra: [],
-      asistencias: []
     };
   
     this.marcador = {
@@ -186,15 +217,85 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     console.log("Partido inicializado sin equipos.");
   }
   
-  mapResponseToTeam(response: any){
-    let res: VoleyMatchDetail = {
+  mapResponseToTeam(response: any, detallesPorSet: DetallesPorSet){
+    detallesPorSet.puntosPorSet = this.getDetallePorSet(response.puntos)
+
+    const res: VoleyMatchDetail = {
       alineacion: response.alineacion,
-      goles: response.goles
+      puntos: detallesPorSet.puntosPorSet[0]
     }
+
+    //Completar informacion de alineacion
+    const players = this.gs.jugadoresEnCampeonato
+    const equipoId = res.alineacion[0]?.equipoId
+    res.alineacion.forEach(element => {
+      const jugador = players.get(equipoId)?.find((jugador) => jugador.id == element.jugadorId)
+      if (jugador){
+        element.codCIP = jugador.codCIP
+        element.nombre = jugador.name
+      }
+    })
+    console.log("nueva alineacion", res.alineacion)
 
     return res
   }
 
+  setPuntajes(){
+    this.puntosSet1 = this.getPuntosTotalesPorSet(this.detallesPorSet1)
+    this.puntosSet2 = this.getPuntosTotalesPorSet(this.detallesPorSet2)
+
+    let setsVersus = this.getSetsGanados(this.puntosSet1, this.puntosSet2)
+
+    this.marcador.equipo1 = setsVersus[0]
+    this.marcador.equipo2 = setsVersus[1]
+  }
+  
+  getPuntosTotalesPorSet(detallesPorSet: DetallesPorSet){
+    const puntosTotalesPorSet: number[] = []
+
+    detallesPorSet.puntosPorSet.forEach((e_) => {
+      let total = 0
+      e_.forEach(ee_ => {
+        total += ee_.puntos || 0
+      })
+      puntosTotalesPorSet.push(total)
+    })
+
+    return puntosTotalesPorSet
+  }
+
+  getSetsGanados(puntosPorSet1: number[], puntosPorSet2: number[]){
+    let setsVersus = [0,0]
+
+    for(let i=0; i<this.numeroDeSets; i++){
+      if(puntosPorSet1[i]>puntosPorSet2[i]) setsVersus[0]++
+      else if(puntosPorSet1[i]<puntosPorSet2[i]) setsVersus[1]++
+    }
+
+    return setsVersus
+  }
+
+  getDetallePorSet(detalle: any[]){
+    const detalleFiltrado: any[][] = [[],[],[],[],[]]
+    detalle.forEach(e => {
+      detalleFiltrado[e.set-1].push(e)
+    })
+
+    return detalleFiltrado
+  }
+
+  fusionarDetallesPorSet(detalle1: any[][], detalle2: any[][]){
+    const detalleFusionado: any[] = []
+    detalle1.forEach(e => {
+      detalleFusionado.push(...e)
+    })
+    detalle2.forEach(e => {
+      detalleFusionado.push(...e)
+    })
+
+    return detalleFusionado
+  }
+  
   incrementScore(equipo: 'equipo1' | 'equipo2') {
     this.marcador[equipo]++;
     //this.updateGoles(equipo);
@@ -209,7 +310,42 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   onStatusChange(newStatus: string) {
     this.selectedStatus = newStatus;
-    console.log('Estado del partido cambiado a:', newStatus);
+
+    //Actualizar lista de jugadores en alineacion al cambiar estado
+    //PROBABLEMENTE SE ELIMINE: es mejor cargar la lista de alineacion en cualquiera estado
+    this.updateAlineaciones()
+  }
+
+  onEquipoSeleccionado(numeroEquipo: number){
+    switch (numeroEquipo) {
+      case 1:
+        if (this.selectedTeam1)
+          this.gs.updateEquipo1Id(this.selectedTeam1)
+        this.equipo1.alineacion = []
+        break
+      case 2:
+        if (this.selectedTeam2)
+          this.gs.updateEquipo2Id(this.selectedTeam2)
+        this.equipo2.alineacion = []
+        break
+    }
+  }
+
+  onSetSeleccionado(idx: number, numeroEquipo: number){
+    this.gs.updateSetSeleccionado(idx+1)
+    this.seleccionarSet(idx)
+    console.log("set seleccionado", idx, numeroEquipo)
+
+    this.equipo1.puntos = this.detallesPorSet1.puntosPorSet[idx]
+    this.equipo2.puntos = this.detallesPorSet2.puntosPorSet[idx]
+  }
+
+  seleccionarSet(idx: number){
+    const seleccionarSets_: boolean[] = []
+    for(let i=0; i<5; i++)
+      seleccionarSets_.push(false)
+    seleccionarSets_[idx] = true
+    this.setsSeleccionados = seleccionarSets_
   }
 
   guardar() {
@@ -227,98 +363,73 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     const partido: VoleyMatchDTO = {
       id: this.partido.id,
       fecha: this.partido.fecha,
-      puntaje11: 0,
-      puntaje12: 0,
-      puntaje21: 0,
-      puntaje22: 0,
-      puntaje31: 0,
-      puntaje32: 0,
-      puntaje41: 0,
-      puntaje42: 0,
-      puntaje51: 0,
-      puntaje52: 0,
+      puntaje11: this.puntosSet1[0],
+      puntaje12: this.puntosSet2[0],
+      puntaje21: this.puntosSet1[1],
+      puntaje22: this.puntosSet2[1],
+      puntaje31: this.puntosSet1[2],
+      puntaje32: this.puntosSet2[2],
+      puntaje41: this.puntosSet1[3],
+      puntaje42: this.puntosSet2[3],
+      puntaje51: this.puntosSet1[4],
+      puntaje52: this.puntosSet2[5],
       campeonatoId: this.partido.campeonatoId,
       estado: this.selectedStatus,
       equipo1Id: this.selectedTeam1,
       equipo2Id: this.selectedTeam2,
-      numeroSets: this.numeroDeSets
+      numeroSets: this.numeroDeSets,
+      fase: 0, //revisar asignacion
+      grupo: "", //revisar asignacion
     }
 
     this.partidoVoleyService.save(partido)
     .pipe(take(1))
     .subscribe(data => {
       console.log("partido guardado", data)
-
       //Cargar partido en la vista
       this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
       .pipe(take(1))
       .subscribe(data => {
-        this.gs.updatePartidos(data)
+        this.gs.updatePartidos(data) 
       })
 
       this.onGuardar.next()
       this.inicializarPartidoVacio()
       this.inicializarEliminarDetalles()
     })
+
+    const detalle: VoleyMatchDetail = {
+      alineacion: [...this.equipo1.alineacion, ...this.equipo2.alineacion],
+      puntos: this.fusionarDetallesPorSet(this.detallesPorSet1.puntosPorSet, this.detallesPorSet2.puntosPorSet)
+    }
+    this.partidoVoleyService.savePartidoDetalle(detalle)
+    .pipe(take(1))
+    .subscribe(data => {
+      console.log("detalle guardado", data)
+    })
+
+    const detalleEliminar: VoleyMatchDetail = {
+      alineacion: [...this.partidoEquipo1DetDel.alineacion, ...this.partidoEquipo2DetDel.alineacion],
+      puntos: [...this.partidoEquipo1DetDel.puntos, ...this.partidoEquipo2DetDel.puntos]
+    }
+    this.partidoVoleyService.deletePartidoDetalle(detalleEliminar)
+    .pipe(take(1))
+    .subscribe()
   }
 
-  getNuevaAlineacion(alineacion1: any[], alineacion2: any[]){
-    const nuevaAlineacion = [
-      ...alineacion1.map((jugador:any) => ({
-        ...jugador,
-      })),
-      ...alineacion2.map((jugador:any) => ({
-        ...jugador,
-      }))
-    ];
-
-    console.log("Nueva Alineacion", nuevaAlineacion)
-
-    return nuevaAlineacion
-  }
-
-  getNuevosGoles(gol1: any[], gol2: any[]) {
-    const nuevosGoles = [
-      ...gol1.map((gol:any) => ({
-        ...gol,
-      })),
-      ...gol2.map((gol:any) => ({
-        ...gol,
-      }))
-    ];
-    console.log("Nuevos goles", nuevosGoles)
-
-    return nuevosGoles
-  }
-
-  getNuevaSustitucion(sustituciones1: any[], sustituciones2: any[]){
-    const nuevaSustitucion = [
-      ...sustituciones1.map((sustitucion:any) => ({
-        ...sustitucion,
-        equipoId: this.equipo1Id
-      })),
-      ...sustituciones2.map((sustitucion:any) => ({
-        ...sustitucion,
-        equipoId: this.equipo2Id
-      }))
-    ];
-    console.log("Nueva Sustitucion", nuevaSustitucion)
-
-    return nuevaSustitucion
-  }
-  
-  handleCambiarPuntaje(equipoId: number) {
-    if (equipoId == this.equipo1Id) this.incrementScore("equipo1")
-    else this.incrementScore("equipo2")
+  handleCambiarPuntaje() {
+    this.setPuntajes()
   }
 
   inicializarEliminarDetalles(){
     this.partidoEquipo1DetDel = {
       alineacion: [],
+      puntos: []
     }
 
     this.partidoEquipo2DetDel = {
       alineacion: [],
+      puntos: []
     }
   }
   

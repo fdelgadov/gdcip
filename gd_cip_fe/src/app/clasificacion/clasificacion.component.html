@@ -39,14 +39,10 @@
       </div>
       <!--Se agregaron modificaciones temporales para mostra datos-->
         
-      <div *ngIf="selectedPhase === '1'" class="right toggle-container">
-            <div class="toggle-text">Clasificación por grupos</div>
-            <mat-slide-toggle (change)="toggleGroup($event)"></mat-slide-toggle>
-      </div>
+      
     </div>
-  
       <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
-        <div *ngIf="isGrouped; else allTeams">
+        <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'; else allTeams">
           <h3 style="text-align: center;
                     font-size: 20px;
                     color: #04167a;
@@ -58,7 +54,7 @@
                     font-weight:900;
                     margin: 16px 0px 16px;">{{ group.name }}</h3>
             <div id="contenedor">
-              <table id="miTabla" class="tabla">
+              <table id="miTabla" class="tabla tabla-clasificacion">
                 <!-- Cabecera de la tabla para clasificacion por grupos-->
                 <tr>
                     <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
@@ -74,7 +70,7 @@
                 </tr>
     
                 <!-- Fila -->
-                <tr *ngFor="let element of allTeamsDataSource" (click)="onRowClick(element)">
+                <tr *ngFor="let element of group.teams" (click)="onRowClick(element)">
                     <td class="columna-estatica fila-estatica-pos">{{ element.position }}</td>
                     <td class="columna-estatica fila-estatica-eq">
                         <div><img src="/assets/soccer-ball.jpg" alt="Equipo" width="40" height="40"></div> 
@@ -101,7 +97,7 @@
                     font-weight:900;">Clasificación</h3>
           <div id="contenedor">
 
-            <table id="miTabla" class="tabla">
+            <table id="miTabla" class="tabla tabla-clasificacion">
               <!-- Cabecera de la tabla  para clasificacion todos contra todos-->
               <tr>
                   <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
@@ -139,31 +135,751 @@
       
       <!-- FASE 2 aun debe ignorarse-->
       <ng-template #phase2Content>
-        <div class="bracket">
-          <div class="round">
-            <h2>SEMI FINAL</h2>
-            <div class="match">
-              <span>Equipo A</span>
-              <span>x</span>
-              <span>Equipo B</span>
-              <div class="connector-left"><div class="vertical-line"></div></div>
-            </div>
-            <div class="match">
-              <span>Equipo C</span>
-              <span>x</span>
-              <span>Equipo D</span>
-              <div class="connector-left"><div class="vertical-line-inverse"></div></div>
-            </div>
-          </div>
-          <div class="round">
-            <h2>FINAL</h2>
-            <div class="match">
-              <span>Ganador 1</span>
-              <span>x</span>
-              <span>Ganador 2</span>
-              <div class="connector-right"></div>
-            </div>
-          </div>
-        </div>        
+        <div id="contenedor">
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="height:1ex;overflow:hidde">&nbsp;</div>
+                </td>
+                <td colspan="2" class="cabecera-eliminatorias">
+                  <a>Octavos de final</a>
+                </td>
+                <td colspan="2">
+                </td>
+                <td colspan="2" class="cabecera-eliminatorias">
+                  <a>Cuartos de final</a>
+                </td>
+                <td colspan="2">
+                </td>
+                <td colspan="2" class="cabecera-eliminatorias">
+                  <a>Semifinales</a>
+                </td>
+                <td colspan="2"></td>
+                <td colspan="2" class="cabecera-eliminatorias">
+                  <a>Final</a>
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td width="170">&nbsp;</td>
+                <td width="40">&nbsp;</td>
+                <td width="15">&nbsp;</td>
+                <td width="20">&nbsp;</td>
+                <td width="170">&nbsp;</td>
+                <td width="40">&nbsp;</td>
+                <td width="15">&nbsp;</td>
+                <td width="20">&nbsp;</td>
+                <td width="170">&nbsp;</td>
+                <td width="40">&nbsp;</td>
+                <td width="15">&nbsp;</td>
+                <td width="20">&nbsp;</td>
+                <td width="170">&nbsp;</td>
+                <td width="40">&nbsp;</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 1 -
+                  <a title="Estadio Internacional Jalifa">Lugar Partido</a>
+                </td>
+                <td rowspan="4"></td>
+                <td rowspan="7"></td>
+                <td colspan="2" rowspan="3"></td>
+                <td rowspan="7"></td>
+                <td rowspan="13"></td>
+                <td colspan="2" rowspan="9"></td>
+                <td rowspan="13"></td>
+                <td rowspan="25"></td>
+              </tr>
+          
+              <tr>
+                <td></td>
+              </tr>
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><b><a>Equipo 1</a></b></div>
+                  </div>
+                </td>
+                
+                <td rowspan="2" class="cuadro-goles">
+                  <b>3</b>
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 1: Cuartos
+                  <a title="Estadio Icónico de Lusail">- Lugar Partido</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                </td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 2</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1</td>
+                <td rowspan="6" class="lineas"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 1</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">2&nbsp;
+                  <span style="font-size:85%;">(3)</span>
+                </td>
+              </tr>
+              
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 2 (Octv) –
+                  <a>Lugar Partido</a>
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td rowspan="12" class="linea-enmedio"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><b><a>Equipo 3</a></b></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">
+                  <b>2&nbsp;<span style="font-size:85%;">(4)</span></b>
+                </td>
+
+                <td rowspan="12" class="lineas"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><b><a>Equipo 3 (Octv)</a></b></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>2</b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td colspan="2" rowspan="6"></td>
+                    <td rowspan="2" colspan="2">Fecha 1(Semi) - 
+                      <a title="Estadio Icónico de Lusail">Lugar Partido</a>
+                    </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 4 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1</td>
+                <td rowspan="6"></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><b><a>Equipo 3 (Semi)</a></b></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>3</b></td>
+              </tr>
+
+
+              <tr>
+                    <td>
+                <div style="color:white">&nbsp;</div>
+                    </td>
+                    <td rowspan="2" colspan="2">Fecha 3 (Octv) – 
+                      <a title="Estadio Al Janoub">Lugar Partido </a>
+                    </td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="24" class="linea-enmedio"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 6 (Semi)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">0</td>
+                <td rowspan="24" class="lineas"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 5 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1&nbsp;<span style="font-size:85%;">(1)</span></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 2(Cuartos) – <a title="Estadio Ciudad de la Educación">Lugar Partido</a></td>
+                <td colspan="2" rowspan="18"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 6 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">
+                  <b>1&nbsp;<span style="font-size:85%;">(3)</span></b>
+                </td>
+                <td rowspan="6" class="lineas"></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 6 (Cuartos)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">
+                  <b>1&nbsp;<span style="font-size:85%;">(4)</span></b>
+                </td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 4(Octv) - <a title="Estadio 974">Lugar Partido</a></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="12"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 7 (Cuartos)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1&nbsp;<span style="font-size:85%;">(2)</span></td>
+                <td rowspan="12"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 7 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>4</b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td colspan="2" rowspan="6"></td>
+                <td rowspan="2" colspan="2">Fecha(Final) - <a  title="Estadio Icónico de Lusail">Lugar partido</a></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 8 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1</td>
+                <td rowspan="6"></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 3 (Final)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>3&nbsp;<span style="font-size:85%;">(4)</span></b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 5(Octv) – <a title="Estadio Al Bayt">Lugar Partido</a></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="23" class="linea-final"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 11 (Final)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">3 &nbsp;<span style="font-size:85%;">(2)</span></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 9 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>3</b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 3 (Cuartos) - <a title="Estadio Al Bayt">Lugar Partido</a></td>
+                <td colspan="2" rowspan="10"></td>
+              </tr>
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 10 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">0</td>
+                <td rowspan="6" class="lineas"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 9 (Cuartos)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1</td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 6 (Octv) -<a title="Estadio Al Thumama">Lugar Partido</a></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="12" class="linea-enmedio"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 11 (Cuartos)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>2</b></td>
+                <td rowspan="12" class="lineas"></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 11 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>3</b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td colspan="2" rowspan="6"></td>
+                <td rowspan="2" colspan="2">Fecha 2 (Semi) -<a title="Estadio Al Bayt">Lugar Partido</a></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 12 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1</td>
+                <td rowspan="6"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 11 (Semi)</a></div>
+                  </div>
+                </td>              
+                <td rowspan="2" class="cuadro-goles"><b>2</b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 7 (Octv) -<a title="Estadio Ciudad de la Educación">Lugar Partido</a></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="11"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 13 (Semi)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">0</td>
+                <td rowspan="11"></td>
+          
+                <td rowspan="2" colspan="2" class="cabecera-eliminatorias">
+                  <a>Tercer Puesto</a>
+                </td>
+
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 13 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>0&nbsp;<span style="font-size:85%;">(3)</span></b></td>
+              </tr>
+              <tr>
+
+                <td>
+                    <div style="color:white">&nbsp;</div>
+                </td>
+                  
+                <td rowspan="2" colspan="2">Fecha 4 (Cuartos)- <a title="Estadio Al Thumama">Lugar Partido</a></td>		
+                <td colspan="2" rowspan="18"></td>			
+                <td rowspan="2" colspan="2">Fecha 1(3er y 4to) -<a title="Estadio Internacional Jalifa">Lugar Partido</a></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 14 (Octv)</a></div>
+                  </div>
+                </td>
+                
+                <td rowspan="2" class="cuadro-goles">0&nbsp;<span style="font-size:85%;">(0)</span></td>
+                <td rowspan="6" class="lineas"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 13 (Cuartos)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>1</b></td>
+                
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 6 (3ER)</a></div>
+                  </div>
+                </td>                  
+                <td rowspan="2" class="cuadro-goles"><b>2</b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td rowspan="2" colspan="2">Fecha 8(Octv) -<a title="Estadio Icónico de Lusail">Lugar Partido</a></td>
+              </tr>
+
+              <tr>
+                <td></td>
+                <td rowspan="5"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 15 (Cuartos)</a></div>
+                  </div>
+                </td>             
+                <td rowspan="2" class="cuadro-goles">0</td>
+
+                <td rowspan="5"></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 13 (4to)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles">1</td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 15 (Octv)</a></div>
+                  </div>
+                </td>
+                <td rowspan="2" class="cuadro-goles"><b>6</b></td>
+              </tr>
+
+
+              <tr>
+                <td></td>
+                <td colspan="2" rowspan="6"></td>
+                <td colspan="2" rowspan="10"></td>
+              </tr>
+
+              <tr>
+                <td></td>
+
+                <td rowspan="2" class="cuadro-equipo">
+                  <div class="div-equipos">
+                    <div><img 
+                      src="assets/team1-icon.png"
+                      srcset="assets/team1-icon.png"
+                      class="icono-equipo" 
+                      width="35" 
+                      height="35"></div>
+                    <div><a>Equipo 16 (Octv)</a></div>
+                  </div>
+                </td>                           
+                <td rowspan="2" class="cuadro-goles">1</td>
+              <td rowspan="2"></td>
+            </tr>
+
+            <tr>
+              <td>
+                <div style="color:white">&nbsp;</div>
+              </td>
+            </tr>
+          </tbody>
+          </table>
+        </div>
       </ng-template>
 </div>

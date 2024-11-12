@@ -75,7 +75,8 @@ import { VmatchSummaryComponent } from './eqvoley-vista/vmatch-summary/vmatch-su
 import { ConfirmationComponent } from './confirmation/confirmation.component';
 import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
 import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-popup.component';
-
+// Importa el módulo de paginación
+import { MatPaginatorModule } from '@angular/material/paginator';
 @NgModule({
   declarations: [
     AppComponent,
@@ -153,7 +154,7 @@ import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-po
     MatNativeDateModule,
     NgSelectModule,
     MatTooltipModule,
-    
+    MatPaginatorModule, // Agregado el módulo de paginación
   ],
   providers: [],
   bootstrap: [AppComponent]

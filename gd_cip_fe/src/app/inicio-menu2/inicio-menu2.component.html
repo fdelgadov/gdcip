@@ -18,7 +18,7 @@
                         <br>
                         {{campeonato.fechaInicio}}
 
-                    </li><
+                    </li>
                     <li class="list-group-item bg-transparent text-light">
                         Finalizacion
                         <br>
@@ -168,11 +168,32 @@
         <h3>Equipos:</h3>
         <ul class="list-group list-group-flush list-group-item-action m-3">
             <!--ACTUALIZAR BLOQUE AL CARGAR EQUIPOS-->
-            <div *ngFor="let equipo of equipos">
-                <button type="button" class="list-group-item list-group-item-action ">
+            <div *ngFor="let equipo of equipos" 
+                style="
+                    display: flex;
+                    align-items: center;">
+                <button type="button" class="list-group-item list-group-item-action" style="
+                display: flex;
+                flex-direction: row;
+                align-items: center;">
                     <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
-                    {{equipo.nombre}}
+                    <div>{{equipo.nombre}} </div>
+                    <!--Se habilita esta parte cuando el campeonato es or grupos-->
+                    <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'" style="color: rgb(151, 148, 144);">|||</div>
+                    <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'" style="color:#4CAF50; font-weight: bold;">  {{getGrupoNombre(equipo.grupoId)}}</div>
+                    
                 </button>
+                <div  *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'"> 
+                    <ng-select class="selectGroup" 
+                               [items] = "Grupos" 
+                               bindLabel="label" 
+                               bindValue="value"
+                               placeholder="Selecciona un grupo"
+                               [searchable]="false"
+                               [(ngModel)]="equipo.grupoId" 
+                               (change)="onGrupoChange(equipo)">
+                    </ng-select>
+                </div>
             </div>
         </ul>
     </div>

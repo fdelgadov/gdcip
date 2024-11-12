@@ -42,11 +42,15 @@
 }
 
 .state.en-vivo {
-  color: red;
+  color: #ff9800;;
+}
+
+.state.preparacion{
+  color: #f44336;
 }
 
 .state.finalizado {
-  color: green;
+  color: #4caf50;
 }
 .team-icon{
   display: flex;

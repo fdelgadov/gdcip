@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
-import { combineLatest, Subject, take, takeUntil } from 'rxjs';
+import { combineLatest, Observable, Subject, take, takeUntil } from 'rxjs';
 import { PartidoDTO } from '../services/partidos.service';
 
 @Component({
@@ -16,18 +16,28 @@ import { PartidoDTO } from '../services/partidos.service';
 })
 export class ClasificacionComponent implements OnInit, OnDestroy {
 
+  campeonato$!: Observable<Campeonato>;
   @Input() campeonato!: Campeonato
 
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
+  
   selectedPhase: string = '1';
   selectedCampeonatoId: number = -1;//para el filtrado por campeonato
+  campeonatoTipo: number = -1; //variable para simular si es todos contra todos(t+t) o por grupos(G). 1=T+T 2=G 
 
+  //Variables para clasificacion
   groups: { name: string, teams: any[] }[] = [];//por grupos
   allTeamsDataSource: any[] = [];//array de todos los equipos
+  allTeamsDataSourceGroups: any[] = []; // para clasificación por grupos
+
+  grupoADataSource:any[] = [];//array de todos los equipos que pertenecen a un grupo
+  grupoBDataSource:any[] = [];
+
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
+  
   equipos!: Map<number, string>
 
   destroy$ = new Subject<void>()
@@ -42,13 +52,6 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     console.log("clasificacionComponent.ngOnInit()")
     this.loadClasificacionDataNuevo()
-    /*
-    this.loadClasificacionData()
-    
-    this.gs.updatePartido$.subscribe(() => {
-      this.loadClasificacionData();
-    })
-    */
   }
 
   ngOnDestroy(): void {
@@ -96,9 +99,10 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
       return map
     }, new Map<number, string>())
 
-     //Mapeo de la clasificación actual
+    //Mapeo de la clasificación actual
     const clasificacionEquiposIds = clasificacionData.detalle.map(d => d.clasificacionDet.claDetEquipoId);
 
+    //Todos contra todos
     this.allTeamsDataSource = clasificacionData.detalle.map(d => ({
       id: d.clasificacionDet.claDetEquipoId,
       grupoId: equiposEnCampeonato.find(e => e.id === d.clasificacionDet.claDetEquipoId)?.grupoId ?? null,
@@ -113,7 +117,6 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
       gc: d.clasificacionDet.claDetGolesContra ?? 0,
       dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0
     }));
-    console.log("allTeamsDataSource", this.allTeamsDataSource);
 
     //Agregar equipos que no estaban en la clasificación inicial
     //En otras palabras que le sean asignados datos inciales a los que no se les inciializo en el partido
@@ -139,29 +142,43 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
       }
     });
 
-    // Habilitar la opción de grupos si hay más de 6 equipos
-    if (this.allTeamsDataSource.length > 6) {
-      this.isGrouped = true;
+    // Crear una copia para la clasificación por grupos
+    this.allTeamsDataSourceGroups = [...this.allTeamsDataSource];
+
+     // Llamar a divideTeamsIntoGroups solo si se necesita la clasificación por grupos, por ahora solo llo manejo cone sa condicional
+     if (this.campeonato.tituloCampeonato == 'Campeonato Grupos' ) {
       this.divideTeamsIntoGroups();
-    } else {
-      this.isGrouped = false;
     }
+    console.log("allTeamsDataSource", this.allTeamsDataSource);
+    console.log("allTeamsDataSourceGroups", this.allTeamsDataSourceGroups);
+    //this.divideTeamsIntoGroups();
   }
 
-  // Dividir equipos en dos grupos: A y B por el grupoId de cada equipo
-  //se le debe asignar por workbench aun
+  // Dividir y ordenar equipos en dos grupos: A y B por el grupoId de cada equipo
   divideTeamsIntoGroups() {
-   //const half = Math.ceil(this.allTeamsDataSource.length / 2); //division al azar
-    const grupoA = this.allTeamsDataSource.filter(equipo => equipo.grupoId === 1);
-    const grupoB = this.allTeamsDataSource.filter(equipo => equipo.grupoId === 2);
+    // Trabaja exclusivamente sobre `allTeamsDataSourceGroups`
+    const grupoA = this.allTeamsDataSourceGroups.filter(equipo => equipo.grupoId === 1);
+    const grupoB = this.allTeamsDataSourceGroups.filter(equipo => equipo.grupoId === 2);
+
+    const ordenarEquipos = (equipoA: any, equipoB: any) => {
+      if (equipoB.pts !== equipoA.pts) return equipoB.pts - equipoA.pts;
+      if (equipoB.dif !== equipoA.dif) return equipoB.dif - equipoA.dif;
+      return equipoB.gf - equipoA.gf;
+    };
+
+    grupoA.sort(ordenarEquipos);
+    grupoB.sort(ordenarEquipos);
+
+    grupoA.forEach((equipo, index) => equipo.position = index + 1);
+    grupoB.forEach((equipo, index) => equipo.position = index + 1);
 
     this.groups = [
       { name: 'Grupo A', teams: grupoA },
       { name: 'Grupo B', teams: grupoB },
     ];
-    console.log("Grupos formados:", this.groups);
+
+    console.log("Grupos formados y ordenados:", this.groups);
   }
-  
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;

@@ -23,10 +23,12 @@ export interface VoleyMatchDTO {
   equipo1Id: number;
   equipo2Id: number;
   numeroSets: number;
+  fase: number; //GlobalService.Fase
+  grupo: string;
 }
 
 export interface VoleyMatchDetail {
-  goles: any[]
+  puntos: any[]
   alineacion: any[]
 }
 
@@ -56,5 +58,19 @@ export class PartidosVolleyService {
 
   save(o: VoleyMatchDTO): Observable<VoleyMatchDTO>{
     return this.http.post<VoleyMatchDTO>(`${this.apiUrl}/${this.endpoint}`, o)
+  }
+
+  savePartidoDetalle(o: VoleyMatchDetail): Observable<VoleyMatchDetail> {
+    return this.http.post<VoleyMatchDetail>(`${this.apiUrl}/${this.endpoint}/detalle`, o)
+  }
+
+  findPartidoDetalle(partidoId: number, equipoId: number): Observable<VoleyMatchDetail>{
+    return this.http.get<VoleyMatchDetail>(`${this.apiUrl}/${this.endpoint}/detalle?partidoId=${partidoId}&equipoId=${equipoId}`)
+  }
+
+  deletePartidoDetalle(o: VoleyMatchDetail): Observable<void>{
+    return this.http.delete<void>(`${this.apiUrl}/${this.endpoint}/detalle`, {
+      body: o
+    })
   }
 }
