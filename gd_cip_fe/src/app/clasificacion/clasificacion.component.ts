@@ -146,7 +146,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     this.allTeamsDataSourceGroups = [...this.allTeamsDataSource];
 
      // Llamar a divideTeamsIntoGroups solo si se necesita la clasificación por grupos, por ahora solo llo manejo cone sa condicional
-     if (this.campeonato.tituloCampeonato == 'Campeonato Grupos' ) {
+    if (this.campeonato.tituloCampeonato == 'Campeonato Grupos' ) {
       this.divideTeamsIntoGroups();
     }
     console.log("allTeamsDataSource", this.allTeamsDataSource);
