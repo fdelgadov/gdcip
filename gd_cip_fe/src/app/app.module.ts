@@ -77,6 +77,10 @@ import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-vol
 import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-popup.component';
 // Importa el módulo de paginación
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { OctavosComponent } from './clasificacion/octavos/octavos.component';
+import { CuartosComponent } from './clasificacion/cuartos/cuartos.component';
+import { SemifinalesComponent } from './clasificacion/semifinales/semifinales.component';
+import { FinalesComponent } from './clasificacion/finales/finales.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -124,6 +128,10 @@ import { MatPaginatorModule } from '@angular/material/paginator';
     ConfirmationComponent,
     EditableBoxVoleyComponent,
     ConfirmationPopupComponent,
+    OctavosComponent,
+    CuartosComponent,
+    SemifinalesComponent,
+    FinalesComponent,
   ],
   imports: [
     BrowserModule,
