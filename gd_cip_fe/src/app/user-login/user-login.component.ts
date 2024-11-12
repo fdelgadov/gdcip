@@ -32,7 +32,11 @@ export class UserLoginComponent implements OnInit {
   }
   login_auth0() {
     // Redirige a la autenticación de Auth0
-    this.auth.loginWithRedirect()
+    this.auth.loginWithRedirect({
+      authorizationParams: {
+        redirect_uri: 'http://localhost:4200/menu1'
+      }
+    });
   }
 
   onLogin(): void {

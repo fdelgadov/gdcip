@@ -2,7 +2,7 @@ import { GlobalService } from '../services/global.service';
 import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
 import { RolUsuarioService } from '../rol-usuario.service';
-
+import { AuthService } from '@auth0/auth0-angular';
 @Component({
   selector: 'app-menu1',
   templateUrl: './menu1.component.html',
@@ -27,6 +27,7 @@ export class Menu1Component {
   constructor(
     private rolUsuarioService: RolUsuarioService,
     private gs: GlobalService,
+    public auth: AuthService,
   ) {}
 
   resetMenuItems() {
@@ -48,4 +49,7 @@ export class Menu1Component {
     this.rolUsuarioService.cambiarEsAdministrador(true);
   }
 
+  LogoutwithAuth0(){
+    this.auth.logout();
+  }
 }
