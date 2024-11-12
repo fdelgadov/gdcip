@@ -82,6 +82,7 @@ import { OctavosComponent } from './clasificacion/octavos/octavos.component';
 import { CuartosComponent } from './clasificacion/cuartos/cuartos.component';
 import { SemifinalesComponent } from './clasificacion/semifinales/semifinales.component';
 import { FinalesComponent } from './clasificacion/finales/finales.component';
+import { AuthModule } from '@auth0/auth0-angular';
 @NgModule({
   declarations: [
     AppComponent,
@@ -165,6 +166,10 @@ import { FinalesComponent } from './clasificacion/finales/finales.component';
     NgSelectModule,
     MatTooltipModule,
     MatPaginatorModule, // Agregado el módulo de paginación
+    AuthModule.forRoot({
+      domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
+      clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp'
+    }),
   ],
   providers: [],
   bootstrap: [AppComponent]
