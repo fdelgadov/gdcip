@@ -301,7 +301,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 saveCampeonatoWithCategories(): void {
   console.log('Guardando campeonato con categorías. Estado actual del formulario:', this.campeonatoForm.value);
 
-  const tituloCampeonato = this.campeonatoCategoriasForm.get('tituloCampeonato')?.value;
+  const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
   const tituloDuplicado = this.campeonatos.some(
       campeonatoCategorias => campeonatoCategorias.tituloCampeonato === tituloCampeonato && campeonatoCategorias.id !== this.currentCampeonatoId
   );
@@ -343,7 +343,7 @@ saveCampeonatoWithCategories(): void {
   } else {
       // Creación de un nuevo campeonato con categorías
       const newCampeonatoCategorias: CampeonatoCategorias = {
-          ...this.campeonatoCategoriasForm.value,
+          ...this.campeonatoForm.value,
       };
 
       console.log('Creando nuevo campeonato con categorías. Datos:', newCampeonatoCategorias);
@@ -351,6 +351,7 @@ saveCampeonatoWithCategories(): void {
       this.CampeonatoCategoriasService.save(newCampeonatoCategorias).subscribe(() => {
           console.log('Nuevo campeonato con categorías creado correctamente.');
           this.loadCampeonato();
+          this.loadCampeonatosWithCategories();
           this.dialog.closeAll();
           this.currentCampeonatoId = undefined;
       });
