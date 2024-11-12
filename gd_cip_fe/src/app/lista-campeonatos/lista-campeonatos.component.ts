@@ -9,6 +9,7 @@ import { EquipoCampeonato } from '../services/equipo-campeonato.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
 import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
+import { CampeonatoCategoriasService, CampeonatoCategorias } from '../services/campeonato-categorias.service';
 
 @Component({
   selector: 'app-lista-campeonatos',
@@ -28,9 +29,9 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   //@Input() esAdministrador: boolean = true;
 
   campeonatos: Campeonato[] = [];
-  //campeonatoWithCategories: CampeonatoWithCategories[] = [];
+  campeonatoWithCategories: CampeonatoCategorias[] = [];
   filteredCampeonatos: Campeonato[] = [];
-  //filteredCampeonatosWithCategories: CampeonatoWithCategories[] = [];
+  filteredCampeonatosWithCategories: CampeonatoCategorias[] = [];
   searchTerm: string = '';
   filteredEquipos: Equipo[] = [];
   equipoSearchTerm: string = '';
@@ -60,6 +61,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private partidoService: PartidosService,
+    private CampeonatoCategoriasService: CampeonatoCategoriasService,
   ) {
     this.campeonatoForm = this.fb.group({
       tituloCampeonato: ['', Validators.required],
@@ -67,7 +69,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       fechaInicio: ['', Validators.required],
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
-      organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
+      organizadorEmail: ['', [Validators.required, Validators.email]],
       organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
       tituloHonorifico: [''],
     });
@@ -77,7 +79,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       fechaInicio: ['', Validators.required],
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
-      organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
+      organizadorEmail: ['', [Validators.required, Validators.email]], 
       organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
       tituloHonorifico: [''],
     });
@@ -106,6 +108,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     console.log("ListaCampeonatosComponent.ngOnInit()")
     this.loadCampeonato();
+    this.loadCampeonatosWithCategories();
     this.loadEquipos();
   }
 
@@ -129,18 +132,15 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       this.filteredCampeonatos = campeonatos
     });
   }
-  /*
+  
   loadCampeonatosWithCategories(): void {
-    this.CampeonatoService.getCampeonatosWithCategories().subscribe(campeonatosWithCategories => {
-      console.log(campeonatosWithCategories);
-      this.campeonatosWithCategories = campeonatosWithCategories;
-
-      this.desplegablesCampeonatos = new Array(this.campeonatos.length).fill(false);
-      console.log(this.desplegablesCampeonatos);
-      this.filteredCampeonatos = campeonatos
+    this.CampeonatoCategoriasService.findAll().subscribe(campeonatosWithCategories => {
+      console.log("Campeonatos por cateogoria cargados inicialmente" , campeonatosWithCategories);
+      this.campeonatoWithCategories = campeonatosWithCategories;
+      this.filteredCampeonatosWithCategories = campeonatosWithCategories
     });
   }
-    */
+    
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
@@ -301,9 +301,9 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 saveCampeonatoWithCategories(): void {
   console.log('Guardando campeonato con categorías. Estado actual del formulario:', this.campeonatoForm.value);
 
-  const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
+  const tituloCampeonato = this.campeonatoCategoriasForm.get('tituloCampeonato')?.value;
   const tituloDuplicado = this.campeonatos.some(
-      campeonato => campeonato.tituloCampeonato === tituloCampeonato && campeonato.id !== this.currentCampeonatoId
+      campeonatoCategorias => campeonatoCategorias.tituloCampeonato === tituloCampeonato && campeonatoCategorias.id !== this.currentCampeonatoId
   );
 
   if (tituloDuplicado) {
@@ -322,10 +322,10 @@ saveCampeonatoWithCategories(): void {
   }
 
 //Logica para guardado y edicion de campeonato por categorias
-/*
+
   if (this.isEditing && this.currentCampeonatoId !== undefined) {
       // Actualización de un campeonato con categorías
-      const updateCampeonato: Campeonato = {
+      /*const updateCampeonato: Campeonato = {
           id: this.currentCampeonatoId,
           ...this.campeonatoForm.value,
           categorias: this.selectedCategories // Asegúrate de tener esta propiedad lista
@@ -338,24 +338,23 @@ saveCampeonatoWithCategories(): void {
           this.loadCampeonato();
           this.dialog.closeAll();
           this.currentCampeonatoId = undefined;
-      });
+      });*/
 
   } else {
       // Creación de un nuevo campeonato con categorías
-      const newCampeonato: Campeonato = {
-          ...this.campeonatoForm.value,
-          categorias: this.selectedCategories
+      const newCampeonatoCategorias: CampeonatoCategorias = {
+          ...this.campeonatoCategoriasForm.value,
       };
 
-      console.log('Creando nuevo campeonato con categorías. Datos:', newCampeonato);
+      console.log('Creando nuevo campeonato con categorías. Datos:', newCampeonatoCategorias);
 
-      this.CampeonatoService.addCampeonatoWithCategories(newCampeonato).subscribe(() => {
+      this.CampeonatoCategoriasService.save(newCampeonatoCategorias).subscribe(() => {
           console.log('Nuevo campeonato con categorías creado correctamente.');
           this.loadCampeonato();
           this.dialog.closeAll();
           this.currentCampeonatoId = undefined;
       });
-  }*/
+  }
 
   this.confirmation.show();
 }
@@ -369,19 +368,19 @@ saveCampeonatoWithCategories(): void {
     this.filteredCampeonatos = this.campeonatos.filter(campeonato =>
       campeonato.tituloCampeonato.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
-    //this.filterCampeonatoWithCategories();
+    this.filterCampeonatosCategorias();
 
   }
 
-  /*
+  
   filterCampeonatosCategorias(): void {
     console.log('Término de búsqueda:', this.searchTerm);
 
-    this.filteredCampeonatosCategorias = this.campeonatosWithCategories.filter(this.campeonatoCategorias =>
+    this.filteredCampeonatosWithCategories = this.campeonatoWithCategories.filter(campeonatoCategorias =>
       campeonatoCategorias.tituloCampeonato.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
-  */
+  
 
   filterEquipos(): void {
 
