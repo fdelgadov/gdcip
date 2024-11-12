@@ -56,6 +56,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ListaCampeonatosComponent } from './lista-campeonatos/lista-campeonatos.component';
+import { ListaCampeonatosQueSigoComponent } from './lista-campeonatos-que-sigo/lista-campeonatos-sigo.component';
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
 import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
@@ -113,6 +114,7 @@ import { FinalesComponent } from './clasificacion/finales/finales.component';
     MenuCampeonatoComponent,
     GestionJugadoresComponent,
     ListaCampeonatosComponent,
+    ListaCampeonatosQueSigoComponent,
     ListaDeportesComponent,
     ClasificacionUsuarioComponent,
     EquipoVistaUsuarioComponent,
