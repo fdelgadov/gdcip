@@ -211,7 +211,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     this.isEditingWithCategories = false;
     this.ajustarValidacionTipoCampeonato(); // Ajustar validación
 
-    this.campeonatoCategoriasForm.reset();
+    this.campeonatoForm.reset();
     this.dialog.open(this.campeonatoDialog);
   }
 
@@ -225,7 +225,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     this.currentCampeonatoId = campeonatoCategorias.id;
     
     console.log("Datos del campeonato para precargar:", campeonatoCategorias);
-    this.campeonatoCategoriasForm.patchValue(campeonatoCategorias);
+    this.campeonatoForm.patchValue(campeonatoCategorias);
     
     console.log("Formulario después de patchValue:", this.campeonatoCategoriasForm.value);
     
