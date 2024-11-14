@@ -66,10 +66,18 @@ export class GlobalService {
     BALONCESTO: 3
   }
 
-  tipoEditableBox = {
+  public tipoEditableBox = {
     ALINEACION: 1,
     GENERAL: 2,
     PUNTOS_VOLEY: 3,
+  }
+
+  public Fase = {
+    GRUPOS: 1,
+    FINAL: 2,
+    SEMIFINAL: 3,
+    CUARTOS: 4,
+    OCTAVOS: 5,
   }
 
   constructor() { }

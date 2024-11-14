@@ -1,5 +1,5 @@
 <div *ngIf="visible" class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
-  <i class="bi bi-check-circle-fill" ></i> <!-- Ícono opcional -->
+  <i [class]="getIconClass()"></i> <!-- Ícono dinámico -->
   {{ message }}
   <button type="button" class="btn-close" (click)="visible = false"></button>
 </div>

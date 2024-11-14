@@ -1,11 +1,56 @@
+/*Estilos de la tabla 8vos, 4tos y demas*/
+
+.linea-final{
+  border-width:3px 0 0;
+  border-style:"solid";
+  border-color: #4CAF50;
+}
+
+.linea-enmedio{
+  border-width:3px 0 3px;
+  border-style:"solid";
+  border-color: #4CAF50;
+}
+.lineas{
+  border:3px solid;
+  border-left:0;
+  color:#4CAF50;
+}
+.div-equipos{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.cuadro-equipo{
+  border:1px solid #aaa;
+  background:#f9f9f9;
+  padding:0 .6ex
+}
+.cuadro-goles{
+  border:1px solid #aaa;
+  background:#f9f9f9;
+  text-align:center;
+  padding-inline:5px;
+}
+.cabecera-eliminatorias{
+  background:#04167a;
+  text-align:center;
+  border:1px solid #04167a; 
+  color: white;
+  white-space: nowrap;
+  padding-inline: 70px;
+}
+
+
 /*Estilo de la tabla*/
 table, th, td {                 
   border-collapse: collapse;
 }
+
 th, td {
-  padding: 0px;
-  text-align: center;
+  padding-inline: 3px;
 }
+
 #contenedor {
   width: 100%;
   overflow: auto;
@@ -23,11 +68,14 @@ th, td {
 .dinamica {
   width: auto;
   background-color: white;
+  padding: 0px;
+  text-align: center;
 }
 
 .head-dinamica{
   width: auto;
   padding-inline: 10px;
+  text-align: center;
 }
 
 .header-estatica-pos {
@@ -36,6 +84,7 @@ th, td {
   width: 60px;
   height: 40px;
   padding-inline: 10px;
+  text-align: center;
 }
 .header-estatica-eq {
   background-color: #f0f0f0;
@@ -46,6 +95,8 @@ th, td {
 .fila-estatica-pos {
 background-color: #04167a;
 color: white;
+  padding: 0px;
+  text-align: center;
 }
 
 .fila-estatica-eq {
@@ -53,6 +104,8 @@ color: white;
   color: #04167a;
   display:flex;
   align-items: center;
+  padding: 0px;
+  text-align: center;
 }
 
 .fila-estatica-eq:hover {
@@ -139,7 +192,7 @@ button mat-icon {
 
 
 /* Estilo para la tabla */
-table {
+.tabla-clasificacion {
   width: 100%; /* Ancho total de la tabla */
   background-color: rgb(240, 239, 239); /* Color de fondo de la tabla */
   table-layout: auto; /* Permite a las columnas ajustar su tamaño según el contenido */

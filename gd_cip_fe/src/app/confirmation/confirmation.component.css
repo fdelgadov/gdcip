@@ -8,8 +8,24 @@
   z-index: 1050;
   width: auto;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.bi {
-  color: #4CAF50;
+/* Color para el ícono según el tipo de alerta */
+.alert-success .bi {
+  color: #4caf50; /* Verde para éxito */
+}
+
+.alert-warning .bi {
+  color: #ffc107; /* Amarillo para advertencia */
+}
+
+.alert-info .bi {
+  color: #17a2b8; /* Azul para información */
+}
+
+.alert-danger .bi {
+  color: #dc3545; /* Rojo para error */
 }

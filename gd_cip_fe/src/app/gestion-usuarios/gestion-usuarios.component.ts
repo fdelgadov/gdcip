@@ -3,7 +3,7 @@ import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core'
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { UsuarioService } from '../services/usuario.service';
-import { Usuario } from '../services/usuario.service';
+import { Usuario, UsuarioAdminService } from '../services/usuario-admin.service';
 
 @Component({
   selector: 'app-gestion-usuarios',
@@ -26,7 +26,7 @@ export class GestionUsuariosComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
-    private s: UsuarioService,
+    private s: UsuarioAdminService,
   ) {
     this.userForm = this.fb.group({
       email: [''],

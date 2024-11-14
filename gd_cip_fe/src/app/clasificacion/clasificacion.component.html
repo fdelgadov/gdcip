@@ -41,7 +41,6 @@
         
       
     </div>
-  
       <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
         <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'; else allTeams">
           <h3 style="text-align: center;
@@ -55,7 +54,7 @@
                     font-weight:900;
                     margin: 16px 0px 16px;">{{ group.name }}</h3>
             <div id="contenedor">
-              <table id="miTabla" class="tabla">
+              <table id="miTabla" class="tabla tabla-clasificacion">
                 <!-- Cabecera de la tabla para clasificacion por grupos-->
                 <tr>
                     <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
@@ -98,7 +97,7 @@
                     font-weight:900;">Clasificación</h3>
           <div id="contenedor">
 
-            <table id="miTabla" class="tabla">
+            <table id="miTabla" class="tabla tabla-clasificacion">
               <!-- Cabecera de la tabla  para clasificacion todos contra todos-->
               <tr>
                   <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
@@ -135,32 +134,10 @@
       </ng-container>
       
       <!-- FASE 2 aun debe ignorarse-->
+       <!--<app-octavos></app-octavos>-->
       <ng-template #phase2Content>
-        <div class="bracket">
-          <div class="round">
-            <h2>SEMI FINAL</h2>
-            <div class="match">
-              <span>Equipo A</span>
-              <span>x</span>
-              <span>Equipo B</span>
-              <div class="connector-left"><div class="vertical-line"></div></div>
-            </div>
-            <div class="match">
-              <span>Equipo C</span>
-              <span>x</span>
-              <span>Equipo D</span>
-              <div class="connector-left"><div class="vertical-line-inverse"></div></div>
-            </div>
-          </div>
-          <div class="round">
-            <h2>FINAL</h2>
-            <div class="match">
-              <span>Ganador 1</span>
-              <span>x</span>
-              <span>Ganador 2</span>
-              <div class="connector-right"></div>
-            </div>
-          </div>
-        </div>        
+        <div id="contenedor">
+          <app-cuartos></app-cuartos>
+        </div>
       </ng-template>
 </div>
