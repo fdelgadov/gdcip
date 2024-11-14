@@ -216,14 +216,21 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   }
 
   openEditCampeonatoWithCategoriesDialog(campeonatoCategorias: CampeonatoCategorias): void {
+    console.log("Entrando en modo edición con categorías");
     this.isEditing = false;
     this.isCreatingWithCategories = false;
     this.isEditingWithCategories = true;
+    
+    console.log("ID del campeonato actual:", campeonatoCategorias.id);
     this.currentCampeonatoId = campeonatoCategorias.id;
+    
+    console.log("Datos del campeonato para precargar:", campeonatoCategorias);
     this.campeonatoCategoriasForm.patchValue(campeonatoCategorias);
+    
+    console.log("Formulario después de patchValue:", this.campeonatoCategoriasForm.value);
+    
     this.ajustarValidacionTipoCampeonato(); // Ajustar validación
-
-
+    console.log("Validación de tipo de campeonato ajustada");
     // Cargar categorías existentes en el campeonato
     this.dialog.open(this.campeonatoDialog);
 }
@@ -363,6 +370,8 @@ saveCampeonatoWithCategories(): void {
           this.loadCampeonato();
           this.loadCampeonatosWithCategories();
           this.dialog.closeAll();
+          this.confirmationMessage = 'Campeonato Guardado';
+
           this.currentCampeonatoId = undefined;
       });
   }
@@ -570,6 +579,26 @@ saveCampeonatoWithCategories(): void {
         this.CampeonatoService.deleteCampeonatoById(this.currentCampeonatoId).subscribe(() => {
           console.log('Campeonato eliminado con éxito');
           this.loadCampeonato();
+          this.confirmationMessage = 'Campeonato Eliminado';
+          this.dialog.closeAll();
+        }, (error) => {
+          console.error('Error al eliminar el campeonato:', error);
+          console.log('Error completo:', error.message, error.status, error.error);
+        });
+      }
+      
+    } else {
+      console.error('No se ha seleccionado ningún campeonato para eliminar');
+    }
+    this.confirmation.show();
+    
+  }
+  deleteCampeonatoCategorias(): void {
+    if (this.currentCampeonatoId !== undefined) {
+      if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
+        this.CampeonatoCategoriasService.deleteById(this.currentCampeonatoId).subscribe(() => {
+          console.log('Campeonato eliminado con éxito');
+          this.loadCampeonatosWithCategories();
           this.confirmationMessage = 'Campeonato Eliminado';
           this.dialog.closeAll();
         }, (error) => {

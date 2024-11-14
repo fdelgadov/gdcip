@@ -145,7 +145,7 @@
                             </button>
 
                         </div>
-                        <div *ngIf="true" class="col-3">
+                        <div *ngIf="true" class="col-4">
                             <img class="mr-3" src="../../assets/iconoCategorias.png" alt="Fútbol" width="25"
                             height="25">                            
                             <button type="button" class="btn btn-success m-2 "
@@ -271,6 +271,9 @@
                         </button>
 
                         <button *ngIf="isEditing" type="button" class="btn btn-danger" (click)="deleteCampeonato()">
+                            Eliminar
+                        </button>
+                        <button *ngIf="isEditingWithCategories" type="button" class="btn btn-danger" (click)="deleteCampeonatoCategorias()">
                             Eliminar
                         </button>
                     </div>

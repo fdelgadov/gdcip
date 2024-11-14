@@ -83,6 +83,7 @@ import { CuartosComponent } from './clasificacion/cuartos/cuartos.component';
 import { SemifinalesComponent } from './clasificacion/semifinales/semifinales.component';
 import { FinalesComponent } from './clasificacion/finales/finales.component';
 import { AuthModule } from '@auth0/auth0-angular';
+import { MenuCampeonatoCategoriasComponent } from './menu-campeonato-categorias/menu-campeonato-categorias.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -135,6 +136,7 @@ import { AuthModule } from '@auth0/auth0-angular';
     CuartosComponent,
     SemifinalesComponent,
     FinalesComponent,
+    MenuCampeonatoCategoriasComponent,
   ],
   imports: [
     BrowserModule,
