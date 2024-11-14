@@ -214,7 +214,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     this.campeonatoCategoriasForm.reset();
     this.dialog.open(this.campeonatoDialog);
   }
-/*
+
   openEditCampeonatoWithCategoriesDialog(campeonatoCategorias: CampeonatoCategorias): void {
     this.isEditing = false;
     this.isCreatingWithCategories = false;
@@ -227,7 +227,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     // Cargar categorías existentes en el campeonato
     this.dialog.open(this.campeonatoDialog);
 }
-  */
+  
   closeDialog(): void {
     this.isCreatingWithCategories = false;
     this.dialog.closeAll();
@@ -336,15 +336,14 @@ saveCampeonatoWithCategories(): void {
 
   if (this.isEditing && this.currentCampeonatoId !== undefined) {
       // Actualización de un campeonato con categorías
-      /*const updateCampeonato: Campeonato = {
+      const updateCampeonato: Campeonato = {
           id: this.currentCampeonatoId,
           ...this.campeonatoForm.value,
-          categorias: this.selectedCategories // Asegúrate de tener esta propiedad lista
       };
 
       console.log('Actualizando campeonato con categorías. ID:', this.currentCampeonatoId, 'Datos:', updateCampeonato);
 
-      this.CampeonatoService.updateCampeonatoWithCategories(updateCampeonato).subscribe(() => {
+      /*this.CampeonatoService.updateCampeonatoWithCategories(updateCampeonato).subscribe(() => {
           console.log('Campeonato con categorías actualizado correctamente.');
           this.loadCampeonato();
           this.dialog.closeAll();
