@@ -52,6 +52,7 @@
   .container-buttons-card {
     display: flex;
     gap: 20px;
+    margin-right: 20px;
   }
   
   .container-buttons-card button {
@@ -77,6 +78,6 @@
   }
   
   #added-favorite.active {
-    display: block;
+    display: flex;
     color: red;
   }
