@@ -1,16 +1,15 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { UsuarioService } from '../services/usuario.service';
-import { Usuario, UsuarioAdminService } from '../services/usuario-admin.service';
+import { Auth0Service } from '../auth0.service'; // Importa el servicio Auth0Service
+import { UsuarioAdminService } from '../services/usuario-admin.service';
+import { Usuario } from '../services/usuario-admin.service';
 
 @Component({
   selector: 'app-gestion-usuarios',
   templateUrl: './gestion-usuarios.component.html',
   styleUrls: ['./gestion-usuarios.component.css']
 })
-
 export class GestionUsuariosComponent implements OnInit {
   @ViewChild('userDialog') userDialog!: TemplateRef<any>;
 
@@ -27,16 +26,17 @@ export class GestionUsuariosComponent implements OnInit {
     private fb: FormBuilder,
     private dialog: MatDialog,
     private s: UsuarioAdminService,
+    private auth0Service: Auth0Service // Inyecta el servicio Auth0
   ) {
     this.userForm = this.fb.group({
-      email: [''],
+      email: ['', [Validators.required, Validators.email]],
       contraseña: ['', Validators.required],
       repetirContraseña: ['', Validators.required],
-      nombre: [''],
-      apellidos: [''],
-      fechaNacimiento: [''],
-      dni: [''],
-      rol: ['']
+      nombre: ['', Validators.required],
+      apellidos: ['', Validators.required],
+      fechaNacimiento: ['', Validators.required],
+      dni: ['', Validators.required],
+      rol: ['', Validators.required]
     }, { validators: this.passwordsMatchValidator });
   }
 
@@ -45,17 +45,10 @@ export class GestionUsuariosComponent implements OnInit {
   }
 
   loadUsuarios(): void {
-    /*
-    this.usuarios = [
-      { id: 1, email: 'admin@example.com', contraseña: 'admin123', nombre: 'Admin', apellidos: 'User', fechaNacimiento: '1990-01-01', dni: '12345678', rol: 'administrador' },
-      { id: 2, email: 'delegado@example.com', contraseña: 'delegado123', nombre: 'Delegado', apellidos: 'Mesa', fechaNacimiento: '1985-05-15', dni: '87654321', rol: 'delegado de mesa' }
-    ];
-    */
-
     this.s.getAll().subscribe((data) => {
-      this.usuarios = data
+      this.usuarios = data;
       this.filteredUsuarios = this.usuarios;
-    })
+    });
   }
 
   openAddUserDialog(): void {
@@ -73,20 +66,42 @@ export class GestionUsuariosComponent implements OnInit {
 
   saveUser(): void {
     if (this.userForm.valid) {
-        const { repetirContraseña, ...userData } = this.userForm.value; // Excluir 'repetirContraseña'
+      const { repetirContraseña, ...userData } = this.userForm.value; // Excluir 'repetirContraseña'
 
-        if (this.isEditing && this.currentUserId !== undefined) {
-            const updatedUser: Usuario = { id: this.currentUserId, ...userData };
-            const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
-            this.usuarios[index] = updatedUser;
-            this.filteredUsuarios = this.usuarios;
-        } else {
-            const newUser: Usuario = { ...userData };
-            newUser.id = this.usuarios.length + 1;
+      if (this.isEditing && this.currentUserId !== undefined) {
+        const updatedUser: Usuario = { id: this.currentUserId, ...userData };
+        const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
+        this.usuarios[index] = updatedUser;
+        this.filteredUsuarios = this.usuarios;
+      } else {
+        const newUser: Usuario = { ...userData };
+        newUser.id = this.usuarios.length + 1;
+
+        // Llamamos al servicio Auth0Service para crear el usuario en Auth0
+        this.auth0Service.createUser({
+          email: newUser.email,
+          password: newUser.contraseña,
+          name: newUser.nombre,
+          given_name: newUser.nombre,
+          family_name: newUser.apellidos,
+          user_metadata: {
+            dni: newUser.dni,
+            rol: newUser.rol,
+            fechaNacimiento: newUser.fechaNacimiento
+          }
+        }).subscribe(
+          (response) => {
+            console.log('Usuario creado en Auth0:', response);
+            // Si se crea el usuario correctamente, lo añadimos a la lista local
             this.usuarios.push(newUser);
             this.filteredUsuarios = this.usuarios;
-        }
-        this.dialog.closeAll();
+            this.dialog.closeAll();
+          },
+          (error) => {
+            console.error('Error al crear el usuario en Auth0:', error);
+          }
+        );
+      }
     }
   }
 
