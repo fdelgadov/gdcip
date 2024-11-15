@@ -26,6 +26,7 @@ export class TablaPartidosComponent implements OnInit {
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
   matchDates: MatchDate[] = [];
+  eliminatoriaDates: MatchDate[] = [];
   matches: any[] = [];
   equiposMap: Map<number, Equipo> = new Map();
   selectedDate: string = moment().format('YYYY-MM-DD');
@@ -72,16 +73,13 @@ export class TablaPartidosComponent implements OnInit {
           fase: match.fase || 1,
           grupo: match.grupo || '',
         };
-      }).filter((match: PartidoDTO) => {
-        if (this.phase === 'grupos') {
-          return match.fase === this.gs.Fase.GRUPOS && !!match.fecha;
-        } else if (this.phase === 'eliminatorias') {
-          return match.fase > this.gs.Fase.GRUPOS && match.fase === this.gs.Fase[this.selectedEliminatoriaPhase?.toUpperCase() as keyof typeof this.gs.Fase];
-        }
-        return false;
-      });
+      })
 
-      this.matchDates = this.groupMatchesByDate(processedData);
+      // Clasificar partidos según la fase
+      this.matchDates = this.groupMatchesByDate(processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS));
+      this.eliminatoriaDates = this.groupMatchesByDate(processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS));
+
+      // Seleccionar fecha predeterminada
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
       this.filterMatchesByDate();
 
