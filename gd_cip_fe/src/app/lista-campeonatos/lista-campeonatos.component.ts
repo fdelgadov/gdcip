@@ -112,7 +112,8 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     });
   }
 
-  like() {                          //PRUEBA LIKE
+  like(id: number) {                          //PRUEBA LIKE
+    console.log(id);
     this.likee=!this.likee
    }
 

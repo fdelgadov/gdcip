@@ -83,9 +83,10 @@
                             </button>
 
                         </div>
-                        <div *ngIf="true" class="col-1 mt-2">
-                            <div class="container-buttons-card">
-								<button class="favorite" (click)="like()">
+                        
+                        <div *ngIf="true" class="col">
+                            <div class="container-buttons-card d-inline-block">
+								<button class="favorite" (click)="like(campeonato.id) ">
 									<i
 										class="fa-regular fa-heart"
 										id="favorite-regular"
@@ -98,8 +99,6 @@
 									></i>
 								</button>
 							</div>
-                        </div>
-                        <div *ngIf="true" class="col-3">
                             <div *ngIf="campeonato.tipoCampeonato == 1"  class="d-inline-block">
                                 <img class="mr-3"  src="../../assets/iconoFutbol.png" alt="Fútbol" width="25" height="25">
                             </div>
