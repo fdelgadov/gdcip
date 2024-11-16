@@ -82,62 +82,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     });
   }
 
-
-  /*loadClasificacion(equiposEnCampeonato: Equipo[], clasificacionData: ClasificacionData){
-    console.log("combineObserver")
-    console.log("equiposEnCampeonato", equiposEnCampeonato)
-    console.log("clasificacionData", clasificacionData)
-
-    this.equipos = equiposEnCampeonato.reduce((map, equipo) => {
-      map.set(equipo.id, equipo.nombre)
-      return map
-    }, new Map<number, string>())
-
-     //Mapeo de la clasificación actual
-    const clasificacionEquiposIds = clasificacionData.detalle.map(d => d.clasificacionDet.claDetEquipoId);
-
-    this.allTeamsDataSource = clasificacionData.detalle.map(d => ({
-      id: d.clasificacionDet.claDetEquipoId,
-      grupoId: equiposEnCampeonato.find(e => e.id === d.clasificacionDet.claDetEquipoId)?.grupoId ?? null,
-      position: d.posicion,
-      team: this.equipos.get(d.clasificacionDet.claDetEquipoId),
-      pts: d.clasificacionDet.claDetPuntos ?? 0, 
-      j: d.clasificacionDet.claDetJuegos ?? 0,  //juegos
-      g: d.clasificacionDet.claDetGanados ?? 0, //ganados
-      p: d.clasificacionDet.claDetPerdidos ?? 0, //perdidos
-      f: d.clasificacionDet.claDetGolesFavor ?? 0,  //Sets a favor
-      c: d.clasificacionDet.claDetGolesContra ?? 0, //Sets en contra
-      ds: d.clasificacionDet.claDetEmpates ?? 0,//Diferencia de sets
-      dp: d.clasificacionDet.claDetDiferenciaPuntos ?? 0//Diferencia de puntos
-    }));
-    console.log("allTeamsDataSource", this.allTeamsDataSource);
-
-    //Agregar equipos que no estaban en la clasificación inicial
-    //En otras palabras que le sean asignados datos inciales a los que no se les inciializo en el partido
-    let lastPosition = this.allTeamsDataSource.length;
-
-    equiposEnCampeonato.forEach((equipo: Equipo) => {
-      if (!clasificacionEquiposIds.includes(equipo.id)) {
-        lastPosition++;
-        this.allTeamsDataSource.push({
-          id: equipo.id,
-          grupoId: equipo.grupoId,
-          position: lastPosition,
-          team: equipo.nombre,
-          pts: 0,
-          j: 0,
-          g: 0,
-          p: 0,
-          f: 0,
-          c: 0,
-          ds: 0,
-          dp: 0
-        });
-      }
-    });
-  }*/
-
-  calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: VoleyMatchDTO[]) {
+  calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: VoleyMatchDTO[]): void {
     const equipoStats = new Map<number, any>();
 
     // Inicializa estadísticas para cada equipo
@@ -145,6 +90,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         equipoStats.set(equipo.id, {
             id: equipo.id,
             team: equipo.nombre,
+            grupoId: equipo.grupoId,
             pts: 0,
             j: 0,
             g: 0,
@@ -205,16 +151,37 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         equipo2.dp += setsEquipo2.reduce((a, b) => a + b, 0) - setsEquipo1.reduce((a, b) => a + b, 0);
     });
 
-    // Convierte Map a Array y ordena según los criterios de clasificación
-    this.allTeamsDataSource = Array.from(equipoStats.values()).sort((a, b) => {
-        return b.pts - a.pts || b.ds - a.ds || b.dp - a.dp;
-    });
+    const teamData = Array.from(equipoStats.values());
+    
+    if (this.campeonato.tituloCampeonato === 'Campeonato Grupos') { //Por mientras, hasta que se cree un atributo que identifique el campeonato
+        // Clasificación por grupos
+        const groupA = teamData.filter(team => team.grupoId === 1);
+        const groupB = teamData.filter(team => team.grupoId === 2);
+        
+        this.groups = [
+            {
+                name: 'Grupo A',
+                teams: groupA.sort((a, b) => b.pts - a.pts || b.ds - a.ds || b.dp - a.dp)
+            },
+            {
+                name: 'Grupo B',
+                teams: groupB.sort((a, b) => b.pts - a.pts || b.ds - a.ds || b.dp - a.dp)
+            }
+        ];
 
-    this.allTeamsDataSource.forEach((team, index) => {
-      team.position = index + 1;
-    });
-  }
-  
+        this.groups.forEach(group => {
+            group.teams.forEach((team, index) => {
+                team.position = index + 1;
+            });
+        });
+    } else {
+        // Clasificación general (todos contra todos)
+        this.allTeamsDataSource = teamData.sort((a, b) => b.pts - a.pts || b.ds - a.ds || b.dp - a.dp);
+        this.allTeamsDataSource.forEach((team, index) => {
+            team.position = index + 1;
+        });
+    }
+}
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;
