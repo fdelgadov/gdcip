@@ -34,30 +34,30 @@
         </div>
         <div class="col-md-3 d-flex justify-content-end">
             <button class="btn btn-success w-100" type="button" (click)="openFileUploadDialog()">
-                <i class="bi bi-upload"></i> Cargar Jugadores
+                <i class="bi bi-upload"></i> Cargar Jugadores - UsuarioCIP
             </button>
         </div>
         
     </div>
     <ng-template #fileUploadDialog>
         <div class="custom-file-upload-dialog">
-            <h2 class="custom-dialog-title">Subir Jugadores</h2>
-            <form [formGroup]="fileUploadForm" (ngSubmit)="onFileUpload()">
-                <div class="custom-form-group">
-                    <label for="file">Archivo</label>
-                    <input type="file" id="file" (change)="onFileSelected($event)" class="custom-form-control" required />
-                </div>
-                <div class="custom-form-group">
-                    <label for="fileName">Nombre del Archivo</label>
-                    <input type="text" formControlName="fileName" class="custom-form-control" placeholder="Jugadores-Dia-Mes-Año" />
-                </div>
-                <div class="custom-form-group">
-                    <label for="comments">Comentarios</label>
-                    <textarea formControlName="comments" class="custom-form-control" rows="3"></textarea>
-                </div>
-                <button type="submit" class="custom-btn custom-btn-success mt-3">Cargar</button>
+            <h2 class="custom-dialog-title">Subir archivo Excel</h2>
+            <form (ngSubmit)="onConvertToCsv()">
+              <div class="custom-form-group">
+                <label for="file" class="custom-form-label">Archivo</label>
+                <input type="file" id="file" (change)="onFileSelected($event)" class="custom-form-control" required />
+              </div>
+          
+              <div class="custom-form-group">
+                <button type="submit" class="custom-btn custom-btn-success mt-3">Convertir y Leer</button>
+              </div>
             </form>
-        </div>
+          
+            <div *ngIf="csvContent">
+              <h3>Contenido CSV:</h3>
+              <pre>{{ csvContent }}</pre>
+            </div>
+          </div>
     </ng-template>
     
     <!-- Popup de Confirmación de Guardar -->
