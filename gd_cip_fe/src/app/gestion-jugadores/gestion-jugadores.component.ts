@@ -7,8 +7,8 @@ import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-p
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { MatPaginator } from '@angular/material/paginator';  // Importar MatPaginator
 import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
-//import * as XLSX from 'xlsx';
-
+import * as XLSX from 'xlsx';
+import { UsuarioService, UsuarioCIP } from '../services/usuario.service';//NUEVO
 interface Player {
   id?: number;
   name: string;
@@ -40,10 +40,9 @@ export class GestionJugadoresComponent implements OnInit {
   @ViewChild('confirmationDelete') confirmationDelete!: ConfirmationPopupComponent;
   @ViewChild('confirmationDeleteSuccess') confirmationDeleteSuccess!: ConfirmationComponent;
   @ViewChild(MatPaginator) paginator!: MatPaginator;  // Referencia al paginador
-
-  @ViewChild('fileUploadDialog') fileUploadDialog!: TemplateRef<any>;
-  
-
+  @ViewChild('fileUploadDialog') fileUploadDialog!: TemplateRef<any>; 
+  csvContent: string = ''; 
+  selectedFile: File | null = null;
   dataSource = new MatTableDataSource<Player>([]); 
 
   posiciones = [
@@ -68,14 +67,15 @@ export class GestionJugadoresComponent implements OnInit {
   playerForm: FormGroup;
   isEditing: boolean = false;
   currentPlayerId?: number;
-  fileUploadForm: FormGroup;
-  selectedFile: File | null = null;
+  
+  
 
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
     private playerService: PlayerService,
-    private equipoService: EquipoService
+    private equipoService: EquipoService,
+    private usuarioService: UsuarioService,
   ) {
     this.playerForm = this.fb.group({
       name: ['', Validators.required],
@@ -91,10 +91,7 @@ export class GestionJugadoresComponent implements OnInit {
       equipoID: [null, Validators.required]  // Añadir equipoID al formulario
      
     });
-    this.fileUploadForm = this.fb.group({
-      fileName: ['Jugadores-' + this.getFormattedDate(), Validators.required],
-      comments: [''],
-    })
+    
   }
 
   ngOnInit(): void {
@@ -102,49 +99,93 @@ export class GestionJugadoresComponent implements OnInit {
     this.loadPlayers();
     this.loadEquipos();
   }
-  // Método para abrir la ventana de carga de archivo
-  openFileUploadDialog(): void {
-    this.dialog.open(this.fileUploadDialog);
+    // Convertir archivo Excel a CSV y procesar
+  onConvertToCsv(): void {
+    if (this.csvContent) {
+      this.processCsvData(this.csvContent);
+    } else {
+      alert('Por favor, suba un archivo Excel primero.');
+    }
   }
 
-  // Manejar selección de archivo
+  // Manejar la selección del archivo
   onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.selectedFile = input.files[0];
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (file && (file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' || file.type === 'application/vnd.ms-excel')) {
+      this.readExcelFile(file);
+    } else {
+      alert('Por favor, suba un archivo Excel válido (.xlsx o .xls).');
     }
   }
 
-  // Formato de fecha para nombre del archivo
-  private getFormattedDate(): string {
-    const date = new Date();
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const year = date.getFullYear().toString();
-    return `${day}-${month}-${year}`;
-  }
-  onFileUpload(): void {
-  //Método para cargar el archivo y manejar el formulario
+ // Leer archivo Excel y convertirlo a CSV
+ readExcelFile(file: File): void {
+  const reader = new FileReader();
+  reader.onload = (e: ProgressEvent<FileReader>) => {
+    const data = new Uint8Array(e.target?.result as ArrayBuffer);
+    const workbook = XLSX.read(data, { type: 'array' });
+    const sheetName = workbook.SheetNames[0];
+    const worksheet = workbook.Sheets[sheetName];
+
+    this.csvContent = XLSX.utils.sheet_to_csv(worksheet, { FS: ',', RS: '\n', strip: true });
+    console.log('Contenido CSV:', this.csvContent);
+  };
+  reader.readAsArrayBuffer(file);
+}
   
-    if (this.fileUploadForm.invalid || !this.selectedFile) {
-      return;
+
+  // Procesar datos del CSV
+  processCsvData(csvData: string): void {
+    const rows = csvData.split('\n');
+    const headers = rows[0].split(',').map((header) => header.trim());
+    const usuarios: UsuarioCIP[] = [];
+
+    for (let i = 1; i < rows.length; i++) {
+      const values = rows[i].split(',').map((value) => value.trim());
+
+      // Validar que la fila tenga los campos necesarios
+      const cipIndex = headers.indexOf('cip');
+      const nameIndex = headers.indexOf('nombre');
+      if (cipIndex !== -1 && nameIndex !== -1 && values[cipIndex] && values[nameIndex]) {
+        usuarios.push({
+          id: 0, // Se asigna 0 porque se generará automáticamente
+          cip: values[cipIndex],
+          nombre: values[nameIndex],
+        });
+      } else {
+        console.warn(`Fila inválida en índice ${i}: No se encuentran los campos 'CIP' o 'nombre'`);
+      }
     }
 
-  const fileData = new FormData();
-  fileData.append('file', this.selectedFile);
-  fileData.append('fileName', this.fileUploadForm.get('fileName')?.value);
-  fileData.append('comments', this.fileUploadForm.get('comments')?.value);
-
-  // Lógica para enviar `fileData` a tu servicio
-  // this.playerService.uploadPlayerFile(fileData).subscribe(() => {
-  //   this.dialog.closeAll();
-  //   // Cargar los jugadores de nuevo o actualizar la lista
-  // });
-
-  this.dialog.closeAll(); // Cierra la ventana emergente
-  this.fileUploadForm.reset(); // Reinicia el formulario*/
+    console.log('Usuarios CIP a crear:', usuarios);
+    this.createUsuarios(usuarios);
   }
+
+  // Crear usuarios CIP
+  createUsuarios(usuarios: UsuarioCIP[]): void {
+    usuarios.forEach((usuario) => {
+      this.usuarioService.save(usuario).subscribe(
+        (response) => {
+          console.log('Usuario creado:', response);
+        },
+        (error) => {
+          console.error('Error al crear usuario:', error);
+        }
+      );
+    });
+  }  
+
+  createPlayers(players: Player[]): void {
+    console.log('Jugadores listos para enviar:', players);
   
+    players.forEach(player => {
+      console.log('Enviando jugador al servicio:', player);
+      this.playerService.addPlayer(player).subscribe({
+        next: (response) => console.log('Jugador creado:', response),
+        error: (error) => console.error('Error al crear jugador:', error),
+      });
+    });
+  }
 
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;  // Asigna el paginador después de que la vista ha sido inicializada
@@ -161,6 +202,11 @@ export class GestionJugadoresComponent implements OnInit {
     });
   }
   
+    openFileUploadDialog(): void {
+      this.dialog.open(this.fileUploadDialog, {
+        width: '500px', // Opcional: puedes ajustar el tamaño del diálogo
+      });
+    }
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
       console.log(equipos);
@@ -243,11 +289,7 @@ export class GestionJugadoresComponent implements OnInit {
     this.dialog.closeAll();
   }
 
-  filterPlayers(): void {
-    //this.filteredPlayers = this.players.filter(player =>
-      //player.name.toLowerCase().includes(this.searchTerm.toLowerCase())
-    //);
-    //this.dataSource.filter = this.searchTerm.trim().toLowerCase();
+  filterPlayers(): void {   
     const filteredPlayers = this.players.filter(player => {
       return (
         player.name.toLowerCase().includes(this.searchTerm.toLowerCase()) &&
@@ -259,13 +301,9 @@ export class GestionJugadoresComponent implements OnInit {
   }
   
   filterByTeam(): void {
-    if (this.selectedTeam === null) {
-      // Mostrar todos los jugadores cuando se seleccione "Todos los equipos"
-      //this.filteredPlayers = this.players;
+    if (this.selectedTeam === null) {      
       this.dataSource.data = this.players;  // Mostrar todos los jugadores si no se filtra por equipo
-    } else {
-// Filtrar los jugadores por el equipo seleccionado
-//this.filteredPlayers = this.players.filter(player => player.equipoID === this.selectedTeam);      
+    } else {    
    
   this.dataSource.data = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
