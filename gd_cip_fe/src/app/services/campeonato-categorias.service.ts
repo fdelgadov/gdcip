@@ -8,7 +8,6 @@ export interface CampeonatoCategorias {
   tituloCampeonato: string
   fechaInicio: string
   fechaFin: string
-  campeonatoId?: number
   organizadorNombre: string
   organizadorEmail: string
   organizadorNumero: string

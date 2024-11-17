@@ -16,4 +16,28 @@ public class CampeonatoCategorias {
     @Column(name = "camId")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "camTitulo")
+    private String tituloCampeonato;
+    
+    @Column(name = "camOrganizadorNombre")
+    private String organizadorNombre;
+    
+    @Column(name = "camOrganizadorEmail")
+    private String organizadorEmail;
+    
+    @Column(name = "camOrganizadorNumero")
+    private String organizadorNumero;
+
+    @Column(name = "camFechaInicio")
+    private String fechaInicio;
+    
+    @Column(name = "camFechaFin")
+    private String fechaFin;
+    
+    @Column(name = "camTituloHonorifico")
+    private String tituloHonorifico;
+
+    @Column(name = "camUrlImagen")
+    private String urlImagen;
 }
