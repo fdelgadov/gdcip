@@ -320,7 +320,7 @@ saveCampeonatoWithCategories(): void {
   console.log('Guardando campeonato con categorías. Estado actual del formulario:', this.campeonatoForm.value);
 
   const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
-  const tituloDuplicado = this.campeonatos.some(
+  const tituloDuplicado = this.campeonatoWithCategories.some(
       campeonatoCategorias => campeonatoCategorias.tituloCampeonato === tituloCampeonato && campeonatoCategorias.id !== this.currentCampeonatoId
   );
 
