@@ -165,6 +165,7 @@ th.mat-header-cell {
   width: 100%; /* Ancho completo */
 }
 
+/* Estilo normal del botón */
 .custom-btn.custom-btn-success {
   width: 100%;
   padding: 10px;
@@ -176,6 +177,20 @@ th.mat-header-cell {
   cursor: pointer;
 }
 
+/* Estilo del botón cuando está deshabilitado */
+.custom-btn.custom-btn-success:disabled {
+  background-color: #d6d6d6; /* Color gris claro */
+  color: #a1a1a1; /* Color gris claro para el texto */
+  cursor: not-allowed; /* Cambiar el cursor para indicar que está deshabilitado */
+}
+
+/* Estilo del botón al pasar el ratón (hover) */
 .custom-btn.custom-btn-success:hover {
   background-color: #218838; /* Color de fondo en hover */
 }
+
+/* Asegurarse de que el botón no se vea "hoverable" cuando esté deshabilitado */
+.custom-btn.custom-btn-success:disabled:hover {
+  background-color: #d6d6d6; /* Mismo color gris en hover */
+}
+
