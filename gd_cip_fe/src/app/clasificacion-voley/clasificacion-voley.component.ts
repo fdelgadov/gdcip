@@ -20,8 +20,6 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
   @Input() campeonato!: Campeonato
   @Input() partido!: VoleyMatchDTO;
 
-  
-
   selectedView: string = 'admin';
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'p', 'f', 'c', 'ds', 'dp'];
   isGrouped: boolean = false;
@@ -32,6 +30,12 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
   allTeamsDataSource: any[] = [];//array de todos los equipos
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
+
+  //Extraer los equipos que pasaron 
+  topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
+  equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
+
+
   equipos!: Map<number, string>
 
   destroy$ = new Subject<void>()
@@ -174,6 +178,18 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
                 team.position = index + 1;
             });
         });
+
+        //Extrae el top de equipos segun la cantidad requerida
+        if(equiposEnCampeonato.length <= 4){
+          this.extraerEquiposfinales();
+        }else if(equiposEnCampeonato.length <= 8){
+          this.extraerEquiposSemifinales();
+        }else if(equiposEnCampeonato.length <= 12){
+          this.extraerEquiposCuartos();
+        }else if(equiposEnCampeonato.length >= 20){
+          this.extraerEquiposOctavos();
+        }
+
     } else {
         // Clasificación general (todos contra todos)
         this.allTeamsDataSource = teamData.sort((a, b) => b.pts - a.pts || b.ds - a.ds || b.dp - a.dp);
@@ -181,11 +197,62 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
             team.position = index + 1;
         });
     }
-}
+  }
 
+  /*
+  En caso permanesca de 2 grupos:
+  - Si hay 2 equipos por grupo, se genera una final
+  - Si hay 4 equipos por grupo, se geenra una semifinal
+  - Si hay 6 equipos por grupo, se genera cuartos de final
+  - Si hay  + 10 equipos por grupo se genera octavos 
+  */
+
+  //Toda la informacion debe enviarse al momento de generar los partidos.
+  extraerEquiposfinales(): void {
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 1), // Extrae los primeros equipos de cada grupo
+    }));
+
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams); // Aplanar equipos
+    console.log('Equipos clasificados finales', this.equiposClasificados);
+  }
+
+  extraerEquiposSemifinales(): void {
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 2), // Extrae los 2 primeros equipos de cada grupo
+    }));
+
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
+    console.log('Equipos clasificados semifinales', this.equiposClasificados);
+  }
+  
+  extraerEquiposCuartos(): void {
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 4), // Extrae los 4 primeros equipos de cada grupo
+    }));
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
+    console.log('Equipos clasificados cuartos', this.equiposClasificados);
+  }
+
+  extraerEquiposOctavos(): void {
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 8), // Extrae los 8 primeros equipos de cada grupo
+    }));
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
+    console.log('Equipos clasificados octavos', this.equiposClasificados);
+  }
+
+  
+
+
+  //Evento que cambia de fase
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;
-    this.updatePhaseData();
+    
   }
 
   toggleGroup(event: any): void {
@@ -195,6 +262,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
   openMenuCampeonato(): void {
     this.dialog.open(MenuCampeonatoComponent);
   }
+
+
 
   //Esto todavia no es funcional, es de fase 2
   updatePhaseData(): void {
@@ -207,6 +276,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
       this.finalMatch = { team1: '', team2: '' };
     }
   }
+
+
 //Obtiene los datos para mostrar en Equipo-vista
   setTeamData(row: any): void {
     this.clasificacionService.setSelectedTeam({

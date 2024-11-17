@@ -1,14 +1,16 @@
 <div class="Clasificación-content">
     <div class="header">
     <div class="left">
-        <div class="styled-select">
-          <select (change)="onPhaseChange($event)">
+        <div class="styled-select" (change)="onPhaseChange($event)">
+          <select >
             <option value="1">1ra Fase</option>
             <option value="2">2da Fase</option>
           </select>
         </div>
       </div>
       
+      <!--(change)="onPhaseChange($event)"--> 
+
       <!--Se va a editar el boton temporalmente -->
       <!--<button mat-icon-button (click)="openMenuCampeonato()" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
         <mat-icon>add</mat-icon>
@@ -137,11 +139,12 @@
     <!-- FASE 2 -->
     <ng-template #phase2Content>
       <div id="contenedor">
-        <!--<app-voctavos></app-voctavos>-->
-        <!--<app-vcuartos></app-vcuartos>-->
+        <!--<app-vsemifinales [equipos]="equiposClasificados"></app-semifinales>-->
+        <!--<app-voctavos  [equipos]="equiposClasificados"></app-octavos>-->
         <!--<app-vsemifinales></app-vsemifinales>-->
-        <!--<app-vfinales></app-vfinales>-->
-        <app-vsemifinales></app-vsemifinales>
+        <!--<app-vfinales [equipos]="equiposClasificados"></app-finales>-->
+        <app-vcuartos [equipos]="equiposClasificados"></app-vcuartos>
+
       </div>        
     </ng-template>
 </div>

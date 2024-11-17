@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-vcuartos',
@@ -7,4 +7,9 @@ import { Component } from '@angular/core';
 })
 export class VCuartosComponent {
 
+  @Input() equipos: any[] = [];
+
+  ngOnInit() {
+    console.log('Equipos en Cuartos:', this.equipos);
+  }
 }
