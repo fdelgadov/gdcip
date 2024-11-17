@@ -62,9 +62,9 @@ export class TablaPartidosComponent implements OnInit {
         return {
           id: match.id,
           campeonatoId: match.campeonatoId,
-          equipo1Id: match.equipo1.id,
-          equipo2Id: match.equipo2.id,
-          fecha: match.fecha ? moment(match.fecha).format('YYYY-MM-DD') : '',
+          equipo1Id: match.equipo1?.id,
+          equipo2Id: match.equipo2?.id,
+          fecha: match.fecha ? moment(match.fecha).format('YYYY-MM-DD') : null,
           tipoResultado: match.tipoResultado || 'PREPARACION',
           marcadorEquipo1: match.marcadorEquipo1 || 0,
           marcadorEquipo2: match.marcadorEquipo2 || 0,
@@ -114,6 +114,8 @@ export class TablaPartidosComponent implements OnInit {
     ];
 
     equipoIds.forEach((equipoId) => {
+      if (this.equiposMap.has(equipoId) || equipoId == undefined) return;
+
       this.equipoService.getEquipo(equipoId).subscribe((equipo) => {
         this.equiposMap.set(equipo.id, equipo);  // Guardamos el equipo en el mapa
       });
@@ -123,7 +125,7 @@ export class TablaPartidosComponent implements OnInit {
   // Método para obtener el nombre de un equipo dado su ID
   getEquipoNombre(id: number): string {
     const equipo = this.equiposMap.get(id);
-    return equipo ? equipo.nombre : 'Desconocido';
+    return equipo ? equipo.nombre : 'Equipo';
   }
 
   // Método para remover la fecha seleccionada y los partidos asociados
@@ -155,7 +157,9 @@ export class TablaPartidosComponent implements OnInit {
           if (this.selectedDate === this.fechaSeleccionadaParaEliminar) {
             this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
           }
+          this.loadMatches();
           this.confirmation.show();
+
         },
         (error) => {
           console.error(`Error eliminando partido con ID ${partidoId}:`, error);
@@ -204,60 +208,50 @@ export class TablaPartidosComponent implements OnInit {
 
   // Agrega un partido a la fecha seleccionada
   addMatch(): void {
-    const newMatch: PartidoDTO = {
-      id: 0,
+    const newMatch = {
       campeonatoId: this.campeonato.id,
-      equipo1Id: 0,
-      equipo2Id: 0,
       fecha: this.selectedDate,
       tipoResultado: 'PREPARACION',
       marcadorEquipo1: 0,
       marcadorEquipo2: 0,
-      mejorJugadorId: 0,
-      mejorPorteroId: 0,
-      fase: 1,
-      grupo: '',
+      equipo1: 0,
+      equipo2: 0,
     };
 
     this.partidosService.addPartido(newMatch).subscribe(
-      (response: PartidoResponseDTO) => {
-        // Se actualiza el partido con la respuesta del servidor
+      (response) => {
         const match: PartidoDTO = {
+          ...newMatch,
           id: response.id,
-          campeonatoId: response.campeonatoId,
-          equipo1Id: response.equipo1.id,
-          equipo2Id: response.equipo2.id,
-          fecha: response.fecha ? moment(response.fecha).format('YYYY-MM-DD') : this.selectedDate,
-          tipoResultado: response.tipoResultado || 'PREPARACION',
-          marcadorEquipo1: response.marcadorEquipo1 || 0,
-          marcadorEquipo2: response.marcadorEquipo2 || 0,
-          mejorJugadorId: response.mejorJugadorId || 0,
-          mejorPorteroId: response.mejorPorteroId || 0,
+          equipo1Id: response.equipo1Id?.id || 0,
+          equipo2Id: response.equipo2Id?.id || 0,
           fase: response.fase || 1,
           grupo: response.grupo || '',
+          mejorJugadorId: response.mejorJugadorId,
+          mejorPorteroId: response.mejorPorteroId,
         };
 
-        // Busca la fecha seleccionada en matchDates y agrega el nuevo partido
-        const selectedDateMatches = this.matchDates.find((date) => date.fecha === this.selectedDate);
+        const selectedDateMatches = this.matchDates.find(
+          (date) => date.fecha === this.selectedDate
+        );
         if (selectedDateMatches) {
           selectedDateMatches.partidos.push(match);
         } else {
-          // Si no existe la fecha en matchDates, crea una nueva entrada
           this.matchDates.push({
             fecha: this.selectedDate,
             partidos: [match],
           });
         }
 
-        // Refresca los partidos mostrados para que incluya el nuevo
-        this.selectedDate = newMatch.fecha || this.selectedDate;
-        this.filterMatchesByDate();
+        // Selecciona automáticamente la nueva fecha
+        this.selectedDate = newMatch.fecha;
       },
       (error) => {
         console.error('Error al agregar partido:', error);
       }
     );
   }
+
 
   // Método para finalizar la fase
   finalizarFase(): void {
@@ -345,7 +339,7 @@ export class TablaPartidosComponent implements OnInit {
       const processedData = data.map((match: PartidoResponseDTO) => {
         return {
           ...match,
-          fecha: moment(match.fecha).format('YYYY-MM-DD'),
+          fecha: moment(match.fecha).format('YYYY-MM-DD') || null,
         };
       });
 
