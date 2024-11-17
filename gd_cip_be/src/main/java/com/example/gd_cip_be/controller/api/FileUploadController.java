@@ -17,7 +17,7 @@ public class FileUploadController {
     private static final String UPLOADS_DIR = "uploads/";
 
     @PostMapping
-    public String uploadFile(@RequestParam("file") MultipartFile file){
+    public Boolean uploadFile(@RequestParam("file") MultipartFile file){
         try {
             Path uploadPath = Paths.get(UPLOADS_DIR);
             if (!Files.exists(uploadPath)){
@@ -27,11 +27,11 @@ public class FileUploadController {
             Path filePath = uploadPath.resolve(file.getOriginalFilename());
             Files.write(filePath, file.getBytes());
 
-            return "Archivo subido con éxito: " + file.getOriginalFilename();
+            return true;
         }
         catch(IOException e) {
             e.printStackTrace();
-            return "Error al subir archivo";
+            return false;
         }
     }
 }
