@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
-import { combineLatest, Observable, Subject, take, takeUntil } from 'rxjs';
+import { combineLatest, Observable, of, Subject, switchMap, take, takeUntil } from 'rxjs';
 import { PartidoDTO } from '../services/partidos.service';
 
 @Component({
@@ -16,16 +16,13 @@ import { PartidoDTO } from '../services/partidos.service';
 })
 export class ClasificacionComponent implements OnInit, OnDestroy {
 
-  campeonato$!: Observable<Campeonato>;
   @Input() campeonato!: Campeonato
-
-  selectedView: string = 'admin';
+  
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
   
   selectedPhase: string = '1';
   selectedCampeonatoId: number = -1;//para el filtrado por campeonato
-  campeonatoTipo: number = -1; //variable para simular si es todos contra todos(t+t) o por grupos(G). 1=T+T 2=G 
 
   //Variables para clasificacion
   groups: { name: string, teams: any[] }[] = [];//por grupos
@@ -39,7 +36,6 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
   
   equipos!: Map<number, string>
-
   destroy$ = new Subject<void>()
 
   constructor(
@@ -60,129 +56,129 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     this.destroy$.complete()
   }
   
-  //Nueva implementacion de loadClasificacionData
-  loadClasificacionDataNuevo(){
-    console.log("loadClasificacionDataNuevo()")
-    this.selectedCampeonatoId = this.campeonato.id
+  // Nueva implementación de loadClasificacionData
+loadClasificacionDataNuevo(): void {
+  this.selectedCampeonatoId = this.campeonato.id;
 
+  const loadData = () => {
     combineLatest([
       this.gs.equiposEnCampeonato$,
       this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
     ])
-    .pipe(take(1))
-    .subscribe(([equiposEnCampeonatoData, clasificacionData]) => {
-      this.loadClasificacion(equiposEnCampeonatoData, clasificacionData)
-    })
-
-    this.gs.updatePartido$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(data => {
-      //Los equiposEnCampeonato se cargan mas de una vez, posteriormente debe cambiarse
-      combineLatest([
-        this.gs.equiposEnCampeonato$,
-        this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
-      ])
       .pipe(take(1))
-      .subscribe(([equiposEnCampeonatoData, clasificacionData]) => {
-        this.loadClasificacion(equiposEnCampeonatoData, clasificacionData)
-      })
-    })
-  }
+      .subscribe({
+        next: ([equipos, clasificacion]) => {
+          this.mapEquipos(equipos);
+          const data = this.processClasificacionData(equipos, clasificacion);
+          this.allTeamsDataSource = data.allTeamsDataSource;
+          this.groups = data.groups;
+        },
+        error: (err) => {
+          console.error("Error cargando clasificación:", err);
+        }
+      });
+  };
 
-  loadClasificacion(equiposEnCampeonato: Equipo[], clasificacionData: ClasificacionData){
-    console.log("combineObserver")
-    console.log("equiposEnCampeonato", equiposEnCampeonato)
-    console.log("clasificacionData", clasificacionData)
+  // Carga inicial
+  loadData();
 
-    this.equipos = equiposEnCampeonato.reduce((map, equipo) => {
-      map.set(equipo.id, equipo.nombre)
-      return map
-    }, new Map<number, string>())
-
-    //Mapeo de la clasificación actual
-    const clasificacionEquiposIds = clasificacionData.detalle.map(d => d.clasificacionDet.claDetEquipoId);
-
-    //Todos contra todos
-    this.allTeamsDataSource = clasificacionData.detalle.map(d => ({
-      id: d.clasificacionDet.claDetEquipoId,
-      grupoId: equiposEnCampeonato.find(e => e.id === d.clasificacionDet.claDetEquipoId)?.grupoId ?? null,
-      position: d.posicion,
-      team: this.equipos.get(d.clasificacionDet.claDetEquipoId),
-      pts: d.clasificacionDet.claDetPuntos ?? 0,
-      j: d.clasificacionDet.claDetJuegos ?? 0,
-      g: d.clasificacionDet.claDetGanados ?? 0,
-      e: d.clasificacionDet.claDetEmpates ?? 0,
-      p: d.clasificacionDet.claDetPerdidos ?? 0,
-      gf: d.clasificacionDet.claDetGolesFavor ?? 0,
-      gc: d.clasificacionDet.claDetGolesContra ?? 0,
-      dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0
-    }));
-
-    //Agregar equipos que no estaban en la clasificación inicial
-    //En otras palabras que le sean asignados datos inciales a los que no se les inciializo en el partido
-    let lastPosition = this.allTeamsDataSource.length;
-
-    equiposEnCampeonato.forEach((equipo: Equipo) => {
-      if (!clasificacionEquiposIds.includes(equipo.id)) {
-        lastPosition++;
-        this.allTeamsDataSource.push({
-          id: equipo.id,
-          grupoId: equipo.grupoId,
-          position: lastPosition,
-          team: equipo.nombre,
-          pts: 0,
-          j: 0,
-          g: 0,
-          e: 0,
-          p: 0,
-          gf: 0,
-          gc: 0,
-          dif: 0
-        });
-      }
+  // Actualización
+  this.gs.updatePartido$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(() => {
+      console.log("Evento de actualización recibido. Recargando datos...");
+      loadData();
     });
+}
 
-    // Crear una copia para la clasificación por grupos
-    this.allTeamsDataSourceGroups = [...this.allTeamsDataSource];
+private mapEquipos(equipos: Equipo[]): void {
+  this.equipos = equipos.reduce((map, equipo) => {
+    map.set(equipo.id, equipo.nombre);
+    return map;
+  }, new Map<number, string>());
+}
 
-     // Llamar a divideTeamsIntoGroups solo si se necesita la clasificación por grupos, por ahora solo llo manejo cone sa condicional
-    if (this.campeonato.tituloCampeonato == 'Campeonato Grupos' ) {
-      this.divideTeamsIntoGroups();
+private processClasificacionData(equipos: Equipo[], clasificacion: ClasificacionData) {
+  const allTeamsDataSource = clasificacion.detalle.map((d) => ({
+    id: d.clasificacionDet.claDetEquipoId,
+    grupoId: equipos.find((e) => e.id === d.clasificacionDet.claDetEquipoId)?.grupoId ?? null,
+    position: d.posicion,
+    team: this.equipos.get(d.clasificacionDet.claDetEquipoId),
+    pts: d.clasificacionDet.claDetPuntos ?? 0,
+    j: d.clasificacionDet.claDetJuegos ?? 0,
+    g: d.clasificacionDet.claDetGanados ?? 0,
+    e: d.clasificacionDet.claDetEmpates ?? 0,
+    p: d.clasificacionDet.claDetPerdidos ?? 0,
+    gf: d.clasificacionDet.claDetGolesFavor ?? 0,
+    gc: d.clasificacionDet.claDetGolesContra ?? 0,
+    dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0,
+  }));
+
+  this.addMissingTeams(equipos, allTeamsDataSource);
+  const groups = this.divideTeamsIntoGroups(allTeamsDataSource);
+
+  return { allTeamsDataSource, groups };
+}
+
+private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
+  const clasificacionIds = allTeamsDataSource.map((t) => t.id);
+  let lastPosition = allTeamsDataSource.length;
+
+  equipos.forEach((equipo) => {
+    if (!clasificacionIds.includes(equipo.id)) {
+      lastPosition++;
+      allTeamsDataSource.push({
+        id: equipo.id,
+        grupoId: equipo.grupoId,
+        position: lastPosition,
+        team: equipo.nombre,
+        pts: 0,
+        j: 0,
+        g: 0,
+        e: 0,
+        p: 0,
+        gf: 0,
+        gc: 0,
+        dif: 0,
+      });
     }
-    console.log("allTeamsDataSource", this.allTeamsDataSource);
-    console.log("allTeamsDataSourceGroups", this.allTeamsDataSourceGroups);
-    //this.divideTeamsIntoGroups();
-  }
+  });
+}
 
-  // Dividir y ordenar equipos en dos grupos: A y B por el grupoId de cada equipo
-  divideTeamsIntoGroups() {
-    // Trabaja exclusivamente sobre `allTeamsDataSourceGroups`
-    const grupoA = this.allTeamsDataSourceGroups.filter(equipo => equipo.grupoId === 1);
-    const grupoB = this.allTeamsDataSourceGroups.filter(equipo => equipo.grupoId === 2);
+private divideTeamsIntoGroups(allTeams: any[]): { name: string; teams: any[] }[] {
+  const groups = new Map<number, any[]>();
 
-    const ordenarEquipos = (equipoA: any, equipoB: any) => {
-      if (equipoB.pts !== equipoA.pts) return equipoB.pts - equipoA.pts;
-      if (equipoB.dif !== equipoA.dif) return equipoB.dif - equipoA.dif;
-      return equipoB.gf - equipoA.gf;
-    };
+  // Clasificar equipos por grupo
+  allTeams.forEach((team) => {
+    if (!groups.has(team.grupoId)) {
+      groups.set(team.grupoId, []);
+    }
+    groups.get(team.grupoId)!.push(team);
+  });
 
-    grupoA.sort(ordenarEquipos);
-    grupoB.sort(ordenarEquipos);
+  //Ordenar equipos dentro de cada grupo
+  groups.forEach((group) => {
+    group.sort((a, b) =>
+      b.pts !== a.pts ? b.pts - a.pts : b.dif !== a.dif ? b.dif - a.dif : b.gf - a.gf
+    );
+    group.forEach((team, i) => (team.position = i + 1));
+  });
 
-    grupoA.forEach((equipo, index) => equipo.position = index + 1);
-    grupoB.forEach((equipo, index) => equipo.position = index + 1);
+  // Crear el resultado ordenado por grupoId y filtrar grupos no válidos
+  return Array.from(groups.entries())
+    .sort(([grupoIdA], [grupoIdB]) => grupoIdA - grupoIdB) 
+    .map(([grupoId, teams]) => ({
+      name: `Grupo ${String.fromCharCode(64 + grupoId)}`, 
+      teams,
+    }))
+    .filter(group => group.name.trim() !== 'Grupo @' && group.teams.length > 0); // Filtrar grupos no válidos
+}
 
-    this.groups = [
-      { name: 'Grupo A', teams: grupoA },
-      { name: 'Grupo B', teams: grupoB },
-    ];
 
-    console.log("Grupos formados y ordenados:", this.groups);
-  }
 
   onPhaseChange(event: any): void {
     this.selectedPhase = event.target.value;
-    this.updatePhaseData();
+
   }
 
   toggleGroup(event: any): void {
