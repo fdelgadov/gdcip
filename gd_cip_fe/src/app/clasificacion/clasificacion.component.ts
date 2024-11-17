@@ -34,7 +34,11 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
 
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
-  
+   //Extraer los equipos que pasaron 
+   topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
+   equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
+   equiposEnCampeonato: Equipo[] = [];
+
   equipos!: Map<number, string>
   destroy$ = new Subject<void>()
 
@@ -72,6 +76,15 @@ loadClasificacionDataNuevo(): void {
           const data = this.processClasificacionData(equipos, clasificacion);
           this.allTeamsDataSource = data.allTeamsDataSource;
           this.groups = data.groups;
+          if(this.equiposEnCampeonato.length <= 4){
+            this.extraerEquiposFinales();
+          }else if(this.equiposEnCampeonato.length > 4 && this.equiposEnCampeonato.length <= 8){
+            this.extraerEquiposSemifinales();
+          }else if(this.equiposEnCampeonato.length > 8 && this.equiposEnCampeonato.length <= 12){
+            this.extraerEquiposCuartos();
+          }else if(this.equiposEnCampeonato.length > 12){
+            this.extraerEquiposOctavos();
+          }
         },
         error: (err) => {
           console.error("Error cargando clasificación:", err);
@@ -81,7 +94,6 @@ loadClasificacionDataNuevo(): void {
 
   // Carga inicial
   loadData();
-
   // Actualización
   this.gs.updatePartido$
     .pipe(takeUntil(this.destroy$))
@@ -145,34 +157,74 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
   });
 }
 
-private divideTeamsIntoGroups(allTeams: any[]): { name: string; teams: any[] }[] {
-  const groups = new Map<number, any[]>();
+  private divideTeamsIntoGroups(allTeams: any[]): { name: string; teams: any[] }[] {
+    const groups = new Map<number, any[]>();
 
-  // Clasificar equipos por grupo
-  allTeams.forEach((team) => {
-    if (!groups.has(team.grupoId)) {
-      groups.set(team.grupoId, []);
-    }
-    groups.get(team.grupoId)!.push(team);
-  });
+    // Clasificar equipos por grupo
+    allTeams.forEach((team) => {
+      if (!groups.has(team.grupoId)) {
+        groups.set(team.grupoId, []);
+      }
+      groups.get(team.grupoId)!.push(team);
+    });
 
-  //Ordenar equipos dentro de cada grupo
-  groups.forEach((group) => {
-    group.sort((a, b) =>
-      b.pts !== a.pts ? b.pts - a.pts : b.dif !== a.dif ? b.dif - a.dif : b.gf - a.gf
-    );
-    group.forEach((team, i) => (team.position = i + 1));
-  });
+    //Ordenar equipos dentro de cada grupo
+    groups.forEach((group) => {
+      group.sort((a, b) =>
+        b.pts !== a.pts ? b.pts - a.pts : b.dif !== a.dif ? b.dif - a.dif : b.gf - a.gf
+      );
+      group.forEach((team, i) => (team.position = i + 1));
+    });
 
-  // Crear el resultado ordenado por grupoId y filtrar grupos no válidos
-  return Array.from(groups.entries())
-    .sort(([grupoIdA], [grupoIdB]) => grupoIdA - grupoIdB) 
-    .map(([grupoId, teams]) => ({
-      name: `Grupo ${String.fromCharCode(64 + grupoId)}`, 
-      teams,
-    }))
-    .filter(group => group.name.trim() !== 'Grupo @' && group.teams.length > 0); // Filtrar grupos no válidos
-}
+    
+    // Crear el resultado ordenado por grupoId y filtrar grupos no válidos
+    return Array.from(groups.entries())
+      .sort(([grupoIdA], [grupoIdB]) => grupoIdA - grupoIdB) 
+      .map(([grupoId, teams]) => ({
+        name: `Grupo ${String.fromCharCode(64 + grupoId)}`, 
+        teams,
+      }))
+      .filter(group => group.name.trim() !== 'Grupo @' && group.teams.length > 0); // Filtrar grupos no válidos
+  }
+
+
+  extraerEquiposFinales(): void {
+    // Extraemos los 2 primeros equipos de cada grupo
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 1),
+    }));
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams); 
+    console.log('Equipos clasificados finales:', this.equiposClasificados);
+  }
+
+  extraerEquiposSemifinales(): void {
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 2), // Extrae los 2 primeros equipos de cada grupo
+    }));
+
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
+    console.log('Equipos clasificados semifinales', this.equiposClasificados);
+  }
+  
+  extraerEquiposCuartos(): void {
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 4), // Extrae los 4 primeros equipos de cada grupo
+    }));
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
+    console.log('Equipos clasificados cuartos', this.equiposClasificados);
+  }
+
+  extraerEquiposOctavos(): void {
+    this.topTeamsPerGroup = this.groups.map(group => ({
+      groupName: group.name,
+      teams: group.teams.slice(0, 8), // Extrae los 8 primeros equipos de cada grupo
+    }));
+    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
+    console.log('Equipos clasificados octavos', this.equiposClasificados);
+  }
 
 
 
