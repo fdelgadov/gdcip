@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-voctavos',
@@ -6,5 +6,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./voctavos.component.css']
 })
 export class VOctavosComponent {
+  @Input() equipos: any[] = [];
 
+  ngOnInit() {
+    console.log('Equipos en Octavos:', this.equipos);
+  }
 }

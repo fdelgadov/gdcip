@@ -36,6 +36,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
   equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
 
 
+  equiposEnCampeonato: Equipo[] = [];
+
   equipos!: Map<number, string>
 
   destroy$ = new Subject<void>()
@@ -69,6 +71,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     ])
     .pipe(take(1))
     .subscribe(([equiposEnCampeonatoData, partidos]) => {
+      this.equiposEnCampeonato = equiposEnCampeonatoData;
       this.calculateClasificacion(equiposEnCampeonatoData, partidos);
     });
     
@@ -81,6 +84,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
       ])
       .pipe(take(1))
       .subscribe(([equiposEnCampeonatoData, partidos]) => {
+        this.equiposEnCampeonato = equiposEnCampeonatoData;
         this.calculateClasificacion(equiposEnCampeonatoData, partidos);
       });
     });
@@ -182,11 +186,11 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         //Extrae el top de equipos segun la cantidad requerida
         if(equiposEnCampeonato.length <= 4){
           this.extraerEquiposfinales();
-        }else if(equiposEnCampeonato.length <= 8){
+        }else if(equiposEnCampeonato.length > 4 && equiposEnCampeonato.length <= 8){
           this.extraerEquiposSemifinales();
-        }else if(equiposEnCampeonato.length <= 12){
+        }else if(equiposEnCampeonato.length > 8 && equiposEnCampeonato.length <= 12){
           this.extraerEquiposCuartos();
-        }else if(equiposEnCampeonato.length >= 20){
+        }else if(equiposEnCampeonato.length > 12){
           this.extraerEquiposOctavos();
         }
 

@@ -143,8 +143,10 @@
         <!--<app-voctavos  [equipos]="equiposClasificados"></app-octavos>-->
         <!--<app-vsemifinales></app-vsemifinales>-->
         <!--<app-vfinales [equipos]="equiposClasificados"></app-finales>-->
-        <app-vcuartos [equipos]="equiposClasificados"></app-vcuartos>
-
+        <app-vfinales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-vfinales>
+        <app-vsemifinales *ngIf="equiposEnCampeonato.length > 4 && equiposEnCampeonato.length <= 8" [equipos]="equiposClasificados"></app-vsemifinales>
+        <app-vcuartos  *ngIf="equiposEnCampeonato.length > 8 && equiposEnCampeonato.length <= 12" [equipos]="equiposClasificados"></app-vcuartos>
+        <app-voctavos  *ngIf=" equiposEnCampeonato.length > 12" [equipos]="equiposClasificados"></app-voctavos>
       </div>        
     </ng-template>
 </div>
