@@ -9,6 +9,8 @@ import { MatPaginator } from '@angular/material/paginator';  // Importar MatPagi
 import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
 import * as XLSX from 'xlsx';
 import { UsuarioService, UsuarioCIP } from '../services/usuario.service';//NUEVO
+import { FileUploadServiceService} from '../services/file-upload-service.service';//NUEVO
+
 interface Player {
   id?: number;
   name: string;
@@ -76,6 +78,7 @@ export class GestionJugadoresComponent implements OnInit {
     private playerService: PlayerService,
     private equipoService: EquipoService,
     private usuarioService: UsuarioService,
+    private fileUpload  :FileUploadServiceService,
   ) {
     this.playerForm = this.fb.group({
       name: ['', Validators.required],
@@ -113,10 +116,35 @@ export class GestionJugadoresComponent implements OnInit {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (file && (file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' || file.type === 'application/vnd.ms-excel')) {
       this.readExcelFile(file);
+      this.selectedFile = file;
     } else {
       alert('Por favor, suba un archivo Excel válido (.xlsx o .xls).');
     }
   }
+  uploadFile(): void {
+    if (this.selectedFile) {
+      this.fileUpload.uploadFile(this.selectedFile).subscribe({
+        next: (response: any) => {  // Acepta cualquier tipo de respuesta
+          if (typeof response === 'string') {
+            // Si es un string, lo mostramos directamente
+            console.log('Archivo subido correctamente:', response);
+            alert(response);  // Muestra el mensaje de éxito o error del backend
+          } else {
+            // Si es otro tipo de respuesta (como un objeto o algún tipo distinto)
+            console.log('Respuesta recibida:', response);
+            alert('Archivo subido exitosamente.');
+          }
+        },
+        error: (err) => {
+          console.error('Error al subir el archivo:', err);
+          alert('Error al subir el archivo.');
+        },
+      });
+    } else {
+      alert('No se ha seleccionado ningún archivo para subir.');
+    }
+  }
+  
 
  // Leer archivo Excel y convertirlo a CSV
  readExcelFile(file: File): void {
