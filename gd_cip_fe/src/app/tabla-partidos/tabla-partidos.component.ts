@@ -27,6 +27,7 @@ export class TablaPartidosComponent implements OnInit {
 
   matchDates: MatchDate[] = [];
   eliminatoriaDates: MatchDate[] = [];
+  eliminatoriaPhaseSelectedDate: MatchDate[] = [];
   matches: any[] = [];
   equiposMap: Map<number, Equipo> = new Map();
   selectedDate: string = moment().format('YYYY-MM-DD');
@@ -76,61 +77,53 @@ export class TablaPartidosComponent implements OnInit {
       })
 
       // Clasificar partidos según la fase
-      this.matchDates = this.groupMatchesByDate(processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS));
-      this.eliminatoriaDates = this.groupMatchesByDate(processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS));
+      this.matchDates = this.groupMatchesByDate(
+        processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS)
+      );
+      this.eliminatoriaDates = this.groupMatchesByDate(
+        processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
+      );
 
-      // Seleccionar fecha predeterminada
+
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
-      this.filterMatchesByDate();
 
       this.loadEquipos();
     });
   }
 
-  groupMatchesByDate(data: PartidoDTO[]): MatchDate[] {
-    const matchesByDate: { [key: string]: PartidoDTO[] } = {};
-
-    data.forEach((item) => {
-      if (!matchesByDate[item.fecha || '']) {
-        matchesByDate[item.fecha || ''] = [];
+  groupMatchesByDate(matches: any[]): MatchDate[] {
+    const grouped = matches.reduce((acc: any, match: any) => {
+      const key = `${match.fase}-${match.fecha}`; // Agrupar por fase y fecha
+      if (!acc[key]) {
+        acc[key] = { fecha: match.fecha, fase: match.fase, partidos: [] };
       }
-      matchesByDate[item.fecha || ''].push(item);
-    });
-
-    return Object.keys(matchesByDate).map((fecha) => ({
-      fecha,
-      partidos: matchesByDate[fecha],
-    }));
+      acc[key].partidos.push(match);
+      return acc;
+    }, {});
+    return Object.values(grouped);
   }
+
 
   // Cargamos los equipos y los almacenamos en el mapa
   loadEquipos(): void {
-    const equipoIds = [
-      ...new Set(
-        this.matchDates.flatMap((date) =>
-          date.partidos.flatMap((match) => [match.equipo1Id, match.equipo2Id])
-        )
-      ),
-    ];
-
-    equipoIds.forEach((equipoId) => {
-      if (this.equiposMap.has(equipoId) || equipoId == undefined) return;
-
-      this.equipoService.getEquipo(equipoId).subscribe((equipo) => {
-        this.equiposMap.set(equipo.id, equipo);  // Guardamos el equipo en el mapa
-      });
+    const equipoIds = Array.from(
+      new Set(this.matchDates.flatMap((d) => d.partidos.flatMap((p) => [p.equipo1Id, p.equipo2Id])))
+    );
+    equipoIds.forEach((id) => {
+      if (!this.equiposMap.has(id) && id !== undefined) {
+        this.equipoService.getEquipo(id).subscribe((equipo) => this.equiposMap.set(equipo.id, equipo));
+      }
     });
   }
 
   // Método para obtener el nombre de un equipo dado su ID
   getEquipoNombre(id: number): string {
-    const equipo = this.equiposMap.get(id);
-    return equipo ? equipo.nombre : 'Equipo';
+    return this.equiposMap.get(id)?.nombre || 'Equipo';
   }
 
   // Método para remover la fecha seleccionada y los partidos asociados
-  removeFecha(fechaSeleccionada: string): void {
-    this.fechaSeleccionadaParaEliminar = fechaSeleccionada;
+  removeFecha(selectedDate: string | null): void {
+    this.fechaSeleccionadaParaEliminar = selectedDate;
     this.confirmationPopup.show();
   }
 
@@ -159,7 +152,6 @@ export class TablaPartidosComponent implements OnInit {
           }
           this.loadMatches();
           this.confirmation.show();
-
         },
         (error) => {
           console.error(`Error eliminando partido con ID ${partidoId}:`, error);
@@ -178,32 +170,53 @@ export class TablaPartidosComponent implements OnInit {
   }
 
   // Maneja el cambio en el input de tipo date para modificar la fecha de los partidos
-  onDateChange(event: any): void {
-    const newDate = event.target.value;
-    const selectedMatches = this.matches;
+  onDateChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.selectedDate = input.value;
+    this.filterMatchesByDate();
   }
 
   // Maneja el cambio en el select y actualiza la lista de partidos
   onDateSelectChange(event: Event): void {
     const selectedPhase = (event.target as HTMLSelectElement).value;
-
-    if (this.eliminatoriasCreated === false) {
-      this.selectedDate = selectedPhase;
-    } else {
-      this.selectedEliminatoriaPhase = (event.target as HTMLSelectElement).value;
-      this.filterMatchesByPhase();
+    if (this.phase === 'eliminatorias') {
+      this.selectedEliminatoriaPhase = selectedPhase;
+      console.log('Fase seleccionada:', selectedPhase);
+      const partidos = this.eliminatoriaDates.flatMap((d) =>
+        d.partidos.filter((p) => p.fase === this.getFaseValue(selectedPhase))
+      );
+      this.eliminatoriaPhaseSelectedDate = [{ fecha: selectedPhase, partidos }];
+      console.log('Partidos para esta fase:', partidos);
     }
   }
 
-  filterMatchesByPhase(): void {
-    this.matches = this.matchDates
-      .flatMap(date => date.partidos)
-      .filter(match => match.fase === this.gs.Fase[this.selectedEliminatoriaPhase?.toUpperCase() as keyof typeof this.gs.Fase]);
+  private getFaseValue(phase: string): number {
+    switch (phase) {
+      case 'Octavos': return this.gs.Fase.OCTAVOS;
+      case 'Cuartos': return this.gs.Fase.CUARTOS;
+      case 'Semifinal': return this.gs.Fase.SEMIFINAL;
+      case 'Final': return this.gs.Fase.FINAL;
+      default: return -1; // O algún valor por defecto
+    }
   }
 
   // Actualiza la lista de partidos a mostrar basados en la fecha seleccionada
-  private filterMatchesByDate(): void {
-    this.matches = this.matchDates.find(date => date.fecha === this.selectedDate)?.partidos || [];
+  filterMatchesByDate(): void {
+    if (this.phase === 'grupos') {
+      // Filtrar partidos solo de la fase de grupos
+      this.matchDates
+        .filter((date: any) => date.fecha === this.selectedDate) // Filtrar por fecha
+        .flatMap((date: any) => date.partidos.filter((partido: PartidoDTO) => partido.fase === this.gs.Fase.GRUPOS)); // Filtrar por fase
+    } else if (this.phase === 'eliminatorias' && this.selectedEliminatoriaPhase) {
+      // Filtrar partidos solo de la fase de eliminatorias (según la subfase seleccionada)
+      this.eliminatoriaDates
+        .filter((date: any) => date.fecha === this.selectedEliminatoriaPhase) // Filtrar por fase
+        .flatMap((date: any) =>
+          date.partidos.filter((partido: PartidoDTO) => {
+            return partido.fase >= this.gs.Fase.OCTAVOS && partido.fase <= this.gs.Fase.FINAL; // Filtrar fases eliminatorias
+          })
+        );
+    }
   }
 
   // Agrega un partido a la fecha seleccionada
@@ -252,7 +265,6 @@ export class TablaPartidosComponent implements OnInit {
     );
   }
 
-
   // Método para finalizar la fase
   finalizarFase(): void {
     const partidosSinFinalizar = this.matchDates
@@ -277,55 +289,18 @@ export class TablaPartidosComponent implements OnInit {
     this.phase = 'eliminatorias'; // Cambiar la fase a eliminatorias
     this.selectedDate = '';
     this.selectedEliminatoriaPhase = 'Octavos';
+
+    const partidos = this.eliminatoriaDates.flatMap((d) =>
+      d.partidos.filter((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
+    );
+    this.eliminatoriaPhaseSelectedDate = [{ fecha: this.selectedEliminatoriaPhase, partidos }];
+    console.log('Partidos para esta fase:', partidos);
     if (this.eliminatoriasCreated === false) {
       this.phaseChanged.message = 'Fase Eliminatorias Creada';
       this.phaseChanged.type = 'success';
       this.phaseChanged.show();
     }
     this.eliminatoriasCreated = true;
-    this.generarPartidosEliminatorias();
-  }
-
-  // Método para generar los partidos de eliminatorias dependiendo de la fase actual
-  generarPartidosEliminatorias(): void {
-    const fasesEliminatorias = {
-      'Octavos': 8,       // 8 partidos en octavos
-      'Cuartos': 4,       // 4 partidos en cuartos
-      'Semifinal': 2,     // 2 partidos en semifinales
-      'Final': 1          // 1 partido en la final
-    };
-
-    const partidosPorFase = fasesEliminatorias[this.selectedDate as keyof typeof fasesEliminatorias];
-
-    if (partidosPorFase) {
-      const partidosGenerados: PartidoResponseDTO[] = [];
-      for (let i = 0; i < partidosPorFase; i++) {
-        const match: PartidoResponseDTO = {
-          id: i + 1,
-          campeonatoId: this.campeonato.id,
-          fecha: this.selectedDate,
-          tipoResultado: 'PREPARACION',
-          marcadorEquipo1: 0,
-          marcadorEquipo2: 0,
-          equipo1: { id: i * 2 + 1, email: '', nombre: `Equipo ${i * 2 + 1}`, entrenador: '', grupoId: 1, campeonatoId: 1 },
-          equipo2: { id: i * 2 + 2, email: '', nombre: `Equipo ${i * 2 + 2}`, entrenador: '', grupoId: 1, campeonatoId: 1 },
-          equipo1Id: i * 2 + 1,
-          equipo2Id: i * 2 + 2,
-          mejorJugadorId: 0,
-          mejorPorteroId: 0,
-          fase: this.gs.Fase[this.selectedEliminatoriaPhase as keyof typeof this.gs.Fase],
-          grupo: '',
-        };
-        partidosGenerados.push(match);
-      }
-
-      this.matchDates.push({
-        fecha: this.selectedDate,
-        partidos: partidosGenerados
-      });
-
-      this.selectedDate = this.selectedDate;
-    }
   }
 
   // Método para regresar a la fase de grupos
@@ -334,35 +309,8 @@ export class TablaPartidosComponent implements OnInit {
     this.isEliminatorias = false;
     this.selectedDate = ''; // Reiniciar la fecha seleccionada
 
-    // Llamada al servicio para obtener las fechas de grupos desde el backend
-    this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe((data) => {
-      const processedData = data.map((match: PartidoResponseDTO) => {
-        return {
-          ...match,
-          fecha: moment(match.fecha).format('YYYY-MM-DD') || null,
-        };
-      });
-
-      this.matchDates = this.groupMatchesByDate(processedData);
-      this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
-      this.filterMatchesByDate();
-    });
+    this.loadMatches();
     this.selectedEliminatoriaPhase = null;
-  }
-
-  obtenerNombreFase(fase: number): string {
-    switch (fase) {
-      case this.gs.Fase.OCTAVOS:
-        return 'Octavos de Final';
-      case this.gs.Fase.CUARTOS:
-        return 'Cuartos de Final';
-      case this.gs.Fase.SEMIFINAL:
-        return 'Semifinal';
-      case this.gs.Fase.FINAL:
-        return 'Final';
-      default:
-        return '';
-    }
   }
 
   openOptions(match: PartidoDTO): void {
