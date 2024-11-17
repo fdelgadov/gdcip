@@ -76,7 +76,13 @@ import { VmatchSummaryComponent } from './eqvoley-vista/vmatch-summary/vmatch-su
 import { ConfirmationComponent } from './confirmation/confirmation.component';
 import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
 import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-popup.component';
-
+// Importa el módulo de paginación
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { OctavosComponent } from './clasificacion/octavos/octavos.component';
+import { CuartosComponent } from './clasificacion/cuartos/cuartos.component';
+import { SemifinalesComponent } from './clasificacion/semifinales/semifinales.component';
+import { FinalesComponent } from './clasificacion/finales/finales.component';
+import { AuthModule } from '@auth0/auth0-angular';
 @NgModule({
   declarations: [
     AppComponent,
@@ -125,6 +131,10 @@ import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-po
     ConfirmationComponent,
     EditableBoxVoleyComponent,
     ConfirmationPopupComponent,
+    OctavosComponent,
+    CuartosComponent,
+    SemifinalesComponent,
+    FinalesComponent,
   ],
   imports: [
     BrowserModule,
@@ -155,7 +165,11 @@ import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-po
     MatNativeDateModule,
     NgSelectModule,
     MatTooltipModule,
-    
+    MatPaginatorModule, // Agregado el módulo de paginación
+    AuthModule.forRoot({
+      domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
+      clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp'
+    }),
   ],
   providers: [],
   bootstrap: [AppComponent]

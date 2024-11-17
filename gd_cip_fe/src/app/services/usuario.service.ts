@@ -3,43 +3,40 @@ import { HttpClient } from '@angular/common/http'
 import { GlobalService } from './global.service';
 
 export interface UsuarioCIP{
-  CIP?: string,
+  id: number,
+  CIP: string,
   nombre: string
-}
-
-export interface Usuario {
-  id?: number;
-  email: string;
-  contraseña: string;
-  nombre: string;
-  apellidos: string;
-  fechaNacimiento: string;
-  dni: string;
-  rol: string;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioService {
-  private urlApi = `${this.gs.rootPath}`
-  private usuarioEp = `usuario`
-  private usuarioCipEp = `usuarioCIP`
+  private usuarioEp = `${this.gs.rootPath}/usuario`
+  private usuarioCipEp = `${this.gs.rootPath}/usuarioCIP`
 
   constructor(
     private gs: GlobalService,
     private http: HttpClient,
   ) { }
 
-  loginCip(cip: any){
-    return this.http.get<UsuarioCIP>(`${this.urlApi}/${this.usuarioCipEp}/${cip}`)
+  findByCip(cip: any){
+    return this.http.get<UsuarioCIP>(`${this.usuarioCipEp}/cip/${cip}`)
   }
 
-  getAll(){
-    return this.http.get<Usuario[]>(`${this.urlApi}/${this.usuarioEp}`)
+  findById(id: number){
+    return this.http.get<UsuarioCIP>(`${this.usuarioCipEp}/${id}`)
   }
 
-  save(usuario: Usuario){
-    return this.http.post<Usuario>(`${this.urlApi}/${this.usuarioEp}`, usuario)
+  save(o: UsuarioCIP){
+    return this.http.post<UsuarioCIP>(`${this.usuarioCipEp}`, o)
+  }
+
+  findAll(){
+    return this.http.get<UsuarioCIP[]>(`${this.usuarioCipEp}`)
+  }
+
+  deleteById(id: number){
+    this.http.delete<UsuarioCIP>(`${this.usuarioCipEp}`)
   }
 }

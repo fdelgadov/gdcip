@@ -25,7 +25,7 @@
   width: auto;
 }
 
-.match-container:hover{
+.match-container:hover {
   cursor: pointer;
   background-color: aliceblue;
 }
@@ -43,13 +43,6 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 5px;
-}
-
-.team img {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  margin-right: 10px;
 }
 
 .sets-container {
@@ -78,7 +71,6 @@
 }
 
 .status {
-  margin-bottom: 10px;
   padding-top: 10px;
 }
 
@@ -103,6 +95,26 @@
   color: #757575;
 }
 
+.team img {
+  width: 20px;
+  height: 20px;
+}
+
+.score-title {
+  width: 50%;
+  min-width: 220px;
+  max-width: 244px;
+  margin: 0;
+  padding: 0;
+}
+
+.group-stage {
+  color: gray;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
 .bi {
   font-weight: bold;
 }
@@ -125,23 +137,21 @@
 }
 
 .set-box.winning {
-  background-color: #009fcf; /* Color para el equipo ganador */
+  background-color: #04167a; /* Color para el equipo ganador */
   color: white;
 }
 
 @media (max-width: 768px) {
   .team-info {
-    flex-direction: column;
+    flex-direction: row; /* Mantiene la fila */
+    flex-wrap: wrap; /* Permite que los elementos ocupen más de una fila si es necesario */
+    justify-content: space-between; /* Ajusta la separación */
     text-align: center;
   }
 
   .set-box {
     font-size: 1rem;
     padding: 5px;
-    width: 30px;
-  }
-
-  .matches-header h2 {
-    font-size: 1.25rem;
+    width: 30px; /* Reduce el tamaño de los cuadros para que entren en pantallas pequeñas */
   }
 }

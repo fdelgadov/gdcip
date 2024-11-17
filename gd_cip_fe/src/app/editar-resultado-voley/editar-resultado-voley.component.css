@@ -205,5 +205,9 @@
 }
 
 .set-box-btn:hover {
-  background-color: #e9ecef;
+  background-color: lightblue;
+}
+
+.set-seleccionado {
+  background-color: #009fcf
 }

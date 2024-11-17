@@ -21,6 +21,7 @@ export class EditableBoxComponent implements OnInit {
   @Input() cambiaPuntaje = false; 
   @Input() numeroEquipo = 1
   @Input() flag = 0
+  @Input() isHidden = false;
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
   @Output() onDisminuirPuntaje = new EventEmitter<number>();
@@ -37,7 +38,7 @@ export class EditableBoxComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log("ngOnInit()")
+    console.log(`ngOnInit()-${this.title}`, this.items)
     this.loadPlayers()
     this.loadEquipoId()
   }
@@ -78,7 +79,6 @@ export class EditableBoxComponent implements OnInit {
         console.log(`Jugadores ${equiopIdProp}`, this.players)
       }
 
-      this.items.splice(0, this.items.length)
       this.updateItems()
     })
 

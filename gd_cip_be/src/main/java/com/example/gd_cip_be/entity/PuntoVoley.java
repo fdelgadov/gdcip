@@ -28,4 +28,7 @@ public class PuntoVoley {
 
     @Column(name = "punVolSet")
     private Integer set;
+    
+    @Column(name = "punVolPuntos")
+    private Integer puntos;
 }
