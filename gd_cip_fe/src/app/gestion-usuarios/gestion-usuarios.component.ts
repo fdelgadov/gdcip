@@ -1,7 +1,7 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { Auth0Service } from '../auth0.service'; // Importa el servicio Auth0Service
+import { Auth0Service } from '../auth0.service';
 import { UsuarioAdminService } from '../services/usuario-admin.service';
 import { Usuario } from '../services/usuario-admin.service';
 
@@ -21,23 +21,28 @@ export class GestionUsuariosComponent implements OnInit {
   userForm: FormGroup;
   isEditing: boolean = false;
   currentUserId?: number;
+  showPassword: boolean = false;
+  showConfirmPassword: boolean = false;
 
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
     private s: UsuarioAdminService,
-    private auth0Service: Auth0Service // Inyecta el servicio Auth0
+    private auth0Service: Auth0Service
   ) {
-    this.userForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      contraseña: ['', Validators.required],
-      repetirContraseña: ['', Validators.required],
-      nombre: ['', Validators.required],
-      apellidos: ['', Validators.required],
-      fechaNacimiento: ['', Validators.required],
-      dni: ['', Validators.required],
-      rol: ['', Validators.required]
-    }, { validators: this.passwordsMatchValidator });
+    this.userForm = this.fb.group(
+      {
+        email: ['', [Validators.required, Validators.email]],
+        contraseña: ['', [Validators.required, this.validatePasswordStrength]],
+        repetirContraseña: ['', Validators.required],
+        nombre: ['', Validators.required],
+        apellidos: ['', Validators.required],
+        fechaNacimiento: ['', Validators.required],
+        dni: ['', Validators.required],
+        rol: ['', Validators.required]
+      },
+      { validators: this.passwordsMatchValidator }
+    );
   }
 
   ngOnInit(): void {
@@ -66,7 +71,7 @@ export class GestionUsuariosComponent implements OnInit {
 
   saveUser(): void {
     if (this.userForm.valid) {
-      const { repetirContraseña, ...userData } = this.userForm.value; // Excluir 'repetirContraseña'
+      const { repetirContraseña, ...userData } = this.userForm.value;
 
       if (this.isEditing && this.currentUserId !== undefined) {
         const updatedUser: Usuario = { id: this.currentUserId, ...userData };
@@ -77,7 +82,6 @@ export class GestionUsuariosComponent implements OnInit {
         const newUser: Usuario = { ...userData };
         newUser.id = this.usuarios.length + 1;
 
-        // Llamamos al servicio Auth0Service para crear el usuario en Auth0
         this.auth0Service.createUser({
           email: newUser.email,
           password: newUser.contraseña,
@@ -91,15 +95,11 @@ export class GestionUsuariosComponent implements OnInit {
           }
         }).subscribe(
           (response) => {
-            console.log('Usuario creado en Auth0:', response);
-            // Si se crea el usuario correctamente, lo añadimos a la lista local
             this.usuarios.push(newUser);
             this.filteredUsuarios = this.usuarios;
             this.dialog.closeAll();
           },
-          (error) => {
-            console.error('Error al crear el usuario en Auth0:', error);
-          }
+          (error) => console.error('Error al crear el usuario en Auth0:', error)
         );
       }
     }
@@ -127,5 +127,17 @@ export class GestionUsuariosComponent implements OnInit {
     const password = control.get('contraseña')?.value;
     const confirmPassword = control.get('repetirContraseña')?.value;
     return password === confirmPassword ? null : { passwordsMismatch: true };
+  }
+
+  private validatePasswordStrength(control: AbstractControl): ValidationErrors | null {
+    const password = control.value;
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasNumber = /\d/.test(password);
+    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+
+    if (!hasUpperCase || !hasNumber || !hasSpecialChar) {
+      return { weakPassword: true };
+    }
+    return null;
   }
 }
