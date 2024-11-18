@@ -321,7 +321,7 @@ saveCampeonatoWithCategories(): void {
   console.log('Guardando campeonato con categorías. Estado actual del formulario:', this.campeonatoForm.value);
 
   const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
-  const tituloDuplicado = this.campeonatos.some(
+  const tituloDuplicado = this.campeonatoWithCategories.some(
       campeonatoCategorias => campeonatoCategorias.tituloCampeonato === tituloCampeonato && campeonatoCategorias.id !== this.currentCampeonatoId
   );
 
@@ -342,21 +342,21 @@ saveCampeonatoWithCategories(): void {
 
 //Logica para guardado y edicion de campeonato por categorias
 
-  if (this.isEditing && this.currentCampeonatoId !== undefined) {
+  if (this.isEditingWithCategories && this.currentCampeonatoId !== undefined) {
       // Actualización de un campeonato con categorías
-      const updateCampeonato: Campeonato = {
+      const updateCampeonato: CampeonatoCategorias = {
           id: this.currentCampeonatoId,
           ...this.campeonatoForm.value,
       };
 
       console.log('Actualizando campeonato con categorías. ID:', this.currentCampeonatoId, 'Datos:', updateCampeonato);
 
-      /*this.CampeonatoService.updateCampeonatoWithCategories(updateCampeonato).subscribe(() => {
+      this.CampeonatoCategoriasService.save(updateCampeonato).subscribe(() => {
           console.log('Campeonato con categorías actualizado correctamente.');
-          this.loadCampeonato();
+          this.loadCampeonatosWithCategories();
           this.dialog.closeAll();
           this.currentCampeonatoId = undefined;
-      });*/
+      });
 
   } else {
       // Creación de un nuevo campeonato con categorías
