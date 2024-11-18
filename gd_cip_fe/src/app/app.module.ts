@@ -84,6 +84,10 @@ import { SemifinalesComponent } from './clasificacion/semifinales/semifinales.co
 import { FinalesComponent } from './clasificacion/finales/finales.component';
 import { AuthModule } from '@auth0/auth0-angular';
 import { MenuCampeonatoCategoriasComponent } from './menu-campeonato-categorias/menu-campeonato-categorias.component';
+import { VfinalesComponent } from './clasificacion-voley/vfinales/vfinales.component';
+import { VOctavosComponent } from './clasificacion-voley/voctavos/voctavos.component';
+import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.component';
+import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -137,6 +141,10 @@ import { MenuCampeonatoCategoriasComponent } from './menu-campeonato-categorias/
     SemifinalesComponent,
     FinalesComponent,
     MenuCampeonatoCategoriasComponent,
+    VfinalesComponent,
+    VOctavosComponent,
+    VCuartosComponent,
+    VSemifinalesComponent,
   ],
   imports: [
     BrowserModule,
