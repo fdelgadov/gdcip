@@ -16,67 +16,114 @@
           </button>
       </div>
   </div>
-
-  <p class="text-muted">Total: {{ filteredUsuarios.length }}</p>
-  <ul class="list-group">
-      <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" *ngFor="let usuario of filteredUsuarios" (click)="openEditUserDialog(usuario)">
-          <span>{{ usuario.nombre }} {{ usuario.apellidos }}</span>
-          <span class="badge bg-primary rounded-pill">{{ usuario.rol }}</span>
-      </li>
-  </ul>
 </div>
+<div class="gestion-usuarios">
+  <mat-table [dataSource]="filteredUsuarios" class="users-table">
+    <!-- Columnas -->
+    <ng-container matColumnDef="nombre">
+      <mat-header-cell *matHeaderCellDef>Nombre</mat-header-cell>
+      <mat-cell *matCellDef="let usuario">{{ usuario.nombre }}</mat-cell>
+    </ng-container>
 
-<!-- Modal para Añadir/Editar Usuario -->
-<ng-template #userDialog>
-    <div class="modal-header bg-success text-white">
-        <h5 class="modal-title">{{ isEditing ? 'Editar Usuario' : 'Añadir Usuario' }}</h5>
-        <button type="button" class="btn-close btn-close-white" (click)="closeDialog()"></button>
+    <ng-container matColumnDef="email">
+      <mat-header-cell *matHeaderCellDef>Email</mat-header-cell>
+      <mat-cell *matCellDef="let usuario">{{ usuario.email }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="rol">
+      <mat-header-cell *matHeaderCellDef>Rol</mat-header-cell>
+      <mat-cell *matCellDef="let usuario">{{ usuario.rol }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <mat-header-cell *matHeaderCellDef>Acciones</mat-header-cell>
+      <mat-cell *matCellDef="let usuario">
+        <button mat-icon-button color="primary" (click)="openEditUserDialog(usuario)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteUser()">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="['nombre', 'email', 'rol', 'acciones']"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: ['nombre', 'email', 'rol', 'acciones']"></mat-row>
+  </mat-table>
+
+  <!-- Formulario de Usuario -->
+  <ng-template #userDialog>
+    <h2 mat-dialog-title>{{ isEditing ? 'Editar Usuario' : 'Añadir Usuario' }}</h2>
+    <form [formGroup]="userForm" (ngSubmit)="saveUser()" class="user-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput formControlName="nombre" placeholder="Ingrese el nombre" required />
+        <mat-error *ngIf="userForm.get('nombre')?.hasError('required')">El nombre es obligatorio.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Apellidos</mat-label>
+        <input matInput formControlName="apellidos" placeholder="Ingrese los apellidos" required />
+        <mat-error *ngIf="userForm.get('apellidos')?.hasError('required')">Los apellidos son obligatorios.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" placeholder="Ingrese el email" required type="email" />
+        <mat-error *ngIf="userForm.get('email')?.hasError('required')">El email es obligatorio.</mat-error>
+        <mat-error *ngIf="userForm.get('email')?.hasError('email')">Ingrese un email válido.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="contraseña" placeholder="Ingrese la contraseña" required />
+        <button mat-icon-button matSuffix (click)="showPassword = !showPassword" [attr.aria-label]="'Mostrar contraseña'" [attr.aria-pressed]="showPassword">
+          <mat-icon>{{ showPassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="userForm.get('contraseña')?.hasError('required')">La contraseña es obligatoria.</mat-error>
+        <mat-error *ngIf="userForm.get('contraseña')?.hasError('weakPassword')">La contraseña es débil. Debe incluir una mayúscula, un número y un carácter especial.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Repetir Contraseña</mat-label>
+        <input matInput [type]="showConfirmPassword ? 'text' : 'password'" formControlName="repetirContraseña" placeholder="Confirme la contraseña" required />
+        <button mat-icon-button matSuffix (click)="showConfirmPassword = !showConfirmPassword" [attr.aria-label]="'Mostrar contraseña'" [attr.aria-pressed]="showConfirmPassword">
+          <mat-icon>{{ showConfirmPassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="userForm.hasError('passwordsMismatch')">Las contraseñas no coinciden.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de Nacimiento</mat-label>
+        <input matInput formControlName="fechaNacimiento" placeholder="dd/mm/yyyy" [matDatepicker]="picker" required />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="userForm.get('fechaNacimiento')?.hasError('required')">La fecha de nacimiento es obligatoria.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>DNI</mat-label>
+        <input matInput formControlName="dni" placeholder="Ingrese el DNI" required />
+        <mat-error *ngIf="userForm.get('dni')?.hasError('required')">El DNI es obligatorio.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Rol</mat-label>
+        <mat-select formControlName="rol" required>
+          <mat-option value="admin">Administrador</mat-option>
+          <mat-option value="user">Usuario</mat-option>
+        </mat-select>
+        <mat-error *ngIf="userForm.get('rol')?.hasError('required')">El rol es obligatorio.</mat-error>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="userForm.invalid">
+          Guardar
+        </button>
+        <button mat-raised-button color="warn" type="button" (click)="closeDialog()">
+          Cancelar
+        </button>
       </div>
-      <div class="modal-body">
-        <form [formGroup]="userForm" class="row g-3">
-          <div class="col-md-6">
-            <label for="email" class="form-label">Correo</label>
-            <input type="email" class="form-control" id="email" formControlName="email">
-          </div>
-          <div class="col-md-6">
-            <label for="contraseña" class="form-label">Contraseña</label>
-            <input type="password" class="form-control" id="contraseña" formControlName="contraseña">
-          </div>
-          <div class="col-md-6">
-            <label for="repetirContraseña" class="form-label">Repetir Contraseña</label>
-            <input type="password" class="form-control" id="repetirContraseña" formControlName="repetirContraseña">
-          </div>
-          <div class="col-md-6">
-            <label for="nombre" class="form-label">Nombre</label>
-            <input type="text" class="form-control" id="nombre" formControlName="nombre">
-          </div>
-          <div class="col-md-6">
-            <label for="apellidos" class="form-label">Apellidos</label>
-            <input type="text" class="form-control" id="apellidos" formControlName="apellidos">
-          </div>
-          <div class="col-md-6">
-            <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
-            <input type="date" class="form-control" id="fechaNacimiento" formControlName="fechaNacimiento">
-          </div>
-          <div class="mb-3">
-              <label for="rol" class="form-label">Rol</label>
-              <select class="form-select" id="rol" formControlName="rol">
-                  <option value="Delegado de mesa">Delegado de mesa</option>
-                  <option value="Árbitro">Árbitro</option>
-                  <option value="Administrador">Administrador</option>
-              </select>
-          </div>
-          <div class="col-md-6">
-            <label for="dni" class="form-label">DNI</label>
-            <input type="text" class="form-control" id="dni" formControlName="dni">
-          </div>
-        </form>
-      </div>
-      <div class="modal-footer justify-content-between">
-        <button type="button" class="btn btn-danger" (click)="deleteUser()" *ngIf="esAdministrador && isEditing">Eliminar</button>
-        <div>
-          <button type="button" class="btn btn-secondary me-2" (click)="closeDialog()">Cerrar</button>
-          <button type="button" class="btn btn-success" (click)="saveUser()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
-        </div>
-      </div>
-</ng-template>
+    </form>
+  </ng-template>
+</div>
