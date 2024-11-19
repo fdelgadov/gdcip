@@ -1,7 +1,7 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { Auth0Service } from '../auth0.service'; // Importa el servicio Auth0Service
+import { Auth0Service } from '../auth0.service';
 import { UsuarioAdminService } from '../services/usuario-admin.service';
 import { Usuario } from '../services/usuario-admin.service';
 
@@ -23,14 +23,13 @@ export class GestionUsuariosComponent implements OnInit {
   currentUserId?: number;
   showPassword: boolean = false;
   showRepeatPassword: boolean = false;
-  weakPassword: boolean =  true;
-
+  weakPassword: boolean = true;
 
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
     private s: UsuarioAdminService,
-    private auth0Service: Auth0Service // Inyecta el servicio Auth0
+    private auth0Service: Auth0Service
   ) {
     this.userForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -70,50 +69,116 @@ export class GestionUsuariosComponent implements OnInit {
 
   saveUser(): void {
     if (this.userForm.valid) {
-      const { repetirContraseña, ...userData } = this.userForm.value; // Excluir 'repetirContraseña'
+      const { repetirContraseña, ...userData } = this.userForm.value;
 
       if (this.isEditing && this.currentUserId !== undefined) {
-        const updatedUser: Usuario = { id: this.currentUserId, ...userData };
-        const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
-        this.usuarios[index] = updatedUser;
-        this.filteredUsuarios = this.usuarios;
-      } else {
-        const newUser: Usuario = { ...userData };
-        newUser.id = this.usuarios.length + 1;
-
-        // Llamamos al servicio Auth0Service para crear el usuario en Auth0
-        this.auth0Service.createUser({
-          email: newUser.email,
-          password: newUser.contraseña,
-          name: newUser.nombre,
-          given_name: newUser.nombre,
-          family_name: newUser.apellidos,
+        // Actualización de usuario
+        this.auth0Service.updateUser(this.currentUserId.toString(), {
+          email: userData.email,
+          name: userData.nombre,
+          given_name: userData.nombre,
+          family_name: userData.apellidos,
           user_metadata: {
-            dni: newUser.dni,
-            rol: newUser.rol,
-            fechaNacimiento: newUser.fechaNacimiento
+            dni: userData.dni,
+            rol: userData.rol,
+            fechaNacimiento: userData.fechaNacimiento
           }
         }).subscribe(
-          (response) => {
-            console.log('Usuario creado en Auth0:', response);
-            // Si se crea el usuario correctamente, lo añadimos a la lista local
-            this.usuarios.push(newUser);
-            this.filteredUsuarios = this.usuarios;
-            this.dialog.closeAll();
+          (auth0Response: any) => {
+            // Actualizar en base de datos
+            this.s.updateUser(this.currentUserId!, userData).subscribe(
+              (bdResponse: Usuario) => {
+                console.log('✅ Usuario actualizado exitosamente en Auth0 y BD');
+                // Actualizar lista local de usuarios
+                const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
+                if (index !== -1) {
+                  this.usuarios[index] = { ...this.usuarios[index], ...userData };
+                  this.filteredUsuarios = this.usuarios;
+                }
+                this.dialog.closeAll();
+              },
+              (bdError: any) => {
+                console.error('❌ Error al actualizar usuario en BD:', bdError);
+              }
+            );
           },
-          (error) => {
-            console.error('Error al crear el usuario en Auth0:', error);
+          (auth0Error: any) => {
+            console.error('❌ Error al actualizar usuario en Auth0:', auth0Error);
+          }
+        );
+      } else {
+        // Creación de nuevo usuario
+        this.auth0Service.createUser({
+          email: userData.email,
+          password: userData.contraseña,
+          name: userData.nombre,
+          given_name: userData.nombre,
+          family_name: userData.apellidos,
+          user_metadata: {
+            dni: userData.dni,
+            rol: userData.rol,
+            fechaNacimiento: userData.fechaNacimiento
+          }
+        }).subscribe(
+          (auth0Response: any) => {
+            console.log('✅ Usuario creado exitosamente en Auth0');
+
+            const userDataForBD = {
+              ...userData,
+              auth0Id: auth0Response.user_id || auth0Response.id
+            };
+
+            this.s.insertAdmin(userDataForBD).subscribe(
+              (bdResponse: any) => {
+                console.log('✅ Usuario creado exitosamente en BD');
+
+                const newUser: Usuario = {
+                  ...userDataForBD,
+                  id: bdResponse?.id || (this.usuarios.length + 1)
+                };
+
+                this.usuarios.push(newUser);
+                this.filteredUsuarios = this.usuarios;
+                this.dialog.closeAll();
+              },
+              (bdError: any) => {
+                console.error('❌ Error al crear usuario en BD:', bdError);
+              }
+            );
+          },
+          (auth0Error: any) => {
+            console.error('❌ Error al crear usuario en Auth0:', auth0Error);
           }
         );
       }
+    } else {
+      console.warn('⚠️ Formulario inválido. Verifica los campos.');
     }
   }
 
   deleteUser(): void {
     if (this.isEditing && this.currentUserId !== undefined) {
-      this.usuarios = this.usuarios.filter(u => u.id !== this.currentUserId);
-      this.filteredUsuarios = this.usuarios;
-      this.dialog.closeAll();
+      // Primero eliminar de Auth0
+      this.auth0Service.deleteUser(this.currentUserId.toString()).subscribe(
+        (auth0Response: any) => {
+          // Luego eliminar de la base de datos
+          this.s.deleteUser(this.currentUserId!).subscribe(
+            (bdResponse: any) => {
+              console.log('✅ Usuario eliminado exitosamente de Auth0 y BD');
+              // Eliminar de la lista local
+              this.usuarios = this.usuarios.filter(u => u.id !== this.currentUserId);
+              this.filteredUsuarios = this.usuarios;
+              this.dialog.closeAll();
+            },
+            (bdError: any) => {
+              console.error('❌ Error al eliminar usuario de BD:', bdError);
+            }
+          );
+        },
+        (auth0Error: any) => {
+          console.error('❌ Error al eliminar usuario de Auth0:', auth0Error);
+        }
+      );
     }
   }
 
@@ -141,14 +206,13 @@ export class GestionUsuariosComponent implements OnInit {
     const minLength = password?.length >= 8;
 
     if (!minLength) {
-      return { shortPassword: true }; // Error para contraseña demasiado corta
+      return { shortPassword: true };
     }
 
     if (!hasUpperCase || !hasNumber || !hasSpecialChar) {
-      return { weakPassword: true }; // Error para contraseña débil
+      return { weakPassword: true };
     }
 
-    return null; // La contraseña es válida
+    return null;
   }
-
 }

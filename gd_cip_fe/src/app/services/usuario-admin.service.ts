@@ -40,4 +40,10 @@ export class UsuarioAdminService {
   getAll(){
     return this.http.get<Usuario[]>(`${this.urlApi}`)
   }
+  deleteUser(id: number){
+    return this.http.delete(`${this.urlApi}/${id}`);
+  }
+  updateUser(id: number, usuario: Partial<Usuario>){
+    return this.http.put<Usuario>(`${this.urlApi}/${id}`, usuario);
+  }
 }
