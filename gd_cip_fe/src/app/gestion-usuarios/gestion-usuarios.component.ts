@@ -21,6 +21,10 @@ export class GestionUsuariosComponent implements OnInit {
   userForm: FormGroup;
   isEditing: boolean = false;
   currentUserId?: number;
+  showPassword: boolean = false;
+  showRepeatPassword: boolean = false;
+  weakPassword: boolean =  true;
+
 
   constructor(
     private fb: FormBuilder,
@@ -30,7 +34,7 @@ export class GestionUsuariosComponent implements OnInit {
   ) {
     this.userForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      contraseña: ['', Validators.required],
+      contraseña: ['', [Validators.required, this.validatePasswordStrength]],
       repetirContraseña: ['', Validators.required],
       nombre: ['', Validators.required],
       apellidos: ['', Validators.required],
@@ -128,4 +132,23 @@ export class GestionUsuariosComponent implements OnInit {
     const confirmPassword = control.get('repetirContraseña')?.value;
     return password === confirmPassword ? null : { passwordsMismatch: true };
   }
+
+  private validatePasswordStrength(control: AbstractControl): ValidationErrors | null {
+    const password = control.value;
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasNumber = /\d/.test(password);
+    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+    const minLength = password?.length >= 8;
+
+    if (!minLength) {
+      return { shortPassword: true }; // Error para contraseña demasiado corta
+    }
+
+    if (!hasUpperCase || !hasNumber || !hasSpecialChar) {
+      return { weakPassword: true }; // Error para contraseña débil
+    }
+
+    return null; // La contraseña es válida
+  }
+
 }
