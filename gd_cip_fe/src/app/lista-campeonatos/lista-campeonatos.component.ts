@@ -132,6 +132,10 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     console.log(id);
     this.router.navigate(['/menu2'], { queryParams: { id: id.toString() } });
   }
+  navigateToMenuCampeonatoCategorias(id: number): void {
+    console.log(`Redirigiendo a menuCampeonatoCategorias con id: ${id}`);
+    this.router.navigate(['/menu-campeonato-categorias'], { queryParams: { id: id.toString() } });
+  }
 
   loadCampeonato(): void {
     this.CampeonatoService.getCampeonatos().subscribe(campeonatos => {
