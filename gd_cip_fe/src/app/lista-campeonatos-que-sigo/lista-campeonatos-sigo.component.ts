@@ -102,6 +102,26 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     this.likee=!this.likee
    }
 
+
+
+
+   toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
+    if(this.isCampeonatoFav(campeonato)){
+      this.CampeonatoService.deleteFromCampFavs(campeonato)
+      console.log("eliminado", campeonato.tituloCampeonato)
+    } else {
+      this.CampeonatoService.addToCampFavs(campeonato)
+      console.log("añadido", campeonato.tituloCampeonato)
+    }
+   }
+
+   isCampeonatoFav(campeonato: Campeonato): boolean {
+    return this.CampeonatoService.isCampeonatoFav(campeonato)
+   }
+
+
+
+
   ngOnInit(): void {
     console.log('ListaCampeonatosComponent.ngOnInit()');
     this.loadCampeonato();

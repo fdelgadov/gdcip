@@ -4,7 +4,7 @@ import { GlobalService } from './global.service';
 
 export interface UsuarioCIP{
   id: number,
-  CIP: string,
+  cip: string,
   nombre: string
 }
 
@@ -30,6 +30,7 @@ export class UsuarioService {
 
   save(o: UsuarioCIP){
     return this.http.post<UsuarioCIP>(`${this.usuarioCipEp}`, o)
+    
   }
 
   findAll(){

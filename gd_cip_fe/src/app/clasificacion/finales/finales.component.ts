@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-finales',
@@ -6,5 +6,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./finales.component.css']
 })
 export class FinalesComponent {
+  @Input() equipos: any[] = [];
 
+  ngOnInit() {
+    console.log('Equipos en finales:', this.equipos);
+  }
 }
