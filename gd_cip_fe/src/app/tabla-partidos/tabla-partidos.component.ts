@@ -380,6 +380,12 @@ export class TablaPartidosComponent implements OnInit {
             this.matchDates.push({ fecha: this.selectedDate, partidos: [match] });
           }
         }
+        this.matchDates = this.groupMatchesByDate(
+          this.matchDates.flatMap((date) => date.partidos).filter((match) => match.fase === this.gs.Fase.GRUPOS)
+        );
+        this.eliminatoriaDates = this.groupMatchesByDate(
+          this.eliminatoriaDates.flatMap((date) => date.partidos).filter((match) => match.fase > this.gs.Fase.GRUPOS)
+        );
       },
       (error) => {
         console.error('Error al agregar partido:', error);
