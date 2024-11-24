@@ -29,6 +29,8 @@ export class UsuarioAdminService {
     return this.http.post<Usuario>(`${this.urlApi}/login`, v)
   }
 
+  //INSERT -> No especificar id crea una nueva entrada
+  //UPDATE -> Especificar id actualiza la entrada
   insertAdmin(v: any){
     return this.http.post(`${this.urlApi}`, v)
   }
@@ -39,5 +41,9 @@ export class UsuarioAdminService {
 
   getAll(){
     return this.http.get<Usuario[]>(`${this.urlApi}`)
+  }
+
+  deleteById(id: number){
+    return this.http.delete(`${this.urlApi}/${id}`)
   }
 }

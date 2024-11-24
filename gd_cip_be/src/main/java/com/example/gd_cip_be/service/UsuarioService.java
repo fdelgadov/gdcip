@@ -42,4 +42,8 @@ public class UsuarioService {
     public List<Usuario> getAll(){
     	return r.findAll();
     }
+
+    public void deleteById(Long id){
+        r.deleteById(id);
+    }
 }
