@@ -135,6 +135,8 @@ export class TablaPartidosComponent implements OnInit {
     if (totalEquipos < 6) {
       console.log('Ganador único por puntaje, no se generan partidos.');
       this.eliminatoriaPhases = []; // No hay fases en el select
+      this.removeMatchesByPhase(this.gs.Fase.FINAL);
+      this.removeMatchesByPhase(this.gs.Fase.SEMIFINAL);
       return;
     } else if (totalEquipos < 10) {
       faseInicial = this.gs.Fase.SEMIFINAL; // 4 equipos
@@ -142,7 +144,7 @@ export class TablaPartidosComponent implements OnInit {
       faseInicial = this.gs.Fase.CUARTOS; // 8 equipos 
     }
 
-    console.log('Fase inicial:', this.getFaseName(faseInicial));
+    this.eliminateExtraPhases(processedData, faseInicial);
     // Crear partidos para cada fase desde la inicial hasta la final
     while (faseInicial >= this.gs.Fase.FINAL) {
       if (this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
@@ -178,6 +180,13 @@ export class TablaPartidosComponent implements OnInit {
     });
     this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
     this.onDateSelectChange({ target: { value: this.eliminatoriaPhases[0] } } as any);
+
+    this.matchDates = this.groupMatchesByDate(
+      processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS)
+    );
+    this.eliminatoriaDates = this.groupMatchesByDate(
+      processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
+    );
   }
 
   private getFaseName(phase: number): string {
@@ -188,6 +197,40 @@ export class TablaPartidosComponent implements OnInit {
       case this.gs.Fase.FINAL: return 'Final';
       default: return '';
     }
+  }
+
+  private eliminateExtraPhases(processedData: any[], faseInicial: number): void {
+    const fasesActuales = this.eliminatoriaPhases.slice(); // Copia las fases actuales
+    for (const fase of fasesActuales) {
+      const faseNum = this.getFaseValue(fase);
+      if (faseNum > faseInicial) {
+        console.log(`Eliminando fase y partidos de ${fase}`);
+        this.removeMatchesByPhase(faseNum);
+        this.eliminatoriaPhases = this.eliminatoriaPhases.filter(
+          (f) => f !== fase
+        ); // Eliminar la fase del select
+      }
+    }
+  }
+
+  removeMatchesByPhase(phase: number): void {
+    const partidosIds = this.eliminatoriaDates
+      .flatMap((date) => date.partidos)
+      .filter((partido) => partido.fase === phase)
+      .map((partido) => partido.id)
+      .filter((id) => id !== undefined);
+
+    partidosIds.forEach((partidoId) => {
+      this.partidosService.deletePartido(partidoId as number).subscribe(
+        () => {
+          console.log(`Partido con ID ${partidoId} eliminado de la base de datos.`);
+          this.loadMatches();
+        },
+        (error) => {
+          console.error(`Error eliminando partido con ID ${partidoId}:`, error);
+        }
+      );
+    });
   }
 
   // Método para remover la fecha seleccionada y los partidos asociados
@@ -395,6 +438,7 @@ export class TablaPartidosComponent implements OnInit {
     this.gs.partidoId = match.id || 0
     this.gs.partidoFutbolDTO = match
     this.editarResultadoComponent?.ngOnInit()
+    console.log(this.selectedEliminatoriaPhase)
 
     console.log("Partido", this.gs.partidoFutbolDTO)
 
