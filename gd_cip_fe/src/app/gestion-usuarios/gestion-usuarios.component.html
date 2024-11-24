@@ -16,14 +16,6 @@
           </button>
       </div>
   </div>
-
-  <p class="text-muted">Total: {{ filteredUsuarios.length }}</p>
-  <ul class="list-group">
-      <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" *ngFor="let usuario of filteredUsuarios" (click)="openEditUserDialog(usuario)">
-          <span>{{ usuario.nombre }} {{ usuario.apellidos }}</span>
-          <span class="badge bg-primary rounded-pill">{{ usuario.rol }}</span>
-      </li>
-  </ul>
 </div>
 
 <!-- Modal para Añadir/Editar Usuario -->

@@ -4,8 +4,9 @@ import { GlobalService } from './global.service';
 
 export interface UsuarioCIP{
   id: number,
-  CIP: string,
-  nombre: string
+  cip: string,
+  nombre: string,
+  capitulo?: string,
 }
 
 @Injectable({
@@ -30,6 +31,7 @@ export class UsuarioService {
 
   save(o: UsuarioCIP){
     return this.http.post<UsuarioCIP>(`${this.usuarioCipEp}`, o)
+    
   }
 
   findAll(){

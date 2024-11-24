@@ -2,6 +2,7 @@ import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core'
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Auth0Service } from '../auth0.service';
+import { Auth0Service } from '../auth0.service';
 import { UsuarioAdminService } from '../services/usuario-admin.service';
 import { Usuario } from '../services/usuario-admin.service';
 
@@ -29,6 +30,7 @@ export class GestionUsuariosComponent implements OnInit {
     private fb: FormBuilder,
     private dialog: MatDialog,
     private s: UsuarioAdminService,
+    private auth0Service: Auth0Service
     private auth0Service: Auth0Service
   ) {
     this.userForm = this.fb.group({
@@ -69,6 +71,7 @@ export class GestionUsuariosComponent implements OnInit {
 
   saveUser(): void {
     if (this.userForm.valid) {
+      const { repetirContraseña, ...userData } = this.userForm.value;
       const { repetirContraseña, ...userData } = this.userForm.value;
 
       if (this.isEditing && this.currentUserId !== undefined) {

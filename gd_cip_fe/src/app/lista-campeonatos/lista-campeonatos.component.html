@@ -83,23 +83,22 @@
                             </button>
 
                         </div>
+                        
                         <div *ngIf="true" class="col">
-                            <div class="container-buttons-card">
-								<button class="favorite" (click)="like()">
-									<i
-										class="fa-regular fa-heart"
-										id="favorite-regular"
-                                        *ngIf="!likee"
-									></i>
-									<i
-										class="fa-solid fa-heart"
-										id="added-favorite.active"
-                                        *ngIf="likee"
-									></i>
-								</button>
+                            <div class="container-buttons-card d-inline-block">
+								<button class="favorite" (click)="toggleFavCamp(campeonato) ">
+                                    <i
+                                        class="fa-regular fa-heart"
+                                        id="favorite-regular"
+                                        *ngIf="!isCampeonatoFav(campeonato)"
+                                    ></i>
+                                    <i
+                                        class="fa-solid fa-heart"
+                                        id=".active"
+                                        *ngIf="isCampeonatoFav(campeonato)"
+                                    ></i>
+                                </button>
 							</div>
-                        </div>
-                        <div *ngIf="true" class="col">
                             <div *ngIf="campeonato.tipoCampeonato == 1"  class="d-inline-block">
                                 <img class="mr-3"  src="../../assets/iconoFutbol.png" alt="Fútbol" width="25" height="25">
                             </div>
@@ -136,7 +135,7 @@
             <ul class="list-group list-group-flush list-group-item-action m-3">
                 <div *ngFor="let campeonatoCategorias of filteredCampeonatosWithCategories; let i = index">
                     <div class="row">
-                        <div class="col-9">
+                        <div class="col-8">
                             <button (click)="navigateToMenu2(campeonatoCategorias.id || 0)" type="button"
                                 class="list-group-item list-group-item-action ">
                                 <img src="../../assets/logoEquipo.jpg" class="mr-3" width="40" height="40">
@@ -145,11 +144,11 @@
                             </button>
 
                         </div>
-                        <div *ngIf="true" class="col-3">
+                        <div *ngIf="true" class="col-4">
                             <img class="mr-3" src="../../assets/iconoCategorias.png" alt="Fútbol" width="25"
                             height="25">                            
                             <button type="button" class="btn btn-success m-2 "
-                                (click)="null"><svg xmlns="http://www.w3.org/2000/svg"
+                                (click)="openEditCampeonatoWithCategoriesDialog(campeonatoCategorias)"><svg xmlns="http://www.w3.org/2000/svg"
                                     width="16" height="16" fill="currentColor" class="bi bi-brush-fill"
                                     viewBox="0 0 16 16">
                                     <path
@@ -271,6 +270,9 @@
                         </button>
 
                         <button *ngIf="isEditing" type="button" class="btn btn-danger" (click)="deleteCampeonato()">
+                            Eliminar
+                        </button>
+                        <button *ngIf="isEditingWithCategories" type="button" class="btn btn-danger" (click)="deleteCampeonatoCategorias()">
                             Eliminar
                         </button>
                     </div>

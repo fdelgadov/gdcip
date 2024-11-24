@@ -24,8 +24,11 @@ export interface Campeonato {
 @Injectable({
   providedIn: 'root'
 })
+
 export class CampeonatoService {
   private campeonatoUrl = this.gs.rootPath + '/campeonato'; // Deberías obtener esta URL de tu servicio global o directamente en el constructor
+  private campeonatoFavUrl = this.gs.rootPath + '/campeonatoFavs';
+  private CampeonatosFavoritosList: Campeonato [] = []
 
   constructor(
     private http: HttpClient,
@@ -82,4 +85,38 @@ export class CampeonatoService {
 
     return res
   }
+
+  isCampeonatoFav(campeonato: Campeonato): boolean {
+    return this.CampeonatosFavoritosList.some(cmpfav => cmpfav.id === campeonato.id)
+  }
+
+  deleteFromCampFavs(campeonato: Campeonato): void {
+    const index = this.CampeonatosFavoritosList.findIndex(cmpfav => cmpfav.id === campeonato.id)
+    if(index !== -1){
+      this.CampeonatosFavoritosList.splice(index, 1)
+      console.log('campeonato ELIMINADO de favs ', campeonato.tituloCampeonato)
+      console.log(this.CampeonatosFavoritosList)
+    }
+  }
+  
+  addToCampFavs(campeonato: Campeonato): void {
+    this.CampeonatosFavoritosList.push(campeonato)
+    console.log('campeonato AÑADIDO a favs ', campeonato.tituloCampeonato)
+    console.log(this.CampeonatosFavoritosList)
+  }
+
+  // addToCampFavs2(o: Campeonato): Observable<Campeonato>{
+  //   return this.http.post<Campeonato>(`${this.campeonatoFavUrl}`, o)
+  //   console.log("añadido")
+  // }
+
+  // deleteFromCampFavs2(id: number): Observable<void>{
+  //   const index = this.CampeonatosFavoritosList.findIndex(campeonato => campeonato.id === campeonato.id)
+  //   if(index !== -1){
+  //     return this.http.delete<void>(`${this.CampeonatosFavoritosList}/${id}`)
+  //   }
+  // }
+
+
+
 }
