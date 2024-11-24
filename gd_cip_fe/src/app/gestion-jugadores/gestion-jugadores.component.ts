@@ -53,6 +53,18 @@ export class GestionJugadoresComponent implements OnInit {
     { label: 'Defensa', value: 'defensa' },
     { label: 'Portero', value: 'portero' }
   ];
+  // Lista de capítulos
+  capitulos = [
+    { label: 'SISTEMAS E INFORMATICA', value: 'SISTEMAS E INFORMATICA' },
+    { label: 'ELECTRONICA', value: 'ELECTRONICA' },
+    { label: 'GEOLOGICA GEOFISICA Y MINAS', value: 'GEOLOGICA GEOFISICA Y MINAS' },
+    { label: 'INDUSTRIAL', value: 'INDUSTRIAL' },
+    { label: 'CIVIL', value: 'CIVIL' },
+    { label: 'S/CAPITULO', value: 'S/CAPITULO' },
+    { label: 'AGRONOMICA', value: 'AGRONOMICA' },
+    { label: 'MECANICA ELECTRICA', value: 'MECANICA ELECTRICA' },
+    { label: 'QUIMICA', value: 'QUIMICA' }
+  ];
 
   selectedPlayer: any;
 
@@ -90,6 +102,7 @@ export class GestionJugadoresComponent implements OnInit {
       document: [''],
       birthDate: [''],
       phone: [''],
+      capitulo: [''],
       email: ['', [Validators.required, Validators.email]],  // Añadir email al formulario
       equipoID: [null, Validators.required]  // Añadir equipoID al formulario
      
@@ -102,15 +115,8 @@ export class GestionJugadoresComponent implements OnInit {
     this.loadPlayers();
     this.loadEquipos();
   }
-    // Convertir archivo Excel a CSV y procesar
   
-    onConvertToCsv(): void {
-    if (this.csvContent) {
-      //this.processCsvData(this.csvContent);
-    } else {
-      alert('Por favor, suba un archivo Excel primero.');
-    }
-  }
+   
 
   // Manejar la selección del archivo
   onFileSelected(event: Event): void {
@@ -145,72 +151,32 @@ export class GestionJugadoresComponent implements OnInit {
       alert('No se ha seleccionado ningún archivo para subir.');
     }
   }
-  
+  // Este método se ejecuta cuando el codCIP cambia
+  onCodCIPChange() {
+    const codCIP = this.playerForm.get('codCIP')?.value;
 
- // Leer archivo Excel y convertirlo a CSV
- /*
- readExcelFile(file: File): void {
-  const reader = new FileReader();
-  reader.onload = (e: ProgressEvent<FileReader>) => {
-    const data = new Uint8Array(e.target?.result as ArrayBuffer);
-    const workbook = XLSX.read(data, { type: 'array' });
-    const sheetName = workbook.SheetNames[0];
-    const worksheet = workbook.Sheets[sheetName];
-
-    this.csvContent = XLSX.utils.sheet_to_csv(worksheet, { FS: ',', RS: '\n', strip: true });
-    console.log('Contenido CSV:', this.csvContent);
-  };
-  reader.readAsArrayBuffer(file);
-}
-  
-
-processCsvData(csvData: string): void {
-  const rows = csvData.split('\n');
-  const headers = rows[0].split(',').map((header) => header.trim());
-  const usuarios: UsuarioCIP[] = [];
-
-  for (let i = 1; i < rows.length; i++) {
-    const row = rows[i];
-
-    // Extraer el primer campo hasta la primera coma
-    const firstCommaIndex = row.indexOf(',');
-    const cip = row.substring(0, firstCommaIndex).trim();
-
-    // Extraer el segundo campo (COLEGIADO) hasta la segunda coma
-    const secondCommaIndex = row.indexOf(',', firstCommaIndex + 1);
-    const colegiado = row.substring(firstCommaIndex + 1, secondCommaIndex).replace(/"/g, '').trim();
-
-    // Validar que los campos existan
-    if (cip && colegiado) {
-      usuarios.push({
-        id: 0, // ID asignado automáticamente
-        cip,
-        nombre: colegiado,
-      });
-    } else {
-      console.warn(`Fila inválida en índice ${i}: No se pudieron extraer los campos 'CIP' o 'COLEGIADO'`);
+    if (codCIP) {
+      // Llamamos al servicio para obtener los datos del usuario según el CIP
+      this.usuarioService.findByCip(codCIP).subscribe(
+        (usuario: UsuarioCIP) => {
+          if (usuario) {
+            // Si encontramos un usuario con ese CIP, autocompletamos el nombre
+            this.playerForm.get('name')?.setValue(usuario.nombre);
+          }
+        },
+        (error) => {
+          console.error('Error al obtener el usuario CIP:', error);
+        }
+      );
     }
   }
 
-  console.log('Usuarios CIP a crear:', usuarios);
-  this.createUsuarios(usuarios);
-}
+  // Llamamos a onCodCIPChange cuando el codCIP cambia
+  onCodCIPInput() {
+    this.onCodCIPChange();
+  }
 
 
-  // Crear usuarios CIP
-  createUsuarios(usuarios: UsuarioCIP[]): void {
-    usuarios.forEach((usuario) => {
-      this.usuarioService.save(usuario).subscribe(
-        (response) => {
-          console.log('Usuario creado:', response);
-        },
-        (error) => {
-          console.error('Error al crear usuario:', error);
-        }
-      );
-    });
-  }  
-*/
 // Leer archivo Excel y procesar datos directamente
 readExcelFile(file: File): void {
   const reader = new FileReader();
@@ -383,6 +349,7 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
   }
 
   closeDialog(): void {
+    this.selectedFile = null;
     this.dialog.closeAll();
   }
 
