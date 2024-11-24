@@ -37,30 +37,30 @@
                 <i class="bi bi-upload"></i> Cargar Jugadores - UsuarioCIP
             </button>
         </div>
-        
+
     </div>
     <ng-template #fileUploadDialog>
         <div class="custom-file-upload-dialog">
             <h2 class="custom-dialog-title">Subir archivo Excel</h2>
             <p class="text-danger">
-                Por favor, suba un archivo Excel con las columnas <strong>cip</strong> y <strong>nombre</strong> en minúsculas. 
-                Nota: el campo <strong>nombre</strong> no debe contener comas.
-              </p>
-            <form (ngSubmit)="onConvertToCsv()">
-              <div class="custom-form-group">
+                Por favor, suba un archivo Excel con las columnas <strong>II</strong> y <strong>COLEGIADO</strong>.
+
+            </p>
+            <div class="custom-form-group">
                 <label for="file" class="custom-form-label">Archivo</label>
                 <input type="file" id="file" (change)="onFileSelected($event)" class="custom-form-control" required />
-                  
             </div>
-          
-              <div class="custom-form-group">                
-                <button (click)="uploadFile()" class="custom-btn custom-btn-success mt-3" [disabled]="!selectedFile">Subir Archivo</button>    
+            <div class="custom-form-group">
+                <button (click)="uploadFile()" class="custom-btn custom-btn-success mt-3"
+                    [disabled]="!selectedFile">Subir Archivo
+                </button>
+                <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3">
+                    Cancelar
+                </button>
             </div>
-            </form>          
-            
-          </div>
+        </div>
     </ng-template>
-    
+
     <!-- Popup de Confirmación de Guardar -->
     <app-confirmation-popup #confirmationPopup class="popup-overlay"
         [message]="'¿Estás seguro de que deseas guardar los cambios?'" (confirmAction)="onConfirmSave()"
@@ -72,25 +72,26 @@
         [message]="'¿Estás seguro de que deseas eliminar este jugador?'" (confirmAction)="onConfirmDelete()"
         (cancelAction)="onCancelDelete()">
     </app-confirmation-popup>
-    
+
     <div class="row">
         <table mat-table [dataSource]="dataSource" class="demo-table mat-mdc-table mat-elevation-z8">
-            
+
             <ng-container matColumnDef="name">
                 <th mat-header-cell *matHeaderCellDef> LISTADO DE JUGADORES </th>
-                <td mat-cell *matCellDef="let player" (click)="openEditPlayerDialog(player)" class="clickable name-cell">
+                <td mat-cell *matCellDef="let player" (click)="openEditPlayerDialog(player)"
+                    class="clickable name-cell">
                     <span class="player-name">{{ player.name }}</span>
                     <mat-icon class="view-icon">visibility</mat-icon>
                 </td>
             </ng-container>
-            
+
             <tr mat-header-row *matHeaderRowDef="['name']"></tr>
             <tr mat-row *matRowDef="let player; columns: ['name'];" (click)="openEditPlayerDialog(player)"></tr>
         </table>
-        
+
         <mat-paginator class="mat-paginator" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
     </div>
-    
+
 
     <!-- Dialog Template -->
     <ng-template #playerDialog class="modal" tabindex="-1">
@@ -117,7 +118,7 @@
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="codCIP">COD. CIP / COD. INVITADO *</label>
-                                <input id="codCIP" type="number" class="form-control" formControlName="codCIP" />
+                                <input id="codCIP" type="number" class="form-control" formControlName="codCIP" (input)="onCodCIPInput()"/>
                                 <div *ngIf="playerForm.get('codCIP')?.invalid && playerForm.get('codCIP')?.touched"
                                     class="text-danger">
                                     Campo obligatorio.
@@ -165,7 +166,16 @@
                                 </div>
                             </div>
                         </div>
-
+                        <!-- Campo Capítulo con ng-select -->
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label for="capitulo">Capítulo</label>
+                                <ng-select class="w-100" [items]="capitulos" bindLabel="label" bindValue="value"
+                                    formControlName="capitulo" placeholder="Selecciona un capítulo"
+                                    [searchable]="false">
+                                </ng-select>
+                            </div>
+                        </div>
                         <div class="form-row">
                             <div class="form-group col-md-12">
                                 <label for="equipoID">Equipo *</label>
@@ -192,7 +202,7 @@
                         </button>
                         <button type="button" class="btn btn-success" (click)="savePlayer()">
                             {{ isEditing ? "Actualizar" : "Guardar" }}
-                        </button> 
+                        </button>
                     </div>
                 </div>
             </div>
