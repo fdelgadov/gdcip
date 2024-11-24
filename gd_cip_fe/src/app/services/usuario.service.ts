@@ -5,7 +5,8 @@ import { GlobalService } from './global.service';
 export interface UsuarioCIP{
   id: number,
   cip: string,
-  nombre: string
+  nombre: string,
+  capitulo?: string,
 }
 
 @Injectable({
