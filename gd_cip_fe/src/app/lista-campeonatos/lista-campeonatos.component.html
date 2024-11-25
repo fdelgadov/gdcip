@@ -136,7 +136,7 @@
                 <div *ngFor="let campeonatoCategorias of filteredCampeonatosWithCategories; let i = index">
                     <div class="row">
                         <div class="col-8">
-                            <button (click)="navigateToMenu2(campeonatoCategorias.id || 0)" type="button"
+                            <button (click)="navigateToMenuCampeonatoCategorias(campeonatoCategorias.id || 0)" type="button"
                                 class="list-group-item list-group-item-action ">
                                 <img src="../../assets/logoEquipo.jpg" class="mr-3" width="40" height="40">
                                 {{campeonatoCategorias.tituloCampeonato}}

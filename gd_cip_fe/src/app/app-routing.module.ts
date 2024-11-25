@@ -31,6 +31,7 @@ import { ClasificacionVoleyComponent } from './clasificacion-voley/clasificacion
 import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
 import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
 import { AuthGuard } from './auth.guard';
+import { MenuCampeonatoCategoriasComponent } from './menu-campeonato-categorias/menu-campeonato-categorias.component';
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent, canActivate: [AuthGuard]},
   { path: 'crear-campeonato', component: CrearCampeonatoComponent, canActivate: [AuthGuard]},
@@ -61,6 +62,7 @@ const routes: Routes = [
   { path: 'partidos-voley', component: TablaPartidosVoleyComponent, canActivate: [AuthGuard]},
   { path: 'clasificacion-voley', component: ClasificacionVoleyComponent, canActivate: [AuthGuard]},
   { path: 'Team-Voley', component: EqvoleyVistaComponent, canActivate: [AuthGuard]},
+  { path: 'menu-campeonato-categorias', component: MenuCampeonatoCategoriasComponent, canActivate: [AuthGuard]},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
   { path: 'editar-resultado-voley', component: EditarResultadoVoleyComponent },
 ];
