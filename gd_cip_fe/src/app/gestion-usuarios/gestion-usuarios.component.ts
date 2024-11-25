@@ -2,7 +2,6 @@ import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core'
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Auth0Service } from '../auth0.service';
-import { Auth0Service } from '../auth0.service';
 import { UsuarioAdminService } from '../services/usuario-admin.service';
 import { Usuario } from '../services/usuario-admin.service';
 
@@ -13,7 +12,6 @@ import { Usuario } from '../services/usuario-admin.service';
 })
 export class GestionUsuariosComponent implements OnInit {
   @ViewChild('userDialog') userDialog!: TemplateRef<any>;
-
   @Input() esAdministrador: boolean = true;
 
   usuarios: Usuario[] = [];
@@ -30,7 +28,6 @@ export class GestionUsuariosComponent implements OnInit {
     private fb: FormBuilder,
     private dialog: MatDialog,
     private s: UsuarioAdminService,
-    private auth0Service: Auth0Service
     private auth0Service: Auth0Service
   ) {
     this.userForm = this.fb.group({
@@ -65,13 +62,15 @@ export class GestionUsuariosComponent implements OnInit {
   openEditUserDialog(usuario: Usuario): void {
     this.isEditing = true;
     this.currentUserId = usuario.id;
-    this.userForm.patchValue({ ...usuario, repetirContraseña: usuario.contraseña });
+    this.userForm.patchValue({
+      ...usuario,
+      repetirContraseña: usuario.contraseña
+    });
     this.dialog.open(this.userDialog);
   }
 
   saveUser(): void {
     if (this.userForm.valid) {
-      const { repetirContraseña, ...userData } = this.userForm.value;
       const { repetirContraseña, ...userData } = this.userForm.value;
 
       if (this.isEditing && this.currentUserId !== undefined) {
@@ -88,11 +87,15 @@ export class GestionUsuariosComponent implements OnInit {
           }
         }).subscribe(
           (auth0Response: any) => {
-            // Actualizar en base de datos
-            this.s.updateUser(this.currentUserId!, userData).subscribe(
-              (bdResponse: Usuario) => {
+            // Usar insertAdmin con ID para actualización
+            const updateData = {
+              ...userData,
+              id: this.currentUserId
+            };
+
+            this.s.insertAdmin(updateData).subscribe(
+              (response: any) => {
                 console.log('✅ Usuario actualizado exitosamente en Auth0 y BD');
-                // Actualizar lista local de usuarios
                 const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
                 if (index !== -1) {
                   this.usuarios[index] = { ...this.usuarios[index], ...userData };
@@ -100,14 +103,10 @@ export class GestionUsuariosComponent implements OnInit {
                 }
                 this.dialog.closeAll();
               },
-              (bdError: any) => {
-                console.error('❌ Error al actualizar usuario en BD:', bdError);
-              }
+              (error) => console.error('❌ Error al actualizar usuario en BD:', error)
             );
           },
-          (auth0Error: any) => {
-            console.error('❌ Error al actualizar usuario en Auth0:', auth0Error);
-          }
+          (error) => console.error('❌ Error al actualizar usuario en Auth0:', error)
         );
       } else {
         // Creación de nuevo usuario
@@ -126,32 +125,22 @@ export class GestionUsuariosComponent implements OnInit {
           (auth0Response: any) => {
             console.log('✅ Usuario creado exitosamente en Auth0');
 
-            const userDataForBD = {
-              ...userData,
-              auth0Id: auth0Response.user_id || auth0Response.id
-            };
-
-            this.s.insertAdmin(userDataForBD).subscribe(
-              (bdResponse: any) => {
+            // Usar insertAdmin sin ID para creación
+            this.s.insertAdmin(userData).subscribe(
+              (response: any) => {
                 console.log('✅ Usuario creado exitosamente en BD');
-
                 const newUser: Usuario = {
-                  ...userDataForBD,
-                  id: bdResponse?.id || (this.usuarios.length + 1)
+                  ...userData,
+                  id: response?.id || (this.usuarios.length + 1)
                 };
-
                 this.usuarios.push(newUser);
                 this.filteredUsuarios = this.usuarios;
                 this.dialog.closeAll();
               },
-              (bdError: any) => {
-                console.error('❌ Error al crear usuario en BD:', bdError);
-              }
+              (error) => console.error('❌ Error al crear usuario en BD:', error)
             );
           },
-          (auth0Error: any) => {
-            console.error('❌ Error al crear usuario en Auth0:', auth0Error);
-          }
+          (error) => console.error('❌ Error al crear usuario en Auth0:', error)
         );
       }
     } else {
@@ -163,24 +152,19 @@ export class GestionUsuariosComponent implements OnInit {
     if (this.isEditing && this.currentUserId !== undefined) {
       // Primero eliminar de Auth0
       this.auth0Service.deleteUser(this.currentUserId.toString()).subscribe(
-        (auth0Response: any) => {
-          // Luego eliminar de la base de datos
-          this.s.deleteUser(this.currentUserId!).subscribe(
-            (bdResponse: any) => {
+        () => {
+          // Luego eliminar de la base de datos usando tu servicio existente
+          this.s.deleteById(this.currentUserId!).subscribe(
+            () => {
               console.log('✅ Usuario eliminado exitosamente de Auth0 y BD');
-              // Eliminar de la lista local
               this.usuarios = this.usuarios.filter(u => u.id !== this.currentUserId);
               this.filteredUsuarios = this.usuarios;
               this.dialog.closeAll();
             },
-            (bdError: any) => {
-              console.error('❌ Error al eliminar usuario de BD:', bdError);
-            }
+            (error) => console.error('❌ Error al eliminar usuario de BD:', error)
           );
         },
-        (auth0Error: any) => {
-          console.error('❌ Error al eliminar usuario de Auth0:', auth0Error);
-        }
+        (error) => console.error('❌ Error al eliminar usuario de Auth0:', error)
       );
     }
   }
