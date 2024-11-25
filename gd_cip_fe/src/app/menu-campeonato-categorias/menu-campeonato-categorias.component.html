@@ -110,6 +110,9 @@
     <!--LISTA DE CAMPEONATOS-->
     <div class="row mt-3">
         <h3>Campeonatos:</h3>
+        <button type="button" class="btn btn-success" (click)="openAddCampeonatoDialog()">
+            Crear Campeonato
+        </button>
         <ul class="list-group list-group-flush list-group-item-action m-3">
             <div *ngFor="let campeonato of filteredCampeonatos; let i = index">
                 <div class="row">
@@ -122,7 +125,7 @@
                         </button>
 
                     </div>
-                    <!--
+                    
                     <div *ngIf="true" class="col-1 mt-2">
                         <div class="container-buttons-card">
                             <button class="favorite" (click)="like()">
@@ -139,7 +142,7 @@
                             </button>
                         </div>
                     </div>
-                    -->
+                    
                     <div *ngIf="true" class="col-3">
                         <div *ngIf="campeonato.tipoCampeonato == 1"  class="d-inline-block">
                             <img class="mr-3"  src="../../assets/iconoFutbol.png" alt="Fútbol" width="25" height="25">
@@ -290,7 +293,7 @@
                     </div>
                 </div>
             </ng-template>
-            
+
     <span class="placeholder bg-success" style="width: 100%;"></span>
     <div class="row mt-3">
         <h3>Mensajes</h3>
