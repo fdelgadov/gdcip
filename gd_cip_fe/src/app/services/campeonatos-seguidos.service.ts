@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
 export interface CampeonatosSeguidos {
-  id: number,
+  id?: number,
   campeonatoId: number,
   usuarioCipId: number,
 }
@@ -20,6 +20,10 @@ export class CampeonatosSeguidosService {
     private http: HttpClient,
   ) { }
 
+  getCampeonatosSeguidos(): Observable<CampeonatosSeguidos[]> {
+    return this.http.get<CampeonatosSeguidos[]>(`${this.enpoint}/1`);
+  }
+
   findByUsuarioCip(id: number): Observable<CampeonatosSeguidos[]>{
     return this.http.get<CampeonatosSeguidos[]>(`${this.enpoint}/${id}`)
   }
@@ -28,7 +32,7 @@ export class CampeonatosSeguidosService {
     return this.http.post<CampeonatosSeguidos>(`${this.enpoint}`, o)
   }
 
-  deleteById(id: number): Observable<void>{
+  deleteById(id: number | undefined): Observable<void>{
     return this.http.delete<void>(`${this.enpoint}/${id}`)
   }
 
@@ -36,5 +40,9 @@ export class CampeonatosSeguidosService {
     return this.http.delete<void>(`${this.enpoint}`, {
       body: id_
     })
+  }
+
+  isCampeonatoFav(o: CampeonatosSeguidos): boolean {
+    return true
   }
 }
