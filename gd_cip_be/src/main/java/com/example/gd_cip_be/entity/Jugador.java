@@ -44,4 +44,7 @@ public class Jugador {
     
     @Column(name = "jugFamiliarCIP")
     private String codFam;
+
+    @Column(name = "jugCapitulo")
+    private String capitulo;
 }
