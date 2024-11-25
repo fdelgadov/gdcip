@@ -10,6 +10,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CampeonatoService, Campeonato } from '../services/campeonato.service';
+import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../services/campeonatos-seguidos.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
@@ -34,6 +35,8 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   nombreCamp = 'Vacio';
 
   campeonatos: Campeonato[] = [];
+  campeonatosSeguidos: CampeonatosSeguidos[] = [];
+  filteredCampeonatosFavs: Campeonato[] = [];
   filteredCampeonatos: Campeonato[] = [];
   searchTerm: string = '';
   filteredEquipos: Equipo[] = [];
@@ -58,6 +61,7 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     private router: Router,
     private equipoService: EquipoService,
     private CampeonatoService: CampeonatoService,
+    private CampeonatosSeguidosService: CampeonatosSeguidosService,
     private route: ActivatedRoute,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private partidoService: PartidosService
@@ -106,18 +110,30 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
 
 
    toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
-    if(this.isCampeonatoFav(campeonato)){
-      this.CampeonatoService.deleteFromCampFavs(campeonato)
-      console.log("eliminado", campeonato.tituloCampeonato)
-    } else {
-      this.CampeonatoService.addToCampFavs(campeonato)
-      console.log("añadido", campeonato.tituloCampeonato)
-    }
-   }
+    
+    const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: 1};
+    console.log('Creando nuevo campeonato fav con datos:', newCampeonatoSeguido);
 
-   isCampeonatoFav(campeonato: Campeonato): boolean {
-    return this.CampeonatoService.isCampeonatoFav(campeonato)
-   }
+    if(this.isCampeonatoFav(campeonato)){
+      const currentCampFav = this.campeonatosSeguidos.find(campSeg => campSeg.campeonatoId === campeonato.id)
+      
+      this.CampeonatosSeguidosService.deleteById(currentCampFav?.id).subscribe(() => {
+        console.log('Campeonato eliminado con éxito',currentCampFav);
+        this.loadCampeonatosSeguidos();
+      })
+    } else {
+      this.CampeonatosSeguidosService.save(newCampeonatoSeguido).subscribe(() => {
+        this.loadCampeonatosSeguidos();
+        console.log('Campeonato fav agregado');
+    })
+    }
+  }
+  
+
+  isCampeonatoFav(campeonato: Campeonato): boolean {
+    const exists = this.campeonatosSeguidos.some(campSeg => campSeg.campeonatoId === campeonato.id);
+    return exists
+  }
 
 
 
@@ -126,6 +142,7 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     console.log('ListaCampeonatosComponent.ngOnInit()');
     this.loadCampeonato();
     this.loadEquipos();
+    this.loadCampeonatosSeguidos();
   }
 
   ngOnDestroy(): void {
@@ -149,6 +166,16 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
       console.log(this.desplegablesCampeonatos);
       this.filteredCampeonatos = campeonatos;
     });
+  }
+
+  loadCampeonatosSeguidos(): void {
+    this.CampeonatosSeguidosService.getCampeonatosSeguidos().subscribe(campeonatosSeguidos => {
+      console.log(campeonatosSeguidos);
+      this.campeonatosSeguidos = campeonatosSeguidos;
+//por terminarrr
+    });
+
+
   }
 
   loadEquipos(): void {
@@ -285,6 +312,14 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
         .toLowerCase()
         .includes(this.searchTerm.toLowerCase())
     );
+  }
+
+  filterCampeonatosFavortios(): void {
+    console.log('Término de búsqueda:', this.searchTerm);
+
+    this.filteredCampeonatosFavs = this.campeonatos.filter((campeonato) => 
+      campeonato.id === 1)
+    
   }
 
   filterEquipos(): void {
