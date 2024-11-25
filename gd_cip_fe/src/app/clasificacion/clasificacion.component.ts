@@ -39,7 +39,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
    equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
    equiposEnCampeonato: Equipo[] = [];
 
-  equipos!: Map<number, string>
+  equipos!: Map<number, string> 
   destroy$ = new Subject<void>()
 
   constructor(
@@ -76,13 +76,12 @@ loadClasificacionDataNuevo(): void {
           const data = this.processClasificacionData(equipos, clasificacion);
           this.allTeamsDataSource = data.allTeamsDataSource;
           this.groups = data.groups;
-          if(this.equiposEnCampeonato.length <= 4){
-            this.extraerEquiposFinales();
-          }else if(this.equiposEnCampeonato.length > 4 && this.equiposEnCampeonato.length <= 8){
+          //console.log("Lista de equipos", equipos.length)
+          if(equipos.length > 5 && equipos.length <= 10){
             this.extraerEquiposSemifinales();
-          }else if(this.equiposEnCampeonato.length > 8 && this.equiposEnCampeonato.length <= 12){
+          }else if(equipos.length > 10 && equipos.length <= 20){
             this.extraerEquiposCuartos();
-          }else if(this.equiposEnCampeonato.length > 12){
+          }else if(equipos.length > 20){
             this.extraerEquiposOctavos();
           }
         },
@@ -188,15 +187,14 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
   }
 
 
-  extraerEquiposFinales(): void {
-    // Extraemos los 2 primeros equipos de cada grupo
+  /*extraerEquiposFinales(): void {
     this.topTeamsPerGroup = this.groups.map(group => ({
       groupName: group.name,
       teams: group.teams.slice(0, 1),
     }));
     this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams); 
     console.log('Equipos clasificados finales:', this.equiposClasificados);
-  }
+  }*/
 
   extraerEquiposSemifinales(): void {
     this.topTeamsPerGroup = this.groups.map(group => ({

@@ -34,6 +34,7 @@ export class InicioMenu2Component implements OnInit {
   equiposEnGrupos: any[] = []
 
   equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
+
   private destroy$ = new Subject<void>()
 
   numeroSeguidores = "125";
@@ -58,6 +59,8 @@ export class InicioMenu2Component implements OnInit {
         this.equipos = data
         this.equiposEnGrupos = this.getEquiposEnGrupos(5)
       })
+
+      //console.log('Equipos de este campeonato', this.equipos)
   }
 
   // Función para dividir los equipos en grupos
