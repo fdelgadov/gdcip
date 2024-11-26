@@ -80,3 +80,6 @@
     display: block;
     color: red;
   }
+  button {
+    z-index: 10;
+}
