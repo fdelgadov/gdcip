@@ -136,4 +136,37 @@ export class Auth0Service {
       })
     );
   }
+  // Obtener un usuario por ID
+getUserById(userId: string): Observable<Auth0User> {
+  return this.getAccessToken().pipe(
+    switchMap(token => {
+      const headers = this.getHeaders(token);
+      return this.http.get<Auth0User>(
+        `${this.managementApiUrl}/users/${userId}`,
+        { headers }
+      );
+    }),
+    catchError(error => {
+      console.error('Error obteniendo usuario:', error);
+      return throwError(() => new Error('Error al obtener el usuario'));
+    })
+  );
+}
+
+// O puedes usar el email del usuario si está disponible:
+getUserByEmail(email: string): Observable<Auth0User[]> {
+  return this.getAccessToken().pipe(
+    switchMap(token => {
+      const headers = this.getHeaders(token);
+      return this.http.get<Auth0User[]>(
+        `${this.managementApiUrl}/users?q=email:${email}&search_engine=v3`,
+        { headers }
+      );
+    }),
+    catchError(error => {
+      console.error('Error obteniendo usuario por email:', error);
+      return throwError(() => new Error('Error al obtener el usuario por email'));
+    })
+  );
+}
 }

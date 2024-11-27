@@ -23,6 +23,8 @@ export class GestionUsuariosComponent implements OnInit {
   showPassword: boolean = false;
   showRepeatPassword: boolean = false;
   weakPassword: boolean = true;
+  userRole: string | null = null; // Rol del usuario logueado
+
 
   constructor(
     private fb: FormBuilder,
@@ -42,8 +44,16 @@ export class GestionUsuariosComponent implements OnInit {
     }, { validators: this.passwordsMatchValidator });
   }
 
+
   ngOnInit(): void {
     this.loadUsuarios();
+    const userEmail = 'evargasstitch2@gmail.com';
+    this.auth0Service.getUserByEmail(userEmail).subscribe(users => {
+      if (users.length > 0) {
+        const user = users[0];
+        this.userRole = user.user_metadata?.rol || null; // Extrae el rol
+      }
+    });
   }
 
   loadUsuarios(): void {
