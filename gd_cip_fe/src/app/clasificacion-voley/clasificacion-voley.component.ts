@@ -37,6 +37,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
   //Bandera para activar y desactivar el calculo de clasificacion
   isClasificacionActiva: boolean = true;
+  faseFinalizada: boolean = false;
 
   equiposEnCampeonato: Equipo[] = [];
 
@@ -209,6 +210,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         this.gs.faseFinalizada$.pipe(
           takeUntil(this.destroy$)
         ).subscribe((finalizada)=>{
+          this.faseFinalizada = finalizada;
+
           if(finalizada){
             
             console.log('fase finalizada, poasando equipos y deteniendo calculo en clasificacion...');

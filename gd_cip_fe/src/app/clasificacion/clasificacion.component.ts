@@ -39,8 +39,9 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
    equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
    equiposEnCampeonato: Equipo[] = [];
 
-  //Bandera para activar y desactivar el calculo de clasificacion
+  //Bandera para activar y desactivar el calculo de clasificacion, y la fase
   isClasificacionActiva: boolean = true;
+  faseFinalizada: boolean = false;
 
   equipos!: Map<number, string> 
   destroy$ = new Subject<void>()
@@ -112,6 +113,7 @@ loadClasificacionDataNuevo(): void {
           this.gs.faseFinalizada$.pipe(
             takeUntil(this.destroy$)
           ).subscribe((finalizada)=>{
+            this.faseFinalizada = finalizada;//Bandera para cargar el arbol cuando este finalizado
             if(finalizada){
               console.log('fase finalizada, poasando equipos y deteniendo calculo en clasificacion...');
               //Funcion para detener el calculo en clasificacion

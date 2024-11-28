@@ -48,6 +48,8 @@
                   font-size: 20px;
                   color: #04167a;
                   font-weight:900;">Clasificación por Grupos</h3>
+    
+
         <div *ngFor="let group of groups">
           <h3 style="text-align: center;
                   font-size: 15px;
@@ -143,10 +145,13 @@
         <!--<app-voctavos  [equipos]="equiposClasificados"></app-octavos>-->
         <!--<app-vsemifinales></app-vsemifinales>-->
         <!--<app-vfinales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-vfinales>-->
-        <h3 *ngIf="equiposEnCampeonato.length <= 5" >No hay Suficientes equipos</h3>
-        <app-vsemifinales *ngIf="equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 9" [equipos]="equiposClasificados"></app-vsemifinales>
-        <app-vcuartos  *ngIf="equiposEnCampeonato.length > 9 && equiposEnCampeonato.length <= 20" [equipos]="equiposClasificados"></app-vcuartos>
-        <app-voctavos  *ngIf=" equiposEnCampeonato.length > 20" [equipos]="equiposClasificados"></app-voctavos>
+
+        <h3 *ngIf="!faseFinalizada" style="color: #4CAF50;font-size: 16px;
+          font-weight: 900; text-align: center;"> Debes iniciar la fase de eliminatorias</h3>
+
+        <app-vsemifinales *ngIf="faseFinalizada && equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 9" [equipos]="equiposClasificados"></app-vsemifinales>
+        <app-vcuartos  *ngIf="faseFinalizada && equiposEnCampeonato.length > 9 && equiposEnCampeonato.length <= 20" [equipos]="equiposClasificados"></app-vcuartos>
+        <app-voctavos  *ngIf=" faseFinalizada && equiposEnCampeonato.length > 20" [equipos]="equiposClasificados"></app-voctavos>
       </div>        
     </ng-template>
 </div>

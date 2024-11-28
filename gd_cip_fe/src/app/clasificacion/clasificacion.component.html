@@ -48,6 +48,12 @@
                     font-size: 20px;
                     color: #04167a;
                     font-weight:900;">Clasificación por Grupos</h3>
+          
+          <!-- Mostrar mensaje si no hay equipos asignados a grupos -->
+          <div *ngIf="groups.length === 0" style="text-align: center;color: #4CAF50;font-size: 17px;margin-top: 20px;font-weight: 900;">
+            Necesitas asignar el grupo a cada equipo. Regresa a Inicio.
+          </div>
+
           <div *ngFor="let group of groups">
             <h3 style="text-align: center;
                     font-size: 15px;
@@ -141,10 +147,13 @@
           <!--<app-cuartos></app-cuartos>-->
           <!--<app-semifinales></app-semifinales>-->
           <!--<app-finales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-finales>-->
-          <h3 *ngIf="equipos.size <= 5" >No hay Suficientes equipos</h3>
-          <app-semifinales *ngIf="equipos.size > 5 && equipos.size <= 9" [equipos]="equiposClasificados"></app-semifinales>
-          <app-cuartos  *ngIf="equipos.size > 9 && equipos.size <= 20" [equipos]="equiposClasificados"></app-cuartos>
-          <app-octavos  *ngIf=" equipos.size > 20" [equipos]="equiposClasificados"></app-octavos>
+
+          <h3 *ngIf="!faseFinalizada" style="color: #4CAF50;font-size: 16px;
+          font-weight: 900; text-align: center;"> Debes iniciar la fase de eliminatorias</h3>
+
+          <app-semifinales *ngIf="faseFinalizada && equipos.size > 5 && equipos.size <= 9" [equipos]="equiposClasificados"></app-semifinales>
+          <app-cuartos  *ngIf="faseFinalizada && equipos.size > 9 && equipos.size <= 20" [equipos]="equiposClasificados"></app-cuartos>
+          <app-octavos  *ngIf=" faseFinalizada && equipos.size > 20" [equipos]="equiposClasificados"></app-octavos>
       
         </div>
       </ng-template>
