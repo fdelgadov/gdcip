@@ -142,8 +142,8 @@
           <!--<app-semifinales></app-semifinales>-->
           <!--<app-finales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-finales>-->
           <h3 *ngIf="equipos.size <= 5" >No hay Suficientes equipos</h3>
-          <app-semifinales *ngIf="equipos.size > 5 && equipos.size <= 10" [equipos]="equiposClasificados"></app-semifinales>
-          <app-cuartos  *ngIf="equipos.size > 10 && equipos.size <= 20" [equipos]="equiposClasificados"></app-cuartos>
+          <app-semifinales *ngIf="equipos.size > 5 && equipos.size <= 9" [equipos]="equiposClasificados"></app-semifinales>
+          <app-cuartos  *ngIf="equipos.size > 9 && equipos.size <= 20" [equipos]="equiposClasificados"></app-cuartos>
           <app-octavos  *ngIf=" equipos.size > 20" [equipos]="equiposClasificados"></app-octavos>
       
         </div>

@@ -42,6 +42,14 @@ export class GlobalService {
   private equiposEnCampeonatoSubject = new BehaviorSubject<Equipo[]>([])
   equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
 
+  //Service de equipos clasificados
+  private equiposClasificadosSubject = new BehaviorSubject<any[]>([]);
+  equiposClasificados$ = this.equiposClasificadosSubject.asObservable();
+
+  //Evento que notifica la finalizacion de la fase en tablaPartidos
+  private faseFinalizadaSource = new BehaviorSubject<boolean>(false);
+  faseFinalizada$ = this.faseFinalizadaSource.asObservable();
+
   //<equipoId => listaJugadores>
   jugadoresEnCampeonato = new Map<number, Player[]>()
 
@@ -112,6 +120,7 @@ export class GlobalService {
   updateEquipoCampeonato(equipoCampeonato_: Equipo[]): void {
     this.equiposEnCampeonatoSubject.next(equipoCampeonato_)
   }
+  
 
   updatePartidos(partidos: any){
     this.partidosSubject.next(partidos)
@@ -132,4 +141,15 @@ export class GlobalService {
   updateSetSeleccionado(set: number){
     this.setSeleccionadoSubject.next(set)
   }
+
+  //actualizar equipos clasificados
+  updateEquiposClasificados(equipos: any[]): void {
+    this.equiposClasificadosSubject.next(equipos);
+  }
+
+   //Finalizacion de la fase
+  finalizarFase(): void {
+    this.faseFinalizadaSource.next(true);
+  }
+
 }

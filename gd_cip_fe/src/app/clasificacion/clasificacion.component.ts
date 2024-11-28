@@ -39,6 +39,9 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
    equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
    equiposEnCampeonato: Equipo[] = [];
 
+  //Bandera para activar y desactivar el calculo de clasificacion
+  isClasificacionActiva: boolean = true;
+
   equipos!: Map<number, string> 
   destroy$ = new Subject<void>()
 
@@ -60,11 +63,31 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     this.destroy$.complete()
   }
   
-  // Nueva implementación de loadClasificacionData
+ 
+  // Método para detener el cálculo de la tabla
+  detenerCalculoClasificacion(): void {
+    this.isClasificacionActiva = false; // Desactiva el cálculo
+    console.log('Cálculo de clasificación detenido');
+  }
+
+   //Método para reactivar el cálculo si es necesario
+   reactivarCalculoClasificacion(): void {
+    this.isClasificacionActiva = true;
+    console.log('Cálculo de clasificación activado');
+    this.loadClasificacionDataNuevo(); // Recarga los datos al activar
+  }
+
+ // Carga inicial dividida
 loadClasificacionDataNuevo(): void {
   this.selectedCampeonatoId = this.campeonato.id;
 
   const loadData = () => {
+
+    if (!this.isClasificacionActiva) {
+      console.log('Cálculo desactivado. No se actualizan los datos.');
+      return;
+    }
+
     combineLatest([
       this.gs.equiposEnCampeonato$,
       this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
@@ -73,34 +96,59 @@ loadClasificacionDataNuevo(): void {
       .subscribe({
         next: ([equipos, clasificacion]) => {
           this.mapEquipos(equipos);
-          const data = this.processClasificacionData(equipos, clasificacion);
-          this.allTeamsDataSource = data.allTeamsDataSource;
-          this.groups = data.groups;
-          //console.log("Lista de equipos", equipos.length)
-          if(equipos.length > 5 && equipos.length <= 10){
-            this.extraerEquiposSemifinales();
-          }else if(equipos.length > 10 && equipos.length <= 20){
-            this.extraerEquiposCuartos();
-          }else if(equipos.length > 20){
-            this.extraerEquiposOctavos();
-          }
+
+          const { allTeamsDataSource, groups } = this.processClasificacionData(equipos, clasificacion);
+
+          // Divide los datos en arreglos separados
+          this.allTeamsDataSource = allTeamsDataSource; // Todos contra todos
+          this.groups = groups; // Agrupados por grupo
+          this.grupoADataSource = groups.find((g) => g.name === 'Grupo A')?.teams ?? [];
+          this.grupoBDataSource = groups.find((g) => g.name === 'Grupo B')?.teams ?? [];
+
+          console.log('Datos procesados:', this.allTeamsDataSource, this.groups);
+
+          
+
+          this.gs.faseFinalizada$.pipe(
+            takeUntil(this.destroy$)
+          ).subscribe((finalizada)=>{
+            if(finalizada){
+              console.log('fase finalizada, poasando equipos y deteniendo calculo en clasificacion...');
+              //Funcion para detener el calculo en clasificacion
+              this.detenerCalculoClasificacion();
+              //obtener equipos clasificados
+              // Procesar clasificación para fases eliminatorias
+              if (equipos.length > 5 && equipos.length <= 9) {
+                this.extraerEquiposSemifinales();
+              } else if (equipos.length > 9 && equipos.length <= 20) {
+                this.extraerEquiposCuartos();
+              } else if (equipos.length > 20) {
+                this.extraerEquiposOctavos();
+              }
+            }
+
+          });
+
         },
         error: (err) => {
-          console.error("Error cargando clasificación:", err);
-        }
+          console.error('Error cargando clasificación:', err);
+        },
       });
   };
 
-  // Carga inicial
-  loadData();
-  // Actualización
+  loadData(); // Carga inicial
+
+  // Actualización en tiempo real
   this.gs.updatePartido$
     .pipe(takeUntil(this.destroy$))
     .subscribe(() => {
-      console.log("Evento de actualización recibido. Recargando datos...");
+      console.log('Evento de actualización recibido. Recargando datos...');
       loadData();
-    });
+  });
+
+  
 }
+
 
 private mapEquipos(equipos: Equipo[]): void {
   this.equipos = equipos.reduce((map, equipo) => {
@@ -186,16 +234,6 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
       .filter(group => group.name.trim() !== 'Grupo @' && group.teams.length > 0); // Filtrar grupos no válidos
   }
 
-
-  /*extraerEquiposFinales(): void {
-    this.topTeamsPerGroup = this.groups.map(group => ({
-      groupName: group.name,
-      teams: group.teams.slice(0, 1),
-    }));
-    this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams); 
-    console.log('Equipos clasificados finales:', this.equiposClasificados);
-  }*/
-
   extraerEquiposSemifinales(): void {
     this.topTeamsPerGroup = this.groups.map(group => ({
       groupName: group.name,
@@ -204,6 +242,10 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
 
     this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
     console.log('Equipos clasificados semifinales', this.equiposClasificados);
+
+    //Actualiza el listado de equipos clasificados
+    this.gs.updateEquiposClasificados(this.equiposClasificados);
+
   }
   
   extraerEquiposCuartos(): void {
@@ -213,6 +255,9 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
     }));
     this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
     console.log('Equipos clasificados cuartos', this.equiposClasificados);
+
+    //Actualiza el listado de equipos clasificados
+    this.gs.updateEquiposClasificados(this.equiposClasificados);
   }
 
   extraerEquiposOctavos(): void {
@@ -222,6 +267,9 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
     }));
     this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
     console.log('Equipos clasificados octavos', this.equiposClasificados);
+
+    //Actualiza el listado de equipos clasificados
+    this.gs.updateEquiposClasificados(this.equiposClasificados);
   }
 
 

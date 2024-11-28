@@ -37,6 +37,11 @@ export class TablaPartidosComponent implements OnInit {
   selectedEliminatoriaPhase: string | null = null;
   eliminatoriasCreated: boolean = false;
 
+  //Array vacio para pasarte los equipos clasificados, estoy usando el global service
+  equiposClasificados: any[] = [];
+
+
+
   @ViewChild(EditarResultadoComponent) editarResultadoComponent!: EditarResultadoComponent;
   @ViewChild('confirmation') confirmation!: ConfirmationComponent;
   @ViewChild('confirmationPopup') confirmationPopup!: ConfirmationPopupComponent;
@@ -88,6 +93,7 @@ export class TablaPartidosComponent implements OnInit {
       this.loadEquipos();
 
       this.initializeEliminatorias(processedData);
+
     });
   }
 
@@ -410,6 +416,8 @@ export class TablaPartidosComponent implements OnInit {
     } else {
       this.handleConfirmarFinalizacion();
     }
+    
+
   }
 
   // Método de confirmación del popup para finalizar fase
@@ -422,9 +430,21 @@ export class TablaPartidosComponent implements OnInit {
       this.phaseChanged.message = 'Fase Eliminatorias Creada';
       this.phaseChanged.type = 'success';
       this.phaseChanged.show();
+
+      
     }
     this.eliminatoriasCreated = true;
     this.loadMatches();
+    console.log('Fase finalizada');
+    this.gs.finalizarFase();
+
+    //Se subscribe al servicio y recibe los equipos clasificados, 
+    //Lo recibe ahora esta emplementado al momento de dar en eliminatorias
+    this.gs.equiposClasificados$.subscribe(equipos => {
+      this.equiposClasificados = equipos;
+      console.log('Array de equipos clasificados recibido:', this.equiposClasificados);
+    });
+    
   }
 
   // Método para regresar a la fase de grupos
