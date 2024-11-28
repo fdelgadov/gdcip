@@ -26,6 +26,10 @@ public class CampeonatoService {
         return campeonatoRepository.findById(id).orElse(null);
     }
 
+    public List<Campeonato> getByCampeonatoCategoriasId(Long id){
+        return campeonatoRepository.findByCampeonatoCategoriasId(id);
+    }
+
     public Campeonato crearCampeonato(Campeonato campeonato) {
         ccr.save(new ClasificacionCab(campeonato.getId()));
         return campeonatoRepository.save(campeonato);

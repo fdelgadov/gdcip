@@ -28,6 +28,11 @@ public class CampeonatoController {
         return campeonatoService.getCampeonatoById(id);
     }
 
+    @GetMapping("/byCampeonatoCategoriasId/{id}")
+    public List<Campeonato> getByCampeonatoCategoriasId(@PathVariable Long id){
+        return campeonatoService.getByCampeonatoCategoriasId(id);
+    }
+
     @PostMapping
     public ResponseEntity<Campeonato> crearCampeonato(@RequestBody Campeonato campeonato) {
         Campeonato nuevoCampeonato = campeonatoService.crearCampeonato(campeonato);
