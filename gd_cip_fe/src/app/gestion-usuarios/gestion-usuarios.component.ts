@@ -47,13 +47,7 @@ export class GestionUsuariosComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadUsuarios();
-    const userEmail = 'evargasstitch2@gmail.com';
-    this.auth0Service.getUserByEmail(userEmail).subscribe(users => {
-      if (users.length > 0) {
-        const user = users[0];
-        this.userRole = user.user_metadata?.rol || null; // Extrae el rol
-      }
-    });
+    this.loadUserRole();
   }
 
   loadUsuarios(): void {
@@ -212,4 +206,17 @@ export class GestionUsuariosComponent implements OnInit {
 
     return null;
   }
+
+  loadUserRole(): void {
+    this.auth0Service.getCurrentUserRole().subscribe(
+      role => {
+        this.userRole = role;
+        console.log('User Role:', this.userRole);
+      },
+      error => {
+        console.error('Error fetching user role:', error);
+      }
+    );
+  }
+
 }
