@@ -43,7 +43,7 @@
   </div>
 
     <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
-      <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'; else allTeams">
+      <div *ngIf="equiposEnCampeonato.length > 5; else allTeams">
         <h3 style="text-align: center;
                   font-size: 20px;
                   color: #04167a;
@@ -142,11 +142,11 @@
         <!--<app-vsemifinales [equipos]="equiposClasificados"></app-semifinales>-->
         <!--<app-voctavos  [equipos]="equiposClasificados"></app-octavos>-->
         <!--<app-vsemifinales></app-vsemifinales>-->
-        <!--<app-vfinales [equipos]="equiposClasificados"></app-finales>-->
-        <app-vfinales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-vfinales>
-        <app-vsemifinales *ngIf="equiposEnCampeonato.length > 4 && equiposEnCampeonato.length <= 8" [equipos]="equiposClasificados"></app-vsemifinales>
-        <app-vcuartos  *ngIf="equiposEnCampeonato.length > 8 && equiposEnCampeonato.length <= 12" [equipos]="equiposClasificados"></app-vcuartos>
-        <app-voctavos  *ngIf=" equiposEnCampeonato.length > 12" [equipos]="equiposClasificados"></app-voctavos>
+        <!--<app-vfinales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-vfinales>-->
+        <h3 *ngIf="equiposEnCampeonato.length <= 5" >No hay Suficientes equipos</h3>
+        <app-vsemifinales *ngIf="equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 10" [equipos]="equiposClasificados"></app-vsemifinales>
+        <app-vcuartos  *ngIf="equiposEnCampeonato.length > 10 && equiposEnCampeonato.length <= 20" [equipos]="equiposClasificados"></app-vcuartos>
+        <app-voctavos  *ngIf=" equiposEnCampeonato.length > 20" [equipos]="equiposClasificados"></app-voctavos>
       </div>        
     </ng-template>
 </div>

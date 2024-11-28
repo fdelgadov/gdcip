@@ -98,11 +98,12 @@ export class Auth0Service {
   }
 
   // Actualizar usuario
-  updateUser(userId: string, userData: Partial<Auth0User>): Observable<any> {
+   // Update user
+   updateUser(userId: string, userData: Partial<Auth0User>): Observable<any> {
     return this.getAccessToken().pipe(
       switchMap(token => {
         const headers = this.getHeaders(token);
-        // Eliminamos el password si existe, ya que no se puede actualizar por esta vía
+        // Exclude password from update data
         const { password, ...updateData } = userData;
 
         return this.http.patch(
@@ -112,25 +113,26 @@ export class Auth0Service {
         );
       }),
       catchError(error => {
-        console.error('Error actualizando usuario:', error);
-        return throwError(() => new Error('Error al actualizar el usuario'));
+        console.error('Error updating user:', error);
+        return throwError(() => new Error('Error updating user'));
       })
     );
   }
 
-  // Eliminar usuario
+  // Delete user
   deleteUser(userId: string): Observable<void> {
     return this.getAccessToken().pipe(
       switchMap(token => {
         const headers = this.getHeaders(token);
+
         return this.http.delete<void>(
           `${this.managementApiUrl}/users/${userId}`,
           { headers }
         );
       }),
       catchError(error => {
-        console.error('Error eliminando usuario:', error);
-        return throwError(() => new Error('Error al eliminar el usuario'));
+        console.error('Error deleting user:', error);
+        return throwError(() => new Error('Error deleting user'));
       })
     );
   }

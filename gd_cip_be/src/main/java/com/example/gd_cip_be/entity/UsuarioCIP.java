@@ -22,4 +22,7 @@ public class UsuarioCIP {
     
     @Column(name = "usuNombre")
     private String nombre;
+
+    @Column(name = "usuCapitulo")
+    private String capitulo;
 }

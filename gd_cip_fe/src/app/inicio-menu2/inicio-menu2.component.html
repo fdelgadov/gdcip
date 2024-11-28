@@ -178,12 +178,12 @@
                 align-items: center;">
                     <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
                     <div>{{equipo.nombre}} </div>
-                    <!--Se habilita esta parte cuando el campeonato es or grupos-->
-                    <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'" style="color: rgb(151, 148, 144);">|||</div>
-                    <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'" style="color:#4CAF50; font-weight: bold;">  {{getGrupoNombre(equipo.grupoId)}}</div>
+                    <!--Se habilita esta parte cuando el campeonato es por grupos-->
+                    <div *ngIf="equipos.length > 5" style="color: rgb(151, 148, 144);">|||</div>
+                    <div *ngIf="equipos.length > 5" style="color:#4CAF50; font-weight: bold;">  {{getGrupoNombre(equipo.grupoId)}}</div>
                     
                 </button>
-                <div  *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'"> 
+                <div  *ngIf="equipos.length > 5"> 
                     <ng-select class="selectGroup" 
                                [items] = "Grupos" 
                                bindLabel="label" 

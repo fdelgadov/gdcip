@@ -161,7 +161,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
     const teamData = Array.from(equipoStats.values());
     
-    if (this.campeonato.tituloCampeonato === 'Campeonato Grupos') { //Por mientras, hasta que se cree un atributo que identifique el campeonato
+    if (equiposEnCampeonato.length > 5) { //Por mientras, hasta que se cree un atributo que identifique el campeonato
         // Clasificación por grupos
         const groupA = teamData.filter(team => team.grupoId === 1);
         const groupB = teamData.filter(team => team.grupoId === 2);
@@ -183,14 +183,13 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
             });
         });
 
+        
         //Extrae el top de equipos segun la cantidad requerida
-        if(equiposEnCampeonato.length <= 4){
-          this.extraerEquiposfinales();
-        }else if(equiposEnCampeonato.length > 4 && equiposEnCampeonato.length <= 8){
+        if(equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 10){
           this.extraerEquiposSemifinales();
-        }else if(equiposEnCampeonato.length > 8 && equiposEnCampeonato.length <= 12){
+        }else if(equiposEnCampeonato.length > 10 && equiposEnCampeonato.length <= 20){
           this.extraerEquiposCuartos();
-        }else if(equiposEnCampeonato.length > 12){
+        }else if(equiposEnCampeonato.length > 20){
           this.extraerEquiposOctavos();
         }
 
@@ -202,14 +201,6 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         });
     }
   }
-
-  /*
-  En caso permanesca de 2 grupos:
-  - Si hay 2 equipos por grupo, se genera una final
-  - Si hay 4 equipos por grupo, se geenra una semifinal
-  - Si hay 6 equipos por grupo, se genera cuartos de final
-  - Si hay  + 10 equipos por grupo se genera octavos 
-  */
 
   //Toda la informacion debe enviarse al momento de generar los partidos.
   extraerEquiposfinales(): void {
