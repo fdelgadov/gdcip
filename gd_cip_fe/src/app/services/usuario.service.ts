@@ -7,6 +7,7 @@ export interface UsuarioCIP{
   cip: string,
   nombre: string,
   capitulo?: string,
+  dni?: string,
 }
 
 @Injectable({
