@@ -70,7 +70,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     console.log('Cálculo de clasificación detenido');
   }
 
-   //Método para reactivar el cálculo si es necesario
+   //Método para reactivar el cálculo 
    reactivarCalculoClasificacion(): void {
     this.isClasificacionActiva = true;
     console.log('Cálculo de clasificación activado');
