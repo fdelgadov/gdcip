@@ -30,6 +30,7 @@ export interface VoleyMatchDTO {
 export interface VoleyMatchDetail {
   puntos: any[]
   alineacion: any[]
+  sustituciones: any[]
 }
 
 @Injectable({
