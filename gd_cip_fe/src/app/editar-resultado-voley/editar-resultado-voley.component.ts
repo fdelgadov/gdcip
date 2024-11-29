@@ -35,12 +35,14 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   equipo1: VoleyMatchDetail = {
     puntos: [],
-    alineacion: []
+    alineacion: [],
+    sustituciones: [],
   };
 
   equipo2: VoleyMatchDetail = {
     puntos: [],
-    alineacion: []
+    alineacion: [],
+    sustituciones: [],
   };
 
   partidoEquipo1DetDel: any
@@ -199,11 +201,13 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.equipo1 = {
       puntos: [],
       alineacion: [],
+      sustituciones: [],
     };
   
     this.equipo2 = {
       puntos: [],
       alineacion: [],
+      sustituciones: [],
     };
   
     this.marcador = {
@@ -222,7 +226,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     const res: VoleyMatchDetail = {
       alineacion: response.alineacion,
-      puntos: detallesPorSet.puntosPorSet[0]
+      puntos: detallesPorSet.puntosPorSet[0],
+      sustituciones: [],
     }
 
     //Completar informacion de alineacion
@@ -400,7 +405,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     const detalle: VoleyMatchDetail = {
       alineacion: [...this.equipo1.alineacion, ...this.equipo2.alineacion],
-      puntos: this.fusionarDetallesPorSet(this.detallesPorSet1.puntosPorSet, this.detallesPorSet2.puntosPorSet)
+      puntos: this.fusionarDetallesPorSet(this.detallesPorSet1.puntosPorSet, this.detallesPorSet2.puntosPorSet),
+      sustituciones: [],
     }
     this.partidoVoleyService.savePartidoDetalle(detalle)
     .pipe(take(1))
@@ -410,7 +416,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     const detalleEliminar: VoleyMatchDetail = {
       alineacion: [...this.partidoEquipo1DetDel.alineacion, ...this.partidoEquipo2DetDel.alineacion],
-      puntos: [...this.partidoEquipo1DetDel.puntos, ...this.partidoEquipo2DetDel.puntos]
+      puntos: [...this.partidoEquipo1DetDel.puntos, ...this.partidoEquipo2DetDel.puntos],
+      sustituciones: [],
     }
     this.partidoVoleyService.deletePartidoDetalle(detalleEliminar)
     .pipe(take(1))

@@ -78,6 +78,7 @@ export class GlobalService {
     ALINEACION: 1,
     GENERAL: 2,
     PUNTOS_VOLEY: 3,
+    SUSTITUCION: 4,
   }
 
   public Fase = {

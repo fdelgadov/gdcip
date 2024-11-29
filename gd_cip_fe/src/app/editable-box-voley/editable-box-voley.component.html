@@ -23,6 +23,10 @@
         <ng-container *ngTemplateOutlet="puntosTemplate; context: {items: items, i: i}" />
       </div>
 
+      <div *ngIf="tipoEditable == this.tipoEditableBox.SUSTITUCION" class="d-flex align-items-center">
+        <ng-container *ngTemplateOutlet="sustitucionTemplate; context: {items: items, i: i}" />
+      </div>
+
       <ng-template #alineacionTemplate let-items="items" let-i="i">
         <!-- Campo CIP-->
         <input [(ngModel)]="items[i].codCIP" [disabled]="isDisabled" (input)="onCipChange(i)" placeholder="CIP"
@@ -68,6 +72,12 @@
         <button class="btn btn-danger btn-sm" (click)="removeItem(i)" [hidden]="isHidden">
           <i class="bi bi-dash-lg"></i>
         </button>
+      </ng-template>
+
+      <ng-template #sustitucionTemplate let-items="items" let-i="i">
+        <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" class="form-select d-inline me-2">
+          <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
+        </select>
       </ng-template>
     </li>
   </ul>

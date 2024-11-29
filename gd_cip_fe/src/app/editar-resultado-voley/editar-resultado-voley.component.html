@@ -101,26 +101,18 @@
             </div>
           </div>
 
-          <app-editable-box-voley title="Alineación" *ngIf="selectedStatus === estado.NO_REALIZADO"
-            [items]="equipo1.alineacion" [itemsEliminar]="partidoEquipo1DetDel.alineacion" [isDisabled]="false"
-            [numeroEquipo]="1" [tipoEditable]="tipoEditableBox.ALINEACION" />
 
-          <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
-            <app-editable-box-voley title="Alineación" [items]="equipo1.alineacion"
-              [itemsEliminar]="partidoEquipo1DetDel.alineacion" [isDisabled]="true" [numeroEquipo]="1"
-              [tipoEditable]="tipoEditableBox.ALINEACION" [isHidden]="true" />
-            <app-editable-box-voley title="Puntos" [items]="equipo1.puntos"
-              [itemsEliminar]="partidoEquipo1DetDel.puntos" [cambiaPuntaje]="true"
-              (onCambiarPuntaje)="handleCambiarPuntaje()" [numeroEquipo]="1" [isDisabled]="false"
-              [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY" />
-          </ng-container>
+          <ng-container
+            *ngTemplateOutlet="
+              detalleTemplate;
+              context: {
+                numeroEquipo: 1,
+                equipo: equipo1,
+                partidoDetDel: partidoEquipo1DetDel
+              }
+            "
+          />
 
-          <ng-container *ngIf="selectedStatus === estado.REALIZADO">
-            <app-editable-box-voley title="Alineación" [items]="equipo1.alineacion" [isDisabled]="true"
-              [numeroEquipo]="1" [tipoEditable]="tipoEditableBox.ALINEACION" [isHidden]="true" />
-            <app-editable-box-voley title="Puntos" [items]="equipo1.puntos" [isDisabled]="true" [numeroEquipo]="1"
-              [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY" [isHidden]="true" />
-          </ng-container>
         </div>
       </div>
 
@@ -152,29 +144,77 @@
             </div>
           </div>
 
-          <app-editable-box-voley title="Alineación" *ngIf="selectedStatus === estado.NO_REALIZADO"
-            [items]="equipo2.alineacion" [itemsEliminar]="partidoEquipo2DetDel.alineacion" [isDisabled]="false"
-            [numeroEquipo]="2" [tipoEditable]="tipoEditableBox.ALINEACION">
-          </app-editable-box-voley>
-
-          <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
-            <app-editable-box-voley title="Alineación" [items]="equipo2.alineacion"
-              [itemsEliminar]="partidoEquipo2DetDel.alineacion" [isDisabled]="true" [numeroEquipo]="2"
-              [tipoEditable]="tipoEditableBox.ALINEACION" [isHidden]="true"></app-editable-box-voley>
-            <app-editable-box-voley title="Puntos" [items]="equipo2.puntos"
-              [itemsEliminar]="partidoEquipo2DetDel.puntos" [numeroEquipo]="2" [cambiaPuntaje]="true"
-              (onCambiarPuntaje)="handleCambiarPuntaje()" [isDisabled]="false" [numeroEquipo]="2"
-              [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY"></app-editable-box-voley>
-          </ng-container>
-
-          <ng-container *ngIf="selectedStatus === estado.REALIZADO">
-            <app-editable-box-voley title="Alineación" [items]="equipo2.alineacion" [isDisabled]="true"
-              [numeroEquipo]="2" [tipoEditable]="tipoEditableBox.ALINEACION" [isHidden]="true"></app-editable-box-voley>
-            <app-editable-box-voley title="Puntos" [items]="equipo2.puntos" [isDisabled]="true" [numeroEquipo]="2"
-              [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY" [isHidden]="true"></app-editable-box-voley>
-          </ng-container>
+          <ng-container
+            *ngTemplateOutlet="
+              detalleTemplate;
+              context: {
+                numeroEquipo: 2,
+                equipo: equipo2,
+                partidoDetDel: partidoEquipo2DetDel
+              }
+            "
+          />
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<ng-template #detalleTemplate let-numeroEquipo="numeroEquipo" let-equipo="equipo" let-partidoDetDel="partidoDetDel">
+  <app-editable-box-voley *ngIf="selectedStatus === estado.NO_REALIZADO"
+    title="Alineación"
+    [items]="equipo.alineacion"
+    [itemsEliminar]="partidoDetDel.alineacion"
+    [isDisabled]="false"
+    [numeroEquipo]="numeroEquipo"
+    [tipoEditable]="tipoEditableBox.ALINEACION" />
+
+  <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
+    <app-editable-box-voley
+      title="Alineación"
+      [items]="equipo.alineacion"
+      [itemsEliminar]="partidoDetDel.alineacion"
+      [isDisabled]="true"
+      [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.ALINEACION"
+      [isHidden]="true" />
+    <app-editable-box-voley
+      title="Puntos"
+      [items]="equipo.puntos"
+      [itemsEliminar]="partidoDetDel.puntos"
+      (onCambiarPuntaje)="handleCambiarPuntaje()"
+      [numeroEquipo]="numeroEquipo"
+      [isDisabled]="false"
+      [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY" />
+    <app-editable-box-voley
+      title="Sustituciones"
+      [tipoEditable]="tipoEditableBox.SUSTITUCION"
+      [items]="equipo.sustituciones"
+      [itemsEliminar]="partidoDetDel.sustituciones"
+      [numeroEquipo]="numeroEquipo"
+      [isDisabled]="false" />
+  </ng-container>
+
+  <ng-container *ngIf="selectedStatus === estado.REALIZADO">
+    <app-editable-box-voley
+      title="Alineación"
+      [items]="equipo.alineacion"
+      [isDisabled]="true"
+      [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.ALINEACION"
+      [isHidden]="true" />
+    <app-editable-box-voley
+      title="Puntos"
+      [items]="equipo.puntos"
+      [isDisabled]="true"
+      [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY"
+      [isHidden]="true" />
+    <app-editable-box-voley
+      title="Sustituciones"
+      [tipoEditable]="tipoEditableBox.SUSTITUCION"
+      [items]="equipo.sustituciones"
+      [numeroEquipo]="numeroEquipo"
+      [isDisabled]="true" />
+  </ng-container>
+</ng-template>
