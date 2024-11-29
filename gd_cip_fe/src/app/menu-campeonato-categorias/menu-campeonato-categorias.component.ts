@@ -127,7 +127,7 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
       // Cargar el campeonato con el id recibido
       this.cargarCampeonato(this.idCampeonato);
       console.log("ListaCampeonatosComponent.ngOnInit()")
-      this.loadCampeonato();
+      this.loadCampeonato(this.idCampeonato);
       this.loadCampeonatosWithCategories();
       this.loadEquipos();
     });
@@ -167,8 +167,8 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
     this.router.navigate(['/menu-campeonato-categorias'], { queryParams: { id: id.toString() } });
   }
 
-  loadCampeonato(): void {
-    this.CampeonatoService.getCampeonatos().subscribe(campeonatos => {
+  loadCampeonato(id: number): void {
+    this.CampeonatoService.getByCampeonatoCategoriasId(id).subscribe(campeonatos => {
       console.log(campeonatos);
       this.campeonatos = campeonatos;
 
@@ -331,7 +331,7 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
 
         this.CampeonatoService.updateCampeonato(updateCampeonato).subscribe(() => {
             console.log('Campeonato actualizado correctamente.');
-            this.loadCampeonato();
+            this.loadCampeonato(this.idCampeonato);
             this.dialog.closeAll();
             this.confirmationMessage = 'Campeonato Guardado';
             this.currentCampeonatoId = undefined;
@@ -343,7 +343,7 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
 
         this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
             console.log('Nuevo campeonato creado correctamente.');
-            this.loadCampeonato();
+            this.loadCampeonato(this.idCampeonato);
             this.dialog.closeAll();
             this.currentCampeonatoId = undefined;
         });
@@ -401,7 +401,7 @@ saveCampeonatoWithCategories(): void {
 
       this.CampeonatoCategoriasService.save(newCampeonatoCategorias).subscribe(() => {
           console.log('Nuevo campeonato con categorías creado correctamente.');
-          this.loadCampeonato();
+          this.loadCampeonato(this.idCampeonato);
           this.loadCampeonatosWithCategories();
           this.dialog.closeAll();
           this.confirmationMessage = 'Campeonato Guardado';
@@ -589,7 +589,7 @@ saveCampeonatoWithCategories(): void {
             // Llamar al servicio para guardar los equipos asociados al campeonato
             this.equipoCampeonatoService.saveAll(equiposCampeonato).subscribe(() => {
                 console.log('Equipos añadidos al campeonato con éxito');
-                this.loadCampeonato();
+                this.loadCampeonato(this.idCampeonato);
                 this.closeSeleccionarEquiposDialog();
             }, error => {
                 console.error('Error al añadir equipos al campeonato', error);
@@ -612,7 +612,7 @@ saveCampeonatoWithCategories(): void {
       if (confirm('¿Estás seguro de que deseas eliminar este campeonato?')) {
         this.CampeonatoService.deleteCampeonatoById(this.currentCampeonatoId).subscribe(() => {
           console.log('Campeonato eliminado con éxito');
-          this.loadCampeonato();
+          this.loadCampeonato(this.idCampeonato);
           this.confirmationMessage = 'Campeonato Eliminado';
           this.dialog.closeAll();
         }, (error) => {
