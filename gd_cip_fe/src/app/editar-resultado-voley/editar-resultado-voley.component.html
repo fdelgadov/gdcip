@@ -119,6 +119,7 @@
       <!--COLUMNA 2-->
       <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
         <i class="bi bi-trophy-fill text-warning" style="font-size: 100px"></i>
+        <!--SELECCIONAR EQUIPO-->
         <ng-select class="selectTeam" style="margin-bottom: 20px; margin-top: 20px" [items]="allTeams"
           bindLabel="nombre" bindValue="id" placeholder="Selecciona al Equipo 2" [(ngModel)]="selectedTeam2"
           (ngModelChange)="onEquipoSeleccionado(2)" [searchable]="true"

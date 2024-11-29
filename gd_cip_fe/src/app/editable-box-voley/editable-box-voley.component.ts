@@ -24,6 +24,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
 
   isOpen: boolean = true;
   players: Player[] = [];
+  jugadoresEnEquipo: Player[] = []
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
   equipoId = -1 
@@ -88,6 +89,10 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       //console.log("jugadoresEnCampeonato", this.gs.jugadoresEnCampeonato)
       if (this.tipoEditable == this.tipoEditableBox.ALINEACION){
         this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
+      }
+
+      if (this.tipoEditable == this.tipoEditableBox.SUSTITUCION){
+        this.jugadoresEnEquipo = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
       }
     })
   }

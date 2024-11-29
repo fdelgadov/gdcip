@@ -377,7 +377,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       puntaje41: this.puntosSet1[3],
       puntaje42: this.puntosSet2[3],
       puntaje51: this.puntosSet1[4],
-      puntaje52: this.puntosSet2[5],
+      puntaje52: this.puntosSet2[4],
       campeonatoId: this.partido.campeonatoId,
       estado: this.selectedStatus,
       equipo1Id: this.selectedTeam1,
