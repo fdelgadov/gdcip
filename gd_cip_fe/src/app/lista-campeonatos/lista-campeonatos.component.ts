@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CampeonatoService, Campeonato } from '../services/campeonato.service';
+import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../services/campeonatos-seguidos.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
@@ -29,6 +30,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   //@Input() esAdministrador: boolean = true;
 
   campeonatos: Campeonato[] = [];
+  campeonatosSeguidos: CampeonatosSeguidos[] = [];
   campeonatoWithCategories: CampeonatoCategorias[] = [];
   filteredCampeonatos: Campeonato[] = [];
   filteredCampeonatosWithCategories: CampeonatoCategorias[] = [];
@@ -60,6 +62,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     private router: Router,
     private equipoService: EquipoService,
     private CampeonatoService: CampeonatoService,
+    private CampeonatosSeguidosService: CampeonatosSeguidosService,
     private route: ActivatedRoute,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private partidoService: PartidosService,
@@ -112,15 +115,47 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     });
   }
 
-  like() {                          //PRUEBA LIKE
+  like(id: number) {                          //PRUEBA LIKE
+    console.log(id);
     this.likee=!this.likee
    }
+
+
+
+  toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
+    
+    const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: 1};
+    console.log('Creando nuevo campeonato fav con datos:', newCampeonatoSeguido);
+
+    if(this.isCampeonatoFav(campeonato)){
+      const currentCampFav = this.campeonatosSeguidos.find(campSeg => campSeg.campeonatoId === campeonato.id)
+
+      this.CampeonatosSeguidosService.deleteById(currentCampFav?.id).subscribe(() => {
+        console.log('Campeonato eliminado con éxito',campeonato.id);
+        this.loadCampeonatosSeguidos();
+      })
+    } else {
+      this.CampeonatosSeguidosService.save(newCampeonatoSeguido).subscribe(() => {
+        this.loadCampeonatosSeguidos();
+        console.log('Campeonato fav agregado');
+    })
+    }
+  }
+
+  isCampeonatoFav(campeonato: Campeonato): boolean {
+    const exists = this.campeonatosSeguidos.some(campSeg => campSeg.campeonatoId === campeonato.id);
+    return exists
+  }
+
+
+
 
   ngOnInit(): void {
     console.log("ListaCampeonatosComponent.ngOnInit()")
     this.loadCampeonato();
     this.loadCampeonatosWithCategories();
     this.loadEquipos();
+    this.loadCampeonatosSeguidos();
   }
 
   ngOnDestroy(): void {
@@ -156,6 +191,12 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     });
   }
     
+  loadCampeonatosSeguidos(): void {
+    this.CampeonatosSeguidosService.getCampeonatosSeguidos().subscribe(campeonatosSeguidos => {
+      console.log(campeonatosSeguidos);
+      this.campeonatosSeguidos = campeonatosSeguidos;
+    });
+  }
 
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
@@ -172,6 +213,10 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       console.error('Error al cargar los equipos', error); // Manejo de errores
     });
   }
+
+
+  
+
 
   //Metodos de Dialogo
   private ajustarValidacionTipoCampeonato(): void {

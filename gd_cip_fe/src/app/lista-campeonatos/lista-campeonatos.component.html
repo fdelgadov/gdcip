@@ -83,23 +83,22 @@
                             </button>
 
                         </div>
-                        <div *ngIf="true" class="col-1 mt-2">
-                            <div class="container-buttons-card">
-								<button class="favorite" (click)="like()">
-									<i
-										class="fa-regular fa-heart"
-										id="favorite-regular"
-                                        *ngIf="!likee"
-									></i>
-									<i
-										class="fa-solid fa-heart"
-										id="added-favorite.active"
-                                        *ngIf="likee"
-									></i>
-								</button>
+                        
+                        <div *ngIf="true" class="col">
+                            <div class="container-buttons-card d-inline-block">
+								<button class="favorite" (click)="toggleFavCamp(campeonato) ">
+                                    <i
+                                        class="fa-regular fa-heart"
+                                        id="favorite-regular"
+                                        *ngIf="!isCampeonatoFav(campeonato)"
+                                    ></i>
+                                    <i
+                                        class="fa-solid fa-heart"
+                                        id=".active"
+                                        *ngIf="isCampeonatoFav(campeonato)"
+                                    ></i>
+                                </button>
 							</div>
-                        </div>
-                        <div *ngIf="true" class="col-3">
                             <div *ngIf="campeonato.tipoCampeonato == 1"  class="d-inline-block">
                                 <img class="mr-3"  src="../../assets/iconoFutbol.png" alt="Fútbol" width="25" height="25">
                             </div>

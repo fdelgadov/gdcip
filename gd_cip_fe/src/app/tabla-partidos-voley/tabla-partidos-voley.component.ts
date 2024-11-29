@@ -50,7 +50,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     console.log("Campeonato", this.campeonato)
-    //Carga los partidos de voley
     this.loadMatches();
   }
 
@@ -126,7 +125,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   // Método para remover la fecha seleccionada y mostrar el popup de confirmación
   removeFecha(fechaSeleccionada: string): void {
     this.fechaSeleccionadaParaEliminar = fechaSeleccionada;
-    this.confirmationPopup.show(); // Muestra el popup de confirmación
+    this.confirmationPopup.show();
   }
 
   // Se ejecuta cuando se confirma la eliminación de una fecha
@@ -156,11 +155,9 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       this.pvs.deleteById(partidoId as number).subscribe(
         () => {
           console.log(`Partido con ID ${partidoId} eliminado.`);
-
-          // Después de eliminar todos los partidos, eliminar la fecha
           if (partidoId === partidosIds[partidosIds.length - 1]) {
-            this.matchDates.splice(index, 1); // Elimina la fecha
-            this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : ''; // Actualiza la fecha seleccionada
+            this.matchDates.splice(index, 1);
+            this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
             this.filterMatchesByDate();
             this.confirmation.show();
           }
@@ -171,7 +168,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       );
     });
 
-    this.fechaSeleccionadaParaEliminar = null; // Reinicia la variable
+    this.fechaSeleccionadaParaEliminar = null;
   }
 
   // Se ejecuta si se cancela la eliminación
@@ -197,13 +194,13 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       puntaje42: 0,
       puntaje51: 0,
       puntaje52: 0,
-      campeonatoId: this.campeonato.id,  // ID del campeonato a ajustar según sea necesario
+      campeonatoId: this.campeonato.id,
       estado: 'PREPARACION',
       equipo1Id: 0,
       equipo2Id: 0,
       numeroSets: 3,
-      fase: 0, //revisar asignacion
-      grupo: "", //revisar asignacion
+      fase: 0,
+      grupo: "",
     };
 
     this.pvs.save(newMatch).subscribe(
@@ -230,7 +227,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   }
 
   shouldDisplaySet(setNumber: number, match: VoleyMatchDTO): boolean {
-    // Simplemente muestra el set si el número del set es menor o igual al número de sets configurados en el partido
     return setNumber <= match.numeroSets;
   }
 
@@ -276,8 +272,8 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
   // Método de confirmación del popup para finalizar fase
   handleConfirmarFinalizacion(): void {
-    this.phase = 'eliminatorias'; // Cambiar la fase a eliminatorias
-    this.selectedDate = 'Octavos'; // Seleccionar la primera fase de eliminatorias por defecto
+    this.phase = 'eliminatorias';
+    this.selectedDate = 'Octavos';
     this.isEliminatorias = true;
     if (this.eliminatoriasCreated === false) {
       this.phaseChanged.message = 'Fase Eliminatorias Creada';
@@ -291,10 +287,10 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   // Método para generar los partidos de eliminatorias dependiendo de la fase actual
   generarPartidosEliminatorias(): void {
     const fasesEliminatorias = {
-      'Octavos': 8,       // 8 partidos en octavos
-      'Cuartos': 4,       // 4 partidos en cuartos
-      'Semifinal': 2,     // 2 partidos en semifinales
-      'Final': 1          // 1 partido en la final
+      'Octavos': 8,
+      'Cuartos': 4,
+      'Semifinal': 2,
+      'Final': 1
     };
 
     const partidosPorFase = fasesEliminatorias[this.selectedDate as keyof typeof fasesEliminatorias];
@@ -302,14 +298,13 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     if (partidosPorFase) {
       const partidosGenerados: VoleyMatchDTO[] = [];
 
-      // Generar los partidos según la fase
       for (let i = 0; i < partidosPorFase; i++) {
         const match: VoleyMatchDTO = {
-          id: i + 1, // Un ID único para cada partido
+          id: i + 1,
           fecha: this.selectedDate,
           estado: 'PREPARACION',
-          equipo1Nombre: `Equipo ${i * 2 + 1}`, // Ejemplo: Equipo 1, Equipo 3, etc.
-          equipo2Nombre: `Equipo ${i * 2 + 2}`, // Ejemplo: Equipo 2, Equipo 4, etc.
+          equipo1Nombre: `Equipo ${i * 2 + 1}`,
+          equipo2Nombre: `Equipo ${i * 2 + 2}`,
           puntaje11: 0,
           puntaje12: 0,
           puntaje21: 0,
@@ -321,23 +316,20 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
           puntaje51: 0,
           puntaje52: 0,
           campeonatoId: this.campeonato.id,
-          numeroSets: 5, // Suponiendo que siempre sean 5 sets por partido
-          equipo1Id: i * 2 + 1, // ID del equipo 1
-          equipo2Id: i * 2 + 2, // ID del equipo 2
-          fase: 0, //falta asignar valor
-          grupo: "",//falta asignar valor
+          numeroSets: 5,
+          equipo1Id: i * 2 + 1,
+          equipo2Id: i * 2 + 2,
+          fase: 0,
+          grupo: "",
         };
 
         partidosGenerados.push(match);
       }
-
-      // Agregar los partidos generados a la fecha seleccionada
       this.matchDates.push({
         fecha: this.selectedDate,
         partidos: partidosGenerados
       });
 
-      // Establecer la fecha seleccionada como la actual
       this.selectedDate = this.selectedDate;
     }
 
@@ -347,12 +339,11 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   regresarAFaseGrupos(): void {
     this.phase = 'grupos';
     this.isEliminatorias = false;
-    this.selectedDate = ''; // Reiniciar la fecha seleccionada
+    this.selectedDate = '';
 
-    // Llamada al servicio para obtener las fechas de grupos desde el backend
     this.gs.partidosSubject$
       .pipe(takeUntil(this.destroy$))
-      .subscribe((data: VoleyMatchDTO[]) => { // Especificar el tipo
+      .subscribe((data: VoleyMatchDTO[]) => {
         this.matches = data.map((match) => {
           return {
             ...match,
@@ -379,7 +370,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       keyboard: false,
     });
     modal.show();
-    // this.onVistaPartidoOpen.emit();
   }
 
   showEditarPartidoModal(match: VoleyMatchDTO) {
