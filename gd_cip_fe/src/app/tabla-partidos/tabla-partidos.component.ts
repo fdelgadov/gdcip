@@ -442,15 +442,23 @@ export class TablaPartidosComponent implements OnInit {
     }
     this.eliminatoriasCreated = true;
     console.log('Fase finalizada');
-    this.gs.finalizarFase();
+    this.gs.finalizarFase(this.campeonato.id);
 
     //Se subscribe al servicio y recibe los equipos clasificados, 
     //Lo recibe ahora esta emplementado al momento de dar en eliminatorias
-    this.gs.equiposClasificados$.subscribe(equipos => {
+    
+    
+    this.gs.getEquiposClasificados$(this.campeonato.id).pipe(take(1)).subscribe(equipos => {
       this.equiposClasificados = equipos;
       console.log('Array de equipos clasificados recibido:', this.equiposClasificados);
+    
+      if (this.equiposClasificados.length === 0) {
+        console.error('No se recibieron equipos clasificados.');
+      } else {
+        this.initializeEliminatorias(this.equiposClasificados);
+      }
     });
-    this.initializeEliminatorias(this.equiposClasificados);
+    
   }
 
   // Método para regresar a la fase de grupos

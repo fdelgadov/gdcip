@@ -207,22 +207,21 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
         
         //Extrae el top de equipos segun la cantidad requerida
-        this.gs.faseFinalizada$.pipe(
-          takeUntil(this.destroy$)
-        ).subscribe((finalizada)=>{
-          this.faseFinalizada = finalizada;
-
-          if(finalizada){
+        this.gs.faseFinalizada$
+        .pipe(
+          takeUntil(this.destroy$))
+          .subscribe((faseFinalizadaMap) => {
+          this.faseFinalizada = faseFinalizadaMap.get(this.selectedCampeonatoId) ?? false;
+          if (this.faseFinalizada) {
+            console.log('Fase finalizada para campeonato:', this.selectedCampeonatoId);
+            this.detenerCalculoClasificacion();
             
-            console.log('fase finalizada, poasando equipos y deteniendo calculo en clasificacion...');
-            //Funcion para detener el calculo en clasificacion
-            this.detenerCalculoClasificacion()
-
-            if(equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 9){
+            // Procesar clasificación según los equipos clasificados
+            if (this.equiposEnCampeonato.length > 5 && this.equiposEnCampeonato.length <= 9) {
               this.extraerEquiposSemifinales();
-            }else if(equiposEnCampeonato.length > 9 && equiposEnCampeonato.length <= 20){
+            } else if (this.equiposEnCampeonato.length > 9 && this.equiposEnCampeonato.length <= 20) {
               this.extraerEquiposCuartos();
-            }else if(equiposEnCampeonato.length > 20){
+            } else if (this.equiposEnCampeonato.length > 20) {
               this.extraerEquiposOctavos();
             }
           }
@@ -247,7 +246,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
     console.log('Equipos clasificados semifinales', this.equiposClasificados);
     //Actualiza el listado de equipos clasificados
-    this.gs.updateEquiposClasificados(this.equiposClasificados);
+    this.gs.updateEquiposClasificados(this.selectedCampeonatoId, this.equiposClasificados);
   }
   
   extraerEquiposCuartos(): void {
@@ -258,7 +257,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
     console.log('Equipos clasificados cuartos', this.equiposClasificados);
     //Actualiza el listado de equipos clasificados
-    this.gs.updateEquiposClasificados(this.equiposClasificados);
+    this.gs.updateEquiposClasificados(this.selectedCampeonatoId, this.equiposClasificados);
   }
 
   extraerEquiposOctavos(): void {
@@ -269,7 +268,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     this.equiposClasificados = this.topTeamsPerGroup.flatMap(group => group.teams);
     console.log('Equipos clasificados octavos', this.equiposClasificados);
     //Actualiza el listado de equipos clasificados
-    this.gs.updateEquiposClasificados(this.equiposClasificados);
+    this.gs.updateEquiposClasificados(this.selectedCampeonatoId, this.equiposClasificados);
   }
 
   
