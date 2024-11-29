@@ -89,7 +89,8 @@
           bindLabel="name"
           bindValue="id"
           placeholder="Selecciona jugador"
-          [searchable]="true" >
+          [searchable]="true"
+          [readonly]="isDisabled" >
         </ng-select>
 
         <input
@@ -99,6 +100,12 @@
           max="99"
           placeholder="N°"
           [disabled]="isDisabled" >
+
+          <button
+          class="btn btn-danger btn-sm"
+          [hidden]="isHidden" >
+            <i class="bi bi-dash-lg"></i>
+          </button>
       </ng-template>
     </li>
   </ul>
