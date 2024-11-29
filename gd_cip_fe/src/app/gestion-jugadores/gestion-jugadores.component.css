@@ -28,6 +28,10 @@
   padding: 3%;
   
 }
+.modal-content {
+  max-height: 80vh; /* El 80% de la altura de la pantalla */
+  overflow-y: auto; /* Habilita el scroll vertical */
+}
 
 .modal-body form {
   display: flex;
