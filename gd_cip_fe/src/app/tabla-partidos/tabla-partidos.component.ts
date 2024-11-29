@@ -149,14 +149,19 @@ export class TablaPartidosComponent implements OnInit {
         faseInicial--;
         continue;
       }
-      this.eliminatoriaPhases.push(this.getFaseName(faseInicial));
-      const existingMatches = processedData.filter(
-        (match) => match.fase === faseInicial
-      );
+      if (!this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
+        this.eliminatoriaPhases.push(this.getFaseName(faseInicial));
+      }
+      const existingMatches = this.eliminatoriaDates.reduce((count, date) => {
+        // Filtramos solo los partidos de la fase específica
+        const partidosFase = date.partidos.filter((p) => p.fase === faseInicial);
+        return count + partidosFase.length;
+      }, 0);
+      console.log("PARTIDOS EXISTENTES", existingMatches)
 
       const expectedMatches = this.getExpectedMatchesCount(this.getFaseName(faseInicial));
-      if (existingMatches.length < expectedMatches) {
-        const partidosPorCrear = expectedMatches - existingMatches.length;
+      if (existingMatches < expectedMatches) {
+        const partidosPorCrear = expectedMatches - existingMatches;
         console.log(`Faltan ${partidosPorCrear} partidos en ${this.getFaseName(faseInicial)}`);
 
         for (let i = 0; i < partidosPorCrear; i++) {
