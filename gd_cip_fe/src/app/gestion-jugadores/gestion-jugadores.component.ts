@@ -55,15 +55,21 @@ export class GestionJugadoresComponent implements OnInit {
   ];
   // Lista de capítulos
   capitulos = [
-    { label: 'SISTEMAS E INFORMATICA', value: 'SISTEMAS E INFORMATICA' },
+    { label: 'AGRONOMICA', value: 'AGRONOMICA' },
+    { label: 'ALIMENTARIA', value: 'ALIMENTARIA' },
+    { label: 'AMBIENTAL', value: 'AMBIENTAL' },
+    { label: 'CIVIL', value: 'CIVIL' },
     { label: 'ELECTRONICA', value: 'ELECTRONICA' },
     { label: 'GEOLOGICA GEOFISICA Y MINAS', value: 'GEOLOGICA GEOFISICA Y MINAS' },
     { label: 'INDUSTRIAL', value: 'INDUSTRIAL' },
-    { label: 'CIVIL', value: 'CIVIL' },
-    { label: 'S/CAPITULO', value: 'S/CAPITULO' },
-    { label: 'AGRONOMICA', value: 'AGRONOMICA' },
+    { label: 'MATERIALES', value: 'MATERIALES' },
     { label: 'MECANICA ELECTRICA', value: 'MECANICA ELECTRICA' },
-    { label: 'QUIMICA', value: 'QUIMICA' }
+    { label: 'METALURGICA', value: 'METALURGICA' },
+    { label: 'MINAS', value: 'MINAS' },
+    { label: 'SISTEMAS E INFORMATICA', value: 'SISTEMAS E INFORMATICA' },
+    { label: 'S/CAPITULO', value: 'S/CAPITULO' }, 
+    { label: 'PESQUERA', value: 'PESQUERA' },   
+    { label: 'QUIMICA', value: 'QUIMICA' },
   ];
 
   selectedPlayer: any;
@@ -162,6 +168,8 @@ export class GestionJugadoresComponent implements OnInit {
           if (usuario) {
             // Si encontramos un usuario con ese CIP, autocompletamos el nombre
             this.playerForm.get('name')?.setValue(usuario.nombre);
+            this.playerForm.get('document')?.setValue(usuario.dni); // Autocompleta el DNI
+            this.playerForm.get('capitulo')?.setValue(usuario.capitulo); // Autocompleta el capítulo
           }
         },
         (error) => {
@@ -208,12 +216,15 @@ processExcelData(rows: any[][]): void {
     // Extraer el CIP (columna ||) y el COLEGIADO
     const cip = row[0]?.toString().trim(); // Primera columna (CIP)
     const colegiado = row[1]?.toString().trim(); // Segunda columna (COLEGIADO)
-
-    if (cip && colegiado) {
+    const dni = row[3]?.toString().trim(); // Tercera columna (DNI)
+    const capitulo = row[4]?.toString().trim(); // Cuarta columna (CAPITULO)
+    if (cip && colegiado && dni && capitulo) {
       usuarios.push({
         id: 0, // ID asignado automáticamente
         cip,
         nombre: colegiado, // Incluye nombres y apellidos completos tal como están
+        dni, // Nuevo campo DNI
+        capitulo, // Nuevo campo CAPITULO
       });
     } else {
       console.warn(`Fila inválida en índice ${i}: No se pudieron extraer los campos 'CIP' o 'COLEGIADO'`);
