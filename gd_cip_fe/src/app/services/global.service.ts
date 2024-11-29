@@ -90,7 +90,7 @@ export class GlobalService {
 
   constructor() { }
 
-  setCampeonatoSelected(idCampeonato:number):void{
+  setCampeonatoSelected(idCampeonato: number): void {
     this.campeonatoSource.next(idCampeonato);
   }
 
@@ -106,7 +106,7 @@ export class GlobalService {
     this.updatePartidoSubject.next()
   }
 
-  updateEquipo1Id(value: number){
+  updateEquipo1Id(value: number) {
     this.partidoFutbolDTO.equipo1Id = value
     this.equipo1IdSubject.next(value)
   }
@@ -120,25 +120,25 @@ export class GlobalService {
   updateEquipoCampeonato(equipoCampeonato_: Equipo[]): void {
     this.equiposEnCampeonatoSubject.next(equipoCampeonato_)
   }
-  
 
-  updatePartidos(partidos: any){
+
+  updatePartidos(partidos: any) {
     this.partidosSubject.next(partidos)
   }
 
-  updatePartidoVoleyId(id: number){
+  updatePartidoVoleyId(id: number) {
     this.partidoVoleyIdSubject.next(id)
   }
 
-  updateJugadoresEnAlineacion1(jugadores: Player[]){
+  updateJugadoresEnAlineacion1(jugadores: Player[]) {
     this.jugadoresEnAlineacion1Subject.next(jugadores)
   }
 
-  updateJugadoresEnAlineacion2(jugadores: Player[]){
+  updateJugadoresEnAlineacion2(jugadores: Player[]) {
     this.jugadoresEnAlineacion2Subject.next(jugadores)
   }
 
-  updateSetSeleccionado(set: number){
+  updateSetSeleccionado(set: number) {
     this.setSeleccionadoSubject.next(set)
   }
 
@@ -147,9 +147,8 @@ export class GlobalService {
     this.equiposClasificadosSubject.next(equipos);
   }
 
-   //Finalizacion de la fase
+  //Finalizacion de la fase
   finalizarFase(): void {
     this.faseFinalizadaSource.next(true);
   }
-
 }
