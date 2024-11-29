@@ -23,6 +23,8 @@ export class GestionUsuariosComponent implements OnInit {
   showPassword: boolean = false;
   showRepeatPassword: boolean = false;
   weakPassword: boolean = true;
+  userRole: string | null = null; // Rol del usuario logueado
+
 
   constructor(
     private fb: FormBuilder,
@@ -42,8 +44,10 @@ export class GestionUsuariosComponent implements OnInit {
     }, { validators: this.passwordsMatchValidator });
   }
 
+
   ngOnInit(): void {
     this.loadUsuarios();
+    this.loadUserRole();
   }
 
   loadUsuarios(): void {
@@ -202,4 +206,17 @@ export class GestionUsuariosComponent implements OnInit {
 
     return null;
   }
+
+  loadUserRole(): void {
+    this.auth0Service.getCurrentUserRole().subscribe(
+      role => {
+        this.userRole = role;
+        console.log('User Role:', this.userRole);
+      },
+      error => {
+        console.error('Error fetching user role:', error);
+      }
+    );
+  }
+
 }
