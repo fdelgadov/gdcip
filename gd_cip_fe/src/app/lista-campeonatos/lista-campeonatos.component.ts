@@ -403,6 +403,7 @@ saveCampeonatoWithCategories(): void {
           console.log('Campeonato con categorías actualizado correctamente.');
           this.loadCampeonatosWithCategories();
           this.dialog.closeAll();
+          this.confirmationMessage = 'Campeonato Guardado';
           this.currentCampeonatoId = undefined;
       });
 
