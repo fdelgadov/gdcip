@@ -61,7 +61,8 @@
     class="btn btn-success w-100 mb-2" (click)="addMatch(1)">
     AGREGAR PARTIDO
   </button>
-  <div *ngIf="matchDates.length === 0" class="no-matches">No hay partidos</div>
+  <div *ngIf="matchDates.length === 0 && eliminatoriasCreated === false" class="no-matches">No hay partidos
+  </div>
 
   <div *ngFor="let date of matchDates">
     <div *ngIf="phase === 'grupos' && date.fecha === selectedDate">
