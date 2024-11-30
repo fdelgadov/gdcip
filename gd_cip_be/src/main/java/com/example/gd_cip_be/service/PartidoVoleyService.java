@@ -15,6 +15,7 @@ import com.example.gd_cip_be.entity.AlineacionVoley;
 import com.example.gd_cip_be.entity.Equipo;
 import com.example.gd_cip_be.entity.PartidoVoley;
 import com.example.gd_cip_be.entity.PuntoVoley;
+import com.example.gd_cip_be.entity.Sustitucion;
 import com.example.gd_cip_be.entity.repository.EquipoRepository;
 import com.example.gd_cip_be.entity.repository.PartidoVoleyRepository;
 import com.example.gd_cip_be.entity.repository.PuntoVoleyRepository;
@@ -33,6 +34,9 @@ public class PartidoVoleyService {
 	
 	@Autowired
 	PuntoVoleyRepository pvr;
+
+	@Autowired
+	SustitucionService ss;
 	
 	public void deleteById(Long id) {
 		r.deleteById(id);
@@ -73,6 +77,7 @@ public class PartidoVoleyService {
 	public PartidoVoleyDetDTO savePartidoVoleyDet(PartidoVoleyDetDTO o){
 		avs.saveAll(o.getAlineacion());
 		pvr.saveAll(o.getPuntos());
+		ss.saveAll(o.getSustituciones());
 
 		return o;
 	}
@@ -80,6 +85,7 @@ public class PartidoVoleyService {
 	public void deletePartidoVoleyDet(PartidoVoleyDetDTO o){
 		avs.deleteAll(o.getAlineacion());
 		pvr.deleteAll(o.getPuntos());
+		ss.deleteAll(o.getSustituciones());
 	}
 
 	public PartidoVoleyDetDTO getPartidoVoleyDet(Long partidoId, Long equipoId){
@@ -90,6 +96,9 @@ public class PartidoVoleyService {
 
 		List<PuntoVoley> puntos = pvr.findByPartidoIdAndEquipoId(partidoId, equipoId);
 		res.setPuntos(puntos);
+
+		List<Sustitucion> sustituciones = ss.getByPartidoIdEquipoId(partidoId, equipoId);
+		res.setSustituciones(sustituciones);
 
 		return res;
 	}

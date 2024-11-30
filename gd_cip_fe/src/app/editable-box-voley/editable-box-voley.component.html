@@ -76,6 +76,7 @@
 
       <ng-template #sustitucionTemplate let-items="items" let-i="i">
         <select
+          [(ngModel)]="items[i].jugadorSaleId"
           [disabled]="isDisabled"
           class="form-select form-select-sm right-space">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
@@ -88,6 +89,7 @@
           [items]="jugadoresEnEquipo"
           bindLabel="name"
           bindValue="id"
+          [(ngModel)]="items[i].jugadorEntraId"
           placeholder="Selecciona jugador"
           [searchable]="true"
           [readonly]="isDisabled" >
@@ -95,6 +97,7 @@
 
         <input
           class="form-control w-auto right-space"
+          [(ngModel)]="items[i].numeroCamiseta"
           type="number"
           min="1"
           max="99"
