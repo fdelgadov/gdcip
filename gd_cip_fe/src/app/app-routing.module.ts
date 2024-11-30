@@ -31,6 +31,7 @@ import { ClasificacionVoleyComponent } from './clasificacion-voley/clasificacion
 import { EqvoleyVistaComponent } from './eqvoley-vista/eqvoley-vista.component';
 import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-voley.component';
 import { AuthGuard } from './auth.guard';
+import { CallbackComponent } from './callback/callback.component';
 import { MenuCampeonatoCategoriasComponent } from './menu-campeonato-categorias/menu-campeonato-categorias.component';
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent, canActivate: [AuthGuard]},
@@ -65,6 +66,7 @@ const routes: Routes = [
   { path: 'menu-campeonato-categorias', component: MenuCampeonatoCategoriasComponent, canActivate: [AuthGuard]},
   { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
   { path: 'editar-resultado-voley', component: EditarResultadoVoleyComponent },
+  { path: 'callback', component: CallbackComponent },
 ];
 
 @NgModule({

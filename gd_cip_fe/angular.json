@@ -32,7 +32,6 @@
               "node_modules/bootstrap-icons/font/bootstrap-icons.css",
               "node_modules/bootstrap-select/dist/css/bootstrap-select.min.css",
               "node_modules/select2/dist/css/select2.min.css",
-
               "src/styles.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.css"
             ],
@@ -50,8 +49,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "2.5mb"
+                  "maximumWarning": "4mb",
+                  "maximumError": "4.5mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -59,7 +58,20 @@
                   "maximumError": "8kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "sourceMap": false,
+              "extractLicenses": true,
+              "namedChunks": false,
+              "buildOptimizer": true,
+              "aot": true,
+              "vendorChunk": false
             },
             "development": {
               "buildOptimizer": false,
