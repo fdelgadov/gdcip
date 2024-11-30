@@ -28,6 +28,10 @@
   padding: 3%;
   
 }
+.modal-content {
+  max-height: 80vh; /* El 80% de la altura de la pantalla */
+  overflow-y: auto; /* Habilita el scroll vertical */
+}
 
 .modal-body form {
   display: flex;
@@ -70,54 +74,169 @@
   border-radius: 10px; /* Esquinas redondeadas, opcional */
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra opcional */
 }
-
-.demo-table {
-  table-layout: fixed; /* Establece el diseño de la tabla como fijo */
-  width: 100%;
-}
-.demo-table th {  
-  color: rgb(255, 255, 255); /* Cambia el color del texto del encabezado FUNCIONA*/  
-  padding: 8px;
-  text-align: center;
-}
-
-.demo-table td {
-  padding: 8px;
-   /* Estilo de borde inferior FUNCIONA*/
-}
-.demo-table tr:hover {  
-  color: #000000;
-}
-
-.demo-table tr {
-  background-color: #626966; /* COLOR DE FONDO DEL TABLE TR FUNCIONA*/
-  
-}
 /* Estilo del paginador */
 .mat-paginator {
-  background-color: #000000; /* Cambia el color de fondo del paginador NO FUNCIONA*/
-  color: rgb(231, 12, 12); /* Cambia el color del texto del paginador */
+  background-color: #424040; /* Fondo gris claro */
+  color: #ffffff; /* Texto en verde oscuro */
+  border-collapse: collapse;
+  border-radius: 0 0 12px 12px; /* Redondea las esquinas de la tabla */
+  overflow: hidden; /* Oculta contenido que sobresale en las esquinas */
 }
+
+
+
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th.mat-header-cell {
+  background-color: #4CAF50; /* Verde oscuro */
+  
+  font-weight: bold;
+  padding: 12px;
+  align-items: center;
+}
+
 /* Estilo de la celda del nombre */
 .name-cell {
   display: flex;
-  justify-content: space-between; /* Espacio entre el nombre y el icono */
-  align-items: center; /* Centra verticalmente */
-  padding: 8px; /* Espaciado interno */
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  color: #555555;
+  background-color: #b1aaaa50;
+  transition: background-color 0.3s ease;
+  
 }
+
 /* Estilo del nombre del jugador */
 .player-name {
-  flex: 1; /* Permite que el nombre ocupe todo el espacio disponible */
+  flex: 1;
+  color: #ffffff;
+  font-weight: bold;
+}
+.demo-table th {    
+  text-align: center;
 }
 
-/* Estilo del icono */
+/* Estilo del icono de visualización */
 .view-icon {
-  color: #aaa9a9; /* Color del icono */
-  margin-left: 8px; /* Espacio a la izquierda del icono */
-  cursor: pointer; /* Cambia el cursor al pasar sobre el icono */
+  color: #ffffff;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
-/* Opcional: Cambia el color de fondo de la celda al hacer hover */
-.name-cell:hover {
-  background-color: #f0f0f0; /* Color de fondo al pasar el mouse */
+.view-icon:hover {
+  color: #ffffff;
+}
+
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px 12px 0 0; /* Redondea las esquinas de la tabla */
+  overflow: hidden; /* Oculta contenido que sobresale en las esquinas */
+}
+.custom-file-upload-dialog {
+  background-color: #ffffff; /* Fondo blanco */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.custom-dialog-title {
+  color: #333333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.custom-form-group {
+  margin-bottom: 15px;
+}
+
+.custom-form-control {
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #cccccc;
+  width: 100%; /* Ancho completo */
+}
+
+/* Estilo normal del botón */
+.custom-btn.custom-btn-success {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 12 12 0 0;
+  background-color: #28a745; /* Color de fondo verde */
+  color: #ffffff; /* Color del texto blanco */
+  border: none;
+  cursor: pointer;
+}
+
+
+/* Estilo del botón al pasar el ratón (hover) */
+.custom-btn.custom-btn-success:hover {
+  background-color: #218838; /* Color de fondo en hover */
+}
+
+
+/* Fondo blanco para la tabla */
+.demo-table {
+  background-color: #198754; /* Fondo blanco */
+  border-radius: 12 12 0 0; /* Bordes redondeados */
+  
+  color: #ffffff; /* Color de texto oscuro para mejor contraste */
+}
+
+/* Estilos para los encabezados */
+.demo-table th.mat-header-cell {
+  background-color: #007bff; /* Fondo azul para los encabezados */
+  color: rgb(255, 255, 255); /* Texto blanco en los encabezados */
+  font-weight: bold; /* Negrita */
+  text-align: center; /* Alineación centrada */
+  padding: 16px; /* Espaciado */
+}
+
+/* Estilos para las celdas */
+.demo-table td.mat-cell {
+  color: #333; /* Texto oscuro para las celdas */
+  padding: 12px; /* Espaciado */
+}
+
+
+/* Celdas clickeables, mejorar visibilidad */
+.demo-table .name-cell {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Estilos para los íconos dentro de las celdas */
+.demo-table .view-icon {
+  color: #ffffff; /* Color azul para los íconos */
+  cursor: pointer;
+}
+
+/* Estilos para el paginador */
+.mat-paginator {
+  background-color: #198754; /* Fondo claro para el paginador */
+  border-top: 2px solid #0f5836; /* Bordes azules en la parte superior */
+  padding: 8px; /* Espaciado */
+}
+
+/* Estilo para los botones del paginador */
+.mat-paginator button {
+  color: #ffffff; /* Color azul para los botones */
+}
+
+/* Estilos para los botones activos del paginador */
+.mat-paginator button.mat-paginator-navigation-previous,
+.mat-paginator button.mat-paginator-navigation-next {
+  background-color: #ffffff;
+  color: white;
 }

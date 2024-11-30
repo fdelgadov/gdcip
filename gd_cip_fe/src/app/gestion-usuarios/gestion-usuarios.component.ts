@@ -1,19 +1,17 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { UsuarioService } from '../services/usuario.service';
-import { Usuario } from '../services/usuario.service';
+import { Auth0Service } from '../auth0.service';
+import { UsuarioAdminService } from '../services/usuario-admin.service';
+import { Usuario } from '../services/usuario-admin.service';
 
 @Component({
   selector: 'app-gestion-usuarios',
   templateUrl: './gestion-usuarios.component.html',
   styleUrls: ['./gestion-usuarios.component.css']
 })
-
 export class GestionUsuariosComponent implements OnInit {
   @ViewChild('userDialog') userDialog!: TemplateRef<any>;
-
   @Input() esAdministrador: boolean = true;
 
   usuarios: Usuario[] = [];
@@ -22,40 +20,41 @@ export class GestionUsuariosComponent implements OnInit {
   userForm: FormGroup;
   isEditing: boolean = false;
   currentUserId?: number;
+  showPassword: boolean = false;
+  showRepeatPassword: boolean = false;
+  weakPassword: boolean = true;
+  userRole: string | null = null; // Rol del usuario logueado
+
 
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
-    private s: UsuarioService,
+    private s: UsuarioAdminService,
+    private auth0Service: Auth0Service
   ) {
     this.userForm = this.fb.group({
-      email: [''],
-      contraseña: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      contraseña: ['', [Validators.required, this.validatePasswordStrength]],
       repetirContraseña: ['', Validators.required],
-      nombre: [''],
-      apellidos: [''],
-      fechaNacimiento: [''],
-      dni: [''],
-      rol: ['']
+      nombre: ['', Validators.required],
+      apellidos: ['', Validators.required],
+      fechaNacimiento: ['', Validators.required],
+      dni: ['', Validators.required],
+      rol: ['', Validators.required]
     }, { validators: this.passwordsMatchValidator });
   }
 
+
   ngOnInit(): void {
     this.loadUsuarios();
+    this.loadUserRole();
   }
 
   loadUsuarios(): void {
-    /*
-    this.usuarios = [
-      { id: 1, email: 'admin@example.com', contraseña: 'admin123', nombre: 'Admin', apellidos: 'User', fechaNacimiento: '1990-01-01', dni: '12345678', rol: 'administrador' },
-      { id: 2, email: 'delegado@example.com', contraseña: 'delegado123', nombre: 'Delegado', apellidos: 'Mesa', fechaNacimiento: '1985-05-15', dni: '87654321', rol: 'delegado de mesa' }
-    ];
-    */
-
     this.s.getAll().subscribe((data) => {
-      this.usuarios = data
+      this.usuarios = data;
       this.filteredUsuarios = this.usuarios;
-    })
+    });
   }
 
   openAddUserDialog(): void {
@@ -67,34 +66,110 @@ export class GestionUsuariosComponent implements OnInit {
   openEditUserDialog(usuario: Usuario): void {
     this.isEditing = true;
     this.currentUserId = usuario.id;
-    this.userForm.patchValue({ ...usuario, repetirContraseña: usuario.contraseña });
+    this.userForm.patchValue({
+      ...usuario,
+      repetirContraseña: usuario.contraseña
+    });
     this.dialog.open(this.userDialog);
   }
 
   saveUser(): void {
     if (this.userForm.valid) {
-        const { repetirContraseña, ...userData } = this.userForm.value; // Excluir 'repetirContraseña'
+      const { repetirContraseña, ...userData } = this.userForm.value;
 
-        if (this.isEditing && this.currentUserId !== undefined) {
-            const updatedUser: Usuario = { id: this.currentUserId, ...userData };
-            const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
-            this.usuarios[index] = updatedUser;
-            this.filteredUsuarios = this.usuarios;
-        } else {
-            const newUser: Usuario = { ...userData };
-            newUser.id = this.usuarios.length + 1;
-            this.usuarios.push(newUser);
-            this.filteredUsuarios = this.usuarios;
-        }
-        this.dialog.closeAll();
+      if (this.isEditing && this.currentUserId !== undefined) {
+        // Actualización de usuario
+        this.auth0Service.updateUser(this.currentUserId.toString(), {
+          email: userData.email,
+          name: userData.nombre,
+          given_name: userData.nombre,
+          family_name: userData.apellidos,
+          user_metadata: {
+            dni: userData.dni,
+            rol: userData.rol,
+            fechaNacimiento: userData.fechaNacimiento
+          }
+        }).subscribe(
+          (auth0Response: any) => {
+            // Usar insertAdmin con ID para actualización
+            const updateData = {
+              ...userData,
+              id: this.currentUserId
+            };
+
+            this.s.insertAdmin(updateData).subscribe(
+              (response: any) => {
+                console.log('✅ Usuario actualizado exitosamente en Auth0 y BD');
+                const index = this.usuarios.findIndex(u => u.id === this.currentUserId);
+                if (index !== -1) {
+                  this.usuarios[index] = { ...this.usuarios[index], ...userData };
+                  this.filteredUsuarios = this.usuarios;
+                }
+                this.dialog.closeAll();
+              },
+              (error) => console.error('❌ Error al actualizar usuario en BD:', error)
+            );
+          },
+          (error) => console.error('❌ Error al actualizar usuario en Auth0:', error)
+        );
+      } else {
+        // Creación de nuevo usuario
+        this.auth0Service.createUser({
+          email: userData.email,
+          password: userData.contraseña,
+          name: userData.nombre,
+          given_name: userData.nombre,
+          family_name: userData.apellidos,
+          user_metadata: {
+            dni: userData.dni,
+            rol: userData.rol,
+            fechaNacimiento: userData.fechaNacimiento
+          }
+        }).subscribe(
+          (auth0Response: any) => {
+            console.log('✅ Usuario creado exitosamente en Auth0');
+
+            // Usar insertAdmin sin ID para creación
+            this.s.insertAdmin(userData).subscribe(
+              (response: any) => {
+                console.log('✅ Usuario creado exitosamente en BD');
+                const newUser: Usuario = {
+                  ...userData,
+                  id: response?.id || (this.usuarios.length + 1)
+                };
+                this.usuarios.push(newUser);
+                this.filteredUsuarios = this.usuarios;
+                this.dialog.closeAll();
+              },
+              (error) => console.error('❌ Error al crear usuario en BD:', error)
+            );
+          },
+          (error) => console.error('❌ Error al crear usuario en Auth0:', error)
+        );
+      }
+    } else {
+      console.warn('⚠️ Formulario inválido. Verifica los campos.');
     }
   }
 
   deleteUser(): void {
     if (this.isEditing && this.currentUserId !== undefined) {
-      this.usuarios = this.usuarios.filter(u => u.id !== this.currentUserId);
-      this.filteredUsuarios = this.usuarios;
-      this.dialog.closeAll();
+      // Primero eliminar de Auth0
+      this.auth0Service.deleteUser(this.currentUserId.toString()).subscribe(
+        () => {
+          // Luego eliminar de la base de datos usando tu servicio existente
+          this.s.deleteById(this.currentUserId!).subscribe(
+            () => {
+              console.log('✅ Usuario eliminado exitosamente de Auth0 y BD');
+              this.usuarios = this.usuarios.filter(u => u.id !== this.currentUserId);
+              this.filteredUsuarios = this.usuarios;
+              this.dialog.closeAll();
+            },
+            (error) => console.error('❌ Error al eliminar usuario de BD:', error)
+          );
+        },
+        (error) => console.error('❌ Error al eliminar usuario de Auth0:', error)
+      );
     }
   }
 
@@ -113,4 +188,35 @@ export class GestionUsuariosComponent implements OnInit {
     const confirmPassword = control.get('repetirContraseña')?.value;
     return password === confirmPassword ? null : { passwordsMismatch: true };
   }
+
+  private validatePasswordStrength(control: AbstractControl): ValidationErrors | null {
+    const password = control.value;
+    const hasUpperCase = /[A-Z]/.test(password);
+    const hasNumber = /\d/.test(password);
+    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+    const minLength = password?.length >= 8;
+
+    if (!minLength) {
+      return { shortPassword: true };
+    }
+
+    if (!hasUpperCase || !hasNumber || !hasSpecialChar) {
+      return { weakPassword: true };
+    }
+
+    return null;
+  }
+
+  loadUserRole(): void {
+    this.auth0Service.getCurrentUserRole().subscribe(
+      role => {
+        this.userRole = role;
+        console.log('User Role:', this.userRole);
+      },
+      error => {
+        console.error('Error fetching user role:', error);
+      }
+    );
+  }
+
 }

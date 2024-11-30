@@ -42,6 +42,14 @@ export class GlobalService {
   private equiposEnCampeonatoSubject = new BehaviorSubject<Equipo[]>([])
   equiposEnCampeonato$ = this.equiposEnCampeonatoSubject.asObservable()
 
+  //Service de equipos clasificados
+  private equiposClasificadosSubject = new BehaviorSubject<any[]>([]);
+  equiposClasificados$ = this.equiposClasificadosSubject.asObservable();
+
+  //Evento que notifica la finalizacion de la fase en tablaPartidos
+  private faseFinalizadaSource = new BehaviorSubject<boolean>(false);
+  faseFinalizada$ = this.faseFinalizadaSource.asObservable();
+
   //<equipoId => listaJugadores>
   jugadoresEnCampeonato = new Map<number, Player[]>()
 
@@ -66,15 +74,24 @@ export class GlobalService {
     BALONCESTO: 3
   }
 
-  tipoEditableBox = {
+  public tipoEditableBox = {
     ALINEACION: 1,
     GENERAL: 2,
     PUNTOS_VOLEY: 3,
+    SUSTITUCION: 4,
+  }
+
+  public Fase = {
+    GRUPOS: 1,
+    FINAL: 2,
+    SEMIFINAL: 3,
+    CUARTOS: 4,
+    OCTAVOS: 5,
   }
 
   constructor() { }
 
-  setCampeonatoSelected(idCampeonato:number):void{
+  setCampeonatoSelected(idCampeonato: number): void {
     this.campeonatoSource.next(idCampeonato);
   }
 
@@ -90,7 +107,7 @@ export class GlobalService {
     this.updatePartidoSubject.next()
   }
 
-  updateEquipo1Id(value: number){
+  updateEquipo1Id(value: number) {
     this.partidoFutbolDTO.equipo1Id = value
     this.equipo1IdSubject.next(value)
   }
@@ -105,23 +122,34 @@ export class GlobalService {
     this.equiposEnCampeonatoSubject.next(equipoCampeonato_)
   }
 
-  updatePartidos(partidos: any){
+
+  updatePartidos(partidos: any) {
     this.partidosSubject.next(partidos)
   }
 
-  updatePartidoVoleyId(id: number){
+  updatePartidoVoleyId(id: number) {
     this.partidoVoleyIdSubject.next(id)
   }
 
-  updateJugadoresEnAlineacion1(jugadores: Player[]){
+  updateJugadoresEnAlineacion1(jugadores: Player[]) {
     this.jugadoresEnAlineacion1Subject.next(jugadores)
   }
 
-  updateJugadoresEnAlineacion2(jugadores: Player[]){
+  updateJugadoresEnAlineacion2(jugadores: Player[]) {
     this.jugadoresEnAlineacion2Subject.next(jugadores)
   }
 
-  updateSetSeleccionado(set: number){
+  updateSetSeleccionado(set: number) {
     this.setSeleccionadoSubject.next(set)
+  }
+
+  //actualizar equipos clasificados
+  updateEquiposClasificados(equipos: any[]): void {
+    this.equiposClasificadosSubject.next(equipos);
+  }
+
+  //Finalizacion de la fase
+  finalizarFase(): void {
+    this.faseFinalizadaSource.next(true);
   }
 }

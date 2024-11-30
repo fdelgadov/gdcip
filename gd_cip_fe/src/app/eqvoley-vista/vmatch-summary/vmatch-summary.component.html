@@ -10,14 +10,14 @@
       </div>
     </div>
   
-    <div id="contenedor">
+    <div id="contenedor" class="divtable">
       <table id="miTabla" class="tabla">
-        <tr>
+        <tr >
           <th class="columna-estatica">
             <div class="team-icon">
             </div>
           </th>
-          <th *ngFor="let columna of [].constructor(match.numeroSets); let i = index" [ngClass]="getColumnClass(i)">
+          <th class="cabecera"*ngFor="let columna of [].constructor(match.numeroSets); let i = index" [ngClass]="getColumnClass(i)">
             Set {{ i + 1 }}
           </th>
         </tr>

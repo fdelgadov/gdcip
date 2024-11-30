@@ -74,6 +74,12 @@
   font-weight: bold;
 }
 
+.group-stage {
+  color: gray;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
 .bi {
   font-weight: bold;
   color: white;

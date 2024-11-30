@@ -22,7 +22,7 @@ export class LoginCipComponent {
       console.log(v);
 
       let request;
-      request = this.service.loginCip(v.cip);
+      request = this.service.findByCip(v.cip);
       request.subscribe((data) => {
         console.log(data);
       })

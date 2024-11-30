@@ -23,11 +23,14 @@ export interface VoleyMatchDTO {
   equipo1Id: number;
   equipo2Id: number;
   numeroSets: number;
+  fase: number; //GlobalService.Fase
+  grupo: string;
 }
 
 export interface VoleyMatchDetail {
   puntos: any[]
   alineacion: any[]
+  sustituciones: any[]
 }
 
 @Injectable({

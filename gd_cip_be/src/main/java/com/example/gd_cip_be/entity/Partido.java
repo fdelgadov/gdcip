@@ -44,4 +44,10 @@ public class Partido {
     
     @Column(name = "parMejorPorteroId")
     private Long mejorPorteroId;
+
+    @Column(name = "parFase")
+    private Long fase;
+
+    @Column(name = "parGrupo")
+    private String grupo;
 }

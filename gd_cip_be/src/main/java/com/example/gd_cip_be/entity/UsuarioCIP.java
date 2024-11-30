@@ -6,31 +6,26 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Data;
 
+@Data
 @Entity
 @Table(name = "usuario_cip")
 public class UsuarioCIP {
     @Id
-    @Column(name = "usuCipCIP", nullable = false)
-    private String CIP;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "usuId")
+    private Long id;
+
+    @Column(name = "usuCip")
+    private String cip;
     
-    @Column(name = "usuCipNombre")
+    @Column(name = "usuNombre")
     private String nombre;
 
-    public String getCIP() {
-        return CIP;
-    }
+    @Column(name = "usuCapitulo")
+    private String capitulo;
 
-    public void setCIP(String cIP) {
-        CIP = cIP;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-    
+    @Column(name = "usuDni")
+    private String dni;
 }

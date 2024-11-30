@@ -56,6 +56,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ListaCampeonatosComponent } from './lista-campeonatos/lista-campeonatos.component';
+import { ListaCampeonatosQueSigoComponent } from './lista-campeonatos-que-sigo/lista-campeonatos-sigo.component';
 import { ListaDeportesComponent } from './lista-deportes/lista-deportes.component';
 import { ClasificacionUsuarioComponent } from './clasificacion-usuario/clasificacion-usuario.component';
 import { EquipoVistaUsuarioComponent } from './equipo-vista-usuario/equipo-vista-usuario.component';
@@ -77,6 +78,16 @@ import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-vol
 import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-popup.component';
 // Importa el módulo de paginación
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { OctavosComponent } from './clasificacion/octavos/octavos.component';
+import { CuartosComponent } from './clasificacion/cuartos/cuartos.component';
+import { SemifinalesComponent } from './clasificacion/semifinales/semifinales.component';
+import { FinalesComponent } from './clasificacion/finales/finales.component';
+import { AuthModule } from '@auth0/auth0-angular';
+import { MenuCampeonatoCategoriasComponent } from './menu-campeonato-categorias/menu-campeonato-categorias.component';
+import { VfinalesComponent } from './clasificacion-voley/vfinales/vfinales.component';
+import { VOctavosComponent } from './clasificacion-voley/voctavos/voctavos.component';
+import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.component';
+import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -109,6 +120,7 @@ import { MatPaginatorModule } from '@angular/material/paginator';
     MenuCampeonatoComponent,
     GestionJugadoresComponent,
     ListaCampeonatosComponent,
+    ListaCampeonatosQueSigoComponent,
     ListaDeportesComponent,
     ClasificacionUsuarioComponent,
     EquipoVistaUsuarioComponent,
@@ -124,6 +136,15 @@ import { MatPaginatorModule } from '@angular/material/paginator';
     ConfirmationComponent,
     EditableBoxVoleyComponent,
     ConfirmationPopupComponent,
+    OctavosComponent,
+    CuartosComponent,
+    SemifinalesComponent,
+    FinalesComponent,
+    MenuCampeonatoCategoriasComponent,
+    VfinalesComponent,
+    VOctavosComponent,
+    VCuartosComponent,
+    VSemifinalesComponent,
   ],
   imports: [
     BrowserModule,
@@ -155,6 +176,10 @@ import { MatPaginatorModule } from '@angular/material/paginator';
     NgSelectModule,
     MatTooltipModule,
     MatPaginatorModule, // Agregado el módulo de paginación
+    AuthModule.forRoot({
+      domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
+      clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp'
+    }),
   ],
   providers: [],
   bootstrap: [AppComponent]

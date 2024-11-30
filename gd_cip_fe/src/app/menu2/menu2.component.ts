@@ -11,7 +11,7 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 import { PartidosVolleyService } from '../services/partidos-volley.service';
 import { PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
-
+import { AuthService } from '@auth0/auth0-angular';
 @Component({
   selector: 'app-menu2',
   templateUrl: './menu2.component.html',
@@ -40,7 +40,7 @@ export class Menu2Component implements OnInit {
     clasificacionMenu: false,
 
   };
-  
+
   constructor(
     private route: ActivatedRoute,
     private rolUsuarioService: RolUsuarioService,
@@ -52,6 +52,7 @@ export class Menu2Component implements OnInit {
     private jugadorService: PlayerService,
     private router: Router,
     private gs: GlobalService,
+    public auth: AuthService,
   ) {}
   menuItemsCenter = {
     vistaPartido: false,
@@ -59,11 +60,11 @@ export class Menu2Component implements OnInit {
   };
 
   ngOnInit(): void {
-    
+
     this.subscription = this.rolUsuarioService.esAdministrador$.subscribe(esAdministrador => {
       this.esAdministrador = true;
     });
-    
+
     this.route.queryParamMap.subscribe(paramMap => {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);
@@ -153,5 +154,8 @@ export class Menu2Component implements OnInit {
 
   toMenu1(){
     this.router.navigate(["/menu1"])
+  }
+  LogoutwithAuth0(){
+    this.auth.logout();
   }
 }

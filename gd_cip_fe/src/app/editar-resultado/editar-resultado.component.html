@@ -6,10 +6,10 @@
     <h1 class="text-center text-white m-0" style="position: absolute; left: 50%; transform: translateX(-50%);">EDITAR
       RESULTADO</h1>
     <div class="col-auto">
-      <button class="btn btn-primary me-2" (click)="guardar()">
+      <button class="btn btn-primary me-2" (click)="guardar()" [hidden]="isHidden && fase === 1">
         <i class="bi bi-save"></i> Guardar
       </button>
-      <button class="btn btn-danger" (click)="eliminarPartido()">
+      <button class="btn btn-danger" (click)="eliminarPartido()" [hidden]="isHidden && fase === 1">
         <i class="bi bi-trash"></i> Eliminar
       </button>
     </div>
@@ -25,6 +25,15 @@
           <option [value]="estado.NO_REALIZADO">PREPARACION</option>
           <option [value]="estado.EN_VIVO">EN VIVO</option>
           <option [value]="estado.REALIZADO">REALIZADO</option>
+        </select>
+      </div>
+      <div [hidden]="fase > 1" *ngIf="" class="w-50 pe-2">
+        <label for="form-select" class="form-label">Grupo:</label>
+        <select class="form-select" id="form-select"
+          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO">
+          <option>GRUPO A</option>
+          <option>GRUPO B</option>
+          <option>GRUPO C</option>
         </select>
       </div>
       <div class="w-50 ps-2">

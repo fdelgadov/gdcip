@@ -43,4 +43,7 @@ public class Campeonato {
 
     @Column(name = "camUniTipoCampeonato")
     private Integer tipoCampeonato;
+
+    @Column(name = "camUniCamId")
+    private Long campeonatoCategoriasId;
 }

@@ -64,4 +64,10 @@ public class PartidoVoley {
 
 	@Column(name = "parNumeroSets")
 	private Integer numeroSets;
+
+	@Column(name = "parFase")
+	private Long fase;
+
+	@Column(name = "parGrupo")
+	private String grupo;
 }

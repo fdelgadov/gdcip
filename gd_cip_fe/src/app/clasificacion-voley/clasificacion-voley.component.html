@@ -1,14 +1,16 @@
 <div class="Clasificación-content">
     <div class="header">
     <div class="left">
-        <div class="styled-select">
-          <select (change)="onPhaseChange($event)">
+        <div class="styled-select" (change)="onPhaseChange($event)">
+          <select >
             <option value="1">1ra Fase</option>
             <option value="2">2da Fase</option>
           </select>
         </div>
       </div>
       
+      <!--(change)="onPhaseChange($event)"--> 
+
       <!--Se va a editar el boton temporalmente -->
       <!--<button mat-icon-button (click)="openMenuCampeonato()" [ngClass]="{'admin-mode': selectedView === 'admin', 'user-mode': selectedView === 'user'}">
         <mat-icon>add</mat-icon>
@@ -38,77 +40,59 @@
         </div>
     </div>
     <!--Se agregaron modificaciones temporales para mostra datos-->
-      
-    <div *ngIf="selectedPhase === '1'" class="right toggle-container">
-          <div class="toggle-text">Clasificación por grupos</div>
-          <mat-slide-toggle (change)="toggleGroup($event)"></mat-slide-toggle>
-    </div>
   </div>
 
     <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
-      <div *ngIf="isGrouped; else allTeams">
+      <div *ngIf="equiposEnCampeonato.length > 5; else allTeams">
+        <h3 style="text-align: center;
+                  font-size: 20px;
+                  color: #04167a;
+                  font-weight:900;">Clasificación por Grupos</h3>
+    
+
         <div *ngFor="let group of groups">
-          <h3  style="text-align: center;" >{{ group.name }}</h3>
+          <h3 style="text-align: center;
+                  font-size: 15px;
+                  color: #04167a;
+                  font-weight:900;
+                  margin: 16px 0px 16px;">{{ group.name }}</h3>
           <div id="contenedor">
-            <table mat-table [dataSource]="group.teams" class="mat-elevation-z8 mt-3">
-              <!-- Columnas de la tabla POR GRUPOS -->
-              <ng-container matColumnDef="position">
-                <mat-header-cell *matHeaderCellDef class="mat-sticky pos-header header-cell">Pos</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="mat-sticky pos-column" matRipple>{{ element.position }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="team">
-                <mat-header-cell *matHeaderCellDef class="mat-sticky team-column header-cell">EQUIPOS</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="mat-sticky team-column" matRipple >
-                  <img src="/assets/soccer-ball.jpg" alt="Equipo">{{ element.team }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="pts">
-                <mat-header-cell *matHeaderCellDef class="header-cell" >Pts</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.pts }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="j">
-                <mat-header-cell *matHeaderCellDef class="header-cell">J</mat-header-cell>
-                <mat-cell *matCellDef="let element" matRipple class="column">{{ element.j }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="g">
-                <mat-header-cell *matHeaderCellDef class="header-cell">G</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.g }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="p">
-                <mat-header-cell *matHeaderCellDef class="header-cell">P</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.p }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="f">
-                <mat-header-cell *matHeaderCellDef class="header-cell">F</mat-header-cell>
-                <mat-cell *matCellDef="let element" matRipple class="column">{{ element.f }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="c">
-                <mat-header-cell *matHeaderCellDef class="header-cell">C</mat-header-cell>
-                <mat-cell *matCellDef="let element" class="alternate-column" matRipple>{{ element.c }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="ds">
-                <mat-header-cell *matHeaderCellDef class="header-cell">DS</mat-header-cell>
-                <mat-cell *matCellDef="let element" matRipple class="column">{{ element.ds }}</mat-cell>
-              </ng-container>
-
-              <ng-container matColumnDef="dp">
-                <mat-header-cell *matHeaderCellDef class="header-cell">DP</mat-header-cell>
-                <mat-cell *matCellDef="let element" matRipple class="column">{{ element.dp }}</mat-cell>
-              </ng-container>
-
-              <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-              <mat-row *matRowDef="let row; columns: displayedColumns;" class="custom-row" matRipple (click)="onRowClick(row)"></mat-row>
-            </table>
+            <table id="miTabla" class="tabla tabla-clasificacion">
+              <!-- Cabecera de la tabla para clasificacion por grupos-->
+              <tr>
+                <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
+                <th class="columna-estatica header-estatica-eq">EQUIPOS</th>
+                <th class="head-dinamica" matTooltip="Puntos">Pts</th>
+                <th class="head-dinamica" matTooltip="Juegos">J</th>
+                <th class="head-dinamica" matTooltip="Ganados">G</th>
+                <th class="head-dinamica" matTooltip="Perdidos">P</th>
+                <th class="head-dinamica" matTooltip="Sets a favor">F</th>
+                <th class="head-dinamica" matTooltip="Sets en contra">C</th>
+                <th class="head-dinamica" matTooltip="Diferencia de sets">DS</th>
+                <th class="head-dinamica" matTooltip="Diferencia de puntos">DP</th>
+              </tr>
+  
+              <!-- Fila -->
+              <tr *ngFor="let element of group.teams" (click)="onRowClick(element)">
+                <td class="columna-estatica fila-estatica-pos">{{ element.position }}</td>
+                <td class="columna-estatica fila-estatica-eq">
+                  <div><img src="/assets/team1-icon-voley.png" alt="Equipo" width="40" height="40"></div>
+                  <div>{{ element.team }}</div>
+                </td>
+                <td class="dinamica">{{ element.pts }}</td>
+                <td class="dinamica">{{ element.j }}</td>
+                <td class="dinamica">{{ element.g }}</td>
+                <td class="dinamica">{{ element.p }}</td>
+                <td class="dinamica">{{ element.f }}</td>
+                <td class="dinamica">{{ element.c }}</td>
+                <td class="dinamica">{{ element.ds }}</td>
+                <td class="dinamica">{{ element.dp }}</td>
+              </tr>
+            </table> 
           </div>
         </div>
       </div>
+
 
       <ng-template #allTeams>
         <h3 style="text-align: center;
@@ -156,31 +140,18 @@
     
     <!-- FASE 2 -->
     <ng-template #phase2Content>
-      <div class="bracket">
-        <div class="round">
-          <h2>SEMI FINAL</h2>
-          <div class="match">
-            <span>Equipo A</span>
-            <span>x</span>
-            <span>Equipo B</span>
-            <div class="connector-left"><div class="vertical-line"></div></div>
-          </div>
-          <div class="match">
-            <span>Equipo C</span>
-            <span>x</span>
-            <span>Equipo D</span>
-            <div class="connector-left"><div class="vertical-line-inverse"></div></div>
-          </div>
-        </div>
-        <div class="round">
-          <h2>FINAL</h2>
-          <div class="match">
-            <span>Ganador 1</span>
-            <span>x</span>
-            <span>Ganador 2</span>
-            <div class="connector-right"></div>
-          </div>
-        </div>
+      <div id="contenedor">
+        <!--<app-vsemifinales [equipos]="equiposClasificados"></app-semifinales>-->
+        <!--<app-voctavos  [equipos]="equiposClasificados"></app-octavos>-->
+        <!--<app-vsemifinales></app-vsemifinales>-->
+        <!--<app-vfinales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-vfinales>-->
+
+        <h3 *ngIf="!faseFinalizada" style="color: #4CAF50;font-size: 16px;
+          font-weight: 900; text-align: center;"> Debes iniciar la fase de eliminatorias</h3>
+
+        <app-vsemifinales *ngIf="faseFinalizada && equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 9" [equipos]="equiposClasificados"></app-vsemifinales>
+        <app-vcuartos  *ngIf="faseFinalizada && equiposEnCampeonato.length > 9 && equiposEnCampeonato.length <= 20" [equipos]="equiposClasificados"></app-vcuartos>
+        <app-voctavos  *ngIf=" faseFinalizada && equiposEnCampeonato.length > 20" [equipos]="equiposClasificados"></app-voctavos>
       </div>        
     </ng-template>
 </div>

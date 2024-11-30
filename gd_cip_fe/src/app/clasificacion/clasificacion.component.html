@@ -41,13 +41,19 @@
         
       
     </div>
-  
       <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
-        <div *ngIf="campeonato.tituloCampeonato == 'Campeonato Grupos'; else allTeams">
+        <!--En caso los equpos en campeonato sean mayores a 5 carga la interfaz de grupos-->
+        <div *ngIf="equipos && equipos.size > 5; else allTeams">
           <h3 style="text-align: center;
                     font-size: 20px;
                     color: #04167a;
                     font-weight:900;">Clasificación por Grupos</h3>
+          
+          <!-- Mostrar mensaje si no hay equipos asignados a grupos -->
+          <div *ngIf="groups.length === 0" style="text-align: center;color: #4CAF50;font-size: 17px;margin-top: 20px;font-weight: 900;">
+            Necesitas asignar el grupo a cada equipo. Regresa a Inicio.
+          </div>
+
           <div *ngFor="let group of groups">
             <h3 style="text-align: center;
                     font-size: 15px;
@@ -55,7 +61,7 @@
                     font-weight:900;
                     margin: 16px 0px 16px;">{{ group.name }}</h3>
             <div id="contenedor">
-              <table id="miTabla" class="tabla">
+              <table id="miTabla" class="tabla tabla-clasificacion">
                 <!-- Cabecera de la tabla para clasificacion por grupos-->
                 <tr>
                     <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
@@ -90,7 +96,7 @@
             </div>
           </div>
         </div>
-  
+        <!--En caso los equpos en campeonato son 5 o menos carga la interfaz todos contra todos-->
         <ng-template #allTeams>
           <h3 style="text-align: center;
                     font-size: 20px;
@@ -98,7 +104,7 @@
                     font-weight:900;">Clasificación</h3>
           <div id="contenedor">
 
-            <table id="miTabla" class="tabla">
+            <table id="miTabla" class="tabla tabla-clasificacion">
               <!-- Cabecera de la tabla  para clasificacion todos contra todos-->
               <tr>
                   <th class="columna-estatica header-estatica-pos" matTooltip="Posición">Pos</th>
@@ -134,33 +140,21 @@
         </ng-template>
       </ng-container>
       
-      <!-- FASE 2 aun debe ignorarse-->
+       
       <ng-template #phase2Content>
-        <div class="bracket">
-          <div class="round">
-            <h2>SEMI FINAL</h2>
-            <div class="match">
-              <span>Equipo A</span>
-              <span>x</span>
-              <span>Equipo B</span>
-              <div class="connector-left"><div class="vertical-line"></div></div>
-            </div>
-            <div class="match">
-              <span>Equipo C</span>
-              <span>x</span>
-              <span>Equipo D</span>
-              <div class="connector-left"><div class="vertical-line-inverse"></div></div>
-            </div>
-          </div>
-          <div class="round">
-            <h2>FINAL</h2>
-            <div class="match">
-              <span>Ganador 1</span>
-              <span>x</span>
-              <span>Ganador 2</span>
-              <div class="connector-right"></div>
-            </div>
-          </div>
-        </div>        
+        <div id="contenedor">
+          <!--<app-octavos></app-octavos>-->
+          <!--<app-cuartos></app-cuartos>-->
+          <!--<app-semifinales></app-semifinales>-->
+          <!--<app-finales *ngIf=" equiposEnCampeonato.length <= 4" [equipos]="equiposClasificados"></app-finales>-->
+
+          <h3 *ngIf="!faseFinalizada" style="color: #4CAF50;font-size: 16px;
+          font-weight: 900; text-align: center;"> Debes iniciar la fase de eliminatorias</h3>
+
+          <app-semifinales *ngIf="faseFinalizada && equipos.size > 5 && equipos.size <= 9" [equipos]="equiposClasificados"></app-semifinales>
+          <app-cuartos  *ngIf="faseFinalizada && equipos.size > 9 && equipos.size <= 20" [equipos]="equiposClasificados"></app-cuartos>
+          <app-octavos  *ngIf=" faseFinalizada && equipos.size > 20" [equipos]="equiposClasificados"></app-octavos>
+      
+        </div>
       </ng-template>
 </div>
