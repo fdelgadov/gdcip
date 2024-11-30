@@ -34,7 +34,7 @@ export class UserLoginComponent implements OnInit {
     // Redirige a la autenticación de Auth0
     this.auth.loginWithRedirect({
       authorizationParams: {
-        redirect_uri: 'http://localhost:4200/menu1'
+        redirect_uri: 'https://delicate-alpaca-f7990d.netlify.app/callback'
       }
     });
   }

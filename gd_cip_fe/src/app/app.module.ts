@@ -88,6 +88,7 @@ import { VfinalesComponent } from './clasificacion-voley/vfinales/vfinales.compo
 import { VOctavosComponent } from './clasificacion-voley/voctavos/voctavos.component';
 import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.component';
 import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
+import { CallbackComponent } from './callback/callback.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -145,6 +146,7 @@ import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemif
     VOctavosComponent,
     VCuartosComponent,
     VSemifinalesComponent,
+    CallbackComponent,
   ],
   imports: [
     BrowserModule,
@@ -178,7 +180,10 @@ import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemif
     MatPaginatorModule, // Agregado el módulo de paginación
     AuthModule.forRoot({
       domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
-      clientId: 'rSMI7iftBsY0pxUb3OCAvnCiojbBUmEE'
+      clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp',
+      authorizationParams: {
+        redirect_uri: window.location.origin + '/callback' // URL de tu host en producción
+      },
     }),
   ],
   providers: [],
