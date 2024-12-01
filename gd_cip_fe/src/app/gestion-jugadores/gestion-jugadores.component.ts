@@ -10,6 +10,18 @@ import { MatTableDataSource } from '@angular/material/table';  // Importar MatTa
 import * as XLSX from 'xlsx';
 import { UsuarioService, UsuarioCIP } from '../services/usuario.service';//NUEVO
 import { FileUploadServiceService} from '../services/file-upload-service.service';//NUEVO
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+
+// Validador personalizado para el documento
+export function validateDocument(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (value && (!/^\d{8}$/.test(value))) { // Valida que tenga exactamente 8 dígitos
+      return { invalidDocument: true }; // Clave personalizada para el error
+    }
+    return null; // No hay error
+  };
+}
 
 interface Player {
   id?: number;
@@ -105,7 +117,7 @@ export class GestionJugadoresComponent implements OnInit {
       position: [''],
       number: [''], // BORRAR
       codFam: [''],
-      document: [''],
+      document: ['', validateDocument()],
       birthDate: [''],
       phone: [''],
       capitulo: [''],
@@ -122,7 +134,11 @@ export class GestionJugadoresComponent implements OnInit {
     this.loadEquipos();
   }
   
-   
+  isDocumentInvalid(): boolean {
+    const control = this.playerForm.get('document');
+    return !!(control?.hasError('invalidDocument') && control.touched);
+  }
+  
 
   // Manejar la selección del archivo
   onFileSelected(event: Event): void {
@@ -383,4 +399,5 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
   this.dataSource.data = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
   }
+  
 }
