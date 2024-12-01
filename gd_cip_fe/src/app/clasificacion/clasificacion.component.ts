@@ -242,7 +242,7 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
       }))
       .filter(group => group.name.trim() !== 'Grupo @' && group.teams.length > 0); // Filtrar grupos no válidos
   }
-
+  
   extraerEquiposSemifinales(): void {
     this.topTeamsPerGroup = this.groups.map(group => ({
       groupName: group.name,

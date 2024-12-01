@@ -47,6 +47,8 @@ export class TablaPartidosComponent implements OnInit {
   @ViewChild('phaseChange') phaseChange!: ConfirmationComponent;
   @ViewChild('phaseChanged') phaseChanged!: ConfirmationComponent;
 
+  //Para pasar el listado de partidos de eliminatorias
+
   partidoFutbolEstado = this.gs.partidoFutbolEstado;
   fechaSeleccionadaParaEliminar: string | null = null;
 
@@ -87,6 +89,8 @@ export class TablaPartidosComponent implements OnInit {
       this.eliminatoriaDates = this.groupMatchesByDate(
         processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
       );
+      //this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
+      
 
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
       this.loadEquipos();
@@ -183,6 +187,7 @@ export class TablaPartidosComponent implements OnInit {
     console.log('FASEEEEEE:', this.eliminatoriaPhases[0]);
     console.log('Partidos de grupos:', this.matchDates);
     console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
+    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
     this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0]
 
     this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
