@@ -89,7 +89,8 @@ export class TablaPartidosComponent implements OnInit {
       this.eliminatoriaDates = this.groupMatchesByDate(
         processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
       );
-      //this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
+      //Servicio para actualizar los datos que recibe
+      this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
       
 
       this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
@@ -187,6 +188,7 @@ export class TablaPartidosComponent implements OnInit {
     console.log('FASEEEEEE:', this.eliminatoriaPhases[0]);
     console.log('Partidos de grupos:', this.matchDates);
     console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
+    //Service para enviar los partidos de eliminatorias al componente 8vos/4tos/semi
     this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
     this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0]
 
