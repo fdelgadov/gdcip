@@ -187,6 +187,14 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     this.onCambiarPuntaje.emit()
   }
 
+  onSustitucionChange(item: any){
+    if (item.jugadorSaleId && item.jugadorEntraId && item.numeroCamiseta){
+      let jugador = this.jugadoresEnEquipo.find(jugador => jugador.id === item.jugadorEntraId)
+      if (jugador)
+        console.log(`${jugador.codCIP} | ${item.jugadorEntraId} | ${item.numeroCamiseta}`)
+    }
+  }
+
   toggle() {
     this.isOpen = !this.isOpen;
   }

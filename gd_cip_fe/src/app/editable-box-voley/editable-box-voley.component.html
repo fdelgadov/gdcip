@@ -77,6 +77,7 @@
       <ng-template #sustitucionTemplate let-items="items" let-i="i">
         <select
           [(ngModel)]="items[i].jugadorSaleId"
+          (ngModelChange)="onSustitucionChange(items[i])"
           [disabled]="isDisabled"
           class="form-select form-select-sm right-space">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
@@ -90,6 +91,7 @@
           bindLabel="name"
           bindValue="id"
           [(ngModel)]="items[i].jugadorEntraId"
+          (ngModelChange)="onSustitucionChange(items[i])"
           placeholder="Selecciona jugador"
           [searchable]="true"
           [readonly]="isDisabled" >
@@ -98,6 +100,7 @@
         <input
           class="form-control w-auto right-space"
           [(ngModel)]="items[i].numeroCamiseta"
+          (ngModelChange)="onSustitucionChange(items[i])"
           type="number"
           min="1"
           max="99"
@@ -106,7 +109,8 @@
 
           <button
           class="btn btn-danger btn-sm"
-          [hidden]="isHidden" >
+          [hidden]="isHidden"
+          (click)="removeItem(i)" >
             <i class="bi bi-dash-lg"></i>
           </button>
       </ng-template>
