@@ -72,6 +72,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
   @Input() campeonato!: Campeonato;
   @Input() isHidden: boolean = false;
+  @Input() EquiposEliminatorias: any[] = [];
 
   constructor(
     private partidoService: PartidosService,
@@ -82,15 +83,25 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.fase = this.gs.partidoFutbolDTO.fase;
-    this.equiposEnCampeonato$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((equipos: Equipo[]) => {
-        this.allTeams = equipos.map((equipo) => ({
-          id: equipo.id,
-          name: equipo.nombre,
-        }));
-      });
+    console.log("Fase:", this.fase);
+    if (this.fase !== 1) {
+      this.allTeams = this.EquiposEliminatorias.map((equipo) => ({
+        id: equipo.id,
+        name: equipo.team,
+      }));
 
+    }
+    else {
+      this.equiposEnCampeonato$
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((equipos: Equipo[]) => {
+          this.allTeams = equipos.map((equipo) => ({
+            id: equipo.id,
+            name: equipo.nombre,
+          }));
+        });
+
+    }
     //console.log("ngOnInit()")
     this.inicializarEliminarDetalles();
     this.loadPartido(this.gs.partidoId);
@@ -307,6 +318,8 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
     this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
     this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
+
+    this.gs.updateEquiposSeleccionados([this.selectedTeam1, this.selectedTeam2]);
 
     const partido = {
       id: this.gs.partidoId,

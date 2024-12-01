@@ -160,8 +160,8 @@ export class GlobalService {
     }
     this.equiposClasificadosMap.get(campeonatoId)!.next(equipos);
   }
-  
-   // Método para obtener los equipos clasificados actuales para un campeonato
+
+  // Método para obtener los equipos clasificados actuales para un campeonato
   getEquiposClasificados(campeonatoId: number): any[] {
     return this.equiposClasificadosMap.get(campeonatoId)?.value || [];
   }

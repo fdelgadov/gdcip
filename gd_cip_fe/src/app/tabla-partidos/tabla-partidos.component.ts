@@ -56,7 +56,6 @@ export class TablaPartidosComponent implements OnInit {
     private partidosService: PartidosService,
     private equipoService: EquipoService,
     private gs: GlobalService,
-    private cdr: ChangeDetectorRef,
   ) { }
 
   ngOnInit(): void {
