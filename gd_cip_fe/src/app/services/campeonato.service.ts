@@ -19,6 +19,7 @@ export interface Campeonato {
   organizadorNumero: string
   tituloHonorifico: string
   urlImagen: string
+  campeonatoCategoriasId?: string
 }
 
 @Injectable({
@@ -41,6 +42,10 @@ export class CampeonatoService {
 
   getCampeonato(id: number): Observable<Campeonato> {
     return this.http.get<Campeonato>(`${this.campeonatoUrl}/${id}`);
+  }
+
+  getByCampeonatoCategoriasId(id: number): Observable<Campeonato[]> {
+    return this.http.get<Campeonato[]>(`${this.campeonatoUrl}/byCampeonatoCategoriasId/${id}`)
   }
 
   addCampeonato(campeonato: Campeonato): Observable<Campeonato> {

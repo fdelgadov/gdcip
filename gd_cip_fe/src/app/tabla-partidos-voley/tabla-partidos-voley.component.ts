@@ -23,6 +23,11 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   matchDates: { fecha: string, partidos: VoleyMatchDTO[] }[] = [];
   matches: VoleyMatchDTO[] = [];
 
+
+  //Array vacio para pasarte los equipos clasificados, estoy usando el global service
+  equiposClasificados: any[] = [];
+
+
   selectedMatch!: VoleyMatchDTO
   isEditarPartidoModalOpen = false
 
@@ -282,6 +287,17 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     }
     this.eliminatoriasCreated = true;
     this.generarPartidosEliminatorias();
+
+
+    console.log('Fase finalizada');
+    this.gs.finalizarFase();
+    //Se subscribe al servicio y recibe los equipos clasificados, 
+    //Lo recibe ahora esta emplementado al momento de dar en eliminatorias
+    this.gs.equiposClasificados$.subscribe(equipos => {
+      this.equiposClasificados = equipos;
+      console.log('Array de equipos clasificados recibido:', this.equiposClasificados);
+    });
+
   }
 
   // Método para generar los partidos de eliminatorias dependiendo de la fase actual
