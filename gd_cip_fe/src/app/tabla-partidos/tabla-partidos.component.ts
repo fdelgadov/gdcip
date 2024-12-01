@@ -190,6 +190,7 @@ export class TablaPartidosComponent implements OnInit {
     console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
     //Service para enviar los partidos de eliminatorias al componente 8vos/4tos/semi
     this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
+    
     this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0]
 
     this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
