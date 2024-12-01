@@ -9,7 +9,7 @@ import { MatPaginator } from '@angular/material/paginator';  // Importar MatPagi
 import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
 import * as XLSX from 'xlsx';
 import { UsuarioService, UsuarioCIP } from '../services/usuario.service';//NUEVO
-import { FileUploadServiceService} from '../services/file-upload-service.service';//NUEVO
+import { FileUploadServiceService } from '../services/file-upload-service.service';//NUEVO
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 // Validador personalizado para el documento
@@ -30,7 +30,7 @@ interface Player {
   codCIP: number;
   position: string;
   number: string; // BORRAR ATRIBUTO
-  codFam: string; 
+  codFam: string;
   document: string;
   birthDate: Date;
   phone: string;
@@ -54,10 +54,10 @@ export class GestionJugadoresComponent implements OnInit {
   @ViewChild('confirmationDelete') confirmationDelete!: ConfirmationPopupComponent;
   @ViewChild('confirmationDeleteSuccess') confirmationDeleteSuccess!: ConfirmationComponent;
   @ViewChild(MatPaginator) paginator!: MatPaginator;  // Referencia al paginador
-  @ViewChild('fileUploadDialog') fileUploadDialog!: TemplateRef<any>; 
-  csvContent: string = ''; 
+  @ViewChild('fileUploadDialog') fileUploadDialog!: TemplateRef<any>;
+  csvContent: string = '';
   selectedFile: File | null = null;
-  dataSource = new MatTableDataSource<Player>([]); 
+  dataSource = new MatTableDataSource<Player>([]);
 
   posiciones = [
     { label: 'Delantero', value: 'delantero' },
@@ -79,8 +79,8 @@ export class GestionJugadoresComponent implements OnInit {
     { label: 'METALURGICA', value: 'METALURGICA' },
     { label: 'MINAS', value: 'MINAS' },
     { label: 'SISTEMAS E INFORMATICA', value: 'SISTEMAS E INFORMATICA' },
-    { label: 'S/CAPITULO', value: 'S/CAPITULO' }, 
-    { label: 'PESQUERA', value: 'PESQUERA' },   
+    { label: 'S/CAPITULO', value: 'S/CAPITULO' },
+    { label: 'PESQUERA', value: 'PESQUERA' },
     { label: 'QUIMICA', value: 'QUIMICA' },
   ];
 
@@ -90,17 +90,17 @@ export class GestionJugadoresComponent implements OnInit {
 
   players: Player[] = [];
   equipos: Equipo[] = [];
-  
+
   filteredPlayers: Player[] = [];
   searchTerm: string = '';
-  
+
   selectedTeam: number | null = null;  // Nuevo: para manejar la selección de equipo
 
   playerForm: FormGroup;
   isEditing: boolean = false;
   currentPlayerId?: number;
-  
-  
+
+
 
   constructor(
     private fb: FormBuilder,
@@ -108,7 +108,7 @@ export class GestionJugadoresComponent implements OnInit {
     private playerService: PlayerService,
     private equipoService: EquipoService,
     private usuarioService: UsuarioService,
-    private fileUpload  :FileUploadServiceService,
+    private fileUpload: FileUploadServiceService,
   ) {
     this.playerForm = this.fb.group({
       name: ['', Validators.required],
@@ -123,9 +123,9 @@ export class GestionJugadoresComponent implements OnInit {
       capitulo: [''],
       email: ['', [Validators.required, Validators.email]],  // Añadir email al formulario
       equipoID: [null, Validators.required]  // Añadir equipoID al formulario
-     
+
     });
-    
+
   }
 
   ngOnInit(): void {
@@ -133,12 +133,12 @@ export class GestionJugadoresComponent implements OnInit {
     this.loadPlayers();
     this.loadEquipos();
   }
-  
+
   isDocumentInvalid(): boolean {
     const control = this.playerForm.get('document');
     return !!(control?.hasError('invalidDocument') && control.touched);
   }
-  
+
 
   // Manejar la selección del archivo
   onFileSelected(event: Event): void {
@@ -201,73 +201,73 @@ export class GestionJugadoresComponent implements OnInit {
   }
 
 
-// Leer archivo Excel y procesar datos directamente
-readExcelFile(file: File): void {
-  const reader = new FileReader();
+  // Leer archivo Excel y procesar datos directamente
+  readExcelFile(file: File): void {
+    const reader = new FileReader();
 
-  reader.onload = (e: ProgressEvent<FileReader>) => {
-    const data = new Uint8Array(e.target?.result as ArrayBuffer);
-    const workbook = XLSX.read(data, { type: 'array' });
-    const sheetName = workbook.SheetNames[0]; // Obtén el nombre de la primera hoja
-    const worksheet = workbook.Sheets[sheetName];
+    reader.onload = (e: ProgressEvent<FileReader>) => {
+      const data = new Uint8Array(e.target?.result as ArrayBuffer);
+      const workbook = XLSX.read(data, { type: 'array' });
+      const sheetName = workbook.SheetNames[0]; // Obtén el nombre de la primera hoja
+      const worksheet = workbook.Sheets[sheetName];
 
-    // Asegurar que los datos sean interpretados como array de arrays (any[][])
-    const rows = XLSX.utils.sheet_to_json<any[]>(worksheet, { header: 1 }) as any[][];
-    console.log('Contenido Excel procesado:', rows);
+      // Asegurar que los datos sean interpretados como array de arrays (any[][])
+      const rows = XLSX.utils.sheet_to_json<any[]>(worksheet, { header: 1 }) as any[][];
+      console.log('Contenido Excel procesado:', rows);
 
-    this.processExcelData(rows); // Llamar al procesamiento de datos
-  };
+      this.processExcelData(rows); // Llamar al procesamiento de datos
+    };
 
-  reader.readAsArrayBuffer(file);
-}
-
-// Procesar datos del Excel
-processExcelData(rows: any[][]): void {
-  const headers = rows[0]; // Encabezados de la primera fila
-  const usuarios: UsuarioCIP[] = [];
-
-  for (let i = 1; i < rows.length; i++) {
-    const row = rows[i];
-
-    // Extraer el CIP (columna ||) y el COLEGIADO
-    const cip = row[0]?.toString().trim(); // Primera columna (CIP)
-    const colegiado = row[1]?.toString().trim(); // Segunda columna (COLEGIADO)
-    const dni = row[3]?.toString().trim(); // Tercera columna (DNI)
-    const capitulo = row[4]?.toString().trim(); // Cuarta columna (CAPITULO)
-    if (cip && colegiado && dni && capitulo) {
-      usuarios.push({
-        id: 0, // ID asignado automáticamente
-        cip,
-        nombre: colegiado, // Incluye nombres y apellidos completos tal como están
-        dni, // Nuevo campo DNI
-        capitulo, // Nuevo campo CAPITULO
-      });
-    } else {
-      console.warn(`Fila inválida en índice ${i}: No se pudieron extraer los campos 'CIP' o 'COLEGIADO'`);
-    }
+    reader.readAsArrayBuffer(file);
   }
 
-  console.log('Usuarios CIP a crear:', usuarios);
-  this.createUsuarios(usuarios);
-}
+  // Procesar datos del Excel
+  processExcelData(rows: any[][]): void {
+    const headers = rows[0]; // Encabezados de la primera fila
+    const usuarios: UsuarioCIP[] = [];
 
-// Crear usuarios CIP
-createUsuarios(usuarios: UsuarioCIP[]): void {
-  usuarios.forEach((usuario) => {
-    this.usuarioService.save(usuario).subscribe(
-      (response) => {
-        console.log('Usuario creado:', response);
-      },
-      (error) => {
-        console.error('Error al crear usuario:', error);
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+
+      // Extraer el CIP (columna ||) y el COLEGIADO
+      const cip = row[0]?.toString().trim(); // Primera columna (CIP)
+      const colegiado = row[1]?.toString().trim(); // Segunda columna (COLEGIADO)
+      const dni = row[3]?.toString().trim(); // Tercera columna (DNI)
+      const capitulo = row[4]?.toString().trim(); // Cuarta columna (CAPITULO)
+      if (cip && colegiado && dni && capitulo) {
+        usuarios.push({
+          id: 0, // ID asignado automáticamente
+          cip,
+          nombre: colegiado, // Incluye nombres y apellidos completos tal como están
+          dni, // Nuevo campo DNI
+          capitulo, // Nuevo campo CAPITULO
+        });
+      } else {
+        console.warn(`Fila inválida en índice ${i}: No se pudieron extraer los campos 'CIP' o 'COLEGIADO'`);
       }
-    );
-  });
-}
+    }
+
+    console.log('Usuarios CIP a crear:', usuarios);
+    this.createUsuarios(usuarios);
+  }
+
+  // Crear usuarios CIP
+  createUsuarios(usuarios: UsuarioCIP[]): void {
+    usuarios.forEach((usuario) => {
+      this.usuarioService.save(usuario).subscribe(
+        (response) => {
+          console.log('Usuario creado:', response);
+        },
+        (error) => {
+          console.error('Error al crear usuario:', error);
+        }
+      );
+    });
+  }
 
   createPlayers(players: Player[]): void {
     console.log('Jugadores listos para enviar:', players);
-  
+
     players.forEach(player => {
       console.log('Enviando jugador al servicio:', player);
       this.playerService.addPlayer(player).subscribe({
@@ -280,7 +280,7 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;  // Asigna el paginador después de que la vista ha sido inicializada
   }
-  
+
 
   loadPlayers(): void {
     this.playerService.getPlayers().subscribe(players => {
@@ -291,19 +291,19 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
       this.filterPlayers();
     });
   }
-  
-    openFileUploadDialog(): void {
-      this.dialog.open(this.fileUploadDialog, {
-        width: '500px', // Opcional: puedes ajustar el tamaño del diálogo
-      });
-    }
+
+  openFileUploadDialog(): void {
+    this.dialog.open(this.fileUploadDialog, {
+      width: '500px', // Opcional: puedes ajustar el tamaño del diálogo
+    });
+  }
   loadEquipos(): void {
     this.equipoService.getEquipos().subscribe(equipos => {
       console.log(equipos);
       this.equipos = equipos;
       // Ordenar alfabéticamente por el nombre del equipo
       this.equipos.sort((a, b) => a.nombre.localeCompare(b.nombre));
-      
+
     });
   }
 
@@ -320,14 +320,31 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
     this.dialog.open(this.playerDialog);
   }
 
+  showDuplicatePlayerError(existingPlayer: Player): void {
+    alert(`El jugador con el código CIP ${existingPlayer.codCIP} y nombre ${existingPlayer.name} ya está registrado.`);
+  }
+
+
   savePlayer(): void {
+    const newPlayer = this.playerForm.value;
+
+    // Verifica si el codCIP ya existe
+    const existingPlayer = this.players.find(player => player.codCIP === newPlayer.codCIP);
+
+    if (existingPlayer) {
+      // Muestra un mensaje de error
+      this.showDuplicatePlayerError(existingPlayer);
+      return;
+    }
+
+
     if (this.playerForm.invalid) {
       this.playerForm.markAllAsTouched();
       return;
     }
-    
-    this.confirmationPopup.show(); 
+    this.confirmationPopup.show();
   }
+
 
   onConfirmSave(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
@@ -360,7 +377,7 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
       this.confirmationDelete.show();  // Muestra el popup de confirmación para eliminar
     }
   }
-  
+
   onConfirmDelete(): void {
     if (this.isEditing && this.currentPlayerId !== undefined) {
       this.playerService.deletePlayer(this.currentPlayerId).subscribe(() => {
@@ -372,7 +389,7 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
   }
 
   onCancelDelete(): void {
-    console.log('  cancelado');
+    console.log('cancelado');
   }
 
   closeDialog(): void {
@@ -380,7 +397,7 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
     this.dialog.closeAll();
   }
 
-  filterPlayers(): void {   
+  filterPlayers(): void {
     const filteredPlayers = this.players.filter(player => {
       return (
         player.name.toLowerCase().includes(this.searchTerm.toLowerCase()) &&
@@ -390,14 +407,14 @@ createUsuarios(usuarios: UsuarioCIP[]): void {
     this.dataSource.data = filteredPlayers;
     this.paginator.pageIndex = 0;  // Reinicia el índice de la página
   }
-  
+
   filterByTeam(): void {
-    if (this.selectedTeam === null) {      
+    if (this.selectedTeam === null) {
       this.dataSource.data = this.players;  // Mostrar todos los jugadores si no se filtra por equipo
-    } else {    
-   
-  this.dataSource.data = this.players.filter(player => player.equipoID === this.selectedTeam);
+    } else {
+
+      this.dataSource.data = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
   }
-  
+
 }
