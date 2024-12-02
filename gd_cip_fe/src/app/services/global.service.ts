@@ -51,6 +51,10 @@ export class GlobalService {
   private faseFinalizadaSource = new BehaviorSubject<Map<number, boolean>>(new Map());
   faseFinalizada$ = this.faseFinalizadaSource.asObservable();
 
+  //Para pasarme el listado de partidos geenrados al crear eliminatorias
+  private eliminatoriaDatesSubject = new BehaviorSubject<any[]>([]);
+  eliminatoriaDates$ = this.eliminatoriaDatesSubject.asObservable();
+
   //<equipoId => listaJugadores>
   jugadoresEnCampeonato = new Map<number, Player[]>()
 
@@ -175,5 +179,10 @@ export class GlobalService {
 
   isFaseFinalizada(campeonatoId: number): boolean {
     return this.faseFinalizadaSource.value.get(campeonatoId) ?? false;
+  }
+
+  //Partidos generados en eliminatorias
+  updateEliminatoriaDates(dates: any[]): void {
+    this.eliminatoriaDatesSubject.next(dates);
   }
 }
