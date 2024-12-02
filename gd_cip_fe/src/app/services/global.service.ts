@@ -45,9 +45,10 @@ export class GlobalService {
   //Service de equipos clasificados
   private equiposClasificadosSubject = new BehaviorSubject<any[]>([]);
   equiposClasificados$ = this.equiposClasificadosSubject.asObservable();
+  private equiposClasificadosMap = new Map<number, BehaviorSubject<any[]>>();
 
   //Evento que notifica la finalizacion de la fase en tablaPartidos
-  private faseFinalizadaSource = new BehaviorSubject<boolean>(false);
+  private faseFinalizadaSource = new BehaviorSubject<Map<number, boolean>>(new Map());
   faseFinalizada$ = this.faseFinalizadaSource.asObservable();
 
   //<equipoId => listaJugadores>
@@ -144,12 +145,35 @@ export class GlobalService {
   }
 
   //actualizar equipos clasificados
-  updateEquiposClasificados(equipos: any[]): void {
-    this.equiposClasificadosSubject.next(equipos);
+  //Obtener el observable de equipos clasificados para un campeonato
+  getEquiposClasificados$(campeonatoId: number): Observable<any[]> {
+    if (!this.equiposClasificadosMap.has(campeonatoId)) {
+      this.equiposClasificadosMap.set(campeonatoId, new BehaviorSubject<any[]>([]));
+    }
+    return this.equiposClasificadosMap.get(campeonatoId)!.asObservable();
+  }
+
+  // Método para actualizar los equipos clasificados para un campeonato
+  updateEquiposClasificados(campeonatoId: number, equipos: any[]): void {
+    if (!this.equiposClasificadosMap.has(campeonatoId)) {
+      this.equiposClasificadosMap.set(campeonatoId, new BehaviorSubject<any[]>([]));
+    }
+    this.equiposClasificadosMap.get(campeonatoId)!.next(equipos);
+  }
+
+  // Método para obtener los equipos clasificados actuales para un campeonato
+  getEquiposClasificados(campeonatoId: number): any[] {
+    return this.equiposClasificadosMap.get(campeonatoId)?.value || [];
   }
 
   //Finalizacion de la fase
-  finalizarFase(): void {
-    this.faseFinalizadaSource.next(true);
+  finalizarFase(campeonatoId: number): void {
+    const currentMap = this.faseFinalizadaSource.getValue();
+    currentMap.set(campeonatoId, true); // Marca la fase como finalizada para este campeonato
+    this.faseFinalizadaSource.next(currentMap);
+  }
+
+  isFaseFinalizada(campeonatoId: number): boolean {
+    return this.faseFinalizadaSource.value.get(campeonatoId) ?? false;
   }
 }

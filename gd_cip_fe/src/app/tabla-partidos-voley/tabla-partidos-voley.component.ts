@@ -290,7 +290,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
 
     console.log('Fase finalizada');
-    this.gs.finalizarFase();
+    this.gs.finalizarFase(this.campeonato.id);
     //Se subscribe al servicio y recibe los equipos clasificados, 
     //Lo recibe ahora esta emplementado al momento de dar en eliminatorias
     this.gs.equiposClasificados$.subscribe(equipos => {
