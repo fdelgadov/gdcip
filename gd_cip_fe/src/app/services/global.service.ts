@@ -138,6 +138,14 @@ export class GlobalService {
   updateJugadoresEnAlineacion2(jugadores: Player[]) {
     this.jugadoresEnAlineacion2Subject.next(jugadores)
   }
+  
+  getJugadoresEnAlineacion1(){
+    return this.jugadoresEnAlineacion1Subject.getValue()
+  }
+
+  getJugadoresEnAlineacion2(){
+    return this.jugadoresEnAlineacion2Subject.getValue()
+  }
 
   updateSetSeleccionado(set: number) {
     this.setSeleccionadoSubject.next(set)
