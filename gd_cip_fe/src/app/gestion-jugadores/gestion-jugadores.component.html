@@ -77,19 +77,20 @@
         <table mat-table [dataSource]="dataSource" class="demo-table mat-mdc-table mat-elevation-z8">
             <ng-container matColumnDef="name">
                 <th mat-header-cell *matHeaderCellDef> LISTADO DE JUGADORES </th>
-                <td mat-cell *matCellDef="let player" (click)="openEditPlayerDialog(player)" class="clickable name-cell">
+                <td mat-cell *matCellDef="let player" (click)="openEditPlayerDialog(player)"
+                    class="clickable name-cell">
                     <span class="player-name">{{ player.name }}</span>
                     <mat-icon class="view-icon">visibility</mat-icon>
                 </td>
             </ng-container>
-    
+
             <tr mat-header-row *matHeaderRowDef="['name']"></tr>
             <tr mat-row *matRowDef="let player; columns: ['name'];" (click)="openEditPlayerDialog(player)"></tr>
         </table>
-    
+
         <mat-paginator class="mat-paginator" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
     </div>
-    
+
 
 
     <!-- Dialog Template -->
@@ -117,7 +118,8 @@
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="codCIP">COD. CIP / COD. INVITADO *</label>
-                                <input id="codCIP" type="number" class="form-control" formControlName="codCIP" (input)="onCodCIPInput()"/>
+                                <input id="codCIP" type="number" class="form-control" formControlName="codCIP"
+                                    (input)="onCodCIPInput()" />
                                 <div *ngIf="playerForm.get('codCIP')?.invalid && playerForm.get('codCIP')?.touched"
                                     class="text-danger">
                                     Campo obligatorio.
@@ -142,6 +144,12 @@
                             <div class="form-group col-md-6">
                                 <label for="document">Documento</label>
                                 <input id="document" type="number" class="form-control" formControlName="document" />
+                                <!-- Corrige la referencia a 'playerForm' -->
+                                <div *ngIf="playerForm.get('document')?.hasError('invalidDocument') && playerForm.get('document')?.touched"
+                                    class="text-danger">
+                                    El documento debe tener exactamente 8 dígitos.
+                                </div>
+                                
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="birthDate">Fecha de nacimiento</label>

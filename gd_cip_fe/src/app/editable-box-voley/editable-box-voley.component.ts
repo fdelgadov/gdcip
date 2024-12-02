@@ -24,6 +24,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
 
   isOpen: boolean = true;
   players: Player[] = [];
+  jugadoresEnEquipo: Player[] = []
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
   equipoId = -1 
@@ -88,6 +89,21 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       //console.log("jugadoresEnCampeonato", this.gs.jugadoresEnCampeonato)
       if (this.tipoEditable == this.tipoEditableBox.ALINEACION){
         this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
+      }
+
+      if (this.tipoEditable == this.tipoEditableBox.SUSTITUCION){
+        this.jugadoresEnEquipo = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
+
+        let jugadoresEnAlineacion
+        if (this.numeroEquipo == 1)
+          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion1()
+        else
+          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion2()
+        this.items.forEach(element => {
+          let jugador = this.jugadoresEnEquipo.find(jugador => jugador.id == element.jugadorEntraId) 
+          if(jugador)
+            jugadoresEnAlineacion.push(jugador)
+        })
       }
     })
   }
@@ -162,9 +178,24 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   removeItem(index: number) {
+    if (this.tipoEditable == this.tipoEditableBox.SUSTITUCION){
+      // valido para equipo N1
+      let jugadoresEnAlineacion
+      if (this.numeroEquipo == 1)
+        jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion1()
+      else
+        jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion2()
+      for (let i=0; i<jugadoresEnAlineacion.length; i++){
+        if (this.items[index].jugadorEntraId == jugadoresEnAlineacion[i].id){
+          jugadoresEnAlineacion.splice(i, 1)
+          console.log("removeItem.SUSTITUCION" ,jugadoresEnAlineacion)
+          break
+        }
+      }
+    }
+
     this.itemsEliminar.push(this.items[index])
-    this.items.splice(index, 1);
-    console.log(`items eliminados`, this.itemsEliminar)
+    this.items.splice(index, 1)
   }
 
   onCipChange(idx: number){
@@ -180,6 +211,23 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
 
   onPuntosChange(){
     this.onCambiarPuntaje.emit()
+  }
+
+  onSustitucionChange(item: any){
+    if (item.jugadorSaleId && item.jugadorEntraId && item.numeroCamiseta){
+      let jugador = this.jugadoresEnEquipo.find(jugador => jugador.id === item.jugadorEntraId)
+      if (jugador){
+        //valido para equipo N1
+        let jugadoresEnAlineacion
+        if (this.numeroEquipo == 1)
+          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion1()
+        else
+          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion2()
+        jugadoresEnAlineacion.push(jugador)
+        
+        item.isDisabled = true
+      }
+    }
   }
 
   toggle() {

@@ -6,9 +6,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Data;
 
 @Entity
 @Table(name = "sustitucion")
+@Data
 public class Sustitucion {
 
     @Id
@@ -33,82 +35,13 @@ public class Sustitucion {
     
     @Column(name = "susSegundo")
     private Integer segundo;
+
+    @Column(name = "susNumeroCamiseta")
+    private Integer numeroCamiseta;
     
     @Column(name = "susPartidoId")
     private Long partidoId;
     
     @Column(name = "susEquipoId")
     private Long equipoId;
-
-    public Long getId() {
-        return Id;
-    }
-
-    public void setId(Long id) {
-        Id = id;
-    }
-
-    public Long getJugadorEntraId() {
-        return jugadorEntraId;
-    }
-
-    public void setJugadorEntraId(Long jugadorEntraId) {
-        this.jugadorEntraId = jugadorEntraId;
-    }
-
-    public Long getJugadorSaleId() {
-        return jugadorSaleId;
-    }
-
-    public void setJugadorSaleId(Long jugadorSaleId) {
-        this.jugadorSaleId = jugadorSaleId;
-    }
-
-    public String getDescripcion() {
-        return descripcion;
-    }
-
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
-
-    public Integer getTiempo() {
-        return tiempo;
-    }
-
-    public void setTiempo(Integer tiempo) {
-        this.tiempo = tiempo;
-    }
-
-    public Integer getMinuto() {
-        return minuto;
-    }
-
-    public void setMinuto(Integer minuto) {
-        this.minuto = minuto;
-    }
-
-    public Integer getSegundo() {
-        return segundo;
-    }
-
-    public void setSegundo(Integer segundo) {
-        this.segundo = segundo;
-    }
-
-    public Long getPartidoId() {
-        return partidoId;
-    }
-
-    public void setPartidoId(Long partidoId) {
-        this.partidoId = partidoId;
-    }
-
-    public Long getEquipoId() {
-        return equipoId;
-    }
-
-    public void setEquipoId(Long equipoId) {
-        this.equipoId = equipoId;
-    }
 }

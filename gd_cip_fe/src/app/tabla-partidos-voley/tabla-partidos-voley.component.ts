@@ -5,7 +5,7 @@ import { GlobalService } from '../services/global.service';
 import { PartidosVolleyService, VoleyMatchDTO } from '../services/partidos-volley.service';
 
 import * as moment from 'moment';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, take, takeUntil } from 'rxjs';
 import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
 import { Campeonato } from '../services/campeonato.service';
 
@@ -290,12 +290,19 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
 
     console.log('Fase finalizada');
-    this.gs.finalizarFase();
-    //Se subscribe al servicio y recibe los equipos clasificados, 
-    //Lo recibe ahora esta emplementado al momento de dar en eliminatorias
-    this.gs.equiposClasificados$.subscribe(equipos => {
+    this.gs.finalizarFase(this.campeonato.id);
+     
+    
+    this.gs.getEquiposClasificados$(this.campeonato.id).pipe(take(1)).subscribe(equipos => {
       this.equiposClasificados = equipos;
       console.log('Array de equipos clasificados recibido:', this.equiposClasificados);
+    
+      if (this.equiposClasificados.length === 0) {
+        console.error('No se recibieron equipos clasificados.');
+      } else {
+        //this.initializeEliminatorias(this.equiposClasificados);
+        console.log('eliminatorias iniciadas')
+      }
     });
 
   }

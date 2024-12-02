@@ -29,12 +29,11 @@ export class EquipoService {
 
   private equipoUrl = this.gs.rootPath + '/equipo'; // Deberías obtener esta URL de tu servicio global o directamente en el constructor
 
-  constructor(private http: HttpClient, private gs:GlobalService) {}
+  constructor(private http: HttpClient, private gs: GlobalService) { }
 
   getEquipos(): Observable<Equipo[]> {
     return this.http.get<Equipo[]>(this.equipoUrl);
   }
-
 
   getEquipo(id: number): Observable<Equipo> {
     return this.http.get<Equipo>(`${this.equipoUrl}/${id}`);
@@ -51,5 +50,4 @@ export class EquipoService {
   deleteEquipo(equipoId: number): Observable<void> {
     return this.http.delete<void>(`${this.equipoUrl}/${equipoId}`);
   }
-
 }
