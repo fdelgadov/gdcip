@@ -75,9 +75,45 @@
       </ng-template>
 
       <ng-template #sustitucionTemplate let-items="items" let-i="i">
-        <select [(ngModel)]="items[i].jugadorId" [disabled]="isDisabled" class="form-select d-inline me-2">
+        <select
+          [(ngModel)]="items[i].jugadorSaleId"
+          (ngModelChange)="onSustitucionChange(items[i])"
+          [disabled]="items[i].isDisabled"
+          class="form-select form-select-sm right-space">
           <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
         </select>
+
+        <span class="right-space">por</span>
+
+        <ng-select
+          class="right-space"
+          [items]="jugadoresEnEquipo"
+          bindLabel="name"
+          bindValue="id"
+          [(ngModel)]="items[i].jugadorEntraId"
+          (ngModelChange)="onSustitucionChange(items[i])"
+          placeholder="Selecciona jugador"
+          [searchable]="true"
+          [disabled]="items[i].isDisabled"
+          [readonly]="isDisabled" >
+        </ng-select>
+
+        <input
+          class="form-control w-auto right-space"
+          [(ngModel)]="items[i].numeroCamiseta"
+          (ngModelChange)="onSustitucionChange(items[i])"
+          type="number"
+          min="1"
+          max="99"
+          placeholder="N°"
+          [disabled]="items[i].isDisabled" >
+
+          <button
+          class="btn btn-danger btn-sm"
+          [hidden]="isHidden"
+          (click)="removeItem(i)" >
+            <i class="bi bi-dash-lg"></i>
+          </button>
       </ng-template>
     </li>
   </ul>
