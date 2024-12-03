@@ -151,8 +151,13 @@ loadClasificacionDataNuevo(): void {
   this.gs.updatePartido$
     .pipe(takeUntil(this.destroy$))
     .subscribe(() => {
-      console.log('Evento de actualización recibido. Recargando datos...');
-      loadData();
+      console.log('Evento de actualización recibido.');
+      if (this.isClasificacionActiva) {
+        console.log('Cálculo activo, recargando datos...');
+        loadData();
+      } else {
+        console.log('Cálculo detenido, no se recargan los datos.');
+      }
   });
 
   
@@ -242,7 +247,7 @@ private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
       }))
       .filter(group => group.name.trim() !== 'Grupo @' && group.teams.length > 0); // Filtrar grupos no válidos
   }
-
+  
   extraerEquiposSemifinales(): void {
     this.topTeamsPerGroup = this.groups.map(group => ({
       groupName: group.name,

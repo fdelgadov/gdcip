@@ -47,6 +47,8 @@ export class TablaPartidosComponent implements OnInit {
   @ViewChild('phaseChange') phaseChange!: ConfirmationComponent;
   @ViewChild('phaseChanged') phaseChanged!: ConfirmationComponent;
 
+  //Para pasar el listado de partidos de eliminatorias
+
   partidoFutbolEstado = this.gs.partidoFutbolEstado;
   fechaSeleccionadaParaEliminar: string | null = null;
 
@@ -88,12 +90,15 @@ export class TablaPartidosComponent implements OnInit {
           grupo: match.grupo || '',
         }));
 
-        this.matchDates = this.groupMatchesByDate(
-          processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS)
-        );
-        this.eliminatoriaDates = this.groupMatchesByDate(
-          processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
-        );
+      this.matchDates = this.groupMatchesByDate(
+        processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS)
+      );
+      this.eliminatoriaDates = this.groupMatchesByDate(
+        processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
+      );
+      //Servicio para actualizar los datos que recibe
+      this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
+      
 
         // Manejar según la fase actual
         if (this.phase === 'grupos') {
@@ -205,6 +210,12 @@ export class TablaPartidosComponent implements OnInit {
       return 1;
     });
 
+    console.log('FASEEEEEE:', this.eliminatoriaPhases[0]);
+    console.log('Partidos de grupos:', this.matchDates);
+    console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
+    //Service para enviar los partidos de eliminatorias al componente 8vos/4tos/semi
+    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
+    
     this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0]
     this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     this.eliminatoriaPhaseSelectedDate = this.eliminatoriaDates.filter((date) =>

@@ -370,8 +370,9 @@ saveCampeonatoWithCategories(): void {
 
   const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
   const tituloDuplicado = this.campeonatoWithCategories.some(
-      campeonatoCategorias => campeonatoCategorias.tituloCampeonato === tituloCampeonato && campeonatoCategorias.id !== this.currentCampeonatoId
-  );
+    campeonatoCategorias => campeonatoCategorias.tituloCampeonato === tituloCampeonato 
+        && (!this.isEditing || campeonatoCategorias.id !== this.currentCampeonatoId)
+);
 
   if (tituloDuplicado) {
       alert('El título del campeonato ya está en uso. Por favor, elige otro título.');

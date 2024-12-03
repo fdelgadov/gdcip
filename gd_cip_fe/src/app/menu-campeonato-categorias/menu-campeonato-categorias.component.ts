@@ -276,50 +276,45 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
 
   //Manipulacion de Campeonatos
   saveCampeonato(): void {
-    console.log('Estado actual del formulario:', this.campeonatoForm.value);
+    console.log('Estado actual del formulario antes de validaciones:', this.campeonatoForm.value);
 
     // Verificar si el título del campeonato ya existe
     const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
     const tituloDuplicado = this.campeonatos.some(
-      campeonato => campeonato.tituloCampeonato === tituloCampeonato && campeonato.id !== this.currentCampeonatoId
-  );
+        campeonato => campeonato.tituloCampeonato === tituloCampeonato && campeonato.id !== this.currentCampeonatoId
+    );
 
     if (tituloDuplicado) {
         alert('El título del campeonato ya está en uso. Por favor, elige otro título.');
-        return; // Detener el guardado si el título está duplicado
+        return;
     }
 
-    // Agregar el nuevo campo solo una vez para evitar que se agregue cada vez que se guarda
+    // **Agregar y asignar `campeonatoCategoriasId`**
+    if (!this.campeonatoForm.contains('campeonatoCategoriasId')) {
+        this.campeonatoForm.addControl('campeonatoCategoriasId', this.fb.control(''));
+        console.log('Campo "campeonatoCategoriasId" agregado al formulario.');
+    }
+    this.campeonatoForm.patchValue({
+        campeonatoCategoriasId: this.idCampeonato.toString()
+    });
+    console.log('Asignado campeonatoCategoriasId:', this.idCampeonato);
+
+    // Agregar el campo `urlImagen` si no está presente
     if (!this.campeonatoForm.contains('urlImagen')) {
         this.campeonatoForm.addControl('urlImagen', this.fb.control(''));
         console.log('Campo "urlImagen" agregado al formulario.');
     }
 
-    // Obtener el valor de tipoCampeonato directamente desde el formulario
     const tipoCampeonatoSeleccionado = this.campeonatoForm.get('tipoCampeonato')?.value;
-    console.log('Tipo de Campeonato Seleccionado:', tipoCampeonatoSeleccionado);
+    let imagenUrl = tipoCampeonatoSeleccionado == '1' ? '../../assets/portadaSoccer.jpg' : '../../assets/portadaVoley.jpg';
+    this.campeonatoForm.patchValue({ urlImagen: imagenUrl });
 
-    let imagenUrl = '';
+    console.log('Estado final del formulario antes de ser enviado:', this.campeonatoForm.value);
 
-    if (tipoCampeonatoSeleccionado == '1') {
-        imagenUrl = '../../assets/portadaSoccer.jpg';
-    } else if (tipoCampeonatoSeleccionado == '2') {
-        imagenUrl = '../../assets/portadaVoley.jpg';
-    }
-    console.log('Imagen URL:', imagenUrl);
-
-    // Actualizar el campo urlImagen en el formulario
-    this.campeonatoForm.patchValue({
-        urlImagen: imagenUrl
-    });
-    console.log('URL de imagen asignada a urlImagen:', imagenUrl);
-
-    // Confirmación de edición o creación
     const confirmation = this.isEditing
         ? window.confirm(`¿Estás seguro de que deseas editar este campeonato?`)
         : window.confirm(`¿Estás seguro de que deseas agregar este campeonato?`);
 
-    // Verificar la respuesta de la confirmación
     if (!confirmation) {
         console.log('Operación cancelada por el usuario.');
         return;
@@ -336,7 +331,6 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
             this.confirmationMessage = 'Campeonato Guardado';
             this.currentCampeonatoId = undefined;
         });
-
     } else {
         const newCampeonato: Campeonato = { ...this.campeonatoForm.value };
         console.log('Creando nuevo campeonato con datos:', newCampeonato);
@@ -348,8 +342,12 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
             this.currentCampeonatoId = undefined;
         });
     }
+
     this.confirmation.show();
 }
+
+
+
 saveCampeonatoWithCategories(): void {
   console.log('Guardando campeonato con categorías. Estado actual del formulario:', this.campeonatoForm.value);
 
