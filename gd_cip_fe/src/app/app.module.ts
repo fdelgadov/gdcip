@@ -88,6 +88,8 @@ import { VfinalesComponent } from './clasificacion-voley/vfinales/vfinales.compo
 import { VOctavosComponent } from './clasificacion-voley/voctavos/voctavos.component';
 import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.component';
 import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
+import { HasRoleDirective } from './directives/has-role.directive';
+import { RoleService } from './services/role.service';
 @NgModule({
   declarations: [
     AppComponent,
@@ -145,6 +147,7 @@ import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemif
     VOctavosComponent,
     VCuartosComponent,
     VSemifinalesComponent,
+    HasRoleDirective,
   ],
   imports: [
     BrowserModule,
@@ -181,7 +184,7 @@ import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemif
       clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp'
     }),
   ],
-  providers: [],
+  providers: [ RoleService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

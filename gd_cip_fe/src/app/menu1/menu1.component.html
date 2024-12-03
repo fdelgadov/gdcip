@@ -15,6 +15,7 @@
                                   {{user.name}}
                                 </h1>
                             </div>
+
                             <ng-template #loginTemplate>
                                 <h4>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
@@ -28,6 +29,9 @@
                                 <button type="button" class="btn btn-success" (click)="isLoggedIn = true; hacerAdministrador()" style="background-color: #4CAF50;">Login</button>
                                 -->
                             </ng-template>
+                        </div>
+                        <div *appHasRole="'Administrador'">
+                          Contenido solo para administradores
                         </div>
                         <!-- Fin Área de Login -->
                         <!-- Inicio de la Barra de Navegación -->
