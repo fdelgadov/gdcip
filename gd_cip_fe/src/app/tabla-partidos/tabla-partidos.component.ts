@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import * as moment from 'moment';
 import { Subject, take } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -462,7 +462,7 @@ export class TablaPartidosComponent implements OnInit {
     this.selectedEliminatoriaPhase = null;
   }
 
-  openOptions(match: PartidoDTO): void {
+  async openOptions(match: PartidoDTO): Promise<void> {
     const modalElement = document.getElementById('matchModal');
     const modal = new bootstrap.Modal(modalElement);
     this.gs.partidoId = match.id || 0
@@ -470,8 +470,58 @@ export class TablaPartidosComponent implements OnInit {
     this.editarResultadoComponent?.ngOnInit()
     this.editarResultadoComponent.onGuardarExitoso.pipe(take(1)).subscribe(() => {
       this.cerrarModal();
+      //Si es que se eliminó un partido, se recarga la tabla y se agregan los partidos de eliminatorias
+      this.reloadMatchesAndHandleEliminatorias()
+        .then(() => console.log("Reload completo"))
+        .catch((err) => console.error("Error recargando:", err));
     });
     modal.show();
+  }
+
+  private async reloadMatchesAndHandleEliminatorias(): Promise<void> {
+    // Recargar los partidos
+    this.loadMatches();
+
+    if (this.phase === 'eliminatorias' && this.eliminatoriasCreated) {
+      let faseInicial = this.selectedEliminatoriaPhase ? this.getFaseValue(this.selectedEliminatoriaPhase) : this.gs.Fase.FINAL;
+
+      console.log('Recargando partidos de eliminatorias', this.eliminatoriaPhases);
+
+      while (faseInicial >= this.gs.Fase.FINAL) {
+        if (!this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
+          this.eliminatoriaPhases.push(this.getFaseName(faseInicial));
+        }
+
+        const existingMatchesBackend = await this.partidosService.getPartidosByCampeonato(this.campeonato.id).toPromise();
+        const existingMatches = existingMatchesBackend!.filter((p) => p.fase === faseInicial).length;
+        console.log('Matches:', existingMatches);
+
+        const expectedMatches = this.getExpectedMatchesCount(this.getFaseName(faseInicial));
+        if (existingMatches < expectedMatches) {
+          const partidosPorCrear = expectedMatches - existingMatches;
+
+          for (let i = 0; i < partidosPorCrear; i++) {
+            await this.addMatch(faseInicial);
+            console.log(`Partido de fase ${faseInicial} creado`);
+          }
+        }
+        console.log(faseInicial)
+        faseInicial--;
+      }
+
+      this.eliminatoriaPhases.sort((a, b) => {
+        if (a === 'Octavos') return -1;
+        if (a === 'Cuartos' && b === 'Semifinal') return -1;
+        if (a === 'Cuartos' && b === 'Final') return -1;
+        if (a === 'Semifinal' && b === 'Final') return -1;
+        return 1;
+      });
+
+      // Reordenar y actualizar la selección de fase
+      this.eliminatoriaPhases.sort((a, b) => this.getFaseValue(a) - this.getFaseValue(b));
+      this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
+      this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
+    }
   }
 
   openTeamModal(): void {
