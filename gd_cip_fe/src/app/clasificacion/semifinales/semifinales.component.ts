@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { Subject, takeUntil } from 'rxjs';
+import { Component, Input, OnDestroy } from '@angular/core';
+import { distinctUntilChanged, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from 'src/app/services/global.service';
 
 
@@ -8,7 +8,7 @@ import { GlobalService } from 'src/app/services/global.service';
   templateUrl: './semifinales.component.html',
   styleUrls: ['./semifinales.component.css']
 })
-export class SemifinalesComponent {
+export class SemifinalesComponent implements OnDestroy{
   @Input() equipos: any[] = []; //Recibo informacion de los equipos que pasaron
 
   constructor(private gs: GlobalService) {}
@@ -17,12 +17,12 @@ export class SemifinalesComponent {
 
   private destroy$ = new Subject<void>();
 
-   ngOnInit() {
+  ngOnInit() {
     this.gs.eliminatoriaDates$
-      .pipe(takeUntil(this.destroy$))
+      .pipe(takeUntil(this.destroy$),distinctUntilChanged())
       .subscribe((dates) => {
         this.eliminatoriaDates = dates;
-        console.log('Recibido en OtroComponente:', this.eliminatoriaDates);
+       // console.log('Recibido en OtroComponente:', this.eliminatoriaDates);
       });
   }
 

@@ -22,14 +22,17 @@ interface MatchDate {
   templateUrl: './tabla-partidos.component.html',
   styleUrls: ['./tabla-partidos.component.css'],
 })
+
 export class TablaPartidosComponent implements OnInit {
   @Input() campeonato!: Campeonato
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
+
   matchDates: MatchDate[] = [];
   eliminatoriaDates: MatchDate[] = [];
   eliminatoriaPhaseSelectedDate: MatchDate[] = [];
-  matches: any[] = [];
+  matches: PartidoDTO[] = [];
+
   equiposMap: Map<number, Equipo> = new Map();
   selectedDate: string | null = moment().format('YYYY-MM-DD');
   phase: 'grupos' | 'eliminatorias' = 'grupos';
@@ -72,7 +75,31 @@ export class TablaPartidosComponent implements OnInit {
       });
   }
 
-  loadMatches(): void {
+  loadMatches(){
+    const campeonatoId = this.campeonato.id
+    this.gs.partidosSubject$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(data =>{
+      this.matches =data.map((match: any) =>{
+        //console.log("partidos de futbol", match);
+        return{
+          ...match,
+          id: match.id,
+          campeonatoId: match.campeonatoId,
+          equipo1Id: match.equipo1?.id,
+          equipo2Id: match.equipo2?.id,
+          fecha: match.fecha ? moment(match.fecha).format('YYYY-MM-DD') : null,
+          tipoResultado: match.tipoResultado || 'PREPARACION',
+          marcadorEquipo1: match.marcadorEquipo1 || 0,
+          marcadorEquipo2: match.marcadorEquipo2 || 0,
+          mejorJugadorId: match.mejorJugadorId,
+          mejorPorteroId: match.mejorPorteroId,
+          fase: match.fase || 1,
+          grupo: match.grupo || '',
+        };
+      });
+    /*})
+
     this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe(
       (data) => {
         const processedData = data.map((match: PartidoResponseDTO) => ({
@@ -88,18 +115,17 @@ export class TablaPartidosComponent implements OnInit {
           mejorPorteroId: match.mejorPorteroId,
           fase: match.fase || 1,
           grupo: match.grupo || '',
-        }));
+        }));*/
 
-      this.matchDates = this.groupMatchesByDate(
-        processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS)
-      );
-      this.eliminatoriaDates = this.groupMatchesByDate(
-        processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
-      );
+      // Usa this.matches en lugar de processedData
+    this.matchDates = this.groupMatchesByDate(
+      this.matches.filter((match) => match.fase === this.gs.Fase.GRUPOS)
+    );
+    this.eliminatoriaDates = this.groupMatchesByDate(
+      this.matches.filter((match) => match.fase > this.gs.Fase.GRUPOS)
+    );
       //Servicio para actualizar los datos que recibe
       this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
-      
-
         // Manejar según la fase actual
         if (this.phase === 'grupos') {
           this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
@@ -119,6 +145,7 @@ export class TablaPartidosComponent implements OnInit {
         console.error('Error al cargar los partidos', error);
       }
     );
+    
   }
 
   groupMatchesByDate(matches: any[]): MatchDate[] {
@@ -213,7 +240,8 @@ export class TablaPartidosComponent implements OnInit {
     console.log('FASEEEEEE:', this.eliminatoriaPhases[0]);
     console.log('Partidos de grupos:', this.matchDates);
     console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
-    //Service para enviar los partidos de eliminatorias al componente 8vos/4tos/semi
+    
+    //Asegura el envio de la lista de partidos
     this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
     
     this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0]
@@ -221,6 +249,7 @@ export class TablaPartidosComponent implements OnInit {
     this.eliminatoriaPhaseSelectedDate = this.eliminatoriaDates.filter((date) =>
       date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
     );
+    
   }
 
   private getFaseName(phase: number): string {
