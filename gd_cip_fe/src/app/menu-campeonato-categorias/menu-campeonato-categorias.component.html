@@ -120,14 +120,15 @@
 
     <!--LISTA DE CAMPEONATOS-->
     <div class="row mt-3">
-        <h3>Campeonatos:</h3>
-        <button type="button" class="btn btn-success" (click)="openAddCampeonatoDialog()">
-            Crear Campeonato
-        </button>
+        <div class="col-12 align-items-center justify-content-between">
+            <h3>Campeonatos:</h3>
+            <button type="button" class="btn btn-success position-absolute top-0 end-0 rounded-5" (click)="openAddCampeonatoDialog()" style="width: auto;">
+                <i class="bi bi-plus-circle"></i>
+            </button>
         <ul class="list-group list-group-flush list-group-item-action m-3">
             <div *ngFor="let campeonato of filteredCampeonatos; let i = index">
                 <div class="row">
-                    <div class="col-8">
+                    <div class="col-9">
                         <button (click)="navigateToMenu2(campeonato.id || 0)" type="button"
                             class="list-group-item list-group-item-action ">
                             <img src="../../assets/logoEquipo.jpg" class="mr-3" width="40" height="40">
