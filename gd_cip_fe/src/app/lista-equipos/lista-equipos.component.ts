@@ -106,20 +106,33 @@ export class ListaEquiposComponent implements OnInit {
 
   //Manipulacion de Equipos
   saveEquipo(): void {
-    if (this.isEditing && this.currentEquipoId !== undefined) {
-      const updateEquipo: Equipo = { id: this.currentEquipoId, ...this.equipoForm.value };
-      this.equipoService.updateEquipo(updateEquipo).subscribe(() => {
-        this.loadEquipos();
-        this.dialog.closeAll();
-      });
-    } else {
-      const newEquipo: Equipo = { ...this.equipoForm.value };
-      this.equipoService.addEquipo(newEquipo).subscribe(() => {
-        this.loadEquipos();
-        this.dialog.closeAll();
-      });
+    const nombreEquipo = this.equipoForm.get('nombre')?.value;
+
+    // Validación de duplicados
+    const nombreDuplicado = this.equipos.some(
+        equipo => equipo.nombre === nombreEquipo && equipo.id !== this.currentEquipoId
+    );
+
+    if (nombreDuplicado) {
+        alert('El nombre del equipo ya está en uso. Por favor, elige otro nombre.');
+        return;
     }
-  }
+
+    if (this.isEditing && this.currentEquipoId !== undefined) {
+        const updateEquipo: Equipo = { id: this.currentEquipoId, ...this.equipoForm.value };
+        this.equipoService.updateEquipo(updateEquipo).subscribe(() => {
+            this.loadEquipos();
+            this.dialog.closeAll();
+        });
+    } else {
+        const newEquipo: Equipo = { ...this.equipoForm.value };
+        this.equipoService.addEquipo(newEquipo).subscribe(() => {
+            this.loadEquipos();
+            this.dialog.closeAll();
+        });
+    }
+}
+
   
   deleteEquipo(): void {
     if (this.isEditing && this.currentEquipoId !== undefined) {
