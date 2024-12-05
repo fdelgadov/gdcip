@@ -6,7 +6,7 @@ import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-p
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
 import { Campeonato } from '../services/campeonato.service';
-import { Equipo, EquipoService } from '../services/equipo.service';
+import { Equipo } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
 import { PartidoDTO, PartidoResponseDTO, PartidosService } from '../services/partidos.service';
 
@@ -56,7 +56,6 @@ export class TablaPartidosComponent implements OnInit {
 
   constructor(
     private partidosService: PartidosService,
-    private equipoService: EquipoService,
     private gs: GlobalService,
   ) { }
 
@@ -113,7 +112,9 @@ export class TablaPartidosComponent implements OnInit {
             date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
           );
         }
-        this.loadEquipos();
+        this.gs.equiposEnCampeonato$.pipe(take(1)).subscribe((equipos) => {
+          this.equiposMap = new Map(equipos.map((equipo) => [equipo.id, equipo]));
+        });
       },
       (error) => {
         console.error('Error al cargar los partidos', error);
@@ -131,21 +132,6 @@ export class TablaPartidosComponent implements OnInit {
       return acc;
     }, {});
     return Object.values(grouped);
-  }
-
-  // Cargamos los equipos y los almacenamos en el mapa
-  loadEquipos(): void {
-    this.equipoService.getEquipos().subscribe((equipos) => {
-      equipos.forEach((equipo) => this.equiposMap.set(equipo.id, equipo));
-
-      const equipoIds = Array.from(
-        new Set(this.matchDates.flatMap((d) => d.partidos.flatMap((p) => [p.equipo1Id, p.equipo2Id])))
-      ).filter((id) => id !== undefined);
-
-      const equiposEnPartidos = equipoIds
-        .map((id) => this.equiposMap.get(id))
-        .filter((equipo) => equipo !== undefined) as Equipo[];
-    });
   }
 
   // Método para obtener el nombre de un equipo dado su ID
@@ -350,9 +336,9 @@ export class TablaPartidosComponent implements OnInit {
   // Actualiza la lista de partidos a mostrar basados en la fecha seleccionada
   filterMatchesByDate(): void {
     if (this.phase === 'grupos') {
-      const filteredDates = this.matchDates.filter((date) => date.fecha === this.selectedDate);
+      this.matchDates.filter((date) => date.fecha === this.selectedDate);
     } else if (this.phase === 'eliminatorias' && this.selectedEliminatoriaPhase) {
-      const filteredDates = this.eliminatoriaDates.filter(
+      this.eliminatoriaDates.filter(
         (date) => date.partidos[0].fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos')
       );
     }
@@ -527,16 +513,6 @@ export class TablaPartidosComponent implements OnInit {
       this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
       this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     }
-  }
-
-  openTeamModal(): void {
-    const modalElement = document.getElementById('teamModal');
-    const modal = new bootstrap.Modal(modalElement);
-    modal.show();
-  }
-
-  onVistaPartido(): void {
-    this.onVistaPartidoOpen.emit();
   }
 
   cerrarModal() {

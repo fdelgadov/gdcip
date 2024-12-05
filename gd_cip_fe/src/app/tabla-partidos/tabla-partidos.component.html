@@ -55,17 +55,17 @@
 
   <div *ngFor="let date of matchDates">
     <div *ngIf="phase === 'grupos' && date.fecha === selectedDate">
-      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
-        <div class="team col text-center" (click)="openTeamModal()">
+      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3" (click)="openOptions(match)">
+        <div class="team col text-center">
           <i *ngIf="true" class="bi bi-trophy-fill"></i>
           <div class="align-middle">
             <span class="align-middle">{{ getEquipoNombre(match.equipo1Id) }}</span>
           </div>
         </div>
-        <div class="score col text-center" (click)="openOptions(match)">
+        <div class="score col text-center">
           {{ match.marcadorEquipo1 }} : {{ match.marcadorEquipo2 }}
         </div>
-        <div class="team col text-center" (click)="openTeamModal()">
+        <div class="team col text-center">
           <img src="https://i.pinimg.com/736x/27/42/60/27426087ea31270b72f6e23e92e00bf6.jpg" alt="Team Icon"
             class="img-fluid" />
           <div class="align-middle">
@@ -88,17 +88,17 @@
 
   <div *ngFor="let date of eliminatoriaPhaseSelectedDate">
     <div *ngIf="phase === 'eliminatorias'">
-      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
-        <div class="team col text-center" (click)="openTeamModal()">
+      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3" (click)="openOptions(match)">
+        <div class="team col text-center">
           <i *ngIf="true" class="bi bi-trophy-fill"></i>
           <div class="align-middle">
             <span class="align-middle">{{ getEquipoNombre(match.equipo1Id) }}</span>
           </div>
         </div>
-        <div class="score col text-center" (click)="openOptions(match)">
+        <div class="score col text-center">
           {{ match.marcadorEquipo1 }} : {{ match.marcadorEquipo2 }}
         </div>
-        <div class="team col text-center" (click)="openTeamModal()">
+        <div class="team col text-center">
           <img src="https://i.pinimg.com/736x/27/42/60/27426087ea31270b72f6e23e92e00bf6.jpg" alt="Team Icon"
             class="img-fluid" />
           <div class="align-middle">
@@ -122,16 +122,6 @@
         <div class="modal-body">
           <app-editar-resultado (onGuardarExitoso)="handleGuardarExitoso($event)" [campeonato]="campeonato"
             [isHidden]="eliminatoriasCreated" [EquiposEliminatorias]="equiposClasificados" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl">
-      <div class="modal-content">
-        <div class="modal-body">
-          <app-vista-partido></app-vista-partido>
         </div>
       </div>
     </div>
