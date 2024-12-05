@@ -306,6 +306,69 @@
         </form>
 
     </div>
+     <!-- Dialog Template para seleccionar equipos -->
+     <ng-template #seleccionarEquiposDialog class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title">Modificar Equipos del Campeonato</h1>
+                    <button type="button" class="close" (click)="closeSeleccionarEquiposDialog()">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-horizontal">
+                        <div class="form-row">
+                            <!-- Buscador de equipos -->
+                            <div class="form-group col-md-6">
+                                <label for="search">Buscar Equipos</label>
+                                <input type="text" class="form-control" placeholder="Buscar..."
+                                    [(ngModel)]="equipoSearchTerm" (ngModelChange)="filterEquipos()"
+                                    name="equipoSearchName" />
+
+                                <!-- Lista de equipos filtrados -->
+                                <div class="list-group mt-2" style="max-height: 200px; overflow-y: auto;">
+                                    <div *ngFor="let equipo of filteredEquipos">
+                                        <button type="button" class="list-group-item list-group-item-action"
+                                            (click)="addToSelected(equipo)">
+                                            {{ equipo.nombre }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Equipos seleccionados -->
+                            <div class="form-group col-md-6">
+                                <label>Equipos Seleccionados</label>
+                                <ul class="list-group" style="max-height: 200px; overflow-y: auto;">
+                                    <li *ngFor="let equipo of selectedEquipos"
+                                        class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ equipo.nombre }}
+                                        <button type="button" class="btn btn-danger btn-sm"
+                                            (click)="removeFromSelected(equipo)">
+                                            <i *ngIf="!equiposJugaron.get(equipo.id); else playedIcon"
+                                                class="bi bi-trash3-fill"></i>
+                                            <ng-template #playedIcon>
+                                                <i class="bi bi-shield-x"></i>
+                                            </ng-template>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" (click)="addEquiposToCampeonato()">Añadir
+                        Equipos</button>
+                    <button type="button" class="btn btn-secondary"
+                        (click)="closeSeleccionarEquiposDialog()">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+    <app-confirmation #confirmation [message]="confirmationMessage" [type]="'info'"></app-confirmation>
 
 
 
