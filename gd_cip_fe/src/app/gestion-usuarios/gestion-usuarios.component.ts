@@ -51,9 +51,15 @@ export class GestionUsuariosComponent implements OnInit {
   }
 
   loadUsuarios(): void {
-    this.s.getAll().subscribe((data) => {
-      this.usuarios = data;
-      this.filteredUsuarios = this.usuarios;
+    this.auth0Service.getAll().subscribe({
+      next: (data) => {
+        this.usuarios = data;
+        this.filteredUsuarios = this.usuarios;
+      },
+      error: (error) => {
+        console.error('Error al cargar usuarios:', error);
+        // Manejar el error, posiblemente mostrando un mensaje al usuario
+      }
     });
   }
 
@@ -175,7 +181,9 @@ export class GestionUsuariosComponent implements OnInit {
 
   filterUsuarios(): void {
     this.filteredUsuarios = this.usuarios.filter(usuario =>
-      usuario.nombre.toLowerCase().includes(this.searchTerm.toLowerCase())
+      usuario.nombre.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      usuario.apellidos.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+      usuario.email.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
 
