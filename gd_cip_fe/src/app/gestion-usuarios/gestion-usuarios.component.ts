@@ -39,7 +39,7 @@ export class GestionUsuariosComponent implements OnInit {
       nombre: ['', Validators.required],
       apellidos: ['', Validators.required],
       fechaNacimiento: ['', Validators.required],
-      dni: ['', Validators.required],
+      dni: ['', [Validators.required, this.validateDNI]],
       rol: ['', Validators.required]
     }, { validators: this.passwordsMatchValidator });
   }
@@ -217,6 +217,21 @@ export class GestionUsuariosComponent implements OnInit {
         console.error('Error fetching user role:', error);
       }
     );
+  }
+
+  private validateDNI(control: AbstractControl): ValidationErrors | null {
+    const dni = control.value;
+
+    // Check if DNI contains only numbers and is exactly 8 characters long
+    if (!/^\d+$/.test(dni)) {
+      return { invalidDNI: 'El DNI debe contener solo números' };
+    }
+
+    if (dni.length !== 8) {
+      return { invalidDNI: ', el DNI debe tener exactamente 8 dígitos' };
+    }
+
+    return null;
   }
 
 }
