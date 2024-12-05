@@ -232,7 +232,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
         element.nombre = jugador.name
       }
     })
-    console.log("nueva alineacion", res.alineacion)
+
+    //Completar informacion de sustitucion
+    res.sustituciones.forEach(element => {
+      element.isDisabled = true
+    })
 
     return res
   }
