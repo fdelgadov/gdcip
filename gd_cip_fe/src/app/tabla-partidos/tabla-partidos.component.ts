@@ -464,6 +464,11 @@ export class TablaPartidosComponent implements OnInit {
     this.editarResultadoComponent?.ngOnInit()
     this.editarResultadoComponent.onGuardarExitoso.pipe(take(1)).subscribe(() => {
       this.cerrarModal();
+      // Actualizar el partido de la siguiente fase
+      this.updateNextPhase(this.gs.partidoFutbolDTO)
+        .then(() => console.log('Fase siguiente actualizada correctamente'))
+        .catch(err => console.error('Error al actualizar fase siguiente:', err));
+
       //Si es que se eliminó un partido, se recarga la tabla y se agregan los partidos de eliminatorias
       this.reloadMatchesAndHandleEliminatorias()
         .then(() => console.log("Reload completo"))
@@ -479,8 +484,6 @@ export class TablaPartidosComponent implements OnInit {
     if (this.phase === 'eliminatorias' && this.eliminatoriasCreated) {
       let faseInicial = this.selectedEliminatoriaPhase ? this.getFaseValue(this.selectedEliminatoriaPhase) : this.gs.Fase.FINAL;
 
-      console.log('Recargando partidos de eliminatorias', this.eliminatoriaPhases);
-
       while (faseInicial >= this.gs.Fase.FINAL) {
         if (!this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
           this.eliminatoriaPhases.push(this.getFaseName(faseInicial));
@@ -494,10 +497,8 @@ export class TablaPartidosComponent implements OnInit {
 
           for (let i = 0; i < partidosPorCrear; i++) {
             await this.addMatch(faseInicial);
-            console.log(`Partido de fase ${faseInicial} creado`);
           }
         }
-        console.log(faseInicial)
         faseInicial--;
       }
 
@@ -513,6 +514,117 @@ export class TablaPartidosComponent implements OnInit {
       this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
       this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     }
+  }
+
+  private async updateNextPhase(match: PartidoDTO): Promise<void> {
+    // Verificar que el partido esté marcado como "REALIZADO"
+    console.log('Resultado obtenido:', match.tipoResultado);
+    this.partidosService.getPartidoById(match.id).subscribe(
+      (partido) => {
+        console.log('Partido obtenido:', partido);
+        if (partido.tipoResultado !== 'REALIZADO') {
+          return;
+        }
+      });
+
+    // Determinar el equipo ganador
+    const equipoGanadorId =
+      match.marcadorEquipo1 > match.marcadorEquipo2
+        ? match.equipo1Id
+        : match.equipo2Id;
+    const equipoPerdedorId =
+      match.marcadorEquipo1 < match.marcadorEquipo2
+        ? match.equipo1Id
+        : match.equipo2Id;
+
+    if (!equipoGanadorId) {
+      console.warn('No se pudo determinar el ganador del partido:', match);
+      return;
+    }
+    console.log('Equipo ganador:', equipoGanadorId, 'Equipo perdedor:', equipoPerdedorId);
+    const partidosFase = this.eliminatoriaDates
+      .flatMap(date => date.partidos)
+      .filter(p => p.fase === match.fase);
+    // Obtener la fase siguiente
+    const ordenActual = partidosFase.indexOf(match)
+    const nextPhase = match.fase - 1; // Ejemplo: de cuartos (3) a semifinal (2)
+
+    if (nextPhase > 1) {
+      // Buscar el partido correspondiente en la fase siguiente
+      console.log('Fase actual:', match.fase, 'Fase siguiente:', nextPhase);
+
+
+      const partidosFaseSiguiente = this.eliminatoriaDates
+        .flatMap(date => date.partidos)
+        .filter(p => p.fase === nextPhase);
+      console.log('Partidos en la fase actual:', partidosFase);
+      console.log('Partidos en la fase siguiente:', partidosFaseSiguiente);
+
+      // Seleccionar el partido correcto según el orden
+      let nextMatchIndex = Math.floor(ordenActual / 2);
+      const nextMatch = partidosFaseSiguiente[nextMatchIndex];
+
+      if (nextMatch) {
+        if (
+          nextMatch.equipo1Id === equipoGanadorId ||
+          nextMatch.equipo2Id === equipoGanadorId
+        ) {
+          console.warn('El equipo ya está asignado en el partido siguiente:', nextMatch.id);
+          return;
+        }
+
+        if (ordenActual % 2 === 0) {
+          nextMatch.equipo1Id = equipoGanadorId;
+        } else if (ordenActual % 2 !== 0) {
+          nextMatch.equipo2Id = equipoGanadorId;
+        }
+
+        try {
+          await this.partidosService.savePartido(nextMatch.id, nextMatch).toPromise();
+          console.log(`Equipo ganador asignado al partido siguiente (ID: ${nextMatch.id})`);
+        } catch (error) {
+          console.error('Error al actualizar el partido siguiente:', error);
+        }
+      } else {
+        console.warn(`No se encontró un partido en la fase ${this.getFaseName(nextPhase)} con el índice adecuado.`);
+      }
+    }
+
+    // Manejar el partido por el tercer puesto si es una semifinal
+    if (match.fase === 3) {
+      const partidosTercerPuesto = this.eliminatoriaDates
+        .flatMap(date => date.partidos)
+        .filter(p => p.fase === 2);
+
+      const partidoTercerPuesto = partidosTercerPuesto[1];
+
+      if (partidoTercerPuesto) {
+        // Asignar el equipo perdedor al tercer puesto
+        if (
+          partidoTercerPuesto.equipo1Id === equipoPerdedorId ||
+          partidoTercerPuesto.equipo2Id === equipoPerdedorId
+        ) {
+          console.warn('El equipo ya está asignado en el partido por el tercer puesto:', partidoTercerPuesto.id);
+          return;
+        }
+        if (ordenActual % 2 === 0) {
+          partidoTercerPuesto.equipo1Id = equipoPerdedorId; // Lado izquierdo
+        } else if (ordenActual % 2 !== 0) {
+          partidoTercerPuesto.equipo2Id = equipoPerdedorId; // Lado derecho
+        }
+
+        try {
+          await this.partidosService.savePartido(partidoTercerPuesto.id, partidoTercerPuesto).toPromise();
+          console.log(`Equipo perdedor asignado al partido por el tercer puesto (ID: ${partidoTercerPuesto.id})`);
+        } catch (error) {
+          console.error('Error al actualizar el partido de tercer puesto:', error);
+        }
+      } else {
+        console.warn('No se encontró un partido para el tercer puesto.');
+      }
+    }
+
+    this.loadMatches();
   }
 
   cerrarModal() {

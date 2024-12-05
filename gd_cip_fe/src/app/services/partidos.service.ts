@@ -65,7 +65,7 @@ export class PartidosService {
     return this.http.get<any[]>(`${this.apiUrl}/partido/byCampeonatoId/${campeonatoId}`);
   }
 
-  getPartidoById(partidoId: number): Observable<any[]> {
+  getPartidoById(partidoId: number): Observable<any> {
     return this.http.get<any[]>(`${this.apiUrl}/partido/${partidoId}`);
   }
 
