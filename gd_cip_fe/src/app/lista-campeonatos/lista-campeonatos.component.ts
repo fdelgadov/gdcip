@@ -8,9 +8,11 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
-import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
+import { BehaviorSubject, combineLatest, Observable, Subject, takeUntil } from 'rxjs';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { CampeonatoCategoriasService, CampeonatoCategorias } from '../services/campeonato-categorias.service';
+import { PartidosVolleyService } from '../services/partidos-volley.service';
+
 
 @Component({
   selector: 'app-lista-campeonatos',
@@ -67,6 +69,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     private equipoCampeonatoService: EquipoCampeonatoService,
     private partidoService: PartidosService,
     private CampeonatoCategoriasService: CampeonatoCategoriasService,
+    private PartidosVolleyService: PartidosVolleyService,
   ) {
     
     
@@ -554,6 +557,16 @@ saveCampeonatoWithCategories(): void {
     this.currentCampeonatoId = campeonato.id;
     this.campeonatoForm.patchValue(campeonato);
     console.log("El campeonato al que se añadirá tiene el id " + this.currentCampeonatoId);
+    let Service:Observable<any>;
+
+    if (campeonato.tipoCampeonato == 1) {
+      Service = this.partidoService.getPartidosByCampeonato(this.currentCampeonatoId);
+    }
+    else {
+      Service = this.PartidosVolleyService.findByCampeonatoId(this.currentCampeonatoId);
+    }
+    
+
 
     /*
     this.loadEquiposPorCampeonato(this.currentCampeonatoId);
@@ -562,7 +575,7 @@ saveCampeonatoWithCategories(): void {
 
     combineLatest([
       this.equipoCampeonatoService.findByCampeonatoId(this.currentCampeonatoId),
-      this.partidoService.getPartidosByCampeonato(this.currentCampeonatoId)
+      Service,
     ])
     .pipe(takeUntil(this.destroy$))
     .subscribe(([equipoCampeonatoData, partidosData]) => {
@@ -694,7 +707,7 @@ saveCampeonatoWithCategories(): void {
     });
 }
   
-  getEquiposJugaron(equipos: Equipo[], partidos: PartidoDTO[]): Map<number, boolean>{
+  getEquiposJugaron(equipos: Equipo[], partidos: any[]): Map<number, boolean>{
     //map => {key: <equipoId>, value: <siJuega>}
     const res = new Map<number, boolean>()
 
