@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
-import { combineLatest, filter, Observable, of, Subject, switchMap, take, takeUntil } from 'rxjs';
+import { combineLatest, filter, map, Observable, of, Subject, switchMap, take, takeUntil } from 'rxjs';
 import { PartidoDTO } from '../services/partidos.service';
 
 @Component({
@@ -16,8 +16,11 @@ import { PartidoDTO } from '../services/partidos.service';
 })
 export class ClasificacionComponent implements OnInit, OnDestroy {
 
-  @Input() campeonato!: Campeonato
+  //Llama al service del campeonato
+  @Input() campeonato!: Campeonato;
+  @Input() partidos!: PartidoDTO;
   
+  //Array de los datos de la tabla
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
   isGrouped: boolean = false;
   
@@ -29,15 +32,16 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   allTeamsDataSource: any[] = [];//array de todos los equipos
   allTeamsDataSourceGroups: any[] = []; // para clasificación por grupos
 
+
   grupoADataSource:any[] = [];//array de todos los equipos que pertenecen a un grupo
   grupoBDataSource:any[] = [];
-
   semiFinalMatches: { team1: string; team2: string; }[] = [];
   finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
    //Extraer los equipos que pasaron 
-   topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
-   equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
-   equiposEnCampeonato: Equipo[] = [];
+  topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
+  equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
+
+  equiposEnCampeonato: Equipo[] = [];
 
   //Bandera para activar y desactivar el calculo de clasificacion, y la fase
   isClasificacionActiva: boolean = true;
@@ -78,175 +82,198 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     this.loadClasificacionDataNuevo(); // Recarga los datos al activar
   }
 
+
  // Carga inicial dividida
-loadClasificacionDataNuevo(): void {
+ loadClasificacionDataNuevo(): void {
+  if (!this.isClasificacionActiva && this.faseFinalizada) {
+    console.log('Cálculo de clasificación está desactivado.');
+    return;
+  }
+
   this.selectedCampeonatoId = this.campeonato.id;
 
-  const loadData = () => {
+  combineLatest([
+    this.gs.equiposEnCampeonato$, 
+    this.gs.partidosSubject$
+  ])
+    .pipe(take(1))
+    .subscribe(([equiposEnCampeonatoData, partidos]) => {
+      this.equiposEnCampeonato = equiposEnCampeonatoData;
+      this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+    });
 
-    if (!this.isClasificacionActiva) {
-      console.log('Cálculo desactivado. No se actualizan los datos.');
-      return;
-    }
-
-    combineLatest([
-      this.gs.equiposEnCampeonato$,
-      this.clasificacionService.getClasificacionData(this.selectedCampeonatoId),
-    ])
-      .pipe(take(1))
-      .subscribe({
-        next: ([equipos, clasificacion]) => {
-          this.mapEquipos(equipos);
-
-          const { allTeamsDataSource, groups } = this.processClasificacionData(equipos, clasificacion);
-
-          // Divide los datos en arreglos separados
-          this.allTeamsDataSource = allTeamsDataSource; // Todos contra todos
-          this.groups = groups; // Agrupados por grupo
-          this.grupoADataSource = groups.find((g) => g.name === 'Grupo A')?.teams ?? [];
-          this.grupoBDataSource = groups.find((g) => g.name === 'Grupo B')?.teams ?? [];
-
-          console.log('Datos procesados:', this.allTeamsDataSource, this.groups);
-          
-
-         // Combina faseFinalizada$ con los equipos procesados
-         combineLatest([
-          this.gs.faseFinalizada$,
-          of(this.groups) // Emite los grupos actuales procesados
-        ])
-          .pipe(
-            takeUntil(this.destroy$)
-          )
-          .subscribe(([faseFinalizadaMap, gruposProcesados]) => {
-            this.faseFinalizada = faseFinalizadaMap.get(this.selectedCampeonatoId) ?? false;
-
-            if (this.faseFinalizada) {
-              this.detenerCalculoClasificacion();
-              console.log('Fase finalizada para campeonato:', this.selectedCampeonatoId);
-
-              // Procesar clasificación según los equipos clasificados
-              if (gruposProcesados.length > 0) {
-                if (equipos.length > 5 && equipos.length <= 9) {
-                  this.extraerEquiposSemifinales();
-                } else if (equipos.length > 9 && equipos.length <= 20) {
-                  this.extraerEquiposCuartos();
-                } else if (equipos.length > 20) {
-                  this.extraerEquiposOctavos();
-                }
-              } else {
-                console.warn('No se encontraron grupos procesados.');
-              }
-            }
-          });
-        },
-        error: (err) => {
-          console.error('Error cargando clasificación:', err);
-        },
-      });
-  };
-
-  loadData(); // Carga inicial
-
-  // Actualización en tiempo real
-  this.gs.updatePartido$
+  // Escuchar actualizaciones del componente editar-partido al guardarlo.
+  this.gs.partidosSubject$
     .pipe(takeUntil(this.destroy$))
-    .subscribe(() => {
+    .subscribe(data => {
       console.log('Evento de actualización recibido.');
-      if (this.isClasificacionActiva) {
-        console.log('Cálculo activo, recargando datos...');
-        loadData();
-      } else {
-        console.log('Cálculo detenido, no se recargan los datos.');
+
+      if (this.faseFinalizada) {
+        return;
       }
+
+      combineLatest([
+        this.gs.equiposEnCampeonato$, 
+        this.gs.partidosSubject$
+      ])
+        .pipe(take(1))
+        .subscribe(([equiposEnCampeonatoData, partidos]) => {
+          this.equiposEnCampeonato = equiposEnCampeonatoData;
+          this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+        });
+    });
+}
+
+
+/*processClasificacion(equipos: Equipo[], partidos: PartidoDTO[]): void {
+  // Calcular clasificación
+  const clasificacion = this.calculateClasificacion(equipos, partidos);
+
+  if (equipos.length > 5) {
+    this.groups = this.divideTeamsIntoGroups(clasificacion);
+  } else {
+    this.allTeamsDataSource = clasificacion;
+  }
+
+  //this.updateClasificados();
+}*/
+
+
+calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): void {
+
+  if (!this.isClasificacionActiva && this.faseFinalizada) {
+    console.log('Cálculo de clasificación desactivado y fase finalizada.');
+    return;
+  }
+
+  const equipoStats = new Map<number, any>();
+
+  // Inicializa estadísticas
+  equiposEnCampeonato.forEach(equipo => {
+    equipoStats.set(equipo.id, {
+      id: equipo.id,
+      team: equipo.nombre,
+      grupoId: equipo.grupoId,
+      pts: 0,
+      j: 0,
+      g: 0,
+      e: 0,
+      p: 0,
+      gf: 0,
+      gc: 0,
+      dif: 0,
+    });
   });
 
-  
-}
+  // Procesa partidos para calcular estadísticas
+  partidos.filter(partido => partido.tipoResultado === 'REALIZADO' && (partido.fase === 1 || partido.fase === null) ).forEach(partido => {
+    const equipo1 = equipoStats.get(partido.equipo1Id);
+    const equipo2 = equipoStats.get(partido.equipo2Id);
 
+    if (!equipo1 || !equipo2) return;
 
-private mapEquipos(equipos: Equipo[]): void {
-  this.equipos = equipos.reduce((map, equipo) => {
-    map.set(equipo.id, equipo.nombre);
-    return map;
-  }, new Map<number, string>());
-}
+    equipo1.j++;
+    equipo2.j++;
 
-private processClasificacionData(equipos: Equipo[], clasificacion: ClasificacionData) {
-  const allTeamsDataSource = clasificacion.detalle.map((d) => ({
-    id: d.clasificacionDet.claDetEquipoId,
-    grupoId: equipos.find((e) => e.id === d.clasificacionDet.claDetEquipoId)?.grupoId ?? null,
-    position: d.posicion,
-    team: this.equipos.get(d.clasificacionDet.claDetEquipoId),
-    pts: d.clasificacionDet.claDetPuntos ?? 0,
-    j: d.clasificacionDet.claDetJuegos ?? 0,
-    g: d.clasificacionDet.claDetGanados ?? 0,
-    e: d.clasificacionDet.claDetEmpates ?? 0,
-    p: d.clasificacionDet.claDetPerdidos ?? 0,
-    gf: d.clasificacionDet.claDetGolesFavor ?? 0,
-    gc: d.clasificacionDet.claDetGolesContra ?? 0,
-    dif: d.clasificacionDet.claDetDiferenciaPuntos ?? 0,
-  }));
+    equipo1.gf += partido.marcadorEquipo1;
+    equipo1.gc += partido.marcadorEquipo2;
+    equipo2.gf += partido.marcadorEquipo2;
+    equipo2.gc += partido.marcadorEquipo1;
 
-  this.addMissingTeams(equipos, allTeamsDataSource);
-  const groups = this.divideTeamsIntoGroups(allTeamsDataSource);
+    equipo1.dif = equipo1.gf - equipo1.gc;
+    equipo2.dif = equipo2.gf - equipo2.gc;
 
-  return { allTeamsDataSource, groups };
-}
-
-private addMissingTeams(equipos: Equipo[], allTeamsDataSource: any[]): void {
-  const clasificacionIds = allTeamsDataSource.map((t) => t.id);
-  let lastPosition = allTeamsDataSource.length;
-
-  equipos.forEach((equipo) => {
-    if (!clasificacionIds.includes(equipo.id)) {
-      lastPosition++;
-      allTeamsDataSource.push({
-        id: equipo.id,
-        grupoId: equipo.grupoId,
-        position: lastPosition,
-        team: equipo.nombre,
-        pts: 0,
-        j: 0,
-        g: 0,
-        e: 0,
-        p: 0,
-        gf: 0,
-        gc: 0,
-        dif: 0,
-      });
+    if (partido.marcadorEquipo1 > partido.marcadorEquipo2) {
+      equipo1.g++;
+      equipo2.p++;
+      equipo1.pts += 3;
+    } else if (partido.marcadorEquipo1 < partido.marcadorEquipo2) {
+      equipo2.g++;
+      equipo1.p++;
+      equipo2.pts += 3;
+    } else {
+      equipo1.e++;
+      equipo2.e++;
+      equipo1.pts++;
+      equipo2.pts++;
     }
   });
+
+  const teamData = Array.from(equipoStats.values());
+
+  if(equiposEnCampeonato.length > 5){
+    
+    const groupA = teamData.filter(team => team.grupoId === 1);
+    const groupB = teamData.filter(team => team.grupoId === 2);
+
+    this.groups = [
+      {
+          name: 'Grupo A',
+          teams: groupA.sort((a, b) => b.pts - a.pts || b.ds - a.ds || b.dp - a.dp)
+      },
+      {
+          name: 'Grupo B',
+          teams: groupB.sort((a, b) => b.pts - a.pts || b.ds - a.ds || b.dp - a.dp)
+      }
+    ];
+
+    this.groups.forEach(group => {
+        group.teams.forEach((team, index) => {
+            team.position = index + 1;
+        });
+    });
+
+     //Extrae el top de equipos segun la cantidad requerida
+     combineLatest([
+      this.gs.faseFinalizada$,
+      of(this.groups)
+    ])
+    .pipe(
+      takeUntil(this.destroy$)
+    )
+    .subscribe(([faseFinalizadaMap, gruposProcesados]) => {
+
+      this.faseFinalizada = faseFinalizadaMap.get(this.selectedCampeonatoId) ?? false;
+      //this.equiposClasificados = equiposClasificados;
+      if (this.faseFinalizada) {
+        console.log('Fase finalizada para campeonato:', this.selectedCampeonatoId);
+        this.detenerCalculoClasificacion();
+        
+        // Procesar clasificación según los equipos clasificados
+        if (gruposProcesados.length > 0) {
+          if (equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 9) {
+            this.extraerEquiposSemifinales();
+          } else if (equiposEnCampeonato.length > 9 && equiposEnCampeonato.length <= 20) {
+            this.extraerEquiposCuartos();
+          } else if (equiposEnCampeonato.length > 20) {
+            this.extraerEquiposOctavos();
+          }
+        }else {
+          console.warn('No se encontraron grupos procesados.');
+        }
+      }
+    });
+
+  } else{
+      this.allTeamsDataSource = teamData.sort((a,b) => b.pts - a.pts || b.dif - a.dif || b.gf - a.gf);
+      this.allTeamsDataSource.forEach((team,index)=>{
+        team.position = index+1;
+      });
+  }
+
+
+  /*const clasificacion = Array.from(equipoStats.values())
+    .sort((a, b) => b.pts - a.pts || b.dif - a.dif || b.gf - a.gf);
+  
+  // Asigna posiciones
+  clasificacion.forEach((equipo, index) => {
+    equipo.position = index + 1;
+  });
+
+  return clasificacion;*/
+
 }
 
-  private divideTeamsIntoGroups(allTeams: any[]): { name: string; teams: any[] }[] {
-    const groups = new Map<number, any[]>();
-
-    // Clasificar equipos por grupo
-    allTeams.forEach((team) => {
-      if (!groups.has(team.grupoId)) {
-        groups.set(team.grupoId, []);
-      }
-      groups.get(team.grupoId)!.push(team);
-    });
-
-    //Ordenar equipos dentro de cada grupo
-    groups.forEach((group) => {
-      group.sort((a, b) =>
-        b.pts !== a.pts ? b.pts - a.pts : b.dif !== a.dif ? b.dif - a.dif : b.gf - a.gf
-      );
-      group.forEach((team, i) => (team.position = i + 1));
-    });
-
-    
-    // Crear el resultado ordenado por grupoId y filtrar grupos no válidos
-    return Array.from(groups.entries())
-      .sort(([grupoIdA], [grupoIdB]) => grupoIdA - grupoIdB) 
-      .map(([grupoId, teams]) => ({
-        name: `Grupo ${String.fromCharCode(64 + grupoId)}`, 
-        teams,
-      }))
-      .filter(group => group.name.trim() !== 'Grupo @' && group.teams.length > 0); // Filtrar grupos no válidos
-  }
   
   extraerEquiposSemifinales(): void {
     this.topTeamsPerGroup = this.groups.map(group => ({

@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { combineLatest, Subject, takeUntil } from 'rxjs';
+import { combineLatest, Subject, take, takeUntil } from 'rxjs';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
-import { PartidosService } from '../services/partidos.service';
+import { PartidoDTO, PartidosService } from '../services/partidos.service';
 import { PlayerService } from '../services/player.service';
 
 //declare var $: any;
@@ -35,6 +35,12 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     golEnContra: [],
     asistencias: [], //Asistencias
   };
+
+  @Input() partido!: PartidoDTO
+  @Input() campeonatoId!: number
+
+  @Output() onEliminar = new Subject<void>()
+  @Output() onGuardar = new Subject<void>()
 
   partidoEquipo1DetDel: any;
   partidoEquipo2DetDel: any;
@@ -339,7 +345,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     this.gs.partidoFutbolDTO.equipo1Id = this.selectedTeam1;
     this.gs.partidoFutbolDTO.equipo2Id = this.selectedTeam2;
 
-    const partido = {
+    const partido: PartidoDTO = {
       id: this.gs.partidoId,
       campeonatoId: this.campeonato.id,
       equipo1Id: this.gs.partidoFutbolDTO.equipo1Id,
@@ -351,9 +357,20 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
       marcadorEquipo2: this.marcador.equipo2,
       mejorJugadorId: this.mejorJugadorId,
       mejorPorteroId: this.mejorPorteroId,
+      grupo:''
     };
 
     console.log("Guardando partido:", partido);
+
+    this.partidoService.savePartido(1,partido)
+      .pipe(take(1))
+      .subscribe(data =>{
+        this.partidoService.getPartidosByCampeonato(this.campeonato.id)
+        .pipe(take(1))
+        .subscribe(data => {
+          this.gs.updatePartidos(data)
+        })
+      })
 
     const detallePartido = {
       goles: this.getNuevosGoles(this.equipo1.goles, this.equipo2.goles),
@@ -435,14 +452,15 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     combineLatest([
       this.partidoService.deletePartidoDet(eliminarDetallePartido),
       this.partidoService.savePartidoDet(detallePartido),
-      this.partidoService.savePartido(1, partido)
+      this.partidoService.savePartido(1,partido)
     ])
       .pipe(takeUntil(this.destroy$))
       .subscribe(([deletePartidoData, savePartidoDet, savePartido]) => {
         this.onGuardarExitoso.emit()
         this.inicializarEliminarDetalles()
         console.log("emitUpdatePartidos()")
-        this.gs.emitUpdatePartidos()
+        //this.gs.emitUpdatePartidos()
+        //this.gs.updatePartidos(savePartido)
       })
   }
 
@@ -620,10 +638,22 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
   eliminarPartido() {
     console.log(`Inicio eliminacion de partido ID=${this.gs.partidoId}`);
-    this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
+    /*this.partidoService.deletePartido(this.gs.partidoId).subscribe((data) => {
       this.onGuardarExitoso.emit();
       this.gs.emitUpdatePartidos();
-    });
+    });*/
+
+    this.partidoService.deletePartido(this.gs.partidoId)
+      .pipe(take(1))
+      .subscribe(data =>{
+        this.partidoService.getPartidosByCampeonato(this.campeonato.id)
+        .pipe(take(1))
+        .subscribe(data => {
+          this.gs.updatePartidos(data)
+          this.onGuardarExitoso.emit();
+        })
+        //this.onEliminar.next()
+      })
   }
 
   inicializarEliminarDetalles() {

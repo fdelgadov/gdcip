@@ -43,8 +43,8 @@ export interface PartidoDTO {
   tipoResultado: string,
   marcadorEquipo1: number,
   marcadorEquipo2: number,
-  mejorJugadorId: number,
-  mejorPorteroId: number,
+  mejorJugadorId: number | null,
+  mejorPorteroId: number | null,
   fase: number, //GlobalService.Fases
   grupo: string,
 }
@@ -83,8 +83,8 @@ export class PartidosService {
     return this.http.post(`${this.apiUrl}/partido/detalle?partidoId=${id}`, partido);
   }
 
-  savePartido(id: number, partido: any) {
-    return this.http.post(`${this.apiUrl}/partido`, partido)
+  savePartido(id: number, partido: PartidoDTO):Observable<PartidoDTO>{
+    return this.http.post<PartidoDTO>(`${this.apiUrl}/partido`, partido)
   }
 
   savePartidoDet(partidoDetalle: any) {
