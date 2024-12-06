@@ -1,4 +1,5 @@
 import { Component} from '@angular/core';
+import { RoleService } from './services/role.service';
 
 
 
@@ -7,7 +8,13 @@ import { Component} from '@angular/core';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
+export class AppComponent{
+  constructor(private roleService: RoleService) {}
+
+  ngOnInit(): void {
+    // Inicializa el rol del usuario cuando se carga la aplicación
+    //this.roleService.initializeUserRole();
+  }
 
   title = 'gd_cip_fe';
 }
