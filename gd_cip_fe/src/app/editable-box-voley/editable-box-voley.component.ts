@@ -94,11 +94,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       if (this.tipoEditable == this.tipoEditableBox.SUSTITUCION){
         this.jugadoresEnEquipo = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
 
-        let jugadoresEnAlineacion
-        if (this.numeroEquipo == 1)
-          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion1()
-        else
-          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion2()
+        let jugadoresEnAlineacion = this.players
         this.items.forEach(element => {
           let jugador = this.jugadoresEnEquipo.find(jugador => jugador.id == element.jugadorEntraId) 
           if(jugador)
@@ -179,12 +175,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
 
   removeItem(index: number) {
     if (this.tipoEditable == this.tipoEditableBox.SUSTITUCION){
-      // valido para equipo N1
-      let jugadoresEnAlineacion
-      if (this.numeroEquipo == 1)
-        jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion1()
-      else
-        jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion2()
+      let jugadoresEnAlineacion = this.players
       for (let i=0; i<jugadoresEnAlineacion.length; i++){
         if (this.items[index].jugadorEntraId == jugadoresEnAlineacion[i].id){
           jugadoresEnAlineacion.splice(i, 1)
@@ -217,12 +208,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     if (item.jugadorSaleId && item.jugadorEntraId && item.numeroCamiseta){
       let jugador = this.jugadoresEnEquipo.find(jugador => jugador.id === item.jugadorEntraId)
       if (jugador){
-        //valido para equipo N1
-        let jugadoresEnAlineacion
-        if (this.numeroEquipo == 1)
-          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion1()
-        else
-          jugadoresEnAlineacion = this.gs.getJugadoresEnAlineacion2()
+        let jugadoresEnAlineacion = this.players
         jugadoresEnAlineacion.push(jugador)
         
         item.isDisabled = true

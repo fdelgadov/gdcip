@@ -57,6 +57,7 @@ export class GestionJugadoresComponent implements OnInit {
   @ViewChild('fileUploadDialog') fileUploadDialog!: TemplateRef<any>;
   csvContent: string = '';
   selectedFile: File | null = null;
+  isLoading = false; // Indicador de carga
   dataSource = new MatTableDataSource<Player>([]);
 
   posiciones = [
@@ -100,7 +101,7 @@ export class GestionJugadoresComponent implements OnInit {
   isEditing: boolean = false;
   currentPlayerId?: number;
 
-
+  progress: number = 0;
 
   constructor(
     private fb: FormBuilder,
@@ -139,8 +140,80 @@ export class GestionJugadoresComponent implements OnInit {
     return !!(control?.hasError('invalidDocument') && control.touched);
   }
 
+ // Método para manejar selección de archivo
+ onFileSelected(event: any): void {
+  const file = event.target.files[0];
+  if (file) {
+    this.selectedFile = file;
+  }
+}
+// Método para subir archivo
+// Función que se ejecuta cuando se presiona "Subir archivo"
+uploadFile(): void {
+  if (this.selectedFile) {
+    this.readExcelFile(this.selectedFile);
+  }
+}
+  // Leer el archivo Excel y procesarlo en bloques
+readExcelFile(file: File): void {
+  const reader = new FileReader();
+  reader.onload = (e: ProgressEvent<FileReader>) => {
+    const data = new Uint8Array(e.target?.result as ArrayBuffer);
+    const workbook = XLSX.read(data, { type: 'array' });
+    const sheetName = workbook.SheetNames[0];
+    const worksheet = workbook.Sheets[sheetName];
+    const rows = XLSX.utils.sheet_to_json<any[]>(worksheet, { header: 1 }) as any[][];
+
+    console.log('Contenido Excel procesado:', rows);
+    this.processExcelDataInChunks(rows); // Procesar en bloques
+  };
+  reader.readAsArrayBuffer(file);
+}
+// Procesar los datos del Excel en bloques para evitar sobrecargar la memoria
+processExcelDataInChunks(rows: any[][]): void {
+  const chunkSize = 1000; // Procesar en bloques de 1000 filas
+  let startIndex = 1; // Comenzamos en la fila 1 (ya que la fila 0 es para los encabezados)
+  const usuarios: UsuarioCIP[] = [];
+// Mostrar el spinner y comenzar el progreso
+this.isLoading = true;
+this.progress = 0;
+  const processChunk = () => {
+    const chunk = rows.slice(startIndex, startIndex + chunkSize);
+    chunk.forEach((row) => {
+      const cip = row[0]?.toString().trim();
+      const colegiado = row[1]?.toString().trim() || '';
+      const dni = row[3]?.toString().trim()|| '';
+      const capitulo = row[4]?.toString().trim()|| '';
+
+      if (cip) {
+        usuarios.push({
+          id: 0,
+          cip,
+          nombre: colegiado,
+          dni,
+          capitulo,
+        });
+      }
+    });
+
+    startIndex += chunkSize;
+    this.progress = Math.round((startIndex / rows.length) * 100);
+
+    // Si hay más filas para procesar, continuar con el siguiente bloque
+    if (startIndex < rows.length) {
+      setTimeout(processChunk, 0); // Para evitar bloquear el hilo principal
+    } else {
+      this.createUsuarios(usuarios); // Crear usuarios cuando termine de procesar todos los bloques
+      this.isLoading = false;
+    }
+  };
+
+  // Iniciar el procesamiento de bloques
+  processChunk();
+}
 
   // Manejar la selección del archivo
+  /*
   onFileSelected(event: Event): void {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (file && (file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' || file.type === 'application/vnd.ms-excel')) {
@@ -149,8 +222,8 @@ export class GestionJugadoresComponent implements OnInit {
     } else {
       alert('Por favor, suba un archivo Excel válido (.xlsx o .xls).');
     }
-  }
-  uploadFile(): void {
+  }*/
+  /*uploadFile(): void {
     if (this.selectedFile) {
       this.fileUpload.uploadFile(this.selectedFile).subscribe({
         next: (response: any) => {  // Acepta cualquier tipo de respuesta
@@ -173,6 +246,7 @@ export class GestionJugadoresComponent implements OnInit {
       alert('No se ha seleccionado ningún archivo para subir.');
     }
   }
+    */
   // Este método se ejecuta cuando el codCIP cambia
   onCodCIPChange() {
     const codCIP = this.playerForm.get('codCIP')?.value;
@@ -202,26 +276,10 @@ export class GestionJugadoresComponent implements OnInit {
 
 
   // Leer archivo Excel y procesar datos directamente
-  readExcelFile(file: File): void {
-    const reader = new FileReader();
-
-    reader.onload = (e: ProgressEvent<FileReader>) => {
-      const data = new Uint8Array(e.target?.result as ArrayBuffer);
-      const workbook = XLSX.read(data, { type: 'array' });
-      const sheetName = workbook.SheetNames[0]; // Obtén el nombre de la primera hoja
-      const worksheet = workbook.Sheets[sheetName];
-
-      // Asegurar que los datos sean interpretados como array de arrays (any[][])
-      const rows = XLSX.utils.sheet_to_json<any[]>(worksheet, { header: 1 }) as any[][];
-      console.log('Contenido Excel procesado:', rows);
-
-      this.processExcelData(rows); // Llamar al procesamiento de datos
-    };
-
-    reader.readAsArrayBuffer(file);
-  }
+  
 
   // Procesar datos del Excel
+  /*
   processExcelData(rows: any[][]): void {
     const headers = rows[0]; // Encabezados de la primera fila
     const usuarios: UsuarioCIP[] = [];
@@ -250,7 +308,7 @@ export class GestionJugadoresComponent implements OnInit {
     console.log('Usuarios CIP a crear:', usuarios);
     this.createUsuarios(usuarios);
   }
-
+*/
   // Crear usuarios CIP
   createUsuarios(usuarios: UsuarioCIP[]): void {
     usuarios.forEach((usuario) => {
@@ -263,6 +321,7 @@ export class GestionJugadoresComponent implements OnInit {
         }
       );
     });
+    this.isLoading = false; // Ocultar spinner después de guardar
   }
 
   createPlayers(players: Player[]): void {
@@ -395,6 +454,7 @@ export class GestionJugadoresComponent implements OnInit {
   closeDialog(): void {
     this.selectedFile = null;
     this.dialog.closeAll();
+    this.isLoading = false;
   }
 
   filterPlayers(): void {
@@ -416,5 +476,6 @@ export class GestionJugadoresComponent implements OnInit {
       this.dataSource.data = this.players.filter(player => player.equipoID === this.selectedTeam);
     }
   }
+  
 
 }

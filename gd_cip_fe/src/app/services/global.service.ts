@@ -190,7 +190,7 @@ export class GlobalService {
   }
 
   //Partidos generados en eliminatorias
-  updateEliminatoriaDates(dates: any[]): void {
+  updateEliminatoriaDates(dates: any[]) {
     this.eliminatoriaDatesSubject.next(dates);
   }
 }

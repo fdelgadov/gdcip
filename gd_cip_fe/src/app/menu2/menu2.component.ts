@@ -82,6 +82,7 @@ export class Menu2Component implements OnInit {
 
           if (tipoCampeonato == this.gs.Deporte.FUTBOL)
             this.precargarPartidosFutbol()
+          
           if (tipoCampeonato == this.gs.Deporte.VOLEY)
             this.precargarPartidosVoley()
         })
@@ -106,7 +107,9 @@ export class Menu2Component implements OnInit {
     this.partidoFutbolService.getPartidosByCampeonato(this.idCampeonato)
       .pipe(take(1))
       .subscribe(data => {
+        
         this.gs.updatePartidos(data)
+        console.log('partidos de futbol', data)
       })
   }
 

@@ -94,23 +94,23 @@
           (ngModelChange)="onSustitucionChange(items[i])"
           placeholder="Selecciona jugador"
           [searchable]="true"
-          [disabled]="items[i].isDisabled"
-          [readonly]="isDisabled" >
+          [readonly]="items[i].isDisabled">
         </ng-select>
 
         <input
           class="form-control w-auto right-space"
           [(ngModel)]="items[i].numeroCamiseta"
-          (ngModelChange)="onSustitucionChange(items[i])"
+          (blur)="onSustitucionChange(items[i])"
           type="number"
           min="1"
           max="99"
           placeholder="N°"
-          [disabled]="items[i].isDisabled" >
+          [disabled]="isDisabled || items[i].isDisabled" >
 
           <button
           class="btn btn-danger btn-sm"
           [hidden]="isHidden"
+          [disabled]="true"
           (click)="removeItem(i)" >
             <i class="bi bi-dash-lg"></i>
           </button>

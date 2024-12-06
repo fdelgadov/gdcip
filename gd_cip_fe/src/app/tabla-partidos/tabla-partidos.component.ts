@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import * as moment from 'moment';
 import { Subject, take } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -6,7 +6,7 @@ import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-p
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
 import { Campeonato } from '../services/campeonato.service';
-import { Equipo, EquipoService } from '../services/equipo.service';
+import { Equipo } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
 import { PartidoDTO, PartidoResponseDTO, PartidosService } from '../services/partidos.service';
 
@@ -22,14 +22,17 @@ interface MatchDate {
   templateUrl: './tabla-partidos.component.html',
   styleUrls: ['./tabla-partidos.component.css'],
 })
+
 export class TablaPartidosComponent implements OnInit {
   @Input() campeonato!: Campeonato
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
+
   matchDates: MatchDate[] = [];
   eliminatoriaDates: MatchDate[] = [];
   eliminatoriaPhaseSelectedDate: MatchDate[] = [];
-  matches: any[] = [];
+  matches: PartidoDTO[] = [];
+
   equiposMap: Map<number, Equipo> = new Map();
   selectedDate: string | null = moment().format('YYYY-MM-DD');
   phase: 'grupos' | 'eliminatorias' = 'grupos';
@@ -56,7 +59,6 @@ export class TablaPartidosComponent implements OnInit {
 
   constructor(
     private partidosService: PartidosService,
-    private equipoService: EquipoService,
     private gs: GlobalService,
   ) { }
 
@@ -72,7 +74,31 @@ export class TablaPartidosComponent implements OnInit {
       });
   }
 
-  loadMatches(): void {
+  loadMatches(){
+    const campeonatoId = this.campeonato.id
+    this.gs.partidosSubject$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(data =>{
+      this.matches =data.map((match: any) =>{
+        //console.log("partidos de futbol", match);
+        return{
+          ...match,
+          id: match.id,
+          campeonatoId: match.campeonatoId,
+          equipo1Id: match.equipo1?.id,
+          equipo2Id: match.equipo2?.id,
+          fecha: match.fecha ? moment(match.fecha).format('YYYY-MM-DD') : null,
+          tipoResultado: match.tipoResultado || 'PREPARACION',
+          marcadorEquipo1: match.marcadorEquipo1 || 0,
+          marcadorEquipo2: match.marcadorEquipo2 || 0,
+          mejorJugadorId: match.mejorJugadorId,
+          mejorPorteroId: match.mejorPorteroId,
+          fase: match.fase || 1,
+          grupo: match.grupo || '',
+        };
+      });
+    /*})
+
     this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe(
       (data) => {
         const processedData = data.map((match: PartidoResponseDTO) => ({
@@ -88,18 +114,17 @@ export class TablaPartidosComponent implements OnInit {
           mejorPorteroId: match.mejorPorteroId,
           fase: match.fase || 1,
           grupo: match.grupo || '',
-        }));
+        }));*/
 
-      this.matchDates = this.groupMatchesByDate(
-        processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS)
-      );
-      this.eliminatoriaDates = this.groupMatchesByDate(
-        processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
-      );
+      // Usa this.matches en lugar de processedData
+    this.matchDates = this.groupMatchesByDate(
+      this.matches.filter((match) => match.fase === this.gs.Fase.GRUPOS)
+    );
+    this.eliminatoriaDates = this.groupMatchesByDate(
+      this.matches.filter((match) => match.fase > this.gs.Fase.GRUPOS)
+    );
       //Servicio para actualizar los datos que recibe
       this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
-      
-
         // Manejar según la fase actual
         if (this.phase === 'grupos') {
           this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
@@ -113,12 +138,15 @@ export class TablaPartidosComponent implements OnInit {
             date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
           );
         }
-        this.loadEquipos();
+        this.gs.equiposEnCampeonato$.pipe(take(1)).subscribe((equipos) => {
+          this.equiposMap = new Map(equipos.map((equipo) => [equipo.id, equipo]));
+        });
       },
       (error) => {
         console.error('Error al cargar los partidos', error);
       }
     );
+    
   }
 
   groupMatchesByDate(matches: any[]): MatchDate[] {
@@ -131,21 +159,6 @@ export class TablaPartidosComponent implements OnInit {
       return acc;
     }, {});
     return Object.values(grouped);
-  }
-
-  // Cargamos los equipos y los almacenamos en el mapa
-  loadEquipos(): void {
-    this.equipoService.getEquipos().subscribe((equipos) => {
-      equipos.forEach((equipo) => this.equiposMap.set(equipo.id, equipo));
-
-      const equipoIds = Array.from(
-        new Set(this.matchDates.flatMap((d) => d.partidos.flatMap((p) => [p.equipo1Id, p.equipo2Id])))
-      ).filter((id) => id !== undefined);
-
-      const equiposEnPartidos = equipoIds
-        .map((id) => this.equiposMap.get(id))
-        .filter((equipo) => equipo !== undefined) as Equipo[];
-    });
   }
 
   // Método para obtener el nombre de un equipo dado su ID
@@ -202,6 +215,9 @@ export class TablaPartidosComponent implements OnInit {
       faseInicial--;
     }
 
+    //Service para enviar los partidos de eliminatorias al componente 8vos/4tos/semi
+    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
+
     this.eliminatoriaPhases.sort((a, b) => {
       if (a === 'Octavos') return -1;
       if (a === 'Cuartos' && b === 'Semifinal') return -1;
@@ -213,7 +229,8 @@ export class TablaPartidosComponent implements OnInit {
     console.log('FASEEEEEE:', this.eliminatoriaPhases[0]);
     console.log('Partidos de grupos:', this.matchDates);
     console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
-    //Service para enviar los partidos de eliminatorias al componente 8vos/4tos/semi
+    
+    //Asegura el envio de la lista de partidos
     this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
     
     this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0]
@@ -221,6 +238,7 @@ export class TablaPartidosComponent implements OnInit {
     this.eliminatoriaPhaseSelectedDate = this.eliminatoriaDates.filter((date) =>
       date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
     );
+    
   }
 
   private getFaseName(phase: number): string {
@@ -353,9 +371,9 @@ export class TablaPartidosComponent implements OnInit {
   // Actualiza la lista de partidos a mostrar basados en la fecha seleccionada
   filterMatchesByDate(): void {
     if (this.phase === 'grupos') {
-      const filteredDates = this.matchDates.filter((date) => date.fecha === this.selectedDate);
+      this.matchDates.filter((date) => date.fecha === this.selectedDate);
     } else if (this.phase === 'eliminatorias' && this.selectedEliminatoriaPhase) {
-      const filteredDates = this.eliminatoriaDates.filter(
+      this.eliminatoriaDates.filter(
         (date) => date.partidos[0].fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos')
       );
     }
@@ -473,7 +491,7 @@ export class TablaPartidosComponent implements OnInit {
     this.selectedEliminatoriaPhase = null;
   }
 
-  openOptions(match: PartidoDTO): void {
+  async openOptions(match: PartidoDTO): Promise<void> {
     const modalElement = document.getElementById('matchModal');
     const modal = new bootstrap.Modal(modalElement);
     this.gs.partidoId = match.id || 0
@@ -481,18 +499,167 @@ export class TablaPartidosComponent implements OnInit {
     this.editarResultadoComponent?.ngOnInit()
     this.editarResultadoComponent.onGuardarExitoso.pipe(take(1)).subscribe(() => {
       this.cerrarModal();
+      // Actualizar el partido de la siguiente fase
+      this.updateNextPhase(this.gs.partidoFutbolDTO)
+        .then(() => console.log('Fase siguiente actualizada correctamente'))
+        .catch(err => console.error('Error al actualizar fase siguiente:', err));
+
+      //Si es que se eliminó un partido, se recarga la tabla y se agregan los partidos de eliminatorias
+      this.reloadMatchesAndHandleEliminatorias()
+        .then(() => console.log("Reload completo"))
+        .catch((err) => console.error("Error recargando:", err));
     });
     modal.show();
   }
 
-  openTeamModal(): void {
-    const modalElement = document.getElementById('teamModal');
-    const modal = new bootstrap.Modal(modalElement);
-    modal.show();
+  private async reloadMatchesAndHandleEliminatorias(): Promise<void> {
+    // Recargar los partidos
+    this.loadMatches();
+
+    if (this.phase === 'eliminatorias' && this.eliminatoriasCreated) {
+      let faseInicial = this.selectedEliminatoriaPhase ? this.getFaseValue(this.selectedEliminatoriaPhase) : this.gs.Fase.FINAL;
+
+      while (faseInicial >= this.gs.Fase.FINAL) {
+        if (!this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
+          this.eliminatoriaPhases.push(this.getFaseName(faseInicial));
+        }
+
+        const existingMatchesBackend = await this.partidosService.getPartidosByCampeonato(this.campeonato.id).toPromise();
+        const existingMatches = existingMatchesBackend!.filter((p) => p.fase === faseInicial).length;
+        const expectedMatches = this.getExpectedMatchesCount(this.getFaseName(faseInicial));
+        if (existingMatches < expectedMatches) {
+          const partidosPorCrear = expectedMatches - existingMatches;
+
+          for (let i = 0; i < partidosPorCrear; i++) {
+            await this.addMatch(faseInicial);
+          }
+        }
+        faseInicial--;
+      }
+
+      this.eliminatoriaPhases.sort((a, b) => {
+        if (a === 'Octavos') return -1;
+        if (a === 'Cuartos' && b === 'Semifinal') return -1;
+        if (a === 'Cuartos' && b === 'Final') return -1;
+        if (a === 'Semifinal' && b === 'Final') return -1;
+        return 1;
+      });
+
+      // Reordenar y actualizar la selección de fase
+      this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
+      this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
+    }
   }
 
-  onVistaPartido(): void {
-    this.onVistaPartidoOpen.emit();
+  private async updateNextPhase(match: PartidoDTO): Promise<void> {
+    // Verificar que el partido esté marcado como "REALIZADO"
+    console.log('Resultado obtenido:', match.tipoResultado);
+    this.partidosService.getPartidoById(match.id).subscribe(
+      (partido) => {
+        console.log('Partido obtenido:', partido);
+        if (partido.tipoResultado !== 'REALIZADO') {
+          return;
+        }
+      });
+
+    // Determinar el equipo ganador
+    const equipoGanadorId =
+      match.marcadorEquipo1 > match.marcadorEquipo2
+        ? match.equipo1Id
+        : match.equipo2Id;
+    const equipoPerdedorId =
+      match.marcadorEquipo1 < match.marcadorEquipo2
+        ? match.equipo1Id
+        : match.equipo2Id;
+
+    if (!equipoGanadorId) {
+      console.warn('No se pudo determinar el ganador del partido:', match);
+      return;
+    }
+    console.log('Equipo ganador:', equipoGanadorId, 'Equipo perdedor:', equipoPerdedorId);
+    const partidosFase = this.eliminatoriaDates
+      .flatMap(date => date.partidos)
+      .filter(p => p.fase === match.fase);
+    // Obtener la fase siguiente
+    const ordenActual = partidosFase.indexOf(match)
+    const nextPhase = match.fase - 1; // Ejemplo: de cuartos (3) a semifinal (2)
+
+    if (nextPhase > 1) {
+      // Buscar el partido correspondiente en la fase siguiente
+      console.log('Fase actual:', match.fase, 'Fase siguiente:', nextPhase);
+
+
+      const partidosFaseSiguiente = this.eliminatoriaDates
+        .flatMap(date => date.partidos)
+        .filter(p => p.fase === nextPhase);
+      console.log('Partidos en la fase actual:', partidosFase);
+      console.log('Partidos en la fase siguiente:', partidosFaseSiguiente);
+
+      // Seleccionar el partido correcto según el orden
+      let nextMatchIndex = Math.floor(ordenActual / 2);
+      const nextMatch = partidosFaseSiguiente[nextMatchIndex];
+
+      if (nextMatch) {
+        if (
+          nextMatch.equipo1Id === equipoGanadorId ||
+          nextMatch.equipo2Id === equipoGanadorId
+        ) {
+          console.warn('El equipo ya está asignado en el partido siguiente:', nextMatch.id);
+          return;
+        }
+
+        if (ordenActual % 2 === 0) {
+          nextMatch.equipo1Id = equipoGanadorId;
+        } else if (ordenActual % 2 !== 0) {
+          nextMatch.equipo2Id = equipoGanadorId;
+        }
+
+        try {
+          await this.partidosService.savePartido(nextMatch.id, nextMatch).toPromise();
+          console.log(`Equipo ganador asignado al partido siguiente (ID: ${nextMatch.id})`);
+        } catch (error) {
+          console.error('Error al actualizar el partido siguiente:', error);
+        }
+      } else {
+        console.warn(`No se encontró un partido en la fase ${this.getFaseName(nextPhase)} con el índice adecuado.`);
+      }
+    }
+
+    // Manejar el partido por el tercer puesto si es una semifinal
+    if (match.fase === 3) {
+      const partidosTercerPuesto = this.eliminatoriaDates
+        .flatMap(date => date.partidos)
+        .filter(p => p.fase === 2);
+
+      const partidoTercerPuesto = partidosTercerPuesto[1];
+
+      if (partidoTercerPuesto) {
+        // Asignar el equipo perdedor al tercer puesto
+        if (
+          partidoTercerPuesto.equipo1Id === equipoPerdedorId ||
+          partidoTercerPuesto.equipo2Id === equipoPerdedorId
+        ) {
+          console.warn('El equipo ya está asignado en el partido por el tercer puesto:', partidoTercerPuesto.id);
+          return;
+        }
+        if (ordenActual % 2 === 0) {
+          partidoTercerPuesto.equipo1Id = equipoPerdedorId; // Lado izquierdo
+        } else if (ordenActual % 2 !== 0) {
+          partidoTercerPuesto.equipo2Id = equipoPerdedorId; // Lado derecho
+        }
+
+        try {
+          await this.partidosService.savePartido(partidoTercerPuesto.id, partidoTercerPuesto).toPromise();
+          console.log(`Equipo perdedor asignado al partido por el tercer puesto (ID: ${partidoTercerPuesto.id})`);
+        } catch (error) {
+          console.error('Error al actualizar el partido de tercer puesto:', error);
+        }
+      } else {
+        console.warn('No se encontró un partido para el tercer puesto.');
+      }
+    }
+
+    this.loadMatches();
   }
 
   cerrarModal() {

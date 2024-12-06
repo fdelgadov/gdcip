@@ -23,7 +23,7 @@ export class OctavosComponent {
       .pipe(takeUntil(this.destroy$))
       .subscribe((dates) => {
         this.eliminatoriaDates = dates;
-        console.log('Recibido en OtroComponente:', this.eliminatoriaDates);
+        //console.log('Recibido en OtroComponente:', this.eliminatoriaDates);
       });
   }
 
