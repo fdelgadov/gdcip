@@ -100,7 +100,7 @@
         <input
           class="form-control w-auto right-space"
           [(ngModel)]="items[i].numeroCamiseta"
-          (ngModelChange)="onSustitucionChange(items[i])"
+          (blur)="onSustitucionChange(items[i])"
           type="number"
           min="1"
           max="99"
