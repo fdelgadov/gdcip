@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { UsuarioService } from '../services/usuario.service';
 import { GlobalService } from '../services/global.service';
 import { AuthService } from '@auth0/auth0-angular';
+import { RoleService } from '../services/role.service';
+
 @Component({
   selector: 'app-user-login',
   templateUrl: './user-login.component.html',
@@ -17,7 +19,8 @@ export class UserLoginComponent implements OnInit {
     private router: Router,
     private service: UsuarioService,
     private gs: GlobalService,
-    public auth: AuthService
+    public auth: AuthService,
+    private roleService: RoleService
   ) {}
 
   ngOnInit(): void {
@@ -30,6 +33,7 @@ export class UserLoginComponent implements OnInit {
       }
     });
   }
+
   login_auth0() {
     // Redirige a la autenticación de Auth0
     this.auth.loginWithRedirect({
@@ -40,26 +44,21 @@ export class UserLoginComponent implements OnInit {
   }
 
   onLogin(): void {
-    const v = this.loginForm.value
+    const v = this.loginForm.value;
 
     if (this.loginForm.valid) {
-      // Lógica de inicio de sesión aquí
-      console.log('Formulario de usuario válido', this.loginForm.value);
-
-      let request;
-      request = this.service.findByCip(v.cip)
-      request.subscribe((data) => {
-        console.log(data);
-
-        if(data != null){
-          this.router.navigate(['/menu1'])
-          this.gs.adminView = false
-          this.gs.nombreUsuario = data.nombre
+      // Lógica de inicio de sesión por CIP
+      this.service.findByCip(v.cip).subscribe((data) => {
+        if (data != null) {
+          this.gs.adminView = false;
+          this.gs.nombreUsuario = data.nombre;
+          this.gs.isCIPAuthenticated = true; // Variable para indicar que el usuario se autenticó por CIP
+          this.roleService.setCIPRole(); // Establecer el rol de CIP
+          this.router.navigate(['/menu1']);
         }
-      })
+      });
     } else {
       console.log('Formulario de usuario inválido');
     }
   }
 }
-

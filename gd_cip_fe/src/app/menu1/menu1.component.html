@@ -9,13 +9,14 @@
                     <ul class="nav flex-column">
                         <!-- Área de Login -->
                         <div class="row m-1 mt-4 text-white">
+                          <button *appHasRole="'Administrador'">Acceso para Admin</button>
+                          <button *appHasRole="'CIP'">Acceso para CIP</button>
                           <div *ngIf="auth.user$ | async as user; else loginTemplate">
                                 <h1>
                                   <img class="rounded-5 mr-2" [src]="user.picture" alt="Foto de perfil" width="50" height="50">
                                   {{user.name}}
                                 </h1>
                             </div>
-
                             <ng-template #loginTemplate>
                                 <h4>
                                     <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
@@ -29,9 +30,6 @@
                                 <button type="button" class="btn btn-success" (click)="isLoggedIn = true; hacerAdministrador()" style="background-color: #4CAF50;">Login</button>
                                 -->
                             </ng-template>
-                        </div>
-                        <div *appHasRole="'Administrador'">
-                          Contenido solo para administradores
                         </div>
                         <!-- Fin Área de Login -->
                         <!-- Inicio de la Barra de Navegación -->

@@ -13,6 +13,7 @@ export class GlobalService {
   public adminView = false
   public nombreUsuario = "Usuario"
   public partidoId = 0
+  public isCIPAuthenticated = false;
   public partidoFutbolDTO: any = {}
 
   public alineacion1: any[] = []
@@ -132,4 +133,5 @@ export class GlobalService {
   updateSetSeleccionado(set: number){
     this.setSeleccionadoSubject.next(set)
   }
+
 }
