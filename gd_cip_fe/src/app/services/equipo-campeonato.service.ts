@@ -7,6 +7,7 @@ export interface EquipoCampeonato {
   id: number
   equipoId: number
   campeonatoId: number
+  grupoId: number
 }
 
 @Injectable({
