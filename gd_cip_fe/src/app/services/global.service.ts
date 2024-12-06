@@ -134,4 +134,9 @@ export class GlobalService {
     this.setSeleccionadoSubject.next(set)
   }
 
+  logout(): void {
+    this.isCIPAuthenticated = false;
+    this.nombreUsuario = '';
+    this.adminView = false;
+  }
 }

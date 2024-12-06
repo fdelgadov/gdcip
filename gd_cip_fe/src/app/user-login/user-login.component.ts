@@ -61,4 +61,9 @@ export class UserLoginComponent implements OnInit {
       console.log('Formulario de usuario inválido');
     }
   }
+  logout(): void {
+    this.gs.logout();
+    this.auth.logout();
+    this.router.navigate(['/user-login']);
+  }
 }
