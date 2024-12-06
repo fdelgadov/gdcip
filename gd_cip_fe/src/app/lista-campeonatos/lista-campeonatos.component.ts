@@ -82,6 +82,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
       organizadorEmail: ['', [Validators.required, Validators.email]],
       organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
       tituloHonorifico: [''],
+      campeonatoCategoriasId: [''],
     });
 
     this.campeonatoCategoriasForm = this.fb.group({
@@ -174,14 +175,17 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
   loadCampeonato(): void {
     this.CampeonatoService.getCampeonatos().subscribe(campeonatos => {
-      console.log(campeonatos);
-      this.campeonatos = campeonatos;
-
-      this.desplegablesCampeonatos = new Array(this.campeonatos.length).fill(false);
-      console.log(this.desplegablesCampeonatos);
-      this.filteredCampeonatos = campeonatos
+        console.log(campeonatos);
+        
+        // Filtrar campeonatos donde 'campeonatoCategoriasId' es null
+        this.campeonatos = campeonatos.filter(campeonato => campeonato.campeonatoCategoriasId === null);
+        
+        this.desplegablesCampeonatos = new Array(this.campeonatos.length).fill(false);
+        console.log(this.desplegablesCampeonatos);
+        
+        this.filteredCampeonatos = this.campeonatos;
     });
-  }
+}
   
   loadCampeonatosWithCategories(): void {
     this.CampeonatoCategoriasService.findAll().subscribe(campeonatosWithCategories => {
@@ -370,8 +374,9 @@ saveCampeonatoWithCategories(): void {
 
   const tituloCampeonato = this.campeonatoForm.get('tituloCampeonato')?.value;
   const tituloDuplicado = this.campeonatoWithCategories.some(
-    campeonatoCategorias => campeonatoCategorias.tituloCampeonato === tituloCampeonato 
-        && (!this.isEditing || campeonatoCategorias.id !== this.currentCampeonatoId)
+    campeonatoCategorias => 
+        campeonatoCategorias.tituloCampeonato === tituloCampeonato && 
+        campeonatoCategorias.id !== this.currentCampeonatoId // Ignora el campeonato actual al editar
 );
 
   if (tituloDuplicado) {
