@@ -74,52 +74,16 @@
       </ng-select>
 
       <div class="details w-100">
-
-        <app-editable-box *ngIf="selectedStatus === estado.NO_REALIZADO" title="Alineación" [items]="equipo1.alineacion"
-          [itemsEliminar]="partidoEquipo1DetDel.alineacion" [isDisabled]="false" [numeroEquipo]="1" [flag]="1">
-        </app-editable-box>
-
-        <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
-          <app-editable-box title="Alineación" [items]="equipo1.alineacion"
-            [itemsEliminar]="partidoEquipo1DetDel.alineacion" [isDisabled]="true" [isHidden]="true"
-            [numeroEquipo]="1"></app-editable-box>
-          <app-editable-box title="Goles" [items]="equipo1.goles" [itemsEliminar]="partidoEquipo1DetDel.goles"
-            [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)"
-            (onDisminuirPuntaje)="handleDisminuirPuntaje($event)" [numeroEquipo]="1"
-            [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [itemsEliminar]="partidoEquipo1DetDel.tarjetas"
-            [isCardBox]="true" [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Faltas" [items]="equipo1.faltas" [itemsEliminar]="partidoEquipo1DetDel.faltas"
-            [numeroEquipo]="1" [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones"
-            [itemsEliminar]="partidoEquipo1DetDel.sustituciones" [isDisabled]="false"></app-editable-box>
-          <!--Actualizacion de marcador goles en contra: (onCambiarPuntaje)="handleCambiarPuntajeEnContra($event)" (onDisminuirPuntaje)="handleDisminuirPuntajeEnContra($event)"-->
-          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra"
-            [itemsEliminar]="partidoEquipo1DetDel.golEnContra" [cambiaPuntaje]="true" [numeroEquipo]="1" [golContra]="1"
-            [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Asistencias" [items]="equipo1.asistencias"
-            [itemsEliminar]="partidoEquipo1DetDel.asistencias" [isDisabled]="false"></app-editable-box>
-        </ng-container>
-
-        <ng-container *ngIf="selectedStatus === estado.REALIZADO">
-          <app-editable-box title="Alineación" [items]="equipo1.alineacion"
-            [itemsEliminar]="partidoEquipo1DetDel.alineacion" [isDisabled]="true" [isHidden]="true"
-            [numeroEquipo]="1"></app-editable-box>
-          <app-editable-box title="Goles" [items]="equipo1.goles" [itemsEliminar]="partidoEquipo1DetDel.goles"
-            [numeroEquipo]="1" [isDisabled]="true" [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Tarjetas" [items]="equipo1.tarjetas" [itemsEliminar]="partidoEquipo1DetDel.tarjetas"
-            [isCardBox]="true" [isDisabled]="true" [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Faltas" [items]="equipo1.faltas" [itemsEliminar]="partidoEquipo1DetDel.faltas"
-            [isDisabled]="true" [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Sustituciones" [items]="equipo1.sustituciones"
-            [itemsEliminar]="partidoEquipo1DetDel.sustituciones" [isDisabled]="true"
-            [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Gol en Contra" [items]="equipo1.golEnContra"
-            [itemsEliminar]="partidoEquipo1DetDel.golEnContra" [numeroEquipo]="1" [golContra]="1" [isDisabled]="true"
-            [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Asistencias" [items]="equipo1.asistencias"
-            [itemsEliminar]="partidoEquipo1DetDel.asistencias" [isDisabled]="true" [isHidden]="true"></app-editable-box>
-        </ng-container>
+        <ng-container
+          *ngTemplateOutlet="
+            detalleTemplate;
+            context: {
+              numeroEquipo: 1,
+              equipo: equipo1,
+              partidoDetDel: partidoEquipo1DetDel
+            }
+          "
+        />
       </div>
     </div>
 
@@ -133,47 +97,159 @@
       </ng-select>
 
       <div class="details w-100">
-        <app-editable-box *ngIf="selectedStatus === estado.NO_REALIZADO" title="Alineación" [items]="equipo2.alineacion"
-          [itemsEliminar]="partidoEquipo2DetDel.alineacion" [isDisabled]="false" [numeroEquipo]="2" [flag]="1">
-        </app-editable-box>
-
-        <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
-          <app-editable-box title="Alineación" [items]="equipo2.alineacion"
-            [itemsEliminar]="partidoEquipo2DetDel.alineacion" [isDisabled]="true" [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Goles" [items]="equipo2.goles" [itemsEliminar]="partidoEquipo2DetDel.goles"
-            [numeroEquipo]="2" [cambiaPuntaje]="true" (onCambiarPuntaje)="handleCambiarPuntaje($event)"
-            (onDisminuirPuntaje)="handleDisminuirPuntaje($event)" [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [itemsEliminar]="partidoEquipo2DetDel.tarjetas"
-            [isCardBox]="true" [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Faltas" [items]="equipo2.faltas" [itemsEliminar]="partidoEquipo2DetDel.faltas"
-            [numeroEquipo]="2" [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones"
-            [itemsEliminar]="partidoEquipo2DetDel.sustituciones" [isDisabled]="false"></app-editable-box>
-          <!--Actualizacion de marcador goles en contra: (onCambiarPuntaje)="handleCambiarPuntajeEnContra($event)" (onDisminuirPuntaje)="handleDisminuirPuntajeEnContra($event)"-->
-          <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra"
-            [itemsEliminar]="partidoEquipo2DetDel.golEnContra" [cambiaPuntaje]="true" [numeroEquipo]="2" [golContra]="1"
-            [isDisabled]="false"></app-editable-box>
-          <app-editable-box title="Asistencias" [items]="equipo2.asistencias"
-            [itemsEliminar]="partidoEquipo2DetDel.asistencias" [isDisabled]="false"></app-editable-box>
-        </ng-container>
-
-        <ng-container *ngIf="selectedStatus === estado.REALIZADO">
-          <app-editable-box title="Alineación" [items]="equipo2.alineacion" [isDisabled]="true" [numeroEquipo]="2"
-            [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Goles" [items]="equipo2.goles" [numeroEquipo]="2" [isDisabled]="true"
-            [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Tarjetas" [items]="equipo2.tarjetas" [isCardBox]="true" [isDisabled]="true"
-            [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Faltas" [items]="equipo2.faltas" [isDisabled]="true"
-            [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Sustituciones" [items]="equipo2.sustituciones" [isDisabled]="true"
-            [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Gol en Contra" [items]="equipo2.golEnContra" [numeroEquipo]="2" [golContra]="1"
-            [isDisabled]="true" [isHidden]="true"></app-editable-box>
-          <app-editable-box title="Asistencias" [items]="equipo2.asistencias" [isDisabled]="true"
-            [isHidden]="true"></app-editable-box>
-        </ng-container>
+        <ng-container
+          *ngTemplateOutlet="
+            detalleTemplate;
+            context: {
+              numeroEquipo: 2,
+              equipo: equipo2,
+              partidoDetDel: partidoEquipo2DetDel
+            }
+          "
+        />
       </div>
     </div>
   </div>
 </div>
+
+<ng-template
+  #detalleTemplate
+  let-numeroEquipo="numeroEquipo"
+  let-equipo="equipo"
+  let-partidoDetDel="partidoDetDel"
+  >
+
+  <ng-container
+    *ngIf="selectedStatus === estado.NO_REALIZADO"
+    >
+    <app-editable-box
+      title="Alineación"
+      [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.ALINEACION"
+      [items]="equipo.alineacion"
+      [itemsEliminar]="partidoDetDel.alineacion"
+      [isDisabled]="false"
+    />
+  </ng-container>
+
+  <ng-container
+    *ngIf="selectedStatus === estado.EN_VIVO"
+    >
+    <app-editable-box
+      title="Alineación"
+      [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.ALINEACION"
+      [items]="equipo.alineacion"
+      [itemsEliminar]="partidoDetDel.alineacion"
+      [isDisabled]="true"
+      [isHidden]="true"
+    />
+    <app-editable-box
+      title="Goles"
+      [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.GENERAL"
+      [items]="equipo.goles"
+      [itemsEliminar]="partidoDetDel.goles"
+      [cambiaPuntaje]="true"
+      (onCambiarPuntaje)="handleCambiarPuntaje($event)"
+      (onDisminuirPuntaje)="handleDisminuirPuntaje($event)"
+      [isDisabled]="false"
+    />
+    <app-editable-box
+      title="Tarjetas"
+      [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.GENERAL"
+      [items]="equipo.tarjetas"
+      [itemsEliminar]="partidoDetDel.tarjetas"
+      [isCardBox]="true"
+      [isDisabled]="false"
+    />
+    <app-editable-box
+      title="Faltas"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.faltas"
+      [itemsEliminar]="partidoDetDel.faltas"
+      [isDisabled]="false"
+    />
+    <app-editable-box
+      title="Sustituciones"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.sustituciones"
+      [itemsEliminar]="partidoDetDel.sustituciones"
+      [isDisabled]="false"
+    />
+    <!--Actualizacion de marcador goles en contra: (onCambiarPuntaje)="handleCambiarPuntajeEnContra($event)" (onDisminuirPuntaje)="handleDisminuirPuntajeEnContra($event)"-->
+    <app-editable-box
+      title="Gol en Contra"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.golEnContra"
+      [itemsEliminar]="partidoDetDel.golEnContra"
+      [cambiaPuntaje]="true"
+      [golContra]="1"
+      [isDisabled]="false"
+    />
+    <app-editable-box
+      title="Asistencias"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.asistencias"
+      [itemsEliminar]="partidoDetDel.asistencias"
+      [isDisabled]="false"
+    />
+  </ng-container>
+
+  <ng-container
+    *ngIf="selectedStatus === estado.REALIZADO"
+    >
+    <app-editable-box
+      title="Alineación"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.alineacion"
+      [isHidden]="true"
+      [isDisabled]="true"
+    />
+    <app-editable-box
+      title="Goles"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.goles"
+      [isDisabled]="true"
+      [isHidden]="true"
+    />
+    <app-editable-box
+      title="Tarjetas"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.tarjetas"
+      [isCardBox]="true" 
+      [isDisabled]="true"
+      [isHidden]="true"
+    />
+    <app-editable-box
+      title="Faltas"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.faltas"
+      [isDisabled]="true"
+      [isHidden]="true"
+    />
+    <app-editable-box
+      title="Sustituciones"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.sustituciones"
+      [isDisabled]="true"
+      [isHidden]="true"
+    />
+    <app-editable-box
+      title="Gol en Contra"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.golEnContra"
+      [golContra]="1"
+      [isDisabled]="true"
+      [isHidden]="true"
+    />
+    <app-editable-box
+      title="Asistencias"
+      [numeroEquipo]="numeroEquipo"
+      [items]="equipo.asistencias"
+      [isDisabled]="true"
+      [isHidden]="true"
+    />
+  </ng-container>
+</ng-template>
