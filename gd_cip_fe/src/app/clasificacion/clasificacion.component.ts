@@ -166,7 +166,7 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
   });
 
   // Procesa partidos para calcular estadísticas
-  partidos.filter(partido => partido.tipoResultado === 'REALIZADO' && partido.fase === 1 ).forEach(partido => {
+  partidos.filter(partido => partido.tipoResultado === 'REALIZADO' && (partido.fase === 1 && partido.fase === null) ).forEach(partido => {
     const equipo1 = equipoStats.get(partido.equipo1Id);
     const equipo2 = equipoStats.get(partido.equipo2Id);
 
