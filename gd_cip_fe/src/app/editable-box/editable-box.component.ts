@@ -34,6 +34,7 @@ export class EditableBoxComponent implements OnInit {
   jugadorSaleId: number | null = null;
   equipoId = -1 
 
+  tipoEditableBox = this.gs.tipoEditableBox
 
   constructor(
     private gs: GlobalService,

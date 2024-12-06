@@ -77,7 +77,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   @Input() isHidden: boolean = false;
   @Input() EquiposEliminatorias: any[] = [];
 
-  tipoEditableBox: any = this.gs.tipoEditableBox
+  tipoEditableBox = this.gs.tipoEditableBox
 
   constructor(
     private partidoService: PartidosService,

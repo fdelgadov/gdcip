@@ -176,6 +176,7 @@
       [numeroEquipo]="numeroEquipo"
       [items]="equipo.sustituciones"
       [itemsEliminar]="partidoDetDel.sustituciones"
+      [tipoEditable]="tipoEditableBox.SUSTITUCION"
       [isDisabled]="false"
     />
     <!--Actualizacion de marcador goles en contra: (onCambiarPuntaje)="handleCambiarPuntajeEnContra($event)" (onDisminuirPuntaje)="handleDisminuirPuntajeEnContra($event)"-->
@@ -233,6 +234,7 @@
       title="Sustituciones"
       [numeroEquipo]="numeroEquipo"
       [items]="equipo.sustituciones"
+      [tipoEditable]="tipoEditableBox.SUSTITUCION"
       [isDisabled]="true"
       [isHidden]="true"
     />

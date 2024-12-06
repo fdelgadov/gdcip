@@ -62,21 +62,57 @@
       </div>
 
       <!-- Caja de Sustituciones -->
-      <div *ngIf="title === 'Sustituciones'" class="d-flex align-items-center">
-        <!-- Jugador que entra -->
-        <select [(ngModel)]="items[i].jugadorEntraId" (ngModelChange)="onPlayerChange(i, 'entra')" class="form-select mr-2">
-          <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
-        </select>
-        <span class="mx-2">por</span>
-
-        <!-- Jugador que sale -->
-        <select [(ngModel)]="items[i].jugadorSaleId" (ngModelChange)="onPlayerChange(i, 'sale')" class="form-select mr-2">
-          <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
-        </select>
-        <button class="btn btn-danger btn-sm" (click)="removeItem(i)" [hidden]="isHidden">
-          <i class="bi bi-dash-lg"></i>
-        </button>
-      </div>      
+      <ng-container
+        *ngIf="tipoEditable == this.tipoEditableBox.SUSTITUCION"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            sustitucionTemplate;
+            context: {
+              items: items,
+              i: i
+            }
+          "
+        />
+      </ng-container>
     </li>
   </ul>
 </div>
+
+<ng-template>
+
+</ng-template>
+
+<ng-template
+  #sustitucionTemplate
+  let-items="items"
+  let-i="i"
+  >
+  <div
+    class="d-flex align-items-center"
+    >
+    <!-- Jugador que entra -->
+    <select
+      [(ngModel)]="items[i].jugadorEntraId"
+      (ngModelChange)="onPlayerChange(i, 'entra')"
+      class="form-select mr-2">
+      <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
+    </select>
+    <span class="mx-2">por</span>
+
+    <!-- Jugador que sale -->
+    <select [(ngModel)]="items[i].jugadorSaleId"
+      (ngModelChange)="onPlayerChange(i, 'sale')"
+      class="form-select mr-2"
+      >
+      <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
+    </select>
+    <button
+    class="btn btn-danger btn-sm"
+    (click)="removeItem(i)"
+    [hidden]="isHidden"
+      >
+      <i class="bi bi-dash-lg"></i>
+    </button>
+  </div>
+</ng-template>
