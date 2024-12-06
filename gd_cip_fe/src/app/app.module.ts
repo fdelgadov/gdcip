@@ -49,7 +49,8 @@ import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/playe
 
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
-
+import { MatProgressBarModule } from '@angular/material/progress-bar'; // Importar el módulo
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 // Importaciones de Angular Material
 import { MatListModule } from '@angular/material/list';
@@ -176,6 +177,8 @@ import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemif
     NgSelectModule,
     MatTooltipModule,
     MatPaginatorModule, // Agregado el módulo de paginación
+    MatProgressSpinnerModule,
+    MatProgressBarModule,
     AuthModule.forRoot({
       domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
       clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp'
