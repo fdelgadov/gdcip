@@ -23,8 +23,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   
   //Array de los datos de la tabla
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
-  isGrouped: boolean = false;
-  
+
   selectedPhase: string = '1';
   selectedCampeonatoId: number = -1;//para el filtrado por campeonato
 
@@ -33,11 +32,6 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   allTeamsDataSource: any[] = [];//array de todos los equipos
   allTeamsDataSourceGroups: any[] = []; // para clasificación por grupos
 
-
-  grupoADataSource:any[] = [];//array de todos los equipos que pertenecen a un grupo
-  grupoBDataSource:any[] = [];
-  semiFinalMatches: { team1: string; team2: string; }[] = [];
-  finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
    //Extraer los equipos que pasaron 
   topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
   equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
@@ -130,21 +124,6 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
       });
     });
 }
-
-
-/*processClasificacion(equipos: Equipo[], partidos: PartidoDTO[]): void {
-  // Calcular clasificación
-  const clasificacion = this.calculateClasificacion(equipos, partidos);
-
-  if (equipos.length > 5) {
-    this.groups = this.divideTeamsIntoGroups(clasificacion);
-  } else {
-    this.allTeamsDataSource = clasificacion;
-  }
-
-  //this.updateClasificados();
-}*/
-
 
 calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): void {
 
@@ -275,17 +254,6 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
       });
   }
 
-
-  /*const clasificacion = Array.from(equipoStats.values())
-    .sort((a, b) => b.pts - a.pts || b.dif - a.dif || b.gf - a.gf);
-  
-  // Asigna posiciones
-  clasificacion.forEach((equipo, index) => {
-    equipo.position = index + 1;
-  });
-
-  return clasificacion;*/
-
 }
 
   
@@ -337,9 +305,6 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
 
   }
 
-  toggleGroup(event: any): void {
-    this.isGrouped = event.checked;
-  }
 
   openMenuCampeonato(): void {
     this.dialog.open(MenuCampeonatoComponent);
@@ -348,12 +313,7 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
   //Esto todavia no es funcional, es de fase 2
   updatePhaseData(): void {
     if (this.selectedPhase === '2') {
-      const topTeams = this.allTeamsDataSource.slice(0, 4);
-      this.semiFinalMatches = [
-        { team1: topTeams[0].team, team2: topTeams[1].team },
-        { team1: topTeams[2].team, team2: topTeams[3].team }
-      ];
-      this.finalMatch = { team1: '', team2: '' };
+       console.log('fase 2')
     }
   }
 //Obtiene los datos para mostrar en Equipo-vista

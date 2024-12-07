@@ -8,6 +8,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { combineLatest, of, Subject, Subscription, take, takeUntil } from 'rxjs';
 import { VoleyMatchDTO } from '../services/partidos-volley.service';
+import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 
 
 @Component({
@@ -34,6 +35,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
   //Extraer los equipos que pasaron 
   topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
   equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
+  estructura2: any [] = []; //Array del service EquipoCampeonato
 
   //Bandera para activar y desactivar el calculo de clasificacion
   isClasificacionActiva: boolean = true;
@@ -47,7 +49,8 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
   constructor(
     public dialog: MatDialog, 
-    private clasificacionService: ClasificacionService, 
+    private clasificacionService: ClasificacionService,
+    private equipoCampeonatoService: EquipoCampeonatoService, 
     private router: Router,
     private gs: GlobalService) 
   {}
@@ -87,19 +90,10 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
 
     this.selectedCampeonatoId = this.campeonato.id;
 
-    combineLatest([
-      this.gs.equiposEnCampeonato$,
-      this.gs.partidosSubject$,
-    ])
-    .pipe(take(1))
-    .subscribe(([equiposEnCampeonatoData, partidos]) => {
-      this.equiposEnCampeonato = equiposEnCampeonatoData;
-      this.calculateClasificacion(equiposEnCampeonatoData, partidos);
-    });
-    
-    this.gs.partidosSubject$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(data => {
+    this.equipoCampeonatoService.findByCampeonatoId(this.campeonato.id).subscribe(datos => {
+      this.estructura2 = datos;
+      console.log('estructura 2:', this.estructura2);
+
       combineLatest([
         this.gs.equiposEnCampeonato$,
         this.gs.partidosSubject$,
@@ -109,10 +103,36 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         this.equiposEnCampeonato = equiposEnCampeonatoData;
         this.calculateClasificacion(equiposEnCampeonatoData, partidos);
       });
+      
+      this.gs.partidosSubject$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        combineLatest([
+          this.gs.equiposEnCampeonato$,
+          this.gs.partidosSubject$,
+        ])
+        .pipe(take(1))
+        .subscribe(([equiposEnCampeonatoData, partidos]) => {
+          this.equiposEnCampeonato = equiposEnCampeonatoData;
+          this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+        });
+      });
     });
   }
 
   calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: VoleyMatchDTO[]): void {
+    
+    if (!this.isClasificacionActiva && this.faseFinalizada) {
+      console.log('Cálculo de clasificación desactivado y fase finalizada.');
+      return;
+    }
+    
+    // Crear un mapa para obtener el grupoId basado en equipoId desde estructura2
+    const equipoGrupoMap = new Map<number, number>();
+    this.estructura2.forEach(item => {
+      equipoGrupoMap.set(item.equipoId, item.grupoId);
+    });
+
     const equipoStats = new Map<number, any>();
 
     // Inicializa estadísticas para cada equipo
@@ -120,7 +140,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
         equipoStats.set(equipo.id, {
             id: equipo.id,
             team: equipo.nombre,
-            grupoId: equipo.grupoId,
+            grupoId:  equipoGrupoMap.get(equipo.id) || null,
             pts: 0,
             j: 0,
             g: 0,
@@ -133,7 +153,7 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     });
 
     // Procesa cada partido para actualizar estadísticas
-    partidos.filter(match => match.estado === 'REALIZADO').forEach(match => {
+    partidos.filter(match => match.estado === 'REALIZADO'  && (match.fase === 1 || match.fase === null)).forEach(match => {
         const equipo1 = equipoStats.get(match.equipo1Id);
         const equipo2 = equipoStats.get(match.equipo2Id);
 
