@@ -8,6 +8,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { combineLatest, filter, map, Observable, of, Subject, switchMap, take, takeUntil } from 'rxjs';
 import { PartidoDTO } from '../services/partidos.service';
+import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 
 @Component({
   selector: 'app-clasificacion',
@@ -40,8 +41,8 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
    //Extraer los equipos que pasaron 
   topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
   equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
-
   equiposEnCampeonato: Equipo[] = [];
+  estructura2: any [] = []; //Array del service EquipoCampeonato
 
   //Bandera para activar y desactivar el calculo de clasificacion, y la fase
   isClasificacionActiva: boolean = true;
@@ -54,6 +55,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     public dialog: MatDialog, 
     private clasificacionService: ClasificacionService, 
     private router: Router,
+    private equipoCampeonatoService: EquipoCampeonatoService,
     private gs: GlobalService) 
   {}
 
@@ -92,35 +94,40 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
 
   this.selectedCampeonatoId = this.campeonato.id;
 
-  combineLatest([
-    this.gs.equiposEnCampeonato$, 
+  this.equipoCampeonatoService.findByCampeonatoId(this.campeonato.id).subscribe(datos => {
+    this.estructura2 = datos;
+    console.log('estructura 2:', this.estructura2);
+
+    combineLatest([
+      this.gs.equiposEnCampeonato$, 
+      this.gs.partidosSubject$
+    ])
+      .pipe(take(1))
+      .subscribe(([equiposEnCampeonatoData, partidos]) => {
+        this.equiposEnCampeonato = equiposEnCampeonatoData;
+        this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+      });
+
+    // Escuchar actualizaciones del componente editar-partido al guardarlo.
     this.gs.partidosSubject$
-  ])
-    .pipe(take(1))
-    .subscribe(([equiposEnCampeonatoData, partidos]) => {
-      this.equiposEnCampeonato = equiposEnCampeonatoData;
-      this.calculateClasificacion(equiposEnCampeonatoData, partidos);
-    });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        console.log('Evento de actualización recibido.');
 
-  // Escuchar actualizaciones del componente editar-partido al guardarlo.
-  this.gs.partidosSubject$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(data => {
-      console.log('Evento de actualización recibido.');
+        if (this.faseFinalizada) {
+          return;
+        }
 
-      if (this.faseFinalizada) {
-        return;
-      }
-
-      combineLatest([
-        this.gs.equiposEnCampeonato$, 
-        this.gs.partidosSubject$
-      ])
-        .pipe(take(1))
-        .subscribe(([equiposEnCampeonatoData, partidos]) => {
-          this.equiposEnCampeonato = equiposEnCampeonatoData;
-          this.calculateClasificacion(equiposEnCampeonatoData, partidos);
-        });
+        combineLatest([
+          this.gs.equiposEnCampeonato$, 
+          this.gs.partidosSubject$
+        ])
+          .pipe(take(1))
+          .subscribe(([equiposEnCampeonatoData, partidos]) => {
+            this.equiposEnCampeonato = equiposEnCampeonatoData;
+            this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+          });
+      });
     });
 }
 
@@ -146,6 +153,13 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
     return;
   }
 
+
+  // Crear un mapa para obtener el grupoId basado en equipoId desde estructura2
+  const equipoGrupoMap = new Map<number, number>();
+  this.estructura2.forEach(item => {
+    equipoGrupoMap.set(item.equipoId, item.grupoId);
+  });
+
   const equipoStats = new Map<number, any>();
 
   // Inicializa estadísticas
@@ -153,7 +167,7 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
     equipoStats.set(equipo.id, {
       id: equipo.id,
       team: equipo.nombre,
-      grupoId: equipo.grupoId,
+      grupoId: equipoGrupoMap.get(equipo.id) || null,
       pts: 0,
       j: 0,
       g: 0,

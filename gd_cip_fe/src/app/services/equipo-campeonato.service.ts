@@ -7,7 +7,7 @@ export interface EquipoCampeonato {
   id: number
   equipoId: number
   campeonatoId: number
-  grupoId: number
+  grupoId: number | null
 }
 
 @Injectable({
@@ -37,6 +37,12 @@ export class EquipoCampeonatoService {
       body: o
     })
   }
+
+  updateEquipoCampeonato(o_: EquipoCampeonato): Observable<EquipoCampeonato> {
+    return this.http.post<EquipoCampeonato>(`${this.url}`, o_);
+  }
+
+  
 
   findByCampeonatoId(id: number): Observable<EquipoCampeonato[]>{
     return this.http.get<EquipoCampeonato[]>(`${this.url}/${id}`)

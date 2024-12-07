@@ -601,7 +601,8 @@ saveCampeonatoWithCategories(): void {
             const equiposCampeonato: EquipoCampeonato[] = equiposNuevos.map(equipo => ({
                 id: 0,
                 equipoId: equipo.id, // Extraer solo el id del objeto equipo
-                campeonatoId: this.currentCampeonatoId!
+                campeonatoId: this.currentCampeonatoId!,
+                grupoId: null
             }));
 
             console.log('IDs de equipos seleccionados para agregar:', this.selectedEquipos);

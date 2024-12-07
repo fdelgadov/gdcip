@@ -515,6 +515,7 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
               id: 0,
               equipoId: equipo.id, // Extraer solo el id del objeto equipo
               campeonatoId: this.currentCampeonatoId!,
+              grupoId: null 
             })
           );
 
