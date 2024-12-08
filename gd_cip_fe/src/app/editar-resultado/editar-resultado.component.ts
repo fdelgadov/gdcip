@@ -346,12 +346,10 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   onItemSelected(flag: number, equipoId: number) {
     console.log("onItemSelected");
     if (flag == 1) {
-      this.gs.updateEquipo1Id(equipoId);
       this.selectedTeam1 = equipoId;
       // Actualiza las opciones del segundo select
       this.filteredTeams2 = this.allTeams.filter(team => team.id !== this.selectedTeam1);
     } else {
-      this.gs.updateEquipo2Id(equipoId);
       this.selectedTeam2 = equipoId;
       // Actualiza las opciones del primer select
       this.filteredTeams1 = this.allTeams.filter(team => team.id !== this.selectedTeam2);
