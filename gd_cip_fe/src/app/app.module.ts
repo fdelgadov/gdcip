@@ -91,6 +91,8 @@ import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.compo
 import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
 import { HasRoleDirective } from './directives/has-role.directive';
 import { RoleService } from './services/role.service';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -181,6 +183,7 @@ import { RoleService } from './services/role.service';
     MatTooltipModule,
     MatPaginatorModule, // Agregado el módulo de paginación
     MatProgressSpinnerModule,
+    MatSnackBarModule,
     MatProgressBarModule,
     AuthModule.forRoot({
       domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',

@@ -72,14 +72,15 @@
         <input type="file" id="file" (change)="onFileSelected($event)" class="custom-form-control" required />
       </div>
       <div class="custom-form-group">
-        <button (click)="uploadFile()" class="custom-btn custom-btn-success mt-3" [disabled]="!selectedFile">Subir Archivo</button>
-        <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3">Cancelar</button>
+        <button (click)="uploadFile()" class="custom-btn custom-btn-success mt-3" [disabled]="!selectedFile || isLoading">Subir Archivo</button>
+        <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3"[disabled]="isLoading ">Cancelar</button>
       </div>
   
       <!-- Agregar spinner de carga y barra de progreso -->
-      <div *ngIf="isLoading" class="progress-container">
+      <div *ngIf="isLoading" class="progress-container" >
         <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
         <mat-progress-bar mode="determinate" [value]="progress" *ngIf="progress > 0"></mat-progress-bar>
+        <p>Procesando datos, por favor espera...</p>
         <p>Cargando {{ progress }}%</p>
       </div>
     </div>
