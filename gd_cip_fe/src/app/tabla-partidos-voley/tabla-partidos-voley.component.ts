@@ -555,14 +555,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     if (this.selectedMatch != match) this.selectedMatch = match
     else {
       this.editarResultadoVoley.reloadPartidoData()
-      this.updateNextPhase(this.selectedMatch)
-        .then(() => console.log("Partido actualizado"))
-        .catch((err) => console.error("Error al actualizar:", err));
-
-      //Si es que se eliminó un partido, se recarga la tabla y se agregan los partidos de eliminatorias
-      this.reloadMatchesAndHandleEliminatorias()
-        .then(() => console.log("Reload completo"))
-        .catch((err) => console.error("Error recargando:", err));
     }
 
   }
@@ -713,15 +705,19 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     console.log("handleEliminarPartido")
     const element = document.getElementById("matchModal")
     const modal = bootstrap.Modal.getInstance(element)
+    this.reloadMatchesAndHandleEliminatorias()
+      .then(() => console.log("Reload completo"))
+      .catch((err) => console.error("Error recargando:", err));
     modal.hide()
-    this.loadMatches();
   }
 
   handleGuardarPartido() {
     console.log("handleOnGuardarPartido")
     const element = document.getElementById("matchModal")
     const modal = bootstrap.Modal.getInstance(element)
+    this.updateNextPhase(this.selectedMatch)
+      .then(() => console.log("Partido actualizado"))
+      .catch((err) => console.error("Error al actualizar:", err));
     modal.hide()
-    this.loadMatches();
   }
 }
