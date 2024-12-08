@@ -149,7 +149,6 @@ export class GestionJugadoresComponent implements OnInit {
     this.selectedFile = file;
   }
 }
-// Método para subir archivo
 // Función que se ejecuta cuando se presiona "Subir archivo"
 uploadFile(): void {
   if (this.selectedFile) {
@@ -236,41 +235,7 @@ processExcelDataInChunks(rows: any[][]): void {
   processChunk();
 }
 
-  // Manejar la selección del archivo
-  /*
-  onFileSelected(event: Event): void {
-    const file = (event.target as HTMLInputElement).files?.[0];
-    if (file && (file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' || file.type === 'application/vnd.ms-excel')) {
-      this.readExcelFile(file);
-      this.selectedFile = file;
-    } else {
-      alert('Por favor, suba un archivo Excel válido (.xlsx o .xls).');
-    }
-  }*/
-  /*uploadFile(): void {
-    if (this.selectedFile) {
-      this.fileUpload.uploadFile(this.selectedFile).subscribe({
-        next: (response: any) => {  // Acepta cualquier tipo de respuesta
-          if (typeof response === 'string') {
-            // Si es un string, lo mostramos directamente
-            console.log('Archivo subido correctamente:', response);
-            alert(response);  // Muestra el mensaje de éxito o error del backend
-          } else {
-            // Si es otro tipo de respuesta (como un objeto o algún tipo distinto)
-            console.log('Respuesta recibida:', response);
-            alert('Archivo subido exitosamente.');
-          }
-        },
-        error: (err) => {
-          console.error('Error al subir el archivo:', err);
-          alert('Error al subir el archivo.');
-        },
-      });
-    } else {
-      alert('No se ha seleccionado ningún archivo para subir.');
-    }
-  }
-    */
+
   // Este método se ejecuta cuando el codCIP cambia
   onCodCIPChange() {
     const codCIP = this.playerForm.get('codCIP')?.value;
@@ -299,40 +264,6 @@ processExcelDataInChunks(rows: any[][]): void {
   }
 
 
-  // Leer archivo Excel y procesar datos directamente
-  
-
-  // Procesar datos del Excel
-  /*
-  processExcelData(rows: any[][]): void {
-    const headers = rows[0]; // Encabezados de la primera fila
-    const usuarios: UsuarioCIP[] = [];
-
-    for (let i = 1; i < rows.length; i++) {
-      const row = rows[i];
-
-      // Extraer el CIP (columna ||) y el COLEGIADO
-      const cip = row[0]?.toString().trim(); // Primera columna (CIP)
-      const colegiado = row[1]?.toString().trim(); // Segunda columna (COLEGIADO)
-      const dni = row[3]?.toString().trim(); // Tercera columna (DNI)
-      const capitulo = row[4]?.toString().trim(); // Cuarta columna (CAPITULO)
-      if (cip && colegiado && dni && capitulo) {
-        usuarios.push({
-          id: 0, // ID asignado automáticamente
-          cip,
-          nombre: colegiado, // Incluye nombres y apellidos completos tal como están
-          dni, // Nuevo campo DNI
-          capitulo, // Nuevo campo CAPITULO
-        });
-      } else {
-        console.warn(`Fila inválida en índice ${i}: No se pudieron extraer los campos 'CIP' o 'COLEGIADO'`);
-      }
-    }
-
-    console.log('Usuarios CIP a crear:', usuarios);
-    this.createUsuarios(usuarios);
-  }
-*/
   // Crear usuarios CIP
 
     async createUsuarios(usuarios: UsuarioCIP[]): Promise<void> {
