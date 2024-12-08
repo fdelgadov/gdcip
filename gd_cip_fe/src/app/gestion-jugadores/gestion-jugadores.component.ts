@@ -197,9 +197,9 @@ processExcelDataInChunks(rows: any[][]): void {
   const chunkSize = 1000; // Procesar en bloques de 1000 filas
   let startIndex = 1; // Comenzamos en la fila 1 (ya que la fila 0 es para los encabezados)
   const usuarios: UsuarioCIP[] = [];
-// Mostrar el spinner y comenzar el progreso
-this.isLoading = true;
-this.progress = 0;
+  // Mostrar el spinner y comenzar el progreso
+  this.isLoading = true;
+  this.progress = 0;
 
   const processChunk = () => {
     const chunk = rows.slice(startIndex, startIndex + chunkSize);
@@ -228,7 +228,7 @@ this.progress = 0;
       setTimeout(processChunk, 0); // Para evitar bloquear el hilo principal
     } else {
       this.createUsuarios(usuarios); // Crear usuarios cuando termine de procesar todos los bloques
-      this.isLoading = false;
+      
     }
   };
 
@@ -334,33 +334,42 @@ this.progress = 0;
   }
 */
   // Crear usuarios CIP
-  
-  createUsuarios(usuarios: UsuarioCIP[]): void {
-    usuarios.forEach((usuario) => {
-      this.usuarioService.save(usuario).subscribe(
-        (response) => {
-          console.log('Usuario creado:', response);
-        },
-        (error) => {
-          console.error('Error al crear usuario:', error);
+
+    async createUsuarios(usuarios: UsuarioCIP[]): Promise<void> {
+      const chunkSize = 100; // Tamaño del bloque de usuarios a procesar
+      for (let i = 0; i < usuarios.length; i += chunkSize) {
+        const chunk = usuarios.slice(i, i + chunkSize);
+    
+        try {
+          // Procesar cada bloque de usuarios
+          await Promise.all(
+            chunk.map((usuario) =>
+              this.usuarioService.save(usuario).toPromise()
+            )
+          );
+          console.log(`Bloque ${i / chunkSize + 1} procesado correctamente.`);
+        } catch (error) {
+          console.error('Error al procesar un bloque de usuarios:', error);
         }
-      );
-    });
-  
-    // Cierra todos los diálogos abiertos
-    this.dialog.closeAll();
-  
-    // Muestra un mensaje sin botón "Cerrar" y con duración configurada
-    this.snackBar.open('Archivo cargado exitosamente', '', { 
-      duration: 3000, // Tiempo en milisegundos (3 segundos)
-      horizontalPosition: 'center', // Posición horizontal
-      verticalPosition: 'top' // Posición vertical
-    });
-  
-    // Detiene el indicador de carga
-    this.isLoading = false;
-  }
-  
+    
+        // Actualizar progreso
+        this.progress = Math.round(((i + chunkSize) / usuarios.length) * 100);
+        console.log(`Progreso: ${this.progress}%`);
+    
+        // Retrasar entre bloques para no saturar el backend
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+      this.dialog.closeAll();
+      // Mostrar mensaje al finalizar
+      this.snackBar.open('Todos los usuarios han sido creados.', '', {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
+    
+      // Detener el spinner
+      this.isLoading = false;
+    }
     
 
   createPlayers(players: Player[]): void {
