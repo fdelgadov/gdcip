@@ -349,10 +349,16 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
       this.selectedTeam1 = equipoId;
       // Actualiza las opciones del segundo select
       this.filteredTeams2 = this.allTeams.filter(team => team.id !== this.selectedTeam1);
+
+      //Limpiar alineacion
+      this.equipo1.alineacion = []
     } else {
       this.selectedTeam2 = equipoId;
       // Actualiza las opciones del primer select
       this.filteredTeams1 = this.allTeams.filter(team => team.id !== this.selectedTeam2);
+
+      //Limpiar alineacion
+      this.equipo2.alineacion = []
     }
   }
 
