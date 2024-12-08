@@ -11,6 +11,7 @@ import * as XLSX from 'xlsx';
 import { UsuarioService, UsuarioCIP } from '../services/usuario.service';//NUEVO
 import { FileUploadServiceService } from '../services/file-upload-service.service';//NUEVO
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 // Validador personalizado para el documento
 export function validateDocument(): ValidatorFn {
@@ -110,6 +111,7 @@ export class GestionJugadoresComponent implements OnInit {
     private equipoService: EquipoService,
     private usuarioService: UsuarioService,
     private fileUpload: FileUploadServiceService,
+    private snackBar: MatSnackBar,
   ) {
     this.playerForm = this.fb.group({
       name: ['', Validators.required],
@@ -153,6 +155,27 @@ uploadFile(): void {
   if (this.selectedFile) {
     this.readExcelFile(this.selectedFile);
   }
+  if (this.selectedFile) {
+    this.fileUpload.uploadFile(this.selectedFile).subscribe({
+      next: (response: any) => {  // Acepta cualquier tipo de respuesta
+        if (typeof response === 'string') {
+          // Si es un string, lo mostramos directamente
+          console.log('Archivo subido correctamente:', response);
+          alert(response);  // Muestra el mensaje de éxito o error del backend
+        } else {
+          // Si es otro tipo de respuesta (como un objeto o algún tipo distinto)
+          console.log('Respuesta recibida:', response);
+          alert('Archivo subido exitosamente.');
+        }
+      },
+      error: (err) => {
+        console.error('Error al subir el archivo:', err);
+        alert('Error al subir el archivo.');
+      },
+    });
+  } else {
+    alert('No se ha seleccionado ningún archivo para subir.');
+  }
 }
   // Leer el archivo Excel y procesarlo en bloques
 readExcelFile(file: File): void {
@@ -177,6 +200,7 @@ processExcelDataInChunks(rows: any[][]): void {
 // Mostrar el spinner y comenzar el progreso
 this.isLoading = true;
 this.progress = 0;
+
   const processChunk = () => {
     const chunk = rows.slice(startIndex, startIndex + chunkSize);
     chunk.forEach((row) => {
@@ -310,6 +334,7 @@ this.progress = 0;
   }
 */
   // Crear usuarios CIP
+  
   createUsuarios(usuarios: UsuarioCIP[]): void {
     usuarios.forEach((usuario) => {
       this.usuarioService.save(usuario).subscribe(
@@ -321,8 +346,22 @@ this.progress = 0;
         }
       );
     });
-    this.isLoading = false; // Ocultar spinner después de guardar
+  
+    // Cierra todos los diálogos abiertos
+    this.dialog.closeAll();
+  
+    // Muestra un mensaje sin botón "Cerrar" y con duración configurada
+    this.snackBar.open('Archivo cargado exitosamente', '', { 
+      duration: 3000, // Tiempo en milisegundos (3 segundos)
+      horizontalPosition: 'center', // Posición horizontal
+      verticalPosition: 'top' // Posición vertical
+    });
+  
+    // Detiene el indicador de carga
+    this.isLoading = false;
   }
+  
+    
 
   createPlayers(players: Player[]): void {
     console.log('Jugadores listos para enviar:', players);
