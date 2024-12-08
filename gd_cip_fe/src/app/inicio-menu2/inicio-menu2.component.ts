@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
+import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../services/campeonatos-seguidos.service';
 import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { Observable, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../services/global.service';
@@ -32,6 +33,7 @@ export class InicioMenu2Component implements OnInit {
 
   equipos: any[] = []
   equiposEnGrupos: any[] = []
+  campeonatosSeguidos: CampeonatosSeguidos[] = [];
 
   equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
 
@@ -44,12 +46,21 @@ export class InicioMenu2Component implements OnInit {
     private equipoService: EquipoService,
     private campeonatoService: CampeonatoService,
     private equipoCampeonatoService: EquipoCampeonatoService,
+    private CampeonatosSeguidosService: CampeonatosSeguidosService,
     private gs: GlobalService,
   ) {
   }
 
   ngOnInit(): void {
     this.loadEquiposEnCampeonato();
+    this.loadCampeonatosSeguidos();
+  }
+
+  loadCampeonatosSeguidos(): void {
+    this.CampeonatosSeguidosService.getCampeonatosSeguidos().subscribe(campeonatosSeguidos => {
+      console.log(campeonatosSeguidos);
+      this.campeonatosSeguidos = campeonatosSeguidos;
+    });
   }
 
   loadEquiposEnCampeonato(){
@@ -97,5 +108,31 @@ export class InicioMenu2Component implements OnInit {
   ngOnDestroy(){
     this.destroy$.next()
     this.destroy$.complete()
+  }
+
+  isCampeonatoFav(campeonato: Campeonato): boolean {
+    const exists = this.campeonatosSeguidos.some(campSeg => campSeg.campeonatoId === campeonato.id);
+    console.log("CAMPEONATOS SEGUIDO BOTOOON");
+    return exists
+  }
+
+  toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
+    
+    const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: 1};
+    console.log('Creando nuevo campeonato fav con datos:', newCampeonatoSeguido);
+
+    if(this.isCampeonatoFav(campeonato)){
+      const currentCampFav = this.campeonatosSeguidos.find(campSeg => campSeg.campeonatoId === campeonato.id)
+      
+      this.CampeonatosSeguidosService.deleteById(currentCampFav?.id).subscribe(() => {
+        console.log('Campeonato eliminado con éxito',currentCampFav);
+        this.loadCampeonatosSeguidos();
+      })
+    } else {
+      this.CampeonatosSeguidosService.save(newCampeonatoSeguido).subscribe(() => {
+        this.loadCampeonatosSeguidos();
+        console.log('Campeonato fav agregado');
+    })
+    }
   }
 }
