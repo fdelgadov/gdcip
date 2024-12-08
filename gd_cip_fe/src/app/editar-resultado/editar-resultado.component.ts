@@ -102,7 +102,6 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
     this.inicializarEliminarDetalles();
     this.loadPartido(this.gs.partidoId);
-    this.loadAllPlayers();
 
     console.log(this.allTeams);
     if (this.selectedTeam1 !== undefined && this.selectedTeam2 !== undefined) {
@@ -144,28 +143,6 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
           }));
           resolve(); // Notificar que la operación ha terminado
         });
-    });
-  }
-
-  loadAllTeams() {
-    this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
-      this.allTeams = equipos
-        .filter((equipo) => equipo.campeonatoId === this.idCampeonato)
-        .map((equipo) => ({
-          id: equipo.id ?? 0,
-          name: equipo.nombre,
-        }));
-    });
-  }
-
-  loadAllPlayers() {
-    this.playerService.getPlayers().subscribe((players) => {
-      this.gs.updateJugadores(players);
-      this.allPlayers = players;
-      this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId;
-      this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId;
-
-      console.log("GS jugadores", players);
     });
   }
 
@@ -225,10 +202,13 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
       }
     );
 
-    let jugadoresEnAlineacion = this.getJugadoresEnAlineacion(this.equipo1.alineacion, 1)
-    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion, 1)
-    jugadoresEnAlineacion = this.getJugadoresEnAlineacion(this.equipo2.alineacion, 2)
-    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion, 2)
+    let jugadoresEnAlineacion1 = this.getJugadoresEnAlineacion(this.equipo1.alineacion, 1)
+    let jugadoresEnAlineacion2 = this.getJugadoresEnAlineacion(this.equipo2.alineacion, 2)
+
+    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion1, 1)
+    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion2, 2)
+
+    this.allPlayers = [...jugadoresEnAlineacion1, ...jugadoresEnAlineacion2]
   }
 
   getJugadoresEnAlineacion(alineacion: any[], equipoId: number){
@@ -360,6 +340,10 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
       //Limpiar alineacion
       this.equipo2.alineacion = []
     }
+
+    //Actualizar jugadores en partido
+    if (this.selectedTeam1)
+      this.allPlayers = this.gs.jugadoresEnCampeonato.get(this.selectedTeam1) || []
   }
 
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton

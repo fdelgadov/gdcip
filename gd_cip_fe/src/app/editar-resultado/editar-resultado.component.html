@@ -38,7 +38,7 @@
       <div class="w-50 ps-2">
         <label for="bestPlayer" class="form-label">Mejor Jugador:</label>
         <select id="bestPlayer" [(ngModel)]="mejorJugadorId" class="form-select"
-          [disabled]="selectedStatus === estado.NO_REALIZADO || selectedStatus === estado.REALIZADO">
+          [disabled]="selectedStatus != estado.EN_VIVO">
           <option *ngFor="let player of allPlayers" [value]="player.id">{{ player.name }}</option>
         </select>
       </div>
@@ -46,7 +46,7 @@
         <!-- Cambiar ngModel a portero-->
         <label for="bestGoalKeeper" class="form-label">Mejor Portero:</label>
         <select id="bestGoalKeeper" [(ngModel)]="mejorPorteroId" class="form-select"
-          [disabled]="selectedStatus === estado.NO_REALIZADO || selectedStatus === estado.REALIZADO">
+          [disabled]="selectedStatus != estado.EN_VIVO">
           <option *ngFor="let player of allPlayers" [value]="player.id">{{ player.name }}</option>
         </select>
       </div>
