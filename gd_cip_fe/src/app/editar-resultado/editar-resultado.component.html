@@ -80,7 +80,8 @@
             context: {
               numeroEquipo: 1,
               equipo: equipo1,
-              partidoDetDel: partidoEquipo1DetDel
+              partidoDetDel: partidoEquipo1DetDel,
+              equipoId: equipo1Id,
             }
           "
         />
@@ -103,7 +104,8 @@
             context: {
               numeroEquipo: 2,
               equipo: equipo2,
-              partidoDetDel: partidoEquipo2DetDel
+              partidoDetDel: partidoEquipo2DetDel,
+              equipoId: equipo2Id,
             }
           "
         />
@@ -117,6 +119,7 @@
   let-numeroEquipo="numeroEquipo"
   let-equipo="equipo"
   let-partidoDetDel="partidoDetDel"
+  let-equipoId="equipoId"
   >
 
   <ng-container
@@ -125,6 +128,7 @@
     <app-editable-box
       title="Alineación"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [tipoEditable]="tipoEditableBox.ALINEACION"
       [items]="equipo.alineacion"
       [itemsEliminar]="partidoDetDel.alineacion"
@@ -138,6 +142,7 @@
     <app-editable-box
       title="Alineación"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [tipoEditable]="tipoEditableBox.ALINEACION"
       [items]="equipo.alineacion"
       [itemsEliminar]="partidoDetDel.alineacion"
@@ -147,7 +152,7 @@
     <app-editable-box
       title="Goles"
       [numeroEquipo]="numeroEquipo"
-      [tipoEditable]="tipoEditableBox.GENERAL"
+      [equipoId]="equipoId"
       [items]="equipo.goles"
       [itemsEliminar]="partidoDetDel.goles"
       [cambiaPuntaje]="true"
@@ -158,15 +163,16 @@
     <app-editable-box
       title="Tarjetas"
       [numeroEquipo]="numeroEquipo"
-      [tipoEditable]="tipoEditableBox.GENERAL"
+      [equipoId]="equipoId"
       [items]="equipo.tarjetas"
+      [tipoEditable]="tipoEditableBox.CARD_BOX"
       [itemsEliminar]="partidoDetDel.tarjetas"
-      [isCardBox]="true"
       [isDisabled]="false"
     />
     <app-editable-box
       title="Faltas"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.faltas"
       [itemsEliminar]="partidoDetDel.faltas"
       [isDisabled]="false"
@@ -174,6 +180,7 @@
     <app-editable-box
       title="Sustituciones"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.sustituciones"
       [itemsEliminar]="partidoDetDel.sustituciones"
       [tipoEditable]="tipoEditableBox.SUSTITUCION"
@@ -183,6 +190,7 @@
     <app-editable-box
       title="Gol en Contra"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.golEnContra"
       [itemsEliminar]="partidoDetDel.golEnContra"
       [cambiaPuntaje]="true"
@@ -192,6 +200,7 @@
     <app-editable-box
       title="Asistencias"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.asistencias"
       [itemsEliminar]="partidoDetDel.asistencias"
       [isDisabled]="false"
@@ -204,6 +213,8 @@
     <app-editable-box
       title="Alineación"
       [numeroEquipo]="numeroEquipo"
+      [tipoEditable]="tipoEditableBox.ALINEACION"
+      [equipoId]="equipoId"
       [items]="equipo.alineacion"
       [isHidden]="true"
       [isDisabled]="true"
@@ -211,6 +222,7 @@
     <app-editable-box
       title="Goles"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.goles"
       [isDisabled]="true"
       [isHidden]="true"
@@ -218,14 +230,16 @@
     <app-editable-box
       title="Tarjetas"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.tarjetas"
-      [isCardBox]="true" 
+      [tipoEditable]="tipoEditableBox.CARD_BOX"
       [isDisabled]="true"
       [isHidden]="true"
     />
     <app-editable-box
       title="Faltas"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.faltas"
       [isDisabled]="true"
       [isHidden]="true"
@@ -233,6 +247,7 @@
     <app-editable-box
       title="Sustituciones"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.sustituciones"
       [tipoEditable]="tipoEditableBox.SUSTITUCION"
       [isDisabled]="true"
@@ -241,6 +256,7 @@
     <app-editable-box
       title="Gol en Contra"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.golEnContra"
       [golContra]="1"
       [isDisabled]="true"
@@ -249,6 +265,7 @@
     <app-editable-box
       title="Asistencias"
       [numeroEquipo]="numeroEquipo"
+      [equipoId]="equipoId"
       [items]="equipo.asistencias"
       [isDisabled]="true"
       [isHidden]="true"

@@ -4,7 +4,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
-import { PlayerService } from '../services/player.service';
+import { Player, PlayerService } from '../services/player.service';
 
 //declare var $: any;
 
@@ -224,6 +224,34 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
         console.error("Error al cargar los datos del equipo 2:", error);
       }
     );
+
+    let jugadoresEnAlineacion = this.getJugadoresEnAlineacion(this.equipo1.alineacion, 1)
+    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion, 1)
+    jugadoresEnAlineacion = this.getJugadoresEnAlineacion(this.equipo2.alineacion, 2)
+    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion, 2)
+  }
+
+  getJugadoresEnAlineacion(alineacion: any[], equipoId: number){
+    let jugadoresEnAlineacion: Player[] = []
+    let jugadoresEnEquipo = new Map<number, Player>()
+    this.gs.jugadoresEnCampeonato.get(equipoId)?.forEach(e => {
+      if (e.id)
+        jugadoresEnEquipo.set(e.id, e)
+    })
+    alineacion.forEach(e => {
+      let player = jugadoresEnEquipo.get(e.jugadorId)
+      if (player)
+        jugadoresEnAlineacion.push(player)
+    })
+
+    return jugadoresEnAlineacion
+  }
+
+  updateJugadoresEnAlineacion(jugadoresEnAlineacion: any, numeroEquipo: number){
+    if (numeroEquipo == 1)
+      this.gs.updateJugadoresEnAlineacion1(jugadoresEnAlineacion)
+    else
+      this.gs.updateJugadoresEnAlineacion2(jugadoresEnAlineacion)
   }
 
   inicializarPartidoVacio() {
