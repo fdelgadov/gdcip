@@ -146,29 +146,17 @@
                         </div>
                         <div *ngIf="true" class="col-4">
                             <div class="container-buttons-card d-inline-block">
-                                <!--<div class="container-buttons-card d-inline-block">
-								<button class="favorite" (click)="toggleFavCamp(campeonato) ">
-                                    <i
+								<button class="favorite">
+                                <!-- FUNCION CLICK LISTO PARA HABILITAR, FALTA SERVICIO (click)="toggleFavCamp(campeonatoCategorias) "> "!isCampeonatoFav(campeonatoCategorias)" "isCampeonatoFav(campeonatoCategorias)" -->
+                                <i
                                         class="fa-regular fa-heart"
                                         id="favorite-regular"
-                                        *ngIf="!isCampeonatoFav(campeonato)"
+                                        *ngIf=false
                                     ></i>
                                     <i
                                         class="fa-solid fa-heart"
                                         id=".active"
-                                        *ngIf="isCampeonatoFav(campeonato)"
-                                    ></i>
-                                </button>
-							</div>-->
-								<button class="favorite" >
-                                    <i
-                                        class="fa-regular fa-heart"
-                                        id="favorite-regular"
-                                    ></i>
-                                    <i
-                                        class="fa-solid fa-heart"
-                                        id=".active"
-                                        *ngIf=""
+                                        *ngIf=true
                                     ></i>
                                 </button>
 							</div>

@@ -6,6 +6,7 @@ import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
+import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../services/campeonatos-seguidos.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
 import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
@@ -33,6 +34,7 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
   //@Input() esAdministrador: boolean = true;
 
   campeonatos: Campeonato[] = [];
+  campeonatosSeguidos: CampeonatosSeguidos[] = [];
   campeonatoWithCategories: CampeonatoCategorias[] = [];
   filteredCampeonatos: Campeonato[] = [];
   filteredCampeonatosWithCategories: CampeonatoCategorias[] = [];
@@ -64,6 +66,7 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
     private router: Router,
     private equipoService: EquipoService,
     private CampeonatoService: CampeonatoService,
+    private CampeonatosSeguidosService: CampeonatosSeguidosService,
     private route: ActivatedRoute,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private partidoService: PartidosService,
@@ -130,9 +133,16 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
       this.loadCampeonato(this.idCampeonato);
       this.loadCampeonatosWithCategories();
       this.loadEquipos();
+      this.loadCampeonatosSeguidos();
     });
   }
 
+  loadCampeonatosSeguidos(): void {
+    this.CampeonatosSeguidosService.getCampeonatosSeguidos().subscribe(campeonatosSeguidos => {
+      console.log(campeonatosSeguidos);
+      this.campeonatosSeguidos = campeonatosSeguidos;
+    });
+  }
 
   cargarCampeonato(id: number): void {
     this.CampeonatoCategoriasService.findById(id).subscribe({
@@ -267,6 +277,32 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
     console.log("Validación de tipo de campeonato ajustada");
     // Cargar categorías existentes en el campeonato
     this.dialog.open(this.campeonatoDialog);
+}
+
+isCampeonatoFav(campeonato: Campeonato): boolean {
+  const exists = this.campeonatosSeguidos.some(campSeg => campSeg.campeonatoId === campeonato.id);
+  console.log("CAMPEONATOS SEGUIDO BOTOOON");
+  return exists
+}
+
+toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
+    
+  const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: 1};
+  console.log('Creando nuevo campeonato fav con datos:', newCampeonatoSeguido);
+
+  if(this.isCampeonatoFav(campeonato)){
+    const currentCampFav = this.campeonatosSeguidos.find(campSeg => campSeg.campeonatoId === campeonato.id)
+    
+    this.CampeonatosSeguidosService.deleteById(currentCampFav?.id).subscribe(() => {
+      console.log('Campeonato eliminado con éxito',currentCampFav);
+      this.loadCampeonatosSeguidos();
+    })
+  } else {
+    this.CampeonatosSeguidosService.save(newCampeonatoSeguido).subscribe(() => {
+      this.loadCampeonatosSeguidos();
+      console.log('Campeonato fav agregado');
+  })
+  }
 }
   
   closeDialog(): void {

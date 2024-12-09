@@ -47,11 +47,21 @@
                     <div class="row align-items-end">
                         <div class="col">
                         </div>
-
-                        <div class="col">
-                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                                <button class="btn btn-primary rounded-5 bg-success border-success"
-                                    type="button">Seguir</button>
+                        <div class="col" >
+                            <div class="container-buttons-card d-inline-block">                                
+                                <button class="favorite btn btn-primary rounded-5 bg-success border-success " 
+                                (click)="toggleFavCamp(campeonato) ">Seguir
+                                    <i
+                                        class="fa-regular fa-heart"
+                                        id="favorite-regular"
+                                        *ngIf="!isCampeonatoFav(campeonato)"
+                                    ></i>
+                                    <i
+                                        class="fa-solid fa-heart"
+                                        id=".active"
+                                        *ngIf="isCampeonatoFav(campeonato)"
+                                    ></i>
+                                </button>
                             </div>
                         </div>
                     </div>
