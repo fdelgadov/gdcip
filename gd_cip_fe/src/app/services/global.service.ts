@@ -13,6 +13,7 @@ export class GlobalService {
   public adminView = false
   public nombreUsuario = "Usuario"
   public partidoId = 0
+  public isCIPAuthenticated = false;
   public partidoFutbolDTO: any = {}
 
   public alineacion1: any[] = []
@@ -84,6 +85,7 @@ export class GlobalService {
     GENERAL: 2,
     PUNTOS_VOLEY: 3,
     SUSTITUCION: 4,
+    CARD_BOX: 5,
   }
 
   public Fase = {
@@ -192,5 +194,11 @@ export class GlobalService {
   //Partidos generados en eliminatorias
   updateEliminatoriaDates(dates: any[]) {
     this.eliminatoriaDatesSubject.next(dates);
+  }
+
+  logout(): void {
+    this.isCIPAuthenticated = false;
+    this.nombreUsuario = '';
+    this.adminView = false;
   }
 }

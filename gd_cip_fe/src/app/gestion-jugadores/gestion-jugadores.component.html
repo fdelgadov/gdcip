@@ -39,12 +39,12 @@
         </div>
 
     </div>
-    <!--<ng-template #fileUploadDialog>
+
+    <ng-template #fileUploadDialog>
         <div class="custom-file-upload-dialog">
             <h2 class="custom-dialog-title">Subir archivo Excel</h2>
             <p class="text-danger">
                 Por favor, suba un archivo Excel con las columnas <strong>II</strong> y <strong>COLEGIADO</strong>.
-
             </p>
             <div class="custom-form-group">
                 <label for="file" class="custom-form-label">Archivo</label>
@@ -52,40 +52,25 @@
             </div>
             <div class="custom-form-group">
                 <button (click)="uploadFile()" class="custom-btn custom-btn-success mt-3"
-                    [disabled]="!selectedFile">Subir Archivo
-                </button>
-                <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3">
-                    Cancelar
-                </button>
+                    [disabled]="!selectedFile || isLoading">Subir Archivo</button>
+                <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3"
+                    [disabled]="isLoading ">Cancelar</button>
+            </div>
+
+            <!-- Agregar spinner de carga y barra de progreso -->
+            <div *ngIf="isLoading" class="overlay">
+                <div class="loading-container">
+                    <mat-progress-spinner mode="indeterminate" diameter="50" class="spinner"></mat-progress-spinner>
+                    <mat-progress-bar mode="determinate" [value]="progress" *ngIf="progress > 0"></mat-progress-bar>
+                    <p>Procesando datos, por favor espera...</p>
+                    <p>Cargando {{ progress }}%</p>                   
+                </div>
             </div>
         </div>
+            
     </ng-template>
--->
-<ng-template #fileUploadDialog>
-    <div class="custom-file-upload-dialog">
-      <h2 class="custom-dialog-title">Subir archivo Excel</h2>
-      <p class="text-danger">
-        Por favor, suba un archivo Excel con las columnas <strong>II</strong> y <strong>COLEGIADO</strong>.
-      </p>
-      <div class="custom-form-group">
-        <label for="file" class="custom-form-label">Archivo</label>
-        <input type="file" id="file" (change)="onFileSelected($event)" class="custom-form-control" required />
-      </div>
-      <div class="custom-form-group">
-        <button (click)="uploadFile()" class="custom-btn custom-btn-success mt-3" [disabled]="!selectedFile">Subir Archivo</button>
-        <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3">Cancelar</button>
-      </div>
-  
-      <!-- Agregar spinner de carga y barra de progreso -->
-      <div *ngIf="isLoading" class="progress-container">
-        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
-        <mat-progress-bar mode="determinate" [value]="progress" *ngIf="progress > 0"></mat-progress-bar>
-        <p>Cargando {{ progress }}%</p>
-      </div>
-    </div>
-  </ng-template>
-  
-  
+
+
 
     <!-- Popup de Confirmación de Guardar -->
     <app-confirmation-popup #confirmationPopup class="popup-overlay"
@@ -175,7 +160,7 @@
                                     class="text-danger">
                                     El documento debe tener exactamente 8 dígitos.
                                 </div>
-                                
+
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="birthDate">Fecha de nacimiento</label>

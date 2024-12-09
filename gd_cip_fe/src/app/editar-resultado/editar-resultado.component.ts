@@ -4,7 +4,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
-import { PlayerService } from '../services/player.service';
+import { Player, PlayerService } from '../services/player.service';
 
 //declare var $: any;
 
@@ -77,6 +77,8 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   @Input() isHidden: boolean = false;
   @Input() EquiposEliminatorias: any[] = [];
 
+  tipoEditableBox = this.gs.tipoEditableBox
+
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
@@ -100,7 +102,6 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
     this.inicializarEliminarDetalles();
     this.loadPartido(this.gs.partidoId);
-    this.loadAllPlayers();
 
     console.log(this.allTeams);
     if (this.selectedTeam1 !== undefined && this.selectedTeam2 !== undefined) {
@@ -142,28 +143,6 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
           }));
           resolve(); // Notificar que la operación ha terminado
         });
-    });
-  }
-
-  loadAllTeams() {
-    this.equipoService.getEquipos().subscribe((equipos: Equipo[]) => {
-      this.allTeams = equipos
-        .filter((equipo) => equipo.campeonatoId === this.idCampeonato)
-        .map((equipo) => ({
-          id: equipo.id ?? 0,
-          name: equipo.nombre,
-        }));
-    });
-  }
-
-  loadAllPlayers() {
-    this.playerService.getPlayers().subscribe((players) => {
-      this.gs.updateJugadores(players);
-      this.allPlayers = players;
-      this.mejorJugadorId = this.gs.partidoFutbolDTO.mejorJugadorId;
-      this.mejorPorteroId = this.gs.partidoFutbolDTO.mejorPorteroId;
-
-      console.log("GS jugadores", players);
     });
   }
 
@@ -222,6 +201,37 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
         console.error("Error al cargar los datos del equipo 2:", error);
       }
     );
+
+    let jugadoresEnAlineacion1 = this.getJugadoresEnAlineacion(this.equipo1.alineacion, 1)
+    let jugadoresEnAlineacion2 = this.getJugadoresEnAlineacion(this.equipo2.alineacion, 2)
+
+    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion1, 1)
+    this.updateJugadoresEnAlineacion(jugadoresEnAlineacion2, 2)
+
+    this.allPlayers = [...jugadoresEnAlineacion1, ...jugadoresEnAlineacion2]
+  }
+
+  getJugadoresEnAlineacion(alineacion: any[], equipoId: number){
+    let jugadoresEnAlineacion: Player[] = []
+    let jugadoresEnEquipo = new Map<number, Player>()
+    this.gs.jugadoresEnCampeonato.get(equipoId)?.forEach(e => {
+      if (e.id)
+        jugadoresEnEquipo.set(e.id, e)
+    })
+    alineacion.forEach(e => {
+      let player = jugadoresEnEquipo.get(e.jugadorId)
+      if (player)
+        jugadoresEnAlineacion.push(player)
+    })
+
+    return jugadoresEnAlineacion
+  }
+
+  updateJugadoresEnAlineacion(jugadoresEnAlineacion: any, numeroEquipo: number){
+    if (numeroEquipo == 1)
+      this.gs.updateJugadoresEnAlineacion1(jugadoresEnAlineacion)
+    else
+      this.gs.updateJugadoresEnAlineacion2(jugadoresEnAlineacion)
   }
 
   inicializarPartidoVacio() {
@@ -316,16 +326,24 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   onItemSelected(flag: number, equipoId: number) {
     console.log("onItemSelected");
     if (flag == 1) {
-      this.gs.updateEquipo1Id(equipoId);
       this.selectedTeam1 = equipoId;
       // Actualiza las opciones del segundo select
       this.filteredTeams2 = this.allTeams.filter(team => team.id !== this.selectedTeam1);
+
+      //Limpiar alineacion
+      this.equipo1.alineacion = []
     } else {
-      this.gs.updateEquipo2Id(equipoId);
       this.selectedTeam2 = equipoId;
       // Actualiza las opciones del primer select
       this.filteredTeams1 = this.allTeams.filter(team => team.id !== this.selectedTeam2);
+
+      //Limpiar alineacion
+      this.equipo2.alineacion = []
     }
+
+    //Actualizar jugadores en partido
+    if (this.selectedTeam1)
+      this.allPlayers = this.gs.jugadoresEnCampeonato.get(this.selectedTeam1) || []
   }
 
   @Output() onGuardarExitoso: EventEmitter<boolean> = new EventEmitter(); // Evento emitir, parte del actualizar y guardar del boton

@@ -35,4 +35,9 @@ export class RoleService {
   hasRole(role: string): boolean {
     return this.getCurrentRole() === role;
   }
+
+  // Método para manejar el rol de CIP
+  setCIPRole(): void {
+    this.currentRoleSubject.next('CIP');
+  }
 }

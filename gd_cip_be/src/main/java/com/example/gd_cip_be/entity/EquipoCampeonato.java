@@ -22,4 +22,7 @@ public class EquipoCampeonato {
 
     @Column(name = "equCamCamUniId")
     private Long campeonatoId;
+
+    @Column(name = "equCamGruId")
+    private Integer grupoId;
 }

@@ -17,6 +17,8 @@ import { EquipoCampeonato } from '../services/equipo-campeonato.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
 import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
+import { CampeonatoCategoriasService, CampeonatoCategorias } from '../services/campeonato-categorias.service';
+
 
 @Component({
   selector: 'app-lista-campeonatos-sigo',
@@ -38,6 +40,8 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   campeonatosSeguidos: CampeonatosSeguidos[] = [];
   filteredCampeonatosFavs: Campeonato[] = [];
   filteredCampeonatos: Campeonato[] = [];
+  campeonatoWithCategories: CampeonatoCategorias[] = [];
+  filteredCampeonatosWithCategories: CampeonatoCategorias[] = [];
   searchTerm: string = '';
   filteredEquipos: Equipo[] = [];
   equipoSearchTerm: string = '';
@@ -45,10 +49,13 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   equipoForm: FormGroup;
   equipos: Equipo[] = [];
   isEditing: boolean = false;
+  isCreatingWithCategories: boolean = false;
+  isEditingWithCategories: boolean = false;
   currentCampeonatoId?: number;
   equiposForm: FormGroup;
   urlImagen: string = '';
   equiposJugaron = new Map<number, boolean>();
+  campeonatoCategoriasForm: FormGroup;
 
   desplegablesCampeonatos: boolean[] = [];
 
@@ -64,7 +71,8 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     private CampeonatosSeguidosService: CampeonatosSeguidosService,
     private route: ActivatedRoute,
     private equipoCampeonatoService: EquipoCampeonatoService,
-    private partidoService: PartidosService
+    private partidoService: PartidosService,
+    private CampeonatoCategoriasService: CampeonatoCategoriasService,
     
    
   ) {
@@ -77,6 +85,16 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
       fechaFin: ['', Validators.required],
       organizadorNombre: ['', Validators.required],
       organizadorEmail: ['', [Validators.required, Validators.email]], // Corrige aquí
+      organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
+      tituloHonorifico: [''],
+    });
+
+    this.campeonatoCategoriasForm = this.fb.group({
+      tituloCampeonato: ['', Validators.required],
+      fechaInicio: ['', Validators.required],
+      fechaFin: ['', Validators.required],
+      organizadorNombre: ['', Validators.required],
+      organizadorEmail: ['', [Validators.required, Validators.email]], 
       organizadorNumero: ['', [Validators.pattern('^[0-9]{9}$')]],
       tituloHonorifico: [''],
     });
@@ -107,8 +125,6 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
    }
 
 
-
-
    toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
     
     const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: 1};
@@ -135,14 +151,12 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     return exists
   }
 
-
-
-
   ngOnInit(): void {
     console.log('ListaCampeonatosComponent.ngOnInit()');
     this.loadCampeonato();
     this.loadEquipos();
     this.loadCampeonatosSeguidos();
+    this.loadCampeonatosWithCategories();
   }
 
   ngOnDestroy(): void {
@@ -155,6 +169,11 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     this.router.navigate(['/menu2'], { queryParams: { id: id.toString() } });
   }
 
+  navigateToMenuCampeonatoCategorias(id: number): void {
+    console.log(`Redirigiendo a menuCampeonatoCategorias con id: ${id}`);
+    this.router.navigate(['/menu-campeonato-categorias'], { queryParams: { id: id.toString() } });
+  }
+
   loadCampeonato(): void {
     this.CampeonatoService.getCampeonatos().subscribe((campeonatos) => {
       console.log(campeonatos);
@@ -165,17 +184,24 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
       );
       console.log(this.desplegablesCampeonatos);
       this.filteredCampeonatos = campeonatos;
+      this.filteredCampeonatosFavs = campeonatos;
     });
+   
   }
 
   loadCampeonatosSeguidos(): void {
     this.CampeonatosSeguidosService.getCampeonatosSeguidos().subscribe(campeonatosSeguidos => {
       console.log(campeonatosSeguidos);
       this.campeonatosSeguidos = campeonatosSeguidos;
-//por terminarrr
     });
+  }
 
-
+  loadCampeonatosWithCategories(): void {
+    this.CampeonatoCategoriasService.findAll().subscribe(campeonatosWithCategories => {
+      console.log("Campeonatos por cateogoria cargados inicialmente" , campeonatosWithCategories);
+      this.campeonatoWithCategories = campeonatosWithCategories;
+      this.filteredCampeonatosWithCategories = campeonatosWithCategories
+    });
   }
 
   loadEquipos(): void {
@@ -201,6 +227,21 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
   }
 
   //Metodos de Dialogo
+  private ajustarValidacionTipoCampeonato(): void {
+    const tipoCampeonatoControl = this.campeonatoForm.get('tipoCampeonato');
+  
+    if (!this.isCreatingWithCategories && !this.isEditingWithCategories) {
+      // Si es un campeonato normal, el campo debe ser obligatorio
+      tipoCampeonatoControl?.setValidators([Validators.required]);
+    } else {
+      // Si es un campeonato con categorías, quitar el validador obligatorio
+      tipoCampeonatoControl?.clearValidators();
+    }
+  
+    // Asegurarse de que los cambios se apliquen
+    tipoCampeonatoControl?.updateValueAndValidity();
+  }
+
   openAddCampeonatoDialog(): void {
     this.isEditing = false;
     this.campeonatoForm.reset();
@@ -213,6 +254,26 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     this.campeonatoForm.patchValue(campeonato);
     this.dialog.open(this.campeonatoDialog);
   }
+
+  openEditCampeonatoWithCategoriesDialog(campeonatoCategorias: CampeonatoCategorias): void {
+    console.log("Entrando en modo edición con categorías");
+    this.isEditing = false;
+    this.isCreatingWithCategories = false;
+    this.isEditingWithCategories = true;
+    
+    console.log("ID del campeonato actual:", campeonatoCategorias.id);
+    this.currentCampeonatoId = campeonatoCategorias.id;
+    
+    console.log("Datos del campeonato para precargar:", campeonatoCategorias);
+    this.campeonatoForm.patchValue(campeonatoCategorias);
+    
+    console.log("Formulario después de patchValue:", this.campeonatoCategoriasForm.value);
+    
+    this.ajustarValidacionTipoCampeonato(); // Ajustar validación
+    console.log("Validación de tipo de campeonato ajustada");
+    // Cargar categorías existentes en el campeonato
+    this.dialog.open(this.campeonatoDialog);
+}
 
   closeDialog(): void {
     this.dialog.closeAll();
@@ -314,11 +375,20 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
     );
   }
 
-  filterCampeonatosFavortios(): void {
+  filterCampeonatosCategorias(): void {
     console.log('Término de búsqueda:', this.searchTerm);
 
-    this.filteredCampeonatosFavs = this.campeonatos.filter((campeonato) => 
-      campeonato.id === 1)
+    this.filteredCampeonatosWithCategories = this.campeonatoWithCategories.filter(campeonatoCategorias =>
+      campeonatoCategorias.tituloCampeonato.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
+  filterCampeonatosFavortios(): void {
+    console.log('los filtrados favs anrtwes', this.filteredCampeonatosFavs);
+    this.filteredCampeonatosFavs = this.campeonatos.filter((campeonato) => {
+      campeonato.id === 1
+    });
+    console.log('los filtrados favs desp', this.filteredCampeonatosFavs);
     
   }
 
@@ -515,6 +585,7 @@ export class ListaCampeonatosQueSigoComponent implements OnInit, OnDestroy {
               id: 0,
               equipoId: equipo.id, // Extraer solo el id del objeto equipo
               campeonatoId: this.currentCampeonatoId!,
+              grupoId: null 
             })
           );
 

@@ -106,7 +106,7 @@
                                 <img class="mr-3" src="../../assets/iconoVoley.png" alt="Voleibol" width="25"
                                     height="25">
                             </div>
-                            <button type="button" class="btn btn-success m-2"
+                            <button *appHasRole="'Administrador'" type="button" class="btn btn-success m-2"
                                 (click)="openSeleccionarEquiposDialog(campeonato)"><svg
                                     xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                     class="bi bi-person-fill-add" viewBox="0 0 16 16">
@@ -115,7 +115,7 @@
                                     <path
                                         d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4" />
                                 </svg></button>
-                            <button type="button" class="btn btn-success m-2"
+                            <button *appHasRole="'Administrador'" type="button" class="btn btn-success m-2"
                                 (click)="openEditCampeonatoDialog(campeonato)"><svg xmlns="http://www.w3.org/2000/svg"
                                     width="16" height="16" fill="currentColor" class="bi-brush-fill"
                                     viewBox="0 0 16 16">
@@ -146,35 +146,23 @@
                         </div>
                         <div *ngIf="true" class="col-4">
                             <div class="container-buttons-card d-inline-block">
-                                <!--<div class="container-buttons-card d-inline-block">
-								<button class="favorite" (click)="toggleFavCamp(campeonato) ">
-                                    <i
+								<button class="favorite">
+                                <!-- FUNCION CLICK LISTO PARA HABILITAR, FALTA SERVICIO (click)="toggleFavCamp(campeonatoCategorias) "> "!isCampeonatoFav(campeonatoCategorias)" "isCampeonatoFav(campeonatoCategorias)" -->
+                                <i
                                         class="fa-regular fa-heart"
                                         id="favorite-regular"
-                                        *ngIf="!isCampeonatoFav(campeonato)"
+                                        *ngIf=false
                                     ></i>
                                     <i
                                         class="fa-solid fa-heart"
                                         id=".active"
-                                        *ngIf="isCampeonatoFav(campeonato)"
-                                    ></i>
-                                </button>
-							</div>-->
-								<button class="favorite" >
-                                    <i
-                                        class="fa-regular fa-heart"
-                                        id="favorite-regular"
-                                    ></i>
-                                    <i
-                                        class="fa-solid fa-heart"
-                                        id=".active"
-                                        *ngIf=""
+                                        *ngIf=true
                                     ></i>
                                 </button>
 							</div>
                             <img class="mr-3" src="../../assets/iconoCategorias.png" alt="Fútbol" width="25"
-                            height="25">
-                            <button type="button" class="btn btn-success m-2 "
+                            height="25">                            
+                            <button *appHasRole="'Administrador'"   type="button" class="btn btn-success m-2 "
                                 (click)="openEditCampeonatoWithCategoriesDialog(campeonatoCategorias)"><svg xmlns="http://www.w3.org/2000/svg"
                                     width="16" height="16" fill="currentColor" class="bi bi-brush-fill"
                                     viewBox="0 0 16 16">

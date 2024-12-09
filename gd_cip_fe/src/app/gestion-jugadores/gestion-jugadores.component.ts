@@ -11,6 +11,7 @@ import * as XLSX from 'xlsx';
 import { UsuarioService, UsuarioCIP } from '../services/usuario.service';//NUEVO
 import { FileUploadServiceService } from '../services/file-upload-service.service';//NUEVO
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 // Validador personalizado para el documento
 export function validateDocument(): ValidatorFn {
@@ -110,6 +111,7 @@ export class GestionJugadoresComponent implements OnInit {
     private equipoService: EquipoService,
     private usuarioService: UsuarioService,
     private fileUpload: FileUploadServiceService,
+    private snackBar: MatSnackBar,
   ) {
     this.playerForm = this.fb.group({
       name: ['', Validators.required],
@@ -147,11 +149,31 @@ export class GestionJugadoresComponent implements OnInit {
     this.selectedFile = file;
   }
 }
-// Método para subir archivo
 // Función que se ejecuta cuando se presiona "Subir archivo"
 uploadFile(): void {
   if (this.selectedFile) {
     this.readExcelFile(this.selectedFile);
+  }
+  if (this.selectedFile) {
+    this.fileUpload.uploadFile(this.selectedFile).subscribe({
+      next: (response: any) => {  // Acepta cualquier tipo de respuesta
+        if (typeof response === 'string') {
+          // Si es un string, lo mostramos directamente
+          console.log('Archivo subido correctamente:', response);
+          alert(response);  // Muestra el mensaje de éxito o error del backend
+        } else {
+          // Si es otro tipo de respuesta (como un objeto o algún tipo distinto)
+          console.log('Respuesta recibida:', response);
+          alert('Archivo subido exitosamente.');
+        }
+      },
+      error: (err) => {
+        console.error('Error al subir el archivo:', err);
+        alert('Error al subir el archivo.');
+      },
+    });
+  } else {
+    alert('No se ha seleccionado ningún archivo para subir.');
   }
 }
   // Leer el archivo Excel y procesarlo en bloques
@@ -174,9 +196,10 @@ processExcelDataInChunks(rows: any[][]): void {
   const chunkSize = 1000; // Procesar en bloques de 1000 filas
   let startIndex = 1; // Comenzamos en la fila 1 (ya que la fila 0 es para los encabezados)
   const usuarios: UsuarioCIP[] = [];
-// Mostrar el spinner y comenzar el progreso
-this.isLoading = true;
-this.progress = 0;
+  // Mostrar el spinner y comenzar el progreso
+  this.isLoading = true;
+  this.progress = 0;
+
   const processChunk = () => {
     const chunk = rows.slice(startIndex, startIndex + chunkSize);
     chunk.forEach((row) => {
@@ -204,7 +227,7 @@ this.progress = 0;
       setTimeout(processChunk, 0); // Para evitar bloquear el hilo principal
     } else {
       this.createUsuarios(usuarios); // Crear usuarios cuando termine de procesar todos los bloques
-      this.isLoading = false;
+      
     }
   };
 
@@ -212,41 +235,7 @@ this.progress = 0;
   processChunk();
 }
 
-  // Manejar la selección del archivo
-  /*
-  onFileSelected(event: Event): void {
-    const file = (event.target as HTMLInputElement).files?.[0];
-    if (file && (file.type === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' || file.type === 'application/vnd.ms-excel')) {
-      this.readExcelFile(file);
-      this.selectedFile = file;
-    } else {
-      alert('Por favor, suba un archivo Excel válido (.xlsx o .xls).');
-    }
-  }*/
-  /*uploadFile(): void {
-    if (this.selectedFile) {
-      this.fileUpload.uploadFile(this.selectedFile).subscribe({
-        next: (response: any) => {  // Acepta cualquier tipo de respuesta
-          if (typeof response === 'string') {
-            // Si es un string, lo mostramos directamente
-            console.log('Archivo subido correctamente:', response);
-            alert(response);  // Muestra el mensaje de éxito o error del backend
-          } else {
-            // Si es otro tipo de respuesta (como un objeto o algún tipo distinto)
-            console.log('Respuesta recibida:', response);
-            alert('Archivo subido exitosamente.');
-          }
-        },
-        error: (err) => {
-          console.error('Error al subir el archivo:', err);
-          alert('Error al subir el archivo.');
-        },
-      });
-    } else {
-      alert('No se ha seleccionado ningún archivo para subir.');
-    }
-  }
-    */
+
   // Este método se ejecuta cuando el codCIP cambia
   onCodCIPChange() {
     const codCIP = this.playerForm.get('codCIP')?.value;
@@ -275,54 +264,44 @@ this.progress = 0;
   }
 
 
-  // Leer archivo Excel y procesar datos directamente
-  
-
-  // Procesar datos del Excel
-  /*
-  processExcelData(rows: any[][]): void {
-    const headers = rows[0]; // Encabezados de la primera fila
-    const usuarios: UsuarioCIP[] = [];
-
-    for (let i = 1; i < rows.length; i++) {
-      const row = rows[i];
-
-      // Extraer el CIP (columna ||) y el COLEGIADO
-      const cip = row[0]?.toString().trim(); // Primera columna (CIP)
-      const colegiado = row[1]?.toString().trim(); // Segunda columna (COLEGIADO)
-      const dni = row[3]?.toString().trim(); // Tercera columna (DNI)
-      const capitulo = row[4]?.toString().trim(); // Cuarta columna (CAPITULO)
-      if (cip && colegiado && dni && capitulo) {
-        usuarios.push({
-          id: 0, // ID asignado automáticamente
-          cip,
-          nombre: colegiado, // Incluye nombres y apellidos completos tal como están
-          dni, // Nuevo campo DNI
-          capitulo, // Nuevo campo CAPITULO
-        });
-      } else {
-        console.warn(`Fila inválida en índice ${i}: No se pudieron extraer los campos 'CIP' o 'COLEGIADO'`);
-      }
-    }
-
-    console.log('Usuarios CIP a crear:', usuarios);
-    this.createUsuarios(usuarios);
-  }
-*/
   // Crear usuarios CIP
-  createUsuarios(usuarios: UsuarioCIP[]): void {
-    usuarios.forEach((usuario) => {
-      this.usuarioService.save(usuario).subscribe(
-        (response) => {
-          console.log('Usuario creado:', response);
-        },
-        (error) => {
-          console.error('Error al crear usuario:', error);
+
+    async createUsuarios(usuarios: UsuarioCIP[]): Promise<void> {
+      const chunkSize = 100; // Tamaño del bloque de usuarios a procesar
+      for (let i = 0; i < usuarios.length; i += chunkSize) {
+        const chunk = usuarios.slice(i, i + chunkSize);
+    
+        try {
+          // Procesar cada bloque de usuarios
+          await Promise.all(
+            chunk.map((usuario) =>
+              this.usuarioService.save(usuario).toPromise()
+            )
+          );
+          console.log(`Bloque ${i / chunkSize + 1} procesado correctamente.`);
+        } catch (error) {
+          console.error('Error al procesar un bloque de usuarios:', error);
         }
-      );
-    });
-    this.isLoading = false; // Ocultar spinner después de guardar
-  }
+    
+        // Actualizar progreso
+        this.progress = Math.round(((i + chunkSize) / usuarios.length) * 100);
+        console.log(`Progreso: ${this.progress}%`);
+    
+        // Retrasar entre bloques para no saturar el backend
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+      this.dialog.closeAll();
+      // Mostrar mensaje al finalizar
+      this.snackBar.open('Todos los usuarios han sido creados.', '', {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'top',
+      });
+    
+      // Detener el spinner
+      this.isLoading = false;
+    }
+    
 
   createPlayers(players: Player[]): void {
     console.log('Jugadores listos para enviar:', players);
