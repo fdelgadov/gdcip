@@ -546,15 +546,16 @@ export class TablaPartidosComponent implements OnInit {
         }
       });
 
-    // Determinar el equipo ganador
     const equipoGanadorId =
       match.marcadorEquipo1 > match.marcadorEquipo2
         ? match.equipo1Id
         : match.equipo2Id;
+    console.log('Equipo ganador:', equipoGanadorId);
     const equipoPerdedorId =
       match.marcadorEquipo1 < match.marcadorEquipo2
         ? match.equipo1Id
         : match.equipo2Id;
+    console.log('Equipo perdedor:', equipoPerdedorId);
 
     if (!equipoGanadorId) {
       console.warn('No se pudo determinar el ganador del partido:', match);
