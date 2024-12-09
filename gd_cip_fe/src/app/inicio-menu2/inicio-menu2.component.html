@@ -168,7 +168,7 @@
         <h3>Equipos:</h3>
         <ul class="list-group list-group-flush list-group-item-action m-3">
             <!--ACTUALIZAR BLOQUE AL CARGAR EQUIPOS-->
-            <div *ngFor="let equipo of equipos" 
+            <div *ngFor="let equipo of arrayCombinado" 
                 style="
                     display: flex;
                     align-items: center;">
@@ -177,10 +177,10 @@
                 flex-direction: row;
                 align-items: center;">
                     <img src="../../assets/logoEquipo.jpg" alt="..." width="40" height="40">
-                    <div>{{equipo.nombre}} </div>
+                    <div>{{equipo[0]?.nombre}} </div>
                     <!--Se habilita esta parte cuando el campeonato es por grupos-->
                     <div *ngIf="equipos.length > 5" style="color: rgb(151, 148, 144);">|||</div>
-                    <div *ngIf="equipos.length > 5" style="color:#4CAF50; font-weight: bold;">  {{getGrupoNombre(equipo.grupoId)}}</div>
+                    <div *ngIf="equipos.length > 5" style="color:#4CAF50; font-weight: bold;">  {{getGrupoNombre(equipo[1]?.grupoId)}}</div>
                     
                 </button>
                 <div  *ngIf="equipos.length > 5"> 
@@ -190,8 +190,8 @@
                                bindValue="value"
                                placeholder="Asigna un grupo"
                                [searchable]="false"
-                               [(ngModel)]="equipo.grupoId" 
-                               (change)="onGrupoChange(equipo)">
+                               [(ngModel)]="equipo[1].grupoId" 
+                               (change)="onGrupoChange(equipo[1])">
                     </ng-select>
                 </div>
             </div>

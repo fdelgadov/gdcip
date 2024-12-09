@@ -3,8 +3,9 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
-import { Observable, Subject, takeUntil } from 'rxjs';
+import { map, Observable, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../services/global.service';
+import { ReturnStatement } from '@angular/compiler';
 
 export class Comentario {
   constructor(
@@ -30,8 +31,13 @@ export class InicioMenu2Component implements OnInit {
   idCampeonato = -1;
   @Input() campeonato!: Campeonato;
 
-  equipos: any[] = []
+  equipos: any[] = [] //Array [0]
   equiposEnGrupos: any[] = []
+
+  
+  estructura2: any[] = []//Array de [1]
+  arrayCombinado: any[] = []; //Guarda el de partido {equipos[] , estructura2[]}
+
 
   equiposEnCampeonato$ = this.gs.equiposEnCampeonato$
 
@@ -52,16 +58,33 @@ export class InicioMenu2Component implements OnInit {
     this.loadEquiposEnCampeonato();
   }
 
-  loadEquiposEnCampeonato(){
+  loadEquiposEnCampeonato() {
     this.equiposEnCampeonato$
       .pipe(takeUntil(this.destroy$))
       .subscribe(data => {
-        this.equipos = data
+        this.equipos = data;
         this.equiposEnGrupos = this.getEquiposEnGrupos(5)
-      })
-
-      //console.log('Equipos de este campeonato', this.equipos)
+        console.log('estructura 1:', this.equipos);
+  
+        // Cargar datos de estructura2 después de equipos
+        this.equipoCampeonatoService.findByCampeonatoId(this.campeonato.id).subscribe(datos => {
+          this.estructura2 = datos;
+          console.log('estructura 2:', this.estructura2);
+  
+          // Combinar ambas estructuras
+          this.arrayCombinado = this.equipos.map(equipo => {
+            const detalleEstructura2 = this.estructura2.find(
+              item => item.equipoId === equipo.id
+            ) || {}; // Por si no se encuentra un equivalente en estructura2
+            
+            return [equipo, detalleEstructura2];
+          });
+  
+          console.log('Equipos en Grupos (combinados):', this.arrayCombinado);
+        });
+      });
   }
+  
 
   // Función para dividir los equipos en grupos
   getEquiposEnGrupos(tamañoGrupo: number) {
@@ -81,19 +104,21 @@ export class InicioMenu2Component implements OnInit {
   ];
 
 
+
+  //Añade el nombre del grupo
   getGrupoNombre(grupoId: number | null): string {
     const grupo = this.Grupos.find(g => g.value === grupoId);
     return grupo ? grupo.label : 'Equipo sin grupo';
   }
 
   // Función para manejar el cambio en ng-select
-  onGrupoChange(equipo: any) {
-    this.equipoService.updateEquipo(equipo).subscribe({
-      next: (actualizado) => console.log(`Equipo actualizado: ${actualizado.nombre} con grupoId ${actualizado.grupoId}`),
+  onGrupoChange(estructura2: any) {
+    this.equipoCampeonatoService.updateEquipoCampeonato(estructura2).subscribe({
+      next: (actualizado) => console.log(`Equipo actualizado: ${actualizado.equipoId} con grupoId ${actualizado.grupoId}`),
       error: (error) => console.error('Error al actualizar el equipo', error),
     });
   }
-
+  
   ngOnDestroy(){
     this.destroy$.next()
     this.destroy$.complete()

@@ -8,6 +8,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { combineLatest, filter, map, Observable, of, Subject, switchMap, take, takeUntil } from 'rxjs';
 import { PartidoDTO } from '../services/partidos.service';
+import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 
 @Component({
   selector: 'app-clasificacion',
@@ -22,8 +23,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   
   //Array de los datos de la tabla
   displayedColumns: string[] = ['position', 'team', 'pts', 'j', 'g', 'e', 'p', 'gf', 'gc', 'dif'];
-  isGrouped: boolean = false;
-  
+
   selectedPhase: string = '1';
   selectedCampeonatoId: number = -1;//para el filtrado por campeonato
 
@@ -32,16 +32,11 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
   allTeamsDataSource: any[] = [];//array de todos los equipos
   allTeamsDataSourceGroups: any[] = []; // para clasificación por grupos
 
-
-  grupoADataSource:any[] = [];//array de todos los equipos que pertenecen a un grupo
-  grupoBDataSource:any[] = [];
-  semiFinalMatches: { team1: string; team2: string; }[] = [];
-  finalMatch: { team1: string; team2: string; } = { team1: '', team2: '' };
    //Extraer los equipos que pasaron 
   topTeamsPerGroup: { groupName: string; teams: any[] }[] = [];
   equiposClasificados: any[] = []; // Array para almacenar los equipos clasificados
-
   equiposEnCampeonato: Equipo[] = [];
+  estructura2: any [] = []; //Array del service EquipoCampeonato
 
   //Bandera para activar y desactivar el calculo de clasificacion, y la fase
   isClasificacionActiva: boolean = true;
@@ -54,6 +49,7 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
     public dialog: MatDialog, 
     private clasificacionService: ClasificacionService, 
     private router: Router,
+    private equipoCampeonatoService: EquipoCampeonatoService,
     private gs: GlobalService) 
   {}
 
@@ -92,52 +88,42 @@ export class ClasificacionComponent implements OnInit, OnDestroy {
 
   this.selectedCampeonatoId = this.campeonato.id;
 
-  combineLatest([
-    this.gs.equiposEnCampeonato$, 
+  this.equipoCampeonatoService.findByCampeonatoId(this.campeonato.id).subscribe(datos => {
+    this.estructura2 = datos;
+    console.log('estructura 2:', this.estructura2);
+
+    combineLatest([
+      this.gs.equiposEnCampeonato$, 
+      this.gs.partidosSubject$
+    ])
+      .pipe(take(1))
+      .subscribe(([equiposEnCampeonatoData, partidos]) => {
+        this.equiposEnCampeonato = equiposEnCampeonatoData;
+        this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+      });
+
+    // Escuchar actualizaciones del componente editar-partido al guardarlo.
     this.gs.partidosSubject$
-  ])
-    .pipe(take(1))
-    .subscribe(([equiposEnCampeonatoData, partidos]) => {
-      this.equiposEnCampeonato = equiposEnCampeonatoData;
-      this.calculateClasificacion(equiposEnCampeonatoData, partidos);
-    });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        console.log('Evento de actualización recibido.');
 
-  // Escuchar actualizaciones del componente editar-partido al guardarlo.
-  this.gs.partidosSubject$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(data => {
-      console.log('Evento de actualización recibido.');
+        if (this.faseFinalizada) {
+          return;
+        }
 
-      if (this.faseFinalizada) {
-        return;
-      }
-
-      combineLatest([
-        this.gs.equiposEnCampeonato$, 
-        this.gs.partidosSubject$
-      ])
-        .pipe(take(1))
-        .subscribe(([equiposEnCampeonatoData, partidos]) => {
-          this.equiposEnCampeonato = equiposEnCampeonatoData;
-          this.calculateClasificacion(equiposEnCampeonatoData, partidos);
-        });
+        combineLatest([
+          this.gs.equiposEnCampeonato$, 
+          this.gs.partidosSubject$
+        ])
+          .pipe(take(1))
+          .subscribe(([equiposEnCampeonatoData, partidos]) => {
+            this.equiposEnCampeonato = equiposEnCampeonatoData;
+            this.calculateClasificacion(equiposEnCampeonatoData, partidos);
+          });
+      });
     });
 }
-
-
-/*processClasificacion(equipos: Equipo[], partidos: PartidoDTO[]): void {
-  // Calcular clasificación
-  const clasificacion = this.calculateClasificacion(equipos, partidos);
-
-  if (equipos.length > 5) {
-    this.groups = this.divideTeamsIntoGroups(clasificacion);
-  } else {
-    this.allTeamsDataSource = clasificacion;
-  }
-
-  //this.updateClasificados();
-}*/
-
 
 calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): void {
 
@@ -146,6 +132,13 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
     return;
   }
 
+
+  // Crear un mapa para obtener el grupoId basado en equipoId desde estructura2
+  const equipoGrupoMap = new Map<number, number>();
+  this.estructura2.forEach(item => {
+    equipoGrupoMap.set(item.equipoId, item.grupoId);
+  });
+
   const equipoStats = new Map<number, any>();
 
   // Inicializa estadísticas
@@ -153,7 +146,7 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
     equipoStats.set(equipo.id, {
       id: equipo.id,
       team: equipo.nombre,
-      grupoId: equipo.grupoId,
+      grupoId: equipoGrupoMap.get(equipo.id) || null,
       pts: 0,
       j: 0,
       g: 0,
@@ -261,17 +254,6 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
       });
   }
 
-
-  /*const clasificacion = Array.from(equipoStats.values())
-    .sort((a, b) => b.pts - a.pts || b.dif - a.dif || b.gf - a.gf);
-  
-  // Asigna posiciones
-  clasificacion.forEach((equipo, index) => {
-    equipo.position = index + 1;
-  });
-
-  return clasificacion;*/
-
 }
 
   
@@ -323,9 +305,6 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
 
   }
 
-  toggleGroup(event: any): void {
-    this.isGrouped = event.checked;
-  }
 
   openMenuCampeonato(): void {
     this.dialog.open(MenuCampeonatoComponent);
@@ -334,12 +313,7 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
   //Esto todavia no es funcional, es de fase 2
   updatePhaseData(): void {
     if (this.selectedPhase === '2') {
-      const topTeams = this.allTeamsDataSource.slice(0, 4);
-      this.semiFinalMatches = [
-        { team1: topTeams[0].team, team2: topTeams[1].team },
-        { team1: topTeams[2].team, team2: topTeams[3].team }
-      ];
-      this.finalMatch = { team1: '', team2: '' };
+       console.log('fase 2')
     }
   }
 //Obtiene los datos para mostrar en Equipo-vista
