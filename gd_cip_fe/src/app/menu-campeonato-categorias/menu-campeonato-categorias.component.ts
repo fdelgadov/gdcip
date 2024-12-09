@@ -338,6 +338,7 @@ export class MenuCampeonatoCategoriasComponent implements OnInit, OnDestroy {
         this.CampeonatoService.addCampeonato(newCampeonato).subscribe(() => {
             console.log('Nuevo campeonato creado correctamente.');
             this.loadCampeonato(this.idCampeonato);
+            this.confirmationMessage = 'Campeonato Guardado';
             this.dialog.closeAll();
             this.currentCampeonatoId = undefined;
         });
