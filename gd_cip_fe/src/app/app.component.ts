@@ -1,5 +1,9 @@
 import { Component} from '@angular/core';
 import { RoleService } from './services/role.service';
+import { OnInit } from '@angular/core';
+import { AuthService } from '@auth0/auth0-angular';
+import { Router } from '@angular/router';
+
 
 
 
@@ -9,11 +13,14 @@ import { RoleService } from './services/role.service';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent{
-  constructor(private roleService: RoleService) {}
+  constructor(public auth: AuthService, private router: Router) {}
 
   ngOnInit(): void {
-    // Inicializa el rol del usuario cuando se carga la aplicación
-    //this.roleService.initializeUserRole();
+    this.auth.isAuthenticated$.subscribe(isAuthenticated => {
+      if (!isAuthenticated) {
+        this.router.navigate(['/login']);
+      }
+    });
   }
 
   title = 'gd_cip_fe';

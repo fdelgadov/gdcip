@@ -40,7 +40,7 @@ const routes: Routes = [
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
   { path: 'home', component: MisCampeonatosComponent, canActivate: [AuthGuard] },// mis-campeonatos = home
-  { path: 'menu1', component: Menu1Component, canActivate: [AuthGuard]},
+  { path: 'menu1', component: Menu1Component,},
   { path: 'cr-camp-cat', component: CrCampCatComponent, canActivate: [AuthGuard]},
   { path: 'mis-campeonatos', component: MisCampeonatosComponent, canActivate: [AuthGuard] },
   { path: 'inicio-menu2', component: InicioMenu2Component, canActivate: [AuthGuard]},

@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
 import { RolUsuarioService } from '../rol-usuario.service';
 import { AuthService } from '@auth0/auth0-angular';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-menu1',
   templateUrl: './menu1.component.html',
@@ -25,6 +26,7 @@ export class Menu1Component {
     misCampeonatosQueSigoMenu: false,
   };
   constructor(
+    private router: Router,
     private rolUsuarioService: RolUsuarioService,
     private gs: GlobalService,
     public auth: AuthService,
@@ -51,5 +53,11 @@ export class Menu1Component {
 
   LogoutwithAuth0(){
     this.auth.logout();
+  }
+
+  logout(): void {
+    this.gs.logout();
+    this.auth.logout();
+    this.router.navigate(['/user-login']);
   }
 }
