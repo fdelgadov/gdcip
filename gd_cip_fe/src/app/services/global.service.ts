@@ -85,6 +85,7 @@ export class GlobalService {
     GENERAL: 2,
     PUNTOS_VOLEY: 3,
     SUSTITUCION: 4,
+    CARD_BOX: 5,
   }
 
   public Fase = {

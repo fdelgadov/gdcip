@@ -1,27 +1,31 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
 import { PlayerService, Player } from '../services/player.service';
 import { GlobalService } from '../services/global.service';
 import { Alineacion } from '../services/equipo-vista.service';
 import { AlineacionService } from '../services/alineacion.service';
 import { reference } from '@popperjs/core';
-import { Observable } from 'rxjs';
+import { Observable, Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-editable-box',
   templateUrl: './editable-box.component.html',
   styleUrls: ['./editable-box.component.css']
 })
-export class EditableBoxComponent implements OnInit {
+export class EditableBoxComponent implements OnInit, OnChanges, OnDestroy {
+  tipoEditableBox = this.gs.tipoEditableBox
+
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() itemsEliminar: any[] = []
-  @Input() isCardBox: boolean = false;
   @Input() isDisabled: boolean = false;
   @Input() golContra = 0;
   @Input() cambiaPuntaje = false; 
   @Input() numeroEquipo = 1
   @Input() flag = 0
   @Input() isHidden = false;
+  @Input() tipoEditable = this.tipoEditableBox.GENERAL
+  @Input() equipoId = -1
+
   @Output() itemsChange = new EventEmitter<any[]>();
   @Output() onCambiarPuntaje = new EventEmitter<number>();
   @Output() onDisminuirPuntaje = new EventEmitter<number>();
@@ -30,97 +34,33 @@ export class EditableBoxComponent implements OnInit {
   players: Player[] = [];
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
-  equipoId = -1 
 
+  destroy$ = new Subject<void>
 
   constructor(
     private gs: GlobalService,
   ) {}
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes["equipoId"]){
+      this.equipoId = changes["equipoId"].currentValue
+      if (this.tipoEditable == this.tipoEditableBox.ALINEACION)
+        this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId)!
+      console.log("ngOnChanges equipoId", this.equipoId)
+    }
+  }
+
   ngOnInit() {
     console.log(`ngOnInit()-${this.title}`, this.items)
-    this.loadPlayers()
-    this.loadEquipoId()
-  }
 
-  loadPlayers() {
-    /*
-    this.playerService.getPlayers().subscribe(players => {
-      this.players = players;
-    });
-    */
-    this.gs.jugadores$.subscribe(data => {
-      this.players = data
-      /*
-      if(this.flag == 0) {
-        //this.players = data.filter((jugador: any) => jugador.equipoId === this.equipoId)
-        this.players = this.gs.alineacion1
-      }
-        */
-      //console.log("editable-box", this.players)
-    })
-  }
-
-  loadEquipoId(){
-    if (this.numeroEquipo == 1)
-      this.subscribeEquipoId('equipo1Id', this.gs.equipo1Id$)
-    else
-      this.subscribeEquipoId('equipo2Id', this.gs.equipo2Id$)
-  }
-  
-  subscribeEquipoId(equiopIdProp: 'equipo1Id' | 'equipo2Id', equipoId$: Observable<number>){
-    this.equipoId = this.gs.partidoFutbolDTO[equiopIdProp]
-    equipoId$.subscribe(() => {
-      this.equipoId = this.gs.partidoFutbolDTO[equiopIdProp]
-      //console.log(`${equiopIdProp} actualizado`, this.equipoId)
-      
-      if (this.title == 'Alineación') {
-        this.players = this.gs.getJugadores().filter((jugador: any) => jugador.equipoID == this.equipoId)
-        console.log(`Jugadores ${equiopIdProp}`, this.players)
-      }
-
-      this.updateItems()
-    })
-
-    // Redundante
-    /*
-    if (this.numeroEquipo == 1) {
-      this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
-      this.gs.equipo1Id$.subscribe(() => {
-        this.equipoId = this.gs.partidoFutbolDTO.equipo1Id
-        console.log("equipo1Id actualizado", this.equipoId)
-
-        this.items.splice(0, this.items.length)
-        this.updateItems()
-      })
-    }
-    else {
-      this.equipoId = this.gs.partidoFutbolDTO.equipo2Id
-      this.gs.equipo2Id$.subscribe(() => {
-        this.equipoId = this.gs.partidoFutbolDTO.equipo2Id
-        console.log("equipo2Id actualizado", this.equipoId)
-
-        this.items.splice(0, this.items.length)
-        this.updateItems()
-      })
-    }
-    */
+    if (this.tipoEditable != this.tipoEditableBox.ALINEACION)
+      this.subscribeJugadoresEnAlineacion()
   }
 
   addItem() {
     if (this.isOpen == true) {
       this.toggle();
     }
-
-    /* JULIO
-    this.items.push(
-      this.isCardBox
-        ? { color: 1, description: '' } 
-        : this.title === 'Sustituciones'
-        ? { jugadorEntraId: null, jugadorSaleId: null }
-        : { jugadorId: null, description: '' }
-    );
-    */
 
     this.items.push({
       partidoId: this.gs.partidoFutbolDTO.id,
@@ -199,5 +139,25 @@ export class EditableBoxComponent implements OnInit {
       this.items[idx].jugadorId = jugador.id
     }
     else this.items[idx].nombre = ''
+  }
+
+  subscribeJugadoresEnAlineacion(){
+    let jugadoresEnAlineacion$: Observable<Player[]>
+    if (this.numeroEquipo == 1)
+      jugadoresEnAlineacion$ = this.gs.jugadoresEnAlineacion1$
+    else
+      jugadoresEnAlineacion$ = this.gs.jugadoresEnAlineacion2$
+
+    if (this.tipoEditable != this.tipoEditableBox.ALINEACION)
+      jugadoresEnAlineacion$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        this.players = data
+      })
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next()
+    this.destroy$.complete()
   }
 }
