@@ -493,6 +493,7 @@ export class TablaPartidosComponent implements OnInit {
       this.reloadMatchesAndHandleEliminatorias()
         .then(() => console.log("Reload completo"))
         .catch((err) => console.error("Error recargando:", err));
+      this.loadMatches();
     });
     modal.show();
   }
@@ -532,7 +533,6 @@ export class TablaPartidosComponent implements OnInit {
       this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
       this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     }
-    this.loadMatches();
   }
 
   private async updateNextPhase(match: PartidoDTO): Promise<void> {
@@ -643,8 +643,6 @@ export class TablaPartidosComponent implements OnInit {
         console.warn('No se encontró un partido para el tercer puesto.');
       }
     }
-
-    this.loadMatches();
   }
 
   openTeamModal(): void {

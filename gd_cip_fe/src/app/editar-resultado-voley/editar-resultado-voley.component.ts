@@ -24,6 +24,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   @Input() partido!: VoleyMatchDTO
   @Input() campeonatoId!: number
+  @Input() EquiposEliminatorias: any[] = []
 
   @Output() onEliminar = new Subject<void>()
   @Output() onGuardar = new Subject<void>()
@@ -92,14 +93,24 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.seleccionarSet(0)
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
+  async ngOnChanges(changes: SimpleChanges): Promise<void> {
     //ACTUALIZA LA INFORMACION DEL PARTIDO
     if (changes['partido']) {
       this.partido = changes['partido'].currentValue
       if (this.partido) {
         this.gs.updatePartidoVoleyId(this.partido.id)
         this.reloadPartidoData()
+        console.log(this.allTeams)
+        console.log(this.EquiposEliminatorias)
+        if (this.partido.fase !== 1) {
+          this.allTeams = this.allTeams.filter(
+            (equipo) => this.EquiposEliminatorias.includes(equipo.id)
+          )
+          console.log(this.allTeams)
+          await this.filtrarEquiposPorFase();
+        }
       }
+
     }
   }
 
@@ -118,6 +129,24 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
         this.allTeams = data
         console.log("equipos-en-campeonato", this.allTeams)
       })
+  }
+  private filtrarEquiposPorFase(): Promise<void> {
+    return new Promise((resolve) => {
+      this.partidoVoleyService.findByCampeonatoId(this.campeonatoId).subscribe((partidos) => {
+        const partidosMismaFase = partidos.filter((partido) => partido.fase === this.partido.fase);
+        const equiposEnUso = new Set<number>();
+        partidosMismaFase.forEach((partido) => {
+          if (partido.id === this.gs.partidoId) return; // Ignorar el partido actual
+          if (partido.equipo1Id) equiposEnUso.add(partido.equipo1Id);
+          if (partido.equipo2Id) equiposEnUso.add(partido.equipo2Id);
+        });
+
+        console.log("Equipos en uso:", equiposEnUso);
+        this.allTeams = this.allTeams.filter((equipo) => !equiposEnUso.has(equipo.id));
+        console.log(this.allTeams);
+        resolve(); // Notificar que la operación ha terminado
+      });
+    });
   }
 
   //CARGA LA INFORMACION ASOCIADA AL PARTIDO
@@ -387,12 +416,6 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       .pipe(take(1))
       .subscribe(data => {
         console.log("partido guardado", data)
-        //Cargar partido en la vista
-        this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
-          .pipe(take(1))
-          .subscribe(data => {
-            this.gs.updatePartidos(data)
-          })
 
         this.onGuardar.next()
         this.inicializarPartidoVacio()
