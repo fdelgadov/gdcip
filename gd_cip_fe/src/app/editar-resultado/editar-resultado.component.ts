@@ -76,6 +76,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   @Input() campeonato!: Campeonato;
   @Input() isHidden: boolean = false;
   @Input() EquiposEliminatorias: any[] = [];
+  @Input() faseInicial: string = "";
 
   tipoEditableBox = this.gs.tipoEditableBox
 
@@ -88,12 +89,12 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
   async ngOnInit() {
     this.fase = this.gs.partidoFutbolDTO.fase;
+    console.log(this.faseInicial)
     if (this.fase !== 1) {
       this.allTeams = this.EquiposEliminatorias.map((equipo) => ({
         id: equipo.id,
         name: equipo.team,
       }));
-      console.log(this.campeonato.id);
       await this.filtrarEquiposPorFase();
     }
     else {
@@ -211,7 +212,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     this.allPlayers = [...jugadoresEnAlineacion1, ...jugadoresEnAlineacion2]
   }
 
-  getJugadoresEnAlineacion(alineacion: any[], equipoId: number){
+  getJugadoresEnAlineacion(alineacion: any[], equipoId: number) {
     let jugadoresEnAlineacion: Player[] = []
     let jugadoresEnEquipo = new Map<number, Player>()
     this.gs.jugadoresEnCampeonato.get(equipoId)?.forEach(e => {
@@ -227,7 +228,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     return jugadoresEnAlineacion
   }
 
-  updateJugadoresEnAlineacion(jugadoresEnAlineacion: any, numeroEquipo: number){
+  updateJugadoresEnAlineacion(jugadoresEnAlineacion: any, numeroEquipo: number) {
     if (numeroEquipo == 1)
       this.gs.updateJugadoresEnAlineacion1(jugadoresEnAlineacion)
     else
@@ -375,19 +376,19 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
       marcadorEquipo2: this.marcador.equipo2,
       mejorJugadorId: this.mejorJugadorId,
       mejorPorteroId: this.mejorPorteroId,
-      grupo:''
+      grupo: ''
     };
 
     console.log("Guardando partido:", partido);
 
-    this.partidoService.savePartido(1,partido)
+    this.partidoService.savePartido(1, partido)
       .pipe(take(1))
-      .subscribe(data =>{
+      .subscribe(data => {
         this.partidoService.getPartidosByCampeonato(this.campeonato.id)
-        .pipe(take(1))
-        .subscribe(data => {
-          this.gs.updatePartidos(data)
-        })
+          .pipe(take(1))
+          .subscribe(data => {
+            this.gs.updatePartidos(data)
+          })
       })
 
     const detallePartido = {
@@ -470,7 +471,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     combineLatest([
       this.partidoService.deletePartidoDet(eliminarDetallePartido),
       this.partidoService.savePartidoDet(detallePartido),
-      this.partidoService.savePartido(1,partido)
+      this.partidoService.savePartido(1, partido)
     ])
       .pipe(takeUntil(this.destroy$))
       .subscribe(([deletePartidoData, savePartidoDet, savePartido]) => {
@@ -663,13 +664,13 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
 
     this.partidoService.deletePartido(this.gs.partidoId)
       .pipe(take(1))
-      .subscribe(data =>{
+      .subscribe(data => {
         this.partidoService.getPartidosByCampeonato(this.campeonato.id)
-        .pipe(take(1))
-        .subscribe(data => {
-          this.gs.updatePartidos(data)
-          this.onGuardarExitoso.emit();
-        })
+          .pipe(take(1))
+          .subscribe(data => {
+            this.gs.updatePartidos(data)
+            this.onGuardarExitoso.emit();
+          })
         //this.onEliminar.next()
       })
   }
@@ -699,5 +700,15 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  getFaseValue(phase: string): number {
+    switch (phase) {
+      case 'Octavos': return this.gs.Fase.OCTAVOS;
+      case 'Cuartos': return this.gs.Fase.CUARTOS;
+      case 'Semifinal': return this.gs.Fase.SEMIFINAL;
+      case 'Final': return this.gs.Fase.FINAL;
+      default: return -1; // O algún valor por defecto
+    }
   }
 }
