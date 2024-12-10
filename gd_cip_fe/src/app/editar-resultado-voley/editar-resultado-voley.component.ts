@@ -102,15 +102,20 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
         this.reloadPartidoData()
         console.log(this.allTeams)
         console.log(this.EquiposEliminatorias)
-        if (this.partido.fase !== 1) {
-          this.allTeams = this.allTeams.filter(
-            (equipo) => this.EquiposEliminatorias.includes(equipo.id)
-          )
-          console.log(this.allTeams)
-          await this.filtrarEquiposPorFase();
-        }
       }
-
+      if (this.partido.fase !== 1) {
+        const eliminatoriasIds = new Set(this.EquiposEliminatorias.map(equipo => equipo.id));
+        console.log("Partidos seleccionados", this.selectedTeam1, this.selectedTeam2)
+        console.log("IDS DE EQUIPOS", eliminatoriasIds)
+        this.gs.equiposEnCampeonato$
+          .pipe(take(1))
+          .subscribe((data: Equipo[]) => {
+            this.allTeams = data.filter(equipo => eliminatoriasIds.has(equipo.id));
+            console.log("equipos-en-campeonato", this.allTeams)
+          })
+        console.log(this.allTeams)
+        await this.filtrarEquiposPorFase();
+      }
     }
   }
 
@@ -136,7 +141,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
         const partidosMismaFase = partidos.filter((partido) => partido.fase === this.partido.fase);
         const equiposEnUso = new Set<number>();
         partidosMismaFase.forEach((partido) => {
-          if (partido.id === this.gs.partidoId) return; // Ignorar el partido actual
+          if (partido.id === this.partido.id) return; // Ignorar el partido actual
           if (partido.equipo1Id) equiposEnUso.add(partido.equipo1Id);
           if (partido.equipo2Id) equiposEnUso.add(partido.equipo2Id);
         });
