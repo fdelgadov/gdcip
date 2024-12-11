@@ -77,7 +77,7 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
     if (!selectedTeam) return of([]); // Retornar observable vacío si no hay equipo
   
     const equipoId = selectedTeam.id;
-    const faseId = 1;
+    const faseId = this.gs.partidoId;
   
     return this.equipoVistaService.getJugadoresData().pipe(
       switchMap(allJugadores => {
@@ -113,6 +113,7 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
             // Obtener los datos de los partidos y actualizar la información de cada jugador
             return this.equipoVistaService.getPartidoData(faseId, equipoId).pipe(
               switchMap(data => {
+                console.log('getPartidoData', data);
                 this.players.forEach(player => {
                   player.goals = data.goles.filter(gol => gol.jugadorId === player.id).length;
                   player.matches = data.jugadasPartido.filter(jugada => jugada.jugadorId === player.id).length;
