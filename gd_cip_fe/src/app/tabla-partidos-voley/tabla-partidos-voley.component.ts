@@ -1,6 +1,6 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import * as moment from 'moment';
-import { Subject, take, takeUntil } from 'rxjs';
+import { lastValueFrom, Subject, take, takeUntil } from 'rxjs';
 import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
@@ -113,7 +113,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
         this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
         if (this.phase === 'grupos') {
-          this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
+          this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
         } else if (this.phase === 'eliminatorias') {
           this.eliminatoriaPhases = Array.from(
             new Set(this.eliminatoriaDates.map((date) => this.getFaseName(date.partidos[0].fase)))
@@ -339,7 +339,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
           console.log(`Partido con ID ${partidoId} eliminado.`);
           if (partidoId === partidosIds[partidosIds.length - 1]) {
             this.matchDates.splice(index, 1);
-            this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : '';
             this.loadMatches();
             this.confirmation.show();
           }
@@ -354,7 +353,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     });
 
     this.fechaSeleccionadaParaEliminar = null;
-    this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
   }
   private getExpectedMatchesCount(phase: string): number {
     switch (phase) {
@@ -424,7 +422,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
           this.eliminatoriaDates = this.groupMatchesByDate(
             this.eliminatoriaDates.flatMap((date) => date.partidos).filter((match) => match.fase > this.gs.Fase.GRUPOS)
           );
-
           resolve();
         },
         (error) => {
@@ -483,7 +480,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   // Método de confirmación del popup para finalizar fase
   handleConfirmarFinalizacion(): void {
     this.phase = 'eliminatorias';
-    this.selectedDate = null;
     this.selectedEliminatoriaPhase = 'Octavos';
 
     if (this.eliminatoriasCreated === false) {
@@ -514,7 +510,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   regresarAFaseGrupos(): void {
     this.phase = 'grupos';
     this.isEliminatorias = false;
-    this.selectedDate = '';
     this.loadMatches();
 
     this.gs.partidosSubject$
@@ -559,7 +554,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
   }
   private async reloadMatchesAndHandleEliminatorias(): Promise<void> {
-
     if (this.phase === 'eliminatorias' && this.eliminatoriasCreated) {
       let faseInicial = this.selectedEliminatoriaPhase ? this.getFaseValue(this.selectedEliminatoriaPhase) : this.gs.Fase.FINAL;
 
@@ -593,34 +587,33 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
       this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     }
-    this.loadMatches();
   }
 
   private async updateNextPhase(match: VoleyMatchDTO): Promise<void> {
     // Verificar que el partido esté marcado como "REALIZADO"
     console.log('Resultado obtenido:', match.estado);
-    this.pvs.findById(match.id).subscribe(
-      (partido) => {
-        console.log('Partido obtenido:', partido);
-        if (partido.estado !== 'REALIZADO') {
-          return;
-        }
-      });
+    const partido = await lastValueFrom(this.pvs.findById(match.id));
+    match = partido;
+    if (match.estado !== 'REALIZADO') {
+      console.warn('El partido no está marcado como "REALIZADO".');
+      return;
+    }
 
     // Determinar el equipo ganador
     const equipoGanadorId = this.calculateSetsWon(match, 'equipo1') > this.calculateSetsWon(match, 'equipo2') ? match.equipo1Id : match.equipo2Id;
     const equipoPerdedorId = this.calculateSetsWon(match, 'equipo1') < this.calculateSetsWon(match, 'equipo2') ? match.equipo1Id : match.equipo2Id;
+    console.log('Equipo ganador:', equipoGanadorId, 'Equipo perdedor:', equipoPerdedorId);
 
-    if (!equipoGanadorId) {
+    if (equipoGanadorId === equipoPerdedorId) {
       console.warn('No se pudo determinar el ganador del partido:', match);
       return;
     }
-    console.log('Equipo ganador:', equipoGanadorId, 'Equipo perdedor:', equipoPerdedorId);
     const partidosFase = this.eliminatoriaDates
       .flatMap(date => date.partidos)
       .filter(p => p.fase === match.fase);
     // Obtener la fase siguiente
-    const ordenActual = partidosFase.indexOf(match)
+    const ordenActual = partidosFase.findIndex(p => p.id === match.id);
+    console.log(ordenActual)
     const nextPhase = match.fase - 1; // Ejemplo: de cuartos (3) a semifinal (2)
 
     if (nextPhase > 1) {
@@ -688,7 +681,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
         }
 
         try {
-          await this.pvs.save(partidoTercerPuesto).toPromise();
+          await lastValueFrom(this.pvs.save(partidoTercerPuesto));
           console.log(`Equipo perdedor asignado al partido por el tercer puesto (ID: ${partidoTercerPuesto.id})`);
         } catch (error) {
           console.error('Error al actualizar el partido de tercer puesto:', error);
@@ -697,27 +690,26 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
         console.warn('No se encontró un partido para el tercer puesto.');
       }
     }
-
-    this.loadMatches();
+    this.loadMatches()
   }
 
   handleEliminarPartido() {
     console.log("handleEliminarPartido")
     const element = document.getElementById("matchModal")
     const modal = bootstrap.Modal.getInstance(element)
+    modal.hide()
     this.reloadMatchesAndHandleEliminatorias()
       .then(() => console.log("Reload completo"))
       .catch((err) => console.error("Error recargando:", err));
-    modal.hide()
   }
 
   handleGuardarPartido() {
     console.log("handleOnGuardarPartido")
     const element = document.getElementById("matchModal")
     const modal = bootstrap.Modal.getInstance(element)
+    modal.hide()
     this.updateNextPhase(this.selectedMatch)
       .then(() => console.log("Partido actualizado"))
       .catch((err) => console.error("Error al actualizar:", err));
-    modal.hide()
   }
 }
