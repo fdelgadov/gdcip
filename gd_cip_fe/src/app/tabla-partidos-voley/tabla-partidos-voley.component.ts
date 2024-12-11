@@ -1,6 +1,6 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import * as moment from 'moment';
-import { Subject, take, takeUntil } from 'rxjs';
+import { lastValueFrom, Subject, take, takeUntil } from 'rxjs';
 import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
@@ -592,7 +592,10 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   private async updateNextPhase(match: VoleyMatchDTO): Promise<void> {
     // Verificar que el partido esté marcado como "REALIZADO"
     console.log('Resultado obtenido:', match.estado);
+    const partido = await lastValueFrom(this.pvs.findById(match.id));
+    match = partido;
     if (match.estado !== 'REALIZADO') {
+      console.warn('El partido no está marcado como "REALIZADO".');
       return;
     }
 
@@ -609,7 +612,8 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       .flatMap(date => date.partidos)
       .filter(p => p.fase === match.fase);
     // Obtener la fase siguiente
-    const ordenActual = partidosFase.indexOf(match)
+    const ordenActual = partidosFase.findIndex(p => p.id === match.id);
+    console.log(ordenActual)
     const nextPhase = match.fase - 1; // Ejemplo: de cuartos (3) a semifinal (2)
 
     if (nextPhase > 1) {
@@ -677,7 +681,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
         }
 
         try {
-          await this.pvs.save(partidoTercerPuesto).toPromise();
+          await lastValueFrom(this.pvs.save(partidoTercerPuesto));
           console.log(`Equipo perdedor asignado al partido por el tercer puesto (ID: ${partidoTercerPuesto.id})`);
         } catch (error) {
           console.error('Error al actualizar el partido de tercer puesto:', error);
@@ -686,6 +690,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
         console.warn('No se encontró un partido para el tercer puesto.');
       }
     }
+    this.loadMatches()
   }
 
   handleEliminarPartido() {
@@ -696,7 +701,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     this.reloadMatchesAndHandleEliminatorias()
       .then(() => console.log("Reload completo"))
       .catch((err) => console.error("Error recargando:", err));
-    this.loadMatches()
   }
 
   handleGuardarPartido() {
@@ -707,6 +711,5 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     this.updateNextPhase(this.selectedMatch)
       .then(() => console.log("Partido actualizado"))
       .catch((err) => console.error("Error al actualizar:", err));
-    this.loadMatches()
   }
 }
