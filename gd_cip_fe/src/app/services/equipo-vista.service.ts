@@ -32,6 +32,7 @@ interface ClasificacionData {
 }
 
 export interface Gol {
+  puntos: number;
   id: number;
   jugadorId: number;
   asistenciaId: number;

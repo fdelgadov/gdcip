@@ -114,7 +114,7 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
                                 };
                             });
 
-                            // Cargar datos de cada partido para el equipo
+                            //Cargar datos de cada partido para el equipo
                             const partidoObservables = partidoIds.map(partidoId =>
                                 this.equipoVistaService.getPartidoData(partidoId, equipoId)
                             );
@@ -122,7 +122,7 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
                             return forkJoin(partidoObservables).pipe(
                                 map(partidoDataArray => {
                                   
-                                    // Combinar datos de todos los partidos
+                                    // Combinar datos de todos los partidos del campeonato
                                     const datosCombinados = partidoDataArray.reduce((acc, data) => {
                                         acc.goles.push(...data.goles);
                                         acc.jugadasPartido.push(...data.jugadasPartido);
