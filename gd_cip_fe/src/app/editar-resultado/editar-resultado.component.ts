@@ -640,8 +640,15 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   }
 
   handleCambiarPuntaje(equipoId: number) {
-    if (equipoId == this.equipo1Id) this.incrementScore("equipo1");
-    else this.incrementScore("equipo2");
+    console.log("handleCambiarPuntaje", equipoId)
+    if (equipoId == this.equipo1Id){
+      console.log("handleCambiarPuntaje", this.equipo1.alineacion)
+      this.marcador.equipo1 = this.equipo1.goles.length
+    }
+    else{
+      console.log("handleCambiarPuntaje", this.equipo2.alineacion)
+      this.marcador.equipo2 = this.equipo2.goles.length
+    }
   }
 
   handleDisminuirPuntaje(equipoId: number) {
