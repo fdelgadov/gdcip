@@ -88,6 +88,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   ) { }
 
   async ngOnInit() {
+    console.log("editar-resultado.ngOnInit()")
     this.fase = this.gs.partidoFutbolDTO.fase;
     console.log(this.faseInicial)
     if (this.fase !== 1) {
@@ -285,6 +286,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     equipo.asistencias = response.jugadasPartido || [];
     equipo.nombre = response.nombre || equipo.nombre;
 
+    console.log("mapResponseToTeam() allplayers", this.allPlayers)
     equipo.alineacion.forEach((element: any) => {
       const jugador = this.allPlayers.find(
         (jugador) => jugador.id === element.jugadorId

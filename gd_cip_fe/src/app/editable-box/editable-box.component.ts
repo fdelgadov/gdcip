@@ -47,6 +47,12 @@ export class EditableBoxComponent implements OnInit, OnChanges, OnDestroy {
       if (this.tipoEditable == this.tipoEditableBox.ALINEACION)
         this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId)!
       console.log("ngOnChanges equipoId", this.equipoId)
+      console.log("ngOnChanges players", this.players)
+    }
+
+    if (changes["items"]){
+      this.items = changes["items"].currentValue
+      console.log("ngOnChanges items", this.items)
     }
   }
 
