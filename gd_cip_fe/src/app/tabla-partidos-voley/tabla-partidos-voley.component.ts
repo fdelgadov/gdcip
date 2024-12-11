@@ -698,9 +698,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     const element = document.getElementById("matchModal")
     const modal = bootstrap.Modal.getInstance(element)
     modal.hide()
-    this.reloadMatchesAndHandleEliminatorias()
-      .then(() => console.log("Reload completo"))
-      .catch((err) => console.error("Error recargando:", err));
+    this.loadMatches()
   }
 
   handleGuardarPartido() {
@@ -711,5 +709,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     this.updateNextPhase(this.selectedMatch)
       .then(() => console.log("Partido actualizado"))
       .catch((err) => console.error("Error al actualizar:", err));
+    this.loadMatches()
   }
 }

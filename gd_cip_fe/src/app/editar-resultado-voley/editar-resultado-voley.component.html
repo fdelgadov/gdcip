@@ -79,7 +79,7 @@
         <ng-select class="selectTeam" style="margin-bottom: 20px; margin-top: 20px" [items]="allTeams"
           bindLabel="nombre" bindValue="id" placeholder="Selecciona al Equipo 1" [(ngModel)]="selectedTeam1"
           (ngModelChange)="onEquipoSeleccionado(1)" [searchable]="true"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || (this.partido.fase > 1 && this.partido?.fase != getFaseValue(faseInicial))">
+          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || ((this.partido?.fase ?? 0) > 1 && (this.partido?.fase ?? 0) != getFaseValue(faseInicial))">
         </ng-select>
         <div class="details w-100">
           <!-- Grilla -->
@@ -118,10 +118,11 @@
       <div class="team col-md-5 d-flex flex-column align-items-center border p-4 rounded bg-light">
         <i class="bi bi-trophy-fill text-warning" style="font-size: 100px"></i>
         <!--SELECCIONAR EQUIPO-->
+        <!-- eslint-disable-next-line -->
         <ng-select class="selectTeam" style="margin-bottom: 20px; margin-top: 20px" [items]="allTeams"
           bindLabel="nombre" bindValue="id" placeholder="Selecciona al Equipo 2" [(ngModel)]="selectedTeam2"
           (ngModelChange)="onEquipoSeleccionado(2)" [searchable]="true"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || (this.partido.fase > 1 && this.partido?.fase != getFaseValue(faseInicial))">
+          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || ((this.partido?.fase ?? 0) > 1 && (this.partido?.fase ?? 0) != getFaseValue(faseInicial))">
         </ng-select>
         <div class="details w-100">
           <!-- Grilla -->
