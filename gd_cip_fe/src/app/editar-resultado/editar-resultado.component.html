@@ -138,7 +138,7 @@
     <!--Actualizacion de marcador goles en contra: (onCambiarPuntaje)="handleCambiarPuntajeEnContra($event)" (onDisminuirPuntaje)="handleDisminuirPuntajeEnContra($event)"-->
     <app-editable-box title="Gol en Contra" [numeroEquipo]="numeroEquipo" [equipoId]="equipoId"
       [items]="equipo.golEnContra" [itemsEliminar]="partidoDetDel.golEnContra" [cambiaPuntaje]="true" [golContra]="1"
-      [isDisabled]="false" />
+      [isDisabled]="true" [isHidden]="true" />
     <app-editable-box title="Asistencias" [numeroEquipo]="numeroEquipo" [equipoId]="equipoId"
       [items]="equipo.asistencias" [itemsEliminar]="partidoDetDel.asistencias" [isDisabled]="false" />
   </ng-container>

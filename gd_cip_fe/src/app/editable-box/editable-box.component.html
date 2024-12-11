@@ -82,7 +82,6 @@
     <select
       [(ngModel)]="items[i].jugadorId"
       [disabled]="isDisabled"
-      (ngModelChange)="updateItems()"
       class="form-select d-inline me-2">
       <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
     </select>
@@ -168,7 +167,6 @@
     <select
       [(ngModel)]="items[i].jugadorId"
       [disabled]="isDisabled"
-      (ngModelChange)="updateItems()"
       class="form-select mr-2"
       >
       <option *ngFor="let player of players" [value]="player.id">{{ player.name }}</option>
