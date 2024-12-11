@@ -25,6 +25,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   @Input() partido!: VoleyMatchDTO
   @Input() campeonatoId!: number
   @Input() EquiposEliminatorias: any[] = []
+  @Input() faseInicial: string = ""
 
   @Output() onEliminar = new Subject<void>()
   @Output() onGuardar = new Subject<void>()
@@ -484,5 +485,14 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   ngOnDestroy(): void {
     this.destroy$.next()
     this.destroy$.complete()
+  }
+  getFaseValue(phase: string): number {
+    switch (phase) {
+      case 'Octavos': return this.gs.Fase.OCTAVOS;
+      case 'Cuartos': return this.gs.Fase.CUARTOS;
+      case 'Semifinal': return this.gs.Fase.SEMIFINAL;
+      case 'Final': return this.gs.Fase.FINAL;
+      default: return -1; // O algún valor por defecto
+    }
   }
 }
