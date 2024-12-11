@@ -90,7 +90,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
   async ngOnInit() {
     console.log("editar-resultado.ngOnInit()")
     this.fase = this.gs.partidoFutbolDTO.fase;
-    console.log(this.faseInicial)
+    //console.log(this.faseInicial)
     if (this.fase !== 1) {
       this.allTeams = this.EquiposEliminatorias.map((equipo) => ({
         id: equipo.id,
@@ -105,7 +105,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     this.inicializarEliminarDetalles();
     this.loadPartido(this.gs.partidoId);
 
-    console.log(this.allTeams);
+    //console.log(this.allTeams);
     if (this.selectedTeam1 !== undefined && this.selectedTeam2 !== undefined) {
       this.filteredTeams1 = this.allTeams.filter(team => team.id! !== this.selectedTeam2);
       this.filteredTeams2 = this.allTeams.filter(team => team.id! !== this.selectedTeam1);
@@ -173,7 +173,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
       (response1) => {
         if (response1) {
           console.log("Respuesta del equipo 1:", response1);
-          this.mapResponseToTeam(response1, this.equipo1);
+          this.mapResponseToTeam(response1, this.equipo1, this.equipo1Id);
           this.marcador.equipo1 = this.equipo1.goles.length;
         } else {
           console.error(
@@ -191,7 +191,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
       (response2) => {
         if (response2) {
           console.log("Respuesta del equipo 2:", response2);
-          this.mapResponseToTeam(response2, this.equipo2);
+          this.mapResponseToTeam(response2, this.equipo2, this.equipo2Id);
           this.marcador.equipo2 = this.equipo2.goles.length;
         } else {
           console.error(
@@ -270,7 +270,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     console.log("Partido inicializado sin equipos.");
   }
 
-  mapResponseToTeam(response: any, equipo: any) {
+  mapResponseToTeam(response: any, equipo: any, equipoId: number) {
     equipo.goles = response.goles || [];
 
     equipo.tarjetas = [
@@ -286,16 +286,19 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     equipo.asistencias = response.jugadasPartido || [];
     equipo.nombre = response.nombre || equipo.nombre;
 
-    console.log("mapResponseToTeam() allplayers", this.allPlayers)
+    //console.log("mapResponseToTeam() jugadoresEnCampeonato", equipoId, this.gs.jugadoresEnCampeonato.get(equipoId))
     equipo.alineacion.forEach((element: any) => {
-      const jugador = this.allPlayers.find(
-        (jugador) => jugador.id === element.jugadorId
+      const jugador = this.gs.jugadoresEnCampeonato.get(equipoId)?.find(
+        (jugador) => jugador.id == element.jugadorId
       );
+      //console.log("mapResponseToTeam() jugador", equipoId, jugador)
       if (jugador) {
         element.codCIP = jugador.codCIP;
         element.nombre = jugador.name;
       }
     });
+
+    //console.log("mapResponseToTeam() equipo.alineacion", equipo.alineacion)
   }
 
   incrementScore(equipo: "equipo1" | "equipo2") {

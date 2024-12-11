@@ -46,18 +46,18 @@ export class EditableBoxComponent implements OnInit, OnChanges, OnDestroy {
       this.equipoId = changes["equipoId"].currentValue
       if (this.tipoEditable == this.tipoEditableBox.ALINEACION)
         this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId)!
-      console.log("ngOnChanges equipoId", this.equipoId)
-      console.log("ngOnChanges players", this.players)
+      //console.log("ngOnChanges equipoId", this.equipoId)
+      //console.log("ngOnChanges players", this.players)
     }
 
     if (changes["items"]){
       this.items = changes["items"].currentValue
-      console.log("ngOnChanges items", this.items)
+      //console.log("ngOnChanges items", this.items)
     }
   }
 
   ngOnInit() {
-    console.log(`ngOnInit()-${this.title}`, this.items)
+    //console.log(`ngOnInit()-${this.title}`, this.items)
 
     if (this.tipoEditable != this.tipoEditableBox.ALINEACION)
       this.subscribeJugadoresEnAlineacion()
@@ -74,9 +74,10 @@ export class EditableBoxComponent implements OnInit, OnChanges, OnDestroy {
       enContra: this.golContra
     })
     
-    this.cambiaPuntaje ? this.onCambiarPuntaje.emit(this.equipoId) :
+    if (this.cambiaPuntaje)
+      this.onCambiarPuntaje.emit(this.equipoId)
 
-    console.log("items", this.items)
+    //console.log("items", this.items)
 
     //this.updateItems();
   }
@@ -85,7 +86,7 @@ export class EditableBoxComponent implements OnInit, OnChanges, OnDestroy {
     this.itemsEliminar.push(this.items[index])
     this.items.splice(index, 1);
     this.updateItems();
-    console.log(`items eliminados`, this.itemsEliminar)
+    //console.log(`items eliminados`, this.itemsEliminar)
   }
 
   updateItems() {
