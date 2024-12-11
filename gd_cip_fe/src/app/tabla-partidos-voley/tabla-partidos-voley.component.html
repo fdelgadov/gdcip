@@ -304,7 +304,8 @@
       <div class="modal-content">
         <div class="modal-body">
           <app-editar-resultado-voley [partido]="selectedMatch" [campeonatoId]="campeonato.id"
-            (onEliminar)="handleEliminarPartido()" (onGuardar)="handleGuardarPartido()" />
+            (onEliminar)="handleEliminarPartido()" (onGuardar)="handleGuardarPartido()"
+            [EquiposEliminatorias]="equiposClasificados" [faseInicial]="this.eliminatoriaPhases[0]" />
         </div>
       </div>
     </div>

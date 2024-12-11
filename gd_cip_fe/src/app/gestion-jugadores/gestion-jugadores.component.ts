@@ -366,9 +366,10 @@ processExcelDataInChunks(rows: any[][]): void {
   savePlayer(): void {
     const newPlayer = this.playerForm.value;
 
-    // Verifica si el codCIP ya existe
-    const existingPlayer = this.players.find(player => player.codCIP === newPlayer.codCIP);
-
+    // Verifica si el codCIP ya existe en otro jugador (excepto el que se está editando)
+  const existingPlayer = this.players.find(player =>
+    player.codCIP === newPlayer.codCIP && player.id !== this.currentPlayerId
+  );
     if (existingPlayer) {
       // Muestra un mensaje de error
       this.showDuplicatePlayerError(existingPlayer);
