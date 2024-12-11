@@ -54,12 +54,36 @@ export class VOctavosComponent {
     }
   
     //Determinar si un equipo ganó  es mas css
-    isWinner(partido: any, equipo: number): boolean {
-      if (equipo === 1) {
-        return partido.marcadorEquipo1 > partido.marcadorEquipo2;
-      } else if (equipo === 2) {
-        return partido.marcadorEquipo2 > partido.marcadorEquipo1;
-      }
-      return false;
+    //Determinar si un equipo ganó  es mas css
+  isWinner(partido: any, equipo: number): boolean {
+    if (equipo === 1) {
+      return this.calculateSetsWon(partido).equipo1> this.calculateSetsWon(partido).equipo2;
+    } else if (equipo === 2) {
+      return this.calculateSetsWon(partido).equipo2 > this.calculateSetsWon(partido).equipo1;
     }
+    return false;
+  }
+
+
+  calculateSetsWon(partido: any): { equipo1: number; equipo2: number } {
+    const resultados = [
+      [partido.puntaje11, partido.puntaje12],
+      [partido.puntaje21, partido.puntaje22],
+      [partido.puntaje31, partido.puntaje32],
+      [partido.puntaje41, partido.puntaje42],
+      [partido.puntaje51, partido.puntaje52],
+    ];
+
+    let setsEquipo1 = 0;
+    let setsEquipo2 = 0;
+
+    resultados.forEach(([p1, p2]) => {
+      if (p1 !== null && p2 !== null) {
+        if (p1 > p2) setsEquipo1++;
+        else if (p2 > p1) setsEquipo2++;
+      }
+    });
+
+    return { equipo1: setsEquipo1, equipo2: setsEquipo2 };
+  }
   }
