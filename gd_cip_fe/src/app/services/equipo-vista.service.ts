@@ -32,6 +32,7 @@ interface ClasificacionData {
 }
 
 export interface Gol {
+  puntos: number;
   id: number;
   jugadorId: number;
   asistenciaId: number;
@@ -125,6 +126,12 @@ export interface Jugador {
 
 
 export interface Partido {
+  goles: any;
+  jugadasPartido: any;
+  tarjetasAmarillas: any;
+  tarjetasRojas: any;
+  tarjetasAzules: any;
+  faltas: any;
   faseId: number;
   equipo1: Equipo;
   equipo2: Equipo;
