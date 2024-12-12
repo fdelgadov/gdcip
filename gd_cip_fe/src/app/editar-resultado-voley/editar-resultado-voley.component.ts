@@ -81,6 +81,9 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   puntosSet1 = [0, 0, 0, 0, 0]
   puntosSet2 = [0, 0, 0, 0, 0]
 
+  //Agregar para almacenar la fase de cada partido y eliminar el warning
+  fase: number = 0
+
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
@@ -170,6 +173,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.gs.updateEquipo2Id(this.partido.equipo2Id)
 
     this.selectedStatus = this.partido.estado
+
+    this.fase = this.partido.fase
 
     //console.log("equipo1Id", this.partido.equipo1Id)
     //console.log("equipo2Id", this.partido.equipo2Id)
