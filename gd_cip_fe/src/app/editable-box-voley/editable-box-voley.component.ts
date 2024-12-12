@@ -38,7 +38,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    console.log("EditableBoxVoleyComponent.ngOnInit()", this.items)
+    //console.log("EditableBoxVoleyComponent.ngOnInit()", this.items)
 
     //Cargar ID partido
     this.gs.partidoVoleyId$
@@ -68,12 +68,12 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['items']){
       this.items = changes['items'].currentValue || []
-      console.log("ngOnChanges", this.items)
+      //console.log("ngOnChanges", this.items)
     }
   }
 
   ngOnDestroy(): void {
-    console.log("EditableBoxComponent.onDestroy()")
+    //console.log("EditableBoxComponent.onDestroy()")
     this.destroy$.next()
     this.destroy$.complete()
   }
@@ -83,7 +83,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     .pipe(takeUntil(this.destroy$))
     .subscribe(data => {
       this.equipoId = data
-      console.log("equipoId$", this.equipoId)
+      //console.log("equipoId$", this.equipoId)
 
       //Cargar jugadores en campeonato
       //console.log("jugadoresEnCampeonato", this.gs.jugadoresEnCampeonato)
@@ -170,7 +170,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       set: this.setSeleccionado
     })
 
-    console.log("addItem()", this.items)
+    //console.log("addItem()", this.items)
   }
 
   removeItem(index: number) {
@@ -179,7 +179,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       for (let i=0; i<jugadoresEnAlineacion.length; i++){
         if (this.items[index].jugadorEntraId == jugadoresEnAlineacion[i].id){
           jugadoresEnAlineacion.splice(i, 1)
-          console.log("removeItem.SUSTITUCION" ,jugadoresEnAlineacion)
+          //console.log("removeItem.SUSTITUCION" ,jugadoresEnAlineacion)
           break
         }
       }

@@ -21,6 +21,7 @@ interface DetallesPorSet {
   styleUrls: ['./editar-resultado-voley.component.css']
 })
 export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestroy {
+  TAG = "EditarResultadoVoleyComponent"
 
   @Input() partido!: VoleyMatchDTO
   @Input() campeonatoId!: number
@@ -88,7 +89,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   ) { }
 
   ngOnInit() {
-    console.log("ngOnInit()");
+    console.log(this.TAG, "ngOnInit()");
     this.inicializarEliminarDetalles()
     this.loadEquiposEnCampeonato()
     this.seleccionarSet(0)
@@ -101,20 +102,20 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       if (this.partido) {
         this.gs.updatePartidoVoleyId(this.partido.id)
         this.reloadPartidoData()
-        console.log(this.allTeams)
-        console.log(this.EquiposEliminatorias)
+        //console.log(this.allTeams)
+        //console.log(this.EquiposEliminatorias)
       }
       if (this.partido.fase !== 1) {
         const eliminatoriasIds = new Set(this.EquiposEliminatorias.map(equipo => equipo.id));
-        console.log("Partidos seleccionados", this.selectedTeam1, this.selectedTeam2)
-        console.log("IDS DE EQUIPOS", eliminatoriasIds)
+        //console.log("Partidos seleccionados", this.selectedTeam1, this.selectedTeam2)
+        //console.log("IDS DE EQUIPOS", eliminatoriasIds)
         this.gs.equiposEnCampeonato$
           .pipe(take(1))
           .subscribe((data: Equipo[]) => {
             this.allTeams = data.filter(equipo => eliminatoriasIds.has(equipo.id));
-            console.log("equipos-en-campeonato", this.allTeams)
+            //console.log("equipos-en-campeonato", this.allTeams)
           })
-        console.log(this.allTeams)
+        //console.log(this.allTeams)
         await this.filtrarEquiposPorFase();
       }
     }
@@ -125,7 +126,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   }
 
   onSetsChange() {
-    console.log(`Número de sets actualizado a: ${this.numeroDeSets}`);
+    //console.log(`Número de sets actualizado a: ${this.numeroDeSets}`);
   }
 
   loadEquiposEnCampeonato() {
@@ -133,7 +134,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       .pipe(take(1))
       .subscribe((data: Equipo[]) => {
         this.allTeams = data
-        console.log("equipos-en-campeonato", this.allTeams)
+        //console.log("equipos-en-campeonato", this.allTeams)
       })
   }
   private filtrarEquiposPorFase(): Promise<void> {
@@ -147,9 +148,9 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
           if (partido.equipo2Id) equiposEnUso.add(partido.equipo2Id);
         });
 
-        console.log("Equipos en uso:", equiposEnUso);
+        //console.log("Equipos en uso:", equiposEnUso);
         this.allTeams = this.allTeams.filter((equipo) => !equiposEnUso.has(equipo.id));
-        console.log(this.allTeams);
+        //console.log(this.allTeams);
         resolve(); // Notificar que la operación ha terminado
       });
     });
@@ -157,7 +158,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
   //CARGA LA INFORMACION ASOCIADA AL PARTIDO
   reloadPartidoData() {
-    console.log("editar resultado partido", this.partido)
+    //console.log("editar resultado partido", this.partido)
     if (!this.partido)
       return
     this.numeroDeSets = this.partido.numeroSets
@@ -169,8 +170,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
     this.selectedStatus = this.partido.estado
 
-    console.log("equipo1Id", this.partido.equipo1Id)
-    console.log("equipo2Id", this.partido.equipo2Id)
+    //console.log("equipo1Id", this.partido.equipo1Id)
+    //console.log("equipo2Id", this.partido.equipo2Id)
     this.loadPartidoDetalle()
   }
 
@@ -187,7 +188,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
         jugadorEnAlineacion.push(player)
     })
 
-    console.log("jugadoresEnAlineacion", jugadorEnAlineacion)
+    //console.log("jugadoresEnAlineacion", jugadorEnAlineacion)
 
     return jugadorEnAlineacion
   }
@@ -204,8 +205,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
 
         this.setPuntajes()
 
-        console.log("equipo1Detalle", this.equipo1)
-        console.log("equipo2Detalle", this.equipo2)
+        //console.log("equipo1Detalle", this.equipo1)
+        //console.log("equipo2Detalle", this.equipo2)
 
         //Si el partido no esta preparacion, es necesario filtrar por alineacion
         this.updateAlineaciones()
@@ -245,7 +246,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.selectedTeam1 = undefined;
     this.selectedTeam2 = undefined;
 
-    console.log("Partido inicializado sin equipos.");
+    //console.log("Partido inicializado sin equipos.");
   }
 
   mapResponseToTeam(response: any, detallesPorSet: DetallesPorSet) {
@@ -370,7 +371,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   onSetSeleccionado(idx: number, numeroEquipo: number) {
     this.gs.updateSetSeleccionado(idx + 1)
     this.seleccionarSet(idx)
-    console.log("set seleccionado", idx, numeroEquipo)
+    //console.log("set seleccionado", idx, numeroEquipo)
 
     this.equipo1.puntos = this.detallesPorSet1.puntosPorSet[idx]
     this.equipo2.puntos = this.detallesPorSet2.puntosPorSet[idx]
@@ -421,7 +422,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.partidoVoleyService.save(partido)
       .pipe(take(1))
       .subscribe(data => {
-        console.log("partido guardado", data)
+        //console.log("partido guardado", data)
 
         this.onGuardar.next()
         this.inicializarPartidoVacio()
@@ -436,7 +437,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     this.partidoVoleyService.savePartidoDetalle(detalle)
       .pipe(take(1))
       .subscribe(data => {
-        console.log("detalle guardado", data)
+        //console.log("detalle guardado", data)
       })
 
     const detalleEliminar: VoleyMatchDetail = {
