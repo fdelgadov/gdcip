@@ -32,10 +32,12 @@
           </select>
           <input *ngIf="phase === 'grupos'" type="date" class="form-control me-2" [(ngModel)]="selectedDate"
             (change)="onDateChange($event)" [disabled]="eliminatoriasCreated === true" />
-          <button *ngIf="phase === 'grupos' && matchDates.length > 0" class="btn btn-danger me-2"
-            (click)="removeFecha(selectedDate)" [hidden]="eliminatoriasCreated === true">
-            <i class="bi bi-dash"></i>
-          </button>
+          <ng-container *appHasRole="'Administrador'">
+            <button *ngIf="phase === 'grupos' && matchDates.length > 0" class="btn btn-danger me-2"
+              (click)="removeFecha(selectedDate)" [hidden]="eliminatoriasCreated === true">
+              <i class="bi bi-dash"></i>
+            </button>
+          </ng-container>
           <app-confirmation-popup #confirmationPopup
             [message]="'¿Estás seguro de eliminar la fecha y todos sus partidos?'"
             (confirmAction)="handleConfirmDelete()" (cancelAction)="handleCancelDelete()">
@@ -45,11 +47,12 @@
       </div>
     </div>
   </div>
-
-  <button *ngIf="(selectedDate && phase === 'grupos') && eliminatoriasCreated === false"
-    class="btn btn-success w-100 mb-2" (click)="addMatch(1)">
-    AGREGAR PARTIDO
-  </button>
+  <ng-container *appHasRole="'Administrador'">
+    <button *ngIf="(selectedDate && phase === 'grupos') && eliminatoriasCreated === false"
+      class="btn btn-success w-100 mb-2" (click)="addMatch(1)">
+      AGREGAR PARTIDO
+    </button>
+  </ng-container>
   <div *ngIf="matchDates.length === 0 && eliminatoriasCreated === false" class="no-matches">No hay partidos</div>
 
   <div *ngFor="let date of matchDates">
