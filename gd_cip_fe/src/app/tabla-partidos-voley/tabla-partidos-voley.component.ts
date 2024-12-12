@@ -711,4 +711,18 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       .catch((err) => console.error("Error al actualizar:", err));
     this.loadMatches()
   }
+
+  getMatchBackgroundColor(match: any, index: number): any {
+    const baseColor = 'white'; // You can set a default background color here
+    const partidosFinal = this.eliminatoriaDates.filter((date) => date.partidos.some((p) => p.fase === 2))[0];
+    if (match.fase === 2 && match === partidosFinal.partidos[0]) {
+      const style = {
+        'background-color': '#ddffdb',
+        'color': 'black',
+        'border-radius': '10px',
+      }
+      return style; // Replace with your desired highlight color
+    }
+    return { 'background-color': baseColor };
+  }
 }
