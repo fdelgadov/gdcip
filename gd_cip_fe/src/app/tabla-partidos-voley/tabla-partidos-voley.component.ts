@@ -8,6 +8,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
 import { PartidosVolleyService, VoleyMatchDTO } from '../services/partidos-volley.service';
+import { Auth0Service } from '../auth0.service';
 
 declare var bootstrap: any
 
@@ -23,6 +24,8 @@ interface VoleyMatchDate {
 })
 export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   @Input() campeonato!: Campeonato
+
+  esAdministrador: boolean = false;
 
   matchDates: VoleyMatchDate[] = [];
   eliminatoriaDates: VoleyMatchDate[] = [];
@@ -56,10 +59,14 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
   constructor(
     private gs: GlobalService,
+    private authService: Auth0Service,
     private pvs: PartidosVolleyService,
   ) { }
 
   ngOnInit(): void {
+    this.authService.getCurrentUserRole().subscribe((rol) => {
+      this.esAdministrador = rol === 'Administrador';
+    });
     console.log("Campeonato", this.campeonato)
     this.loadMatches();
 
@@ -111,9 +118,14 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
         this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
 
+        //Descomentar para que una vez se tenga partidos en eliminatorias no se puedan editar la fase de grupos
+        /* if (this.eliminatoriaDates.length > 0) {
+          this.eliminatoriasCreated = true;
+        } */
+
         if (!this.selectedDate && this.matchDates.length > 0) {
           this.selectedDate = this.matchDates[0].fecha;
-        } else moment().format('YYYY-MM-DD')
+        } else this.selectedDate = moment().format('YYYY-MM-DD')
 
         if (!this.selectedEliminatoriaPhase && this.eliminatoriaPhases.length > 0) {
           this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
@@ -177,6 +189,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     }, {});
     return Object.values(grouped);
   }
+
   async initializeEliminatorias(): Promise<void> {
     const totalEquipos = this.equiposClasificados.length;
 
@@ -200,7 +213,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
         console.error('Error: campeonato o campeonato.id no está definido');
         return;
       }
-      existingMatchesBackend = await this.pvs.findByCampeonatoId(this.campeonato.id).toPromise();
+      existingMatchesBackend = await lastValueFrom(this.pvs.findByCampeonatoId(this.campeonato.id));
     } catch (error) {
       console.error('Error al obtener los partidos existentes:', error);
       return;
@@ -235,10 +248,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       if (a === 'Semifinal' && b === 'Final') return -1;
       return 1;
     });
-
-    console.log('FASEEEEEE:', this.eliminatoriaPhases[0]);
-    console.log('Partidos de grupos:', this.matchDates);
-    console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
 
     //Asegura el envio de la lista de partidos
     this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
@@ -484,7 +493,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       this.phaseChanged.show();
       return;
     }
-    if (this.eliminatoriasCreated === false) {
+    if (this.eliminatoriasCreated === false && this.esAdministrador === true && this.eliminatoriaDates.length === 0) {
       this.phaseChange.show();
     } else {
       this.handleConfirmarFinalizacion();
@@ -494,9 +503,8 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
   // Método de confirmación del popup para finalizar fase
   handleConfirmarFinalizacion(): void {
     this.phase = 'eliminatorias';
-    this.selectedEliminatoriaPhase = 'Octavos';
 
-    if (this.eliminatoriasCreated === false) {
+    if (this.eliminatoriasCreated === false && this.eliminatoriaDates.length === 0) {
       this.phaseChanged.message = 'Fase Eliminatorias Creada';
       this.phaseChanged.type = 'success';
       this.phaseChanged.show();

@@ -9,7 +9,8 @@
           Grupos
         </button>
 
-        <button *ngIf="phase === 'grupos'" class="btn btn-success" (click)="finalizarFase()">
+        <button *ngIf="phase === 'grupos'" class="btn btn-success" (click)="finalizarFase()"
+          [disabled]="eliminatoriaDates.length === 0 && !esAdministrador ">
           Eliminatorias
         </button>
       </div>

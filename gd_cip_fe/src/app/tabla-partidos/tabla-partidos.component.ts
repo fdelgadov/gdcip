@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import * as moment from 'moment';
 import { lastValueFrom, Subject, take } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { Auth0Service } from '../auth0.service';
 import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
@@ -27,6 +28,7 @@ export class TablaPartidosComponent implements OnInit {
   @Input() campeonato!: Campeonato
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
+  esAdministrador: boolean = false;
 
   matchDates: MatchDate[] = [];
   eliminatoriaDates: MatchDate[] = [];
@@ -59,10 +61,14 @@ export class TablaPartidosComponent implements OnInit {
 
   constructor(
     private partidosService: PartidosService,
+    private authService: Auth0Service,
     private gs: GlobalService,
   ) { }
 
   ngOnInit(): void {
+    this.authService.getCurrentUserRole().subscribe((rol) => {
+      this.esAdministrador = rol === 'Administrador';
+    });
     this.loadMatches();
 
     // Escuchar las actualizaciones emitidas desde el GlobalService
@@ -109,11 +115,14 @@ export class TablaPartidosComponent implements OnInit {
         //Actualiza la informacion de partidos en el arbol
         this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
 
-        this.gs.updateEliminatoriaDates(this.eliminatoriaDates)
+        //Descomentar para que una vez se tenga partidos en eliminatorias no se puedan editar la fase de grupos
+        /* if (this.eliminatoriaDates.length > 0) {
+          this.eliminatoriasCreated = true;
+        } */
 
         if (!this.selectedDate && this.matchDates.length > 0) {
           this.selectedDate = this.matchDates[0].fecha;
-        } else moment().format('YYYY-MM-DD')
+        } else this.selectedDate = moment().format('YYYY-MM-DD')
 
         if (!this.selectedEliminatoriaPhase && this.eliminatoriaPhases.length > 0) {
           this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
@@ -179,7 +188,7 @@ export class TablaPartidosComponent implements OnInit {
         console.error('Error: campeonato o campeonato.id no está definido');
         return;
       }
-      existingMatchesBackend = await this.partidosService.getPartidosByCampeonato(this.campeonato.id).toPromise();
+      existingMatchesBackend = await lastValueFrom(this.partidosService.getPartidosByCampeonato(this.campeonato.id));
     } catch (error) {
       console.error('Error al obtener los partidos existentes:', error);
       return;
@@ -445,7 +454,7 @@ export class TablaPartidosComponent implements OnInit {
       this.phaseChanged.show();
       return;
     }
-    if (this.eliminatoriasCreated === false) {
+    if (this.eliminatoriasCreated === false && this.esAdministrador === true && this.eliminatoriaDates.length === 0) {
       this.phaseChange.show();
     } else {
       this.handleConfirmarFinalizacion();
@@ -455,7 +464,7 @@ export class TablaPartidosComponent implements OnInit {
   // Método de confirmación del popup para finalizar fase
   handleConfirmarFinalizacion(): void {
     this.phase = 'eliminatorias';
-    if (this.eliminatoriasCreated === false) {
+    if (this.eliminatoriasCreated === false && this.eliminatoriaDates.length === 0) {
       this.phaseChanged.message = 'Fase Eliminatorias Creada';
       this.phaseChanged.type = 'success';
       this.phaseChanged.show();
@@ -471,7 +480,6 @@ export class TablaPartidosComponent implements OnInit {
         this.initializeEliminatorias();
       }
     });
-
   }
 
   // Método para regresar a la fase de grupos
