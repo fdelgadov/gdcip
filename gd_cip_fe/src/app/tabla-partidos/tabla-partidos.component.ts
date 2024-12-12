@@ -106,6 +106,8 @@ export class TablaPartidosComponent implements OnInit {
         this.eliminatoriaDates = this.groupMatchesByDate(
           processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
         );
+        //Actualiza la informacion de partidos en el arbol
+        this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
 
         if (!this.selectedDate && this.matchDates.length > 0) {
           this.selectedDate = this.matchDates[0].fecha;
@@ -200,8 +202,6 @@ export class TablaPartidosComponent implements OnInit {
       faseInicial--;
     }
 
-    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
-
     this.eliminatoriaPhases.sort((a, b) => {
       if (a === 'Octavos') return -1;
       if (a === 'Cuartos' && b === 'Semifinal') return -1;
@@ -210,14 +210,15 @@ export class TablaPartidosComponent implements OnInit {
       return 1;
     });
 
-    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
-
     this.selectedEliminatoriaPhase = this.selectedEliminatoriaPhase || this.eliminatoriaPhases[0]
     console.log('FASE SELECCIONADA:', this.selectedEliminatoriaPhase);
     this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     this.eliminatoriaPhaseSelectedDate = this.eliminatoriaDates.filter((date) =>
       date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
     );
+
+    //Permite listar los equipos correspondientes dentro del arbol
+    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
   }
 
   private getFaseName(phase: number): string {
