@@ -24,22 +24,22 @@
                 <div>
                   <img 
                     class="team-logo" 
-                    src="assets/team1-icon.png"
-                    srcset="assets/team1-icon.png"
+                    src="assets/team1-icon-voley.png"
+                    srcset="assets/team1-icon-voley.png"
                   />
                   <span>{{ getEquipoNombre(partido.equipo1Id) }}</span>
-                  <span class="score">{{ partido.marcadorEquipo1 }}</span>
+                  <span class="score">{{ calculateSetsWon(partido).equipo1 }}</span>
                 </div>
               </li>
               <li class="team team-bottom" [class.winner]="isWinner(partido, 2)" [title]="getEquipoNombre(partido.equipo2Id)">
                 <div>
                   <img 
                     class="team-logo" 
-                    src="assets/team1-icon.png"
-                    srcset="assets/team1-icon.png"
+                    src="assets/team1-icon-voley.png"
+                    srcset="assets/team1-icon-voley.png"
                   />
                   <span>{{ getEquipoNombre(partido.equipo2Id) }}</span>
-                  <span class="score">{{ partido.marcadorEquipo2 }}</span>
+                  <span class="score">{{ calculateSetsWon(partido).equipo2 }}</span>
                 </div>
               </li>
             </ul>
@@ -53,22 +53,22 @@
               <div>
                 <img 
                   class="team-logo" 
-                  src="assets/team1-icon.png"
-                  srcset="assets/team1-icon.png"
+                  src="assets/team1-icon-voley.png"
+                  srcset="assets/team1-icon-voley.png"
                 />
                 <span>{{ getEquipoNombre(partido.equipo1Id) }}</span>
-                <span class="score">{{ partido.marcadorEquipo1 }}</span>
+                <span class="score">{{ calculateSetsWon(partido).equipo1 }}</span>
               </div>
             </li>
             <li class="team team-bottom" [class.winner]="isWinner(partido, 2)" [title]="getEquipoNombre(partido.equipo2Id)">
               <div>
                 <img 
                   class="team-logo" 
-                  src="assets/team1-icon.png"
-                  srcset="assets/team1-icon.png"
+                  src="assets/team1-icon-voley.png"
+                  srcset="assets/team1-icon-voley.png"
                 />
                 <span>{{ getEquipoNombre(partido.equipo2Id) }}</span>
-                <span class="score">{{ partido.marcadorEquipo2 }}</span>
+                <span class="score">{{ calculateSetsWon(partido).equipo2 }}</span>
               </div>
             </li>
           </ul>
@@ -83,22 +83,22 @@
                 <div>
                   <img 
                     class="team-logo" 
-                    src="assets/team1-icon.png"
-                    srcset="assets/team1-icon.png"
+                    src="assets/team1-icon-voley.png"
+                    srcset="assets/team1-icon-voley.png"
                   />
                   <span>{{ getEquipoNombre(partido.equipo1Id) }}</span>
-                  <span class="score">{{ partido.marcadorEquipo1 }}</span>
+                  <span class="score">{{ calculateSetsWon(partido).equipo1 }}</span>
                 </div>
               </li>
               <li class="team team-bottom winner " [class.winner]="isWinner(partido, 2)" [title]="getEquipoNombre(partido.equipo2Id)">
                 <div>
                   <img 
                     class="team-logo" 
-                    src="assets/team1-icon.png"
-                    srcset="assets/team1-icon.png"
+                    src="assets/team1-icon-voley.png"
+                    srcset="assets/team1-icon-voley.png"
                   />
                   <span>{{ getEquipoNombre(partido.equipo2Id) }}</span>
-                  <span class="score">{{ partido.marcadorEquipo2 }}</span>
+                  <span class="score">{{ calculateSetsWon(partido).equipo2 }}</span>
                 </div>
               </li>
             </ul>
@@ -111,22 +111,22 @@
                 <div>
                   <img 
                     class="team-logo" 
-                    src="assets/team1-icon.png"
-                    srcset="assets/team1-icon.png"
+                    src="assets/team1-icon-voley.png"
+                    srcset="assets/team1-icon-voley.png"
                   />
                   <span>{{ getEquipoNombre(partido.equipo1Id) }}</span>
-                  <span class="score">{{ partido.marcadorEquipo1 }}</span>
+                  <span class="score">{{ calculateSetsWon(partido).equipo1 }}</span>
                 </div>
               </li>
               <li class="team team-bottom" [class.winner]="isWinner(partido, 2)" [title]="getEquipoNombre(partido.equipo2Id)">
                 <div>
                   <img 
                     class="team-logo" 
-                    src="assets/team1-icon.png"
-                    srcset="assets/team1-icon.png"
+                    src="assets/team1-icon-voley.png"
+                    srcset="assets/team1-icon-voley.png"
                   />
                   <span>{{ getEquipoNombre(partido.equipo2Id) }}</span>
-                  <span class="score">{{ partido.marcadorEquipo2 }}</span>
+                  <span class="score">{{ calculateSetsWon(partido).equipo2 }}</span>
                 </div>
               </li>
             </ul>

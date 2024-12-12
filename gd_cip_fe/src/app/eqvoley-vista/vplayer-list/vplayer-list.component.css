@@ -55,6 +55,7 @@ button {
   }
   .player-name{
     margin-top: 10px;
+    white-space: nowrap;
   }
   
   .player-number{

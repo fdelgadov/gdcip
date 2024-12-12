@@ -54,6 +54,7 @@ td:nth-child(1) {
 }
 .player-name{
   margin-top: 10px;
+  white-space: nowrap;
 }
 
 .player-number{

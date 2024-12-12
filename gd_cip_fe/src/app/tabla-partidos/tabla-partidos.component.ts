@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import * as moment from 'moment';
 import { lastValueFrom, Subject, take } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { Auth0Service } from '../auth0.service';
 import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
@@ -27,6 +28,7 @@ export class TablaPartidosComponent implements OnInit {
   @Input() campeonato!: Campeonato
   @Output() onVistaPartidoOpen = new EventEmitter<void>();
 
+  esAdministrador: boolean = false;
 
   matchDates: MatchDate[] = [];
   eliminatoriaDates: MatchDate[] = [];
@@ -34,7 +36,7 @@ export class TablaPartidosComponent implements OnInit {
   matches: PartidoDTO[] = [];
 
   equiposMap: Map<number, Equipo> = new Map();
-  selectedDate: string | null = moment().format('YYYY-MM-DD');
+  selectedDate: string | null = null;
   phase: 'grupos' | 'eliminatorias' = 'grupos';
   eliminatoriaPhases: string[] = [];
   isEliminatorias: boolean = false;
@@ -59,10 +61,14 @@ export class TablaPartidosComponent implements OnInit {
 
   constructor(
     private partidosService: PartidosService,
+    private authService: Auth0Service,
     private gs: GlobalService,
   ) { }
 
   ngOnInit(): void {
+    this.authService.getCurrentUserRole().subscribe((rol) => {
+      this.esAdministrador = rol === 'Administrador';
+    });
     this.loadMatches();
 
     // Escuchar las actualizaciones emitidas desde el GlobalService
@@ -92,14 +98,13 @@ export class TablaPartidosComponent implements OnInit {
           grupo: match.grupo || '',
         }));
 
-        /* this.gs.partidosSubject$
+        this.gs.partidosSubject$
           .pipe(takeUntil(this.destroy$))
           .subscribe(data => {
             this.matches = data;
-          }); */
+          });
 
         console.log("Partidos:", this.gs.partidosSubject$);
-
 
         this.matchDates = this.groupMatchesByDate(
           processedData.filter((match) => match.fase === this.gs.Fase.GRUPOS)
@@ -107,32 +112,41 @@ export class TablaPartidosComponent implements OnInit {
         this.eliminatoriaDates = this.groupMatchesByDate(
           processedData.filter((match) => match.fase > this.gs.Fase.GRUPOS)
         );
-        //Servicio para actualizar los datos que recibe
+        //Actualiza la informacion de partidos en el arbol
         this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
-        // Manejar según la fase actual
-        if (this.phase === 'grupos') {
-          this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
-        } else if (this.phase === 'eliminatorias') {
-          this.eliminatoriaPhases = Array.from(
-            new Set(this.eliminatoriaDates.map((date) => this.getFaseName(date.partidos[0].fase)))
+
+        //Descomentar para que una vez se tenga partidos en eliminatorias no se puedan editar la fase de grupos
+        /* if (this.eliminatoriaDates.length > 0) {
+          this.eliminatoriasCreated = true;
+        } */
+
+        if (!this.selectedDate && this.matchDates.length > 0) {
+          this.selectedDate = this.matchDates[0].fecha;
+        } else this.selectedDate = moment().format('YYYY-MM-DD')
+
+        if (!this.selectedEliminatoriaPhase && this.eliminatoriaPhases.length > 0) {
+          this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
+        }
+
+        this.eliminatoriaPhases = Array.from(
+          new Set(this.eliminatoriaDates.map((date) => this.getFaseName(date.partidos[0].fase)))
+        );
+
+        if (this.eliminatoriaPhases.length > 0) {
+          this.eliminatoriaPhaseSelectedDate = this.eliminatoriaDates.filter((date) =>
+            date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
           );
         }
+
         this.gs.equiposEnCampeonato$.pipe(take(1)).subscribe((equipos) => {
           this.equiposMap = new Map(equipos.map((equipo) => [equipo.id, equipo]));
         });
-        this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
-
-        this.eliminatoriaPhaseSelectedDate = this.eliminatoriaDates.filter((date) =>
-          date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
-        );
       },
       (error) => {
         console.error('Error al cargar los partidos', error);
       }
     );
   }
-
-
 
   groupMatchesByDate(matches: any[]): MatchDate[] {
     const grouped = matches.reduce((acc: any, match: any) => {
@@ -174,13 +188,12 @@ export class TablaPartidosComponent implements OnInit {
         console.error('Error: campeonato o campeonato.id no está definido');
         return;
       }
-      existingMatchesBackend = await this.partidosService.getPartidosByCampeonato(this.campeonato.id).toPromise();
+      existingMatchesBackend = await lastValueFrom(this.partidosService.getPartidosByCampeonato(this.campeonato.id));
     } catch (error) {
       console.error('Error al obtener los partidos existentes:', error);
       return;
     }
 
-    // Crear partidos para cada fase desde la inicial hasta la final
     while (faseInicial >= this.gs.Fase.FINAL) {
       if (this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
         faseInicial--;
@@ -200,9 +213,6 @@ export class TablaPartidosComponent implements OnInit {
       faseInicial--;
     }
 
-    //Service para enviar los partidos de eliminatorias al componente 8vos/4tos/semi
-    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
-
     this.eliminatoriaPhases.sort((a, b) => {
       if (a === 'Octavos') return -1;
       if (a === 'Cuartos' && b === 'Semifinal') return -1;
@@ -211,19 +221,15 @@ export class TablaPartidosComponent implements OnInit {
       return 1;
     });
 
-    console.log('FASEEEEEE:', this.eliminatoriaPhases[0]);
-    console.log('Partidos de grupos:', this.matchDates);
-    console.log('Partidos de eliminatorias:', this.eliminatoriaDates);
-
-    //Asegura el envio de la lista de partidos
-    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
-
-    this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0]
+    this.selectedEliminatoriaPhase = this.selectedEliminatoriaPhase || this.eliminatoriaPhases[0]
+    console.log('FASE SELECCIONADA:', this.selectedEliminatoriaPhase);
     this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     this.eliminatoriaPhaseSelectedDate = this.eliminatoriaDates.filter((date) =>
       date.partidos.some((p) => p.fase === this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos'))
     );
 
+    //Permite listar los equipos correspondientes dentro del arbol
+    this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
   }
 
   private getFaseName(phase: number): string {
@@ -275,37 +281,53 @@ export class TablaPartidosComponent implements OnInit {
   }
 
   // Se ejecuta cuando se confirma la eliminación de una fecha
-  handleConfirmDelete(): void {
+  async handleConfirmDelete(): Promise<void> {
     if (!this.fechaSeleccionadaParaEliminar) return;
+
     const index = this.matchDates.findIndex(date => date.fecha === this.fechaSeleccionadaParaEliminar);
+
     if (index < 0) {
+      console.error('Fecha no encontrada o no hay fechas para eliminar.');
       return;
     }
+
     const partidosIds = this.matchDates[index].partidos
       .map(partido => partido.id)
       .filter(id => id !== undefined);
 
-    partidosIds.forEach(partidoId => {
-      this.partidosService.deletePartido(partidoId as number).subscribe(
-        () => {
-          this.matchDates.splice(index, 1);
-          if (this.selectedDate === this.fechaSeleccionadaParaEliminar) {
-            this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
-          }
-          this.loadMatches();
-          this.confirmation.show();
-        },
-        (error) => {
-          this.confirmation.message = 'Error al eliminar partido';
-          this.confirmation.type = 'danger';
-          this.confirmation.show();
-          console.error(`Error eliminando partido con ID ${partidoId}:`, error);
-        }
-      );
-    });
+    try {
+      // Elimina los partidos asociados a la fecha
+      for (const partidoId of partidosIds) {
+        await lastValueFrom(this.partidosService.deletePartido(partidoId as number));
+        console.log(`Partido con ID ${partidoId} eliminado.`);
+      }
 
-    this.fechaSeleccionadaParaEliminar = null;
-    this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : null;
+      // Elimina la fecha seleccionada
+      this.matchDates.splice(index, 1);
+
+      // Actualiza `selectedDate` con la primera fecha disponible
+      if (this.matchDates.length > 0) {
+        this.selectedDate = this.matchDates[0].fecha;
+      } else {
+        this.selectedDate = null;
+      }
+
+      console.log('Fechas actualizadas:', this.matchDates);
+      console.log('selectedDate actualizado:', this.selectedDate);
+
+      this.loadMatches(); // Recargar los partidos después de actualizar las fechas
+
+      this.confirmation.message = 'Fecha eliminada correctamente.';
+      this.confirmation.type = 'success';
+      this.confirmation.show();
+    } catch (error) {
+      console.error('Error al eliminar partidos:', error);
+      this.confirmation.message = 'Error al eliminar partido o fecha.';
+      this.confirmation.type = 'danger';
+      this.confirmation.show();
+    } finally {
+      this.fechaSeleccionadaParaEliminar = null;
+    }
   }
 
   // Se ejecuta si se cancela la eliminación
@@ -323,7 +345,6 @@ export class TablaPartidosComponent implements OnInit {
   // Maneja el cambio en el select y actualiza la lista de partidos
   onDateSelectChange(event: Event): void {
     const selectedPhase = (event.target as HTMLSelectElement).value;
-
     if (this.phase === 'eliminatorias') {
       this.selectedEliminatoriaPhase = selectedPhase;
       const phaseValue = this.getFaseValue(this.selectedEliminatoriaPhase || 'Octavos');
@@ -390,7 +411,6 @@ export class TablaPartidosComponent implements OnInit {
             mejorJugadorId: response.mejorJugadorId,
             mejorPorteroId: response.mejorPorteroId,
           };
-
           if (this.phase === 'eliminatorias') {
             const phaseDate = this.eliminatoriaDates.find((d) => d.fecha === this.selectedDate);
             if (phaseDate) {
@@ -412,12 +432,12 @@ export class TablaPartidosComponent implements OnInit {
           this.eliminatoriaDates = this.groupMatchesByDate(
             this.eliminatoriaDates.flatMap((date) => date.partidos).filter((match) => match.fase > this.gs.Fase.GRUPOS)
           );
-
-          resolve(); // Resuelve la promesa cuando el partido se ha agregado correctamente
+          console.log(this.selectedDate)
+          resolve();
         },
         (error) => {
           console.error('Error al agregar partido:', error);
-          reject(error); // Rechaza la promesa en caso de error
+          reject(error);
         }
       );
     });
@@ -428,14 +448,13 @@ export class TablaPartidosComponent implements OnInit {
     const partidosSinFinalizar = this.matchDates
       .flatMap(date => date.partidos)
       .filter(partido => partido.tipoResultado !== 'REALIZADO');
-
     if (partidosSinFinalizar.length > 0) {
       this.phaseChanged.message = 'Partidos Sin Finalizar';
       this.phaseChanged.type = 'warning';
       this.phaseChanged.show();
       return;
     }
-    if (this.eliminatoriasCreated === false) {
+    if (this.eliminatoriasCreated === false && this.esAdministrador === true && this.eliminatoriaDates.length === 0) {
       this.phaseChange.show();
     } else {
       this.handleConfirmarFinalizacion();
@@ -445,10 +464,7 @@ export class TablaPartidosComponent implements OnInit {
   // Método de confirmación del popup para finalizar fase
   handleConfirmarFinalizacion(): void {
     this.phase = 'eliminatorias';
-    this.selectedDate = null;
-    this.selectedEliminatoriaPhase = 'Octavos';
-
-    if (this.eliminatoriasCreated === false) {
+    if (this.eliminatoriasCreated === false && this.eliminatoriaDates.length === 0) {
       this.phaseChanged.message = 'Fase Eliminatorias Creada';
       this.phaseChanged.type = 'success';
       this.phaseChanged.show();
@@ -464,16 +480,13 @@ export class TablaPartidosComponent implements OnInit {
         this.initializeEliminatorias();
       }
     });
-
   }
 
   // Método para regresar a la fase de grupos
   regresarAFaseGrupos(): void {
     this.phase = 'grupos';
     this.isEliminatorias = false;
-    this.selectedDate = null;
     this.loadMatches();
-    this.selectedEliminatoriaPhase = null;
   }
 
   async openOptions(match: PartidoDTO): Promise<void> {
@@ -498,7 +511,6 @@ export class TablaPartidosComponent implements OnInit {
   }
 
   private async reloadMatchesAndHandleEliminatorias(): Promise<void> {
-
     if (this.phase === 'eliminatorias' && this.eliminatoriasCreated) {
       let faseInicial = this.selectedEliminatoriaPhase ? this.getFaseValue(this.selectedEliminatoriaPhase) : this.gs.Fase.FINAL;
 
@@ -529,7 +541,6 @@ export class TablaPartidosComponent implements OnInit {
       });
 
       // Reordenar y actualizar la selección de fase
-      this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
       this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
     }
     this.loadMatches();
@@ -537,6 +548,7 @@ export class TablaPartidosComponent implements OnInit {
 
   private async updateNextPhase(match: PartidoDTO): Promise<void> {
     console.log('PARTIDO OBTENIDO', match);
+    if (match.fase === 1) return;
     const partido = await lastValueFrom(this.partidosService.getPartidoById(match.id));
     match = partido;
     console.log('PARTIDO DE BACK', partido);
@@ -666,5 +678,19 @@ export class TablaPartidosComponent implements OnInit {
 
   handleGuardarExitoso(exito: boolean) {
     this.ngOnInit()
+  }
+  getMatchBackgroundColor(match: any, index: number): any {
+    const baseColor = 'white'; // You can set a default background color here
+    const partidosFinal = this.eliminatoriaDates.filter((date) => date.partidos.some((p) => p.fase === 2))[0];
+    if (match.fase === 2 && match === partidosFinal.partidos[0]) {
+      const style = {
+        'background-color': '#ddffdb',
+        'font-weight': 'bold',
+        'color': 'black',
+        'border-radius': '10px',
+      }
+      return style; // Replace with your desired highlight color
+    }
+    return { 'background-color': baseColor };
   }
 }

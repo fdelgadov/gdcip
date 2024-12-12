@@ -9,7 +9,8 @@
           Grupos
         </button>
 
-        <button *ngIf="phase === 'grupos'" class="btn btn-success" (click)="finalizarFase()">
+        <button *ngIf="phase === 'grupos'" class="btn btn-success" (click)="finalizarFase()"
+          [disabled]="eliminatoriaDates.length === 0 && !esAdministrador ">
           Eliminatorias
         </button>
       </div>
@@ -24,8 +25,9 @@
         <div class="dropdowns d-flex">
           <!-- Selección de fecha -->
           <select *ngIf="phase === 'grupos'" class="form-select me-2" [(ngModel)]="selectedDate"
-            (change)="onDateSelectChange($event)">
-            <option *ngFor="let date of matchDates; let i = index" [value]="date.fecha">
+            (change)="onDateChange($event)">
+            <option *ngFor="let date of matchDates; let i = index" [value]="date.fecha"
+              [selected]="date.fecha === (selectedDate || date.fecha || '')">
               {{ i + 1 }}° fecha
             </option>
           </select>
@@ -38,10 +40,12 @@
             (change)="onDateChange($event)" [disabled]="eliminatoriasCreated === true" />
 
           <!-- Botón para eliminar fecha -->
-          <button *ngIf="phase === 'grupos' && matchDates.length > 0" class="btn btn-danger me-2"
-            (click)="removeFecha(selectedDate!)" [hidden]="eliminatoriasCreated === true">
-            <i class="bi bi-dash-lg"></i>
-          </button>
+          <ng-container *appHasRole="'Administrador'">
+            <button *ngIf="phase === 'grupos' && matchDates.length > 0" class="btn btn-danger me-2"
+              (click)="removeFecha(selectedDate!)" [hidden]="eliminatoriasCreated === true">
+              <i class="bi bi-dash-lg"></i>
+            </button>
+          </ng-container>
 
           <!-- Popup de confirmación para eliminar fecha -->
           <app-confirmation-popup #confirmationPopup
@@ -55,10 +59,11 @@
       </div>
     </div>
   </div>
-
-  <button *ngIf="(selectedDate && phase === 'grupos') && eliminatoriasCreated === false"
-    class="btn btn-success w-100 mb-2" (click)="addMatch(1)">AGREGAR PARTIDO
-  </button>
+  <ng-container *appHasRole="'Administrador'">
+    <button *ngIf="(selectedDate && phase === 'grupos') && eliminatoriasCreated === false"
+      class="btn btn-success w-100 mb-2" (click)="addMatch(1)">AGREGAR PARTIDO
+    </button>
+  </ng-container>
 
   <div *ngIf="matchDates.length === 0 && eliminatoriasCreated === false" class="no-matches">No hay partidos</div>
 
@@ -185,7 +190,8 @@
       <div *ngFor="let match of date.partidos" class="container">
         <div class="text-center">
           <!--CONTENEDOR DE UN PARTIDO-->
-          <div class="match-container" (click)="showEditarPartidoModal(match)">
+          <div class="match-container" (click)="showEditarPartidoModal(match)"
+            [ngStyle]="getMatchBackgroundColor(match, match.fase)">
             <div class="row team-info justify-content-center">
               <div class="col">
                 <strong>Equipos</strong>

@@ -332,5 +332,14 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
   onRowClick(row: any): void {
     this.setTeamData(row);
   }
+
+  isTeamClasificado(team: any): boolean {
+    if (this.faseFinalizada) {
+      // Si es fase finalizada, verificar si está en la lista de equipos clasificados
+      return this.equiposClasificados.some(equipo => equipo.id === team.id);
+    }
+    return false;
+  }
+  
 }
 

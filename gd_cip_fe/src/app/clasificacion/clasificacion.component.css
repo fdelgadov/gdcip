@@ -1,5 +1,10 @@
 /*Estilos de la tabla 8vos, 4tos y demas*/
 
+.clasificado {
+  border-right: groove;
+  border-color: palegreen;
+}
+
 .linea-final{
   border-width:3px 0 0;
   border-style:"solid";
