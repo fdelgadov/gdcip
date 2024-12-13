@@ -334,12 +334,19 @@ calculateClasificacion(equiposEnCampeonato: Equipo[], partidos: PartidoDTO[]): v
   }
 
   isTeamClasificado(team: any): boolean {
-    if (this.faseFinalizada) {
-      // Si es fase finalizada, verificar si está en la lista de equipos clasificados
-      return this.equiposClasificados.some(equipo => equipo.id === team.id);
+    if (this.equiposEnCampeonato.length > 5 && this.equiposEnCampeonato.length <= 9) {
+      const topTeams = this.groups.flatMap(group => group.teams.slice(0, 2)); 
+      return topTeams.some(eq => eq.id === team.id);
+    }else if(this.equiposEnCampeonato.length > 9 && this.equiposEnCampeonato.length <= 20){
+      const topTeams = this.groups.flatMap(group => group.teams.slice(0, 4)); 
+      return topTeams.some(eq => eq.id === team.id);
+    }else if(this.equiposEnCampeonato.length > 20){
+      const topTeams = this.groups.flatMap(group => group.teams.slice(0, 8)); 
+      return topTeams.some(eq => eq.id === team.id);
     }
     return false;
   }
+  
   
 }
 
