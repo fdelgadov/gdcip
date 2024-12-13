@@ -103,6 +103,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     if (changes['partido']) {
       this.partido = changes['partido'].currentValue
       if (this.partido) {
+        console.log(this.TAG, "partidoId", this.partido.id)
         this.gs.updatePartidoVoleyId(this.partido.id)
         this.reloadPartidoData()
         //console.log(this.allTeams)
@@ -476,18 +477,72 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   }
 
   eliminarPartido() {
+    if (this.partido.fase != 1){
+      this.limpiarPartido()
+      return
+    }
+    console.log(this.TAG, "eliminarPartido")
     this.partidoVoleyService.deleteById(this.partido.id)
       .pipe(take(1))
       .subscribe(data => {
-        this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
-          .pipe(take(1))
-          .subscribe(data => {
-            this.gs.updatePartidos(data)
-          })
         this.onEliminar.next()
         this.inicializarPartidoVacio()
         this.inicializarEliminarDetalles()
       })
+  }
+
+  limpiarPartido(){
+    console.log(this.TAG, "limpiarPartido()")
+    const partido: VoleyMatchDTO = {
+      id: this.partido.id,
+      fecha: this.partido.fecha,
+      puntaje11: 0,
+      puntaje12: 0,
+      puntaje21: 0,
+      puntaje22: 0,
+      puntaje31: 0,
+      puntaje32: 0,
+      puntaje41: 0,
+      puntaje42: 0,
+      puntaje51: 0,
+      puntaje52: 0,
+      campeonatoId: this.partido.campeonatoId,
+      estado: this.gs.partidoFutbolEstado.NO_REALIZADO,
+      equipo1Id: this.selectedTeam1 || 0,
+      equipo2Id: this.selectedTeam2 || 0,
+      numeroSets: 3, //valor por defecto
+      fase: this.partido.fase, //revisar asignacion
+      grupo: "", //revisar asignacion
+    }
+
+    this.partidoVoleyService.save(partido)
+      .pipe(take(1))
+      .subscribe(data => {
+        //console.log("partido guardado", data)
+
+        this.onGuardar.next()
+        this.inicializarPartidoVacio()
+        this.inicializarEliminarDetalles()
+      })
+
+    //En este caso incluye todos los detalles
+    const detalle: VoleyMatchDetail = {
+      alineacion: [...this.equipo1.alineacion, ...this.equipo2.alineacion],
+      puntos: this.fusionarDetallesPorSet(this.detallesPorSet1.puntosPorSet, this.detallesPorSet2.puntosPorSet),
+      sustituciones: [...this.equipo1.sustituciones, ...this.equipo2.sustituciones],
+    }
+    this.partidoVoleyService.deletePartidoDetalle(detalle)
+      .pipe(take(1))
+      .subscribe()
+
+    const detalleEliminar: VoleyMatchDetail = {
+      alineacion: [...this.partidoEquipo1DetDel.alineacion, ...this.partidoEquipo2DetDel.alineacion],
+      puntos: [...this.partidoEquipo1DetDel.puntos, ...this.partidoEquipo2DetDel.puntos],
+      sustituciones: [...this.partidoEquipo1DetDel.sustituciones, ...this.partidoEquipo2DetDel.sustituciones],
+    }
+    this.partidoVoleyService.deletePartidoDetalle(detalleEliminar)
+      .pipe(take(1))
+      .subscribe()
   }
 
   ngOnDestroy(): void {
