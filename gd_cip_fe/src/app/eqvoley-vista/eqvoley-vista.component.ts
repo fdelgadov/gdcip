@@ -1,9 +1,9 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { forkJoin, Subject, takeUntil, switchMap, of } from 'rxjs';
+import { forkJoin, Subject, takeUntil, switchMap, of, map } from 'rxjs';
 import { ClasificacionService } from '../services/clasificacion.service';
-import { EquipoVistaService } from '../services/equipo-vista.service';
+import { Alineacion, EquipoVistaService, Gol } from '../services/equipo-vista.service';
 import { PartidosService } from 'src/app/services/partidos.service';
 import { TablaPartidosVoleyComponent } from '../tabla-partidos-voley/tabla-partidos-voley.component';
 
@@ -95,63 +95,83 @@ export class EqvoleyVistaComponent implements OnInit, OnDestroy {
 
   loadJugadorData() {
     const selectedTeam = this.clasificacionService.getSelectedTeam();
-    if (!selectedTeam) return of([]); // Retornar observable vacío si no hay equipo
-  
+    if (!selectedTeam) return of([]); // Retornar observable vacío si no hay equipo seleccionado
+
     const equipoId = selectedTeam.id;
-    const faseId = 1;
-  
-    return this.equipoVistaService.getJugadoresData().pipe(
-      switchMap(allJugadores => {
-        // Filtrar los jugadores del equipo
-        const jugadoresEquipo = allJugadores.filter(j => j.equipoID === equipoId);
-        console.log('Lista de jugadores de equipo', jugadoresEquipo);
-        if (jugadoresEquipo.length === 0) {
-          this.players = [];
-          return of([]); 
-        }
-  
-        // Obtener los detalles de cada jugador usando forkJoin
-        const jugadorObservables = jugadoresEquipo.map(j => 
-          this.equipoVistaService.getJugadorById(j.id)
-        );
-  
-        return forkJoin(jugadorObservables).pipe(
-          switchMap(jugadoresData => {
-            // Mapear jugadores con sus datos básicos
-            this.players = jugadoresEquipo.map((jugadorEquipo) => {
-              const jugadorData = jugadoresData.find(j => j.id === jugadorEquipo.id);
-              return {
-                id: jugadorEquipo.id,
-                icon: '/assets/perfil.jpg',
-                name: jugadorData ? jugadorData.name : 'Desconocido',
-                nrocamiseta: jugadorData ? jugadorData.number : '',
-                posicion: jugadorData ? `|${jugadorData.position}` : '',
-                goals: 0, matches: 0, yellowCards: 0, redCards: 0,
-                blueCards: 0, fouls: 0, assists: 0
-              };
-            });
-  
-            // Obtener los datos de los partidos y actualizar la información de cada jugador
-            return this.equipoVistaService.getPartidoData(faseId, equipoId).pipe(
-              switchMap(data => {
-                this.players.forEach(player => {
-                  player.goals = data.goles.filter(gol => gol.jugadorId === player.id).length;
-                  player.matches = data.jugadasPartido.filter(jugada => jugada.jugadorId === player.id).length;
-                  player.yellowCards = data.tarjetasAmarillas.filter(tarjeta => tarjeta.jugadorId === player.id).length;
-                  player.redCards = data.tarjetasRojas.filter(tarjeta => tarjeta.jugadorId === player.id).length;
-                  player.blueCards = data.tarjetasAzules.filter(tarjeta => tarjeta.jugadorId === player.id).length;
-                  player.fouls = data.faltas.filter(falta => falta.jugadorId === player.id).length;
-                  player.assists = data.goles.filter(gol => gol.asistenciaId === player.id).length;
-                });
-                return of([]); 
-              })
+
+    // Obtén los partidos del campeonato seleccionado
+    return this.pvs.findByCampeonatoId(this.campeonatoId).pipe(
+        switchMap(partidosDelCampeonato => {
+            const partidoIds = partidosDelCampeonato.map(p => p.id);
+
+            // Obtener los jugadores del equipo
+            return this.equipoVistaService.getJugadoresData().pipe(
+                switchMap(allJugadores => {
+                    const jugadoresEquipo = allJugadores.filter(j => j.equipoID === equipoId);
+                    if (jugadoresEquipo.length === 0) {
+                        this.players = [];
+                        return of([]);
+                    }
+
+                    // Obtener los detalles de cada jugador usando forkJoin
+                    const jugadorObservables = jugadoresEquipo.map(j =>
+                        this.equipoVistaService.getJugadorById(j.id)
+                    );
+
+                    return forkJoin(jugadorObservables).pipe(
+                        switchMap(jugadoresData => {
+                            // Mapear jugadores con sus datos básicos
+                            this.players = jugadoresEquipo.map((jugadorEquipo) => {
+                                const jugadorData = jugadoresData.find(j => j.id === jugadorEquipo.id);
+                                return {
+                                    id: jugadorEquipo.id,
+                                    icon: '/assets/perfil.jpg',
+                                    name: jugadorData ? jugadorData.name : 'Desconocido',
+                                    nrocamiseta: jugadorData ? jugadorData.number : '',
+                                    posicion: jugadorData ? `|${jugadorData.position}` : '',
+                                    goals: 0, matches: 0, yellowCards: 0, redCards: 0,
+                                    blueCards: 0, fouls: 0, assists: 0
+                                };
+                            });
+
+                            //Cargar datos de cada partido para el equipo
+                            const partidoObservables = partidoIds.map(partidoId =>
+                                this.pvs.findPartidoDetalle(partidoId, equipoId)
+                            );
+
+                            return forkJoin(partidoObservables).pipe(
+                                map(partidoDataArray => {
+                                  
+                                    // Combinar datos de todos los partidos del campeonato
+                                    const datosCombinados = partidoDataArray.reduce((acc, data) => {
+                                        acc.puntos.push(...data.puntos);
+                                        acc.alineacion.push(...data.alineacion);
+                                        
+                                        return acc;
+                                    }, {
+                                      puntos: [] as Gol[], 
+                                      alineacion: [] as Alineacion []
+                                    });
+
+                                    console.log('partidos detalles', datosCombinados)
+
+                                    // Actualizar estadísticas de los jugadores
+                                    this.players.forEach(player => {
+                                        player.goals = datosCombinados.puntos.filter(gol => gol.jugadorId === player.id).reduce((total, gol) => total + gol.puntos,0);
+                                        player.matches = datosCombinados.alineacion.filter(jugada => jugada.jugadorId === player.id).length;
+                                    });
+
+                                    return [];
+                                })
+                            );
+                        })
+                    );
+                })
             );
-          })
-        );
-      }),
-      takeUntil(this.destroy$) 
+        }),
+        takeUntil(this.destroy$)
     );
-  }
+}
   
   
   //Filtramos los partidos en relacion al nombre del equipo
@@ -164,7 +184,7 @@ export class EqvoleyVistaComponent implements OnInit, OnDestroy {
       
       takeUntil(this.destroy$),
       switchMap(data => {
-        console.log('partidos',data);
+        //console.log('partidos',data);
         this.matches = data
         
           .filter(match => match.equipo1Nombre && match.equipo2Nombre &&
@@ -174,6 +194,7 @@ export class EqvoleyVistaComponent implements OnInit, OnDestroy {
             equipo1: { nombre: match.equipo1Nombre, icon1: '/assets/team1-icon-voley.png' },
             equipo2: { nombre: match.equipo2Nombre, icon2: '/assets/team2-icon-voley.png' }
           }));
+          console.log('partidos del equipo', this.matches)
         return of([]); 
       })
     );

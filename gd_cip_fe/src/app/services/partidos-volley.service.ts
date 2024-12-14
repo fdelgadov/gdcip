@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 
 export interface VoleyMatchDTO {
   id: number;
-  fecha: string;
+  fecha: string | null;
   equipo1Nombre?: string;
   equipo2Nombre?: string;
   puntaje11: number;
@@ -49,7 +49,7 @@ export class PartidosVolleyService {
     return this.http.get<VoleyMatchDTO[]>(`${this.apiUrl}/${this.endpoint}/byCampeonato/${id}`)
   }
 
-  findById(id: number): Observable<VoleyMatchDTO>{
+  findById(id: number): Observable<VoleyMatchDTO> {
     return this.http.get<VoleyMatchDTO>(`${this.apiUrl}/${this.endpoint}/${id}`)
   }
 
@@ -57,7 +57,7 @@ export class PartidosVolleyService {
     return this.http.delete(`${this.apiUrl}/${this.endpoint}/${id}`)
   }
 
-  save(o: VoleyMatchDTO): Observable<VoleyMatchDTO>{
+  save(o: VoleyMatchDTO): Observable<VoleyMatchDTO> {
     return this.http.post<VoleyMatchDTO>(`${this.apiUrl}/${this.endpoint}`, o)
   }
 
@@ -65,11 +65,11 @@ export class PartidosVolleyService {
     return this.http.post<VoleyMatchDetail>(`${this.apiUrl}/${this.endpoint}/detalle`, o)
   }
 
-  findPartidoDetalle(partidoId: number, equipoId: number): Observable<VoleyMatchDetail>{
+  findPartidoDetalle(partidoId: number, equipoId: number): Observable<VoleyMatchDetail> {
     return this.http.get<VoleyMatchDetail>(`${this.apiUrl}/${this.endpoint}/detalle?partidoId=${partidoId}&equipoId=${equipoId}`)
   }
 
-  deletePartidoDetalle(o: VoleyMatchDetail): Observable<void>{
+  deletePartidoDetalle(o: VoleyMatchDetail): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${this.endpoint}/detalle`, {
       body: o
     })

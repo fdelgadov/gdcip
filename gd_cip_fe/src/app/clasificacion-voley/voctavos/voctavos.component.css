@@ -163,16 +163,16 @@ body {
   padding: 0 5px;
   margin: 3px 0;
   height: 25px;
-   line-height: 25px;
+  line-height: 25px;
   white-space: nowrap;
-   overflow: hidden;
+  overflow: hidden;
   position: relative;
   text-overflow: ellipsis;
-  border: 1px solid #0000002e
+  border: 1px solid #c3c3c3
 }
 .round-two .matchup {
   margin:0;
-   height: 157px;
+  height: 157px;
   padding: 50px 0;
 }
 .round-three .matchup {
@@ -194,7 +194,7 @@ body {
 
 }
 .champion li, .round li {
-  background-color: #ca9c25;
+  /*background-color: #ca9c25;*/
   box-shadow: none;
    opacity: 0.45;
 }
@@ -202,7 +202,7 @@ body {
   opacity: 1;
 }
 .current li.team {
-  background-color: #ffffff;
+  /*background-color: #ffffff;*/
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
   /*opacity: 0.6;*/
 }
@@ -229,7 +229,9 @@ body {
   margin-block-start: 227px;
 }
 .winner {
-  font-weight: bold
+  font-weight: bold;
+  color: white;
+  background-color: #4caf50
 }
 .medal1::before {
    content: "🥇" 

@@ -9,6 +9,8 @@ import { Observable, pipe, Subject, take, takeUntil } from 'rxjs';
   styleUrls: ['./editable-box-voley.component.css']
 })
 export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
+  TAG = "editable-box-voley"
+
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() itemsEliminar: any[] = []
@@ -187,6 +189,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
 
     this.itemsEliminar.push(this.items[index])
     this.items.splice(index, 1)
+    this.onPuntosChange()
   }
 
   onCipChange(idx: number){
@@ -201,6 +204,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   onPuntosChange(){
+    //console.log(this.TAG, "onPuntosChange()")
     this.onCambiarPuntaje.emit()
   }
 

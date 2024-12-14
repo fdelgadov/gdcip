@@ -350,4 +350,18 @@ export class ClasificacionVoleyComponent implements OnInit, OnDestroy {
     this.setTeamData(row);
   }
 
+  isTeamClasificado(team: any): boolean {
+    if (this.equiposEnCampeonato.length > 5 && this.equiposEnCampeonato.length <= 9) {
+      const topTeams = this.groups.flatMap(group => group.teams.slice(0, 2)); 
+      return topTeams.some(eq => eq.id === team.id);
+    }else if(this.equiposEnCampeonato.length > 9 && this.equiposEnCampeonato.length <= 20){
+      const topTeams = this.groups.flatMap(group => group.teams.slice(0, 4)); 
+      return topTeams.some(eq => eq.id === team.id);
+    }else if(this.equiposEnCampeonato.length > 20){
+      const topTeams = this.groups.flatMap(group => group.teams.slice(0, 8)); 
+      return topTeams.some(eq => eq.id === team.id);
+    }
+    return false;
+  }
+
 }

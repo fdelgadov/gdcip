@@ -28,13 +28,12 @@
           <option [value]="estado.REALIZADO">REALIZADO</option>
         </select>
       </div>
-      <div class="w-50 pe-2">
+      <div [hidden]="fase !== 1" class="w-50 pe-2">
         <label for="form-select" class="form-label">Grupo:</label>
         <select class="form-select" id="form-select"
           [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO">
           <option>GRUPO A</option>
           <option>GRUPO B</option>
-          <option>GRUPO C</option>
         </select>
       </div>
       <div class="w-50 ps-2">
@@ -79,7 +78,7 @@
         <ng-select class="selectTeam" style="margin-bottom: 20px; margin-top: 20px" [items]="allTeams"
           bindLabel="nombre" bindValue="id" placeholder="Selecciona al Equipo 1" [(ngModel)]="selectedTeam1"
           (ngModelChange)="onEquipoSeleccionado(1)" [searchable]="true"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || ((this.partido?.fase ?? 0) > 1 && (this.partido?.fase ?? 0) != getFaseValue(faseInicial))">
+          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || fase > 1 && fase != getFaseValue(faseInicial)">
         </ng-select>
         <div class="details w-100">
           <!-- Grilla -->
@@ -122,7 +121,7 @@
         <ng-select class="selectTeam" style="margin-bottom: 20px; margin-top: 20px" [items]="allTeams"
           bindLabel="nombre" bindValue="id" placeholder="Selecciona al Equipo 2" [(ngModel)]="selectedTeam2"
           (ngModelChange)="onEquipoSeleccionado(2)" [searchable]="true"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || ((this.partido?.fase ?? 0) > 1 && (this.partido?.fase ?? 0) != getFaseValue(faseInicial))">
+          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || fase > 1 && fase != getFaseValue(faseInicial)">
         </ng-select>
         <div class="details w-100">
           <!-- Grilla -->

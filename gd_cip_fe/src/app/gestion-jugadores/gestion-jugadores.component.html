@@ -27,16 +27,21 @@
         </div>
 
         <!-- Columna para el botón de añadir jugador -->
-        <div class="col-md-3 d-flex justify-content-end">
-            <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
-                <i class="bi bi-plus"></i> Añadir un jugador
-            </button>
-        </div>
-        <div class="col-md-3 d-flex justify-content-end">
-            <button class="btn btn-success w-100" type="button" (click)="openFileUploadDialog()">
-                <i class="bi bi-upload"></i> Cargar Jugadores - UsuarioCIP
-            </button>
-        </div>
+         <ng-container *appHasRole="'Administrador'">
+            <div  class="col-md-3 d-flex justify-content-end">
+                <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
+                    <i class="bi bi-plus"></i> Añadir un jugador
+                </button>
+            </div>
+         </ng-container>
+         <ng-container  *appHasRole="'Administrador'" >
+            <div class="col-md-3 d-flex justify-content-end">
+                <button class="btn btn-success w-100" type="button" (click)="openFileUploadDialog()">
+                    <i class="bi bi-upload"></i> Cargar Jugadores - UsuarioCIP
+                </button>
+            </div>
+         </ng-container>
+        
 
     </div>
 
@@ -212,15 +217,21 @@
                 </div>
                 <div *ngIf="esAdministrador">
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" *ngIf="isEditing" (click)="deletePlayer()">
-                            Quitar
-                        </button>
+                        <ng-container *appHasRole="'Administrador'">
+                            <button type="button"  class="btn btn-secondary" *ngIf="isEditing" (click)="deletePlayer()">
+                                Quitar
+                            </button>
+                        </ng-container>
+                        
                         <button type="button" class="btn btn-secondary" *ngIf="!isEditing" (click)="onCancelSave()">
                             Cancelar
                         </button>
-                        <button type="button" class="btn btn-success" (click)="savePlayer()">
-                            {{ isEditing ? "Actualizar" : "Guardar" }}
-                        </button>
+                        <ng-container *appHasRole="'Administrador'">
+                            <button  type="button" class="btn btn-success" (click)="savePlayer()">
+                                {{ isEditing ? "Actualizar" : "Guardar" }}
+                            </button>
+                        </ng-container>
+                        
                     </div>
                 </div>
             </div>

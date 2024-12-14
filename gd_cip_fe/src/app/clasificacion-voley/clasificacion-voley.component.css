@@ -1,3 +1,7 @@
+.clasificado {
+  border-right: groove;
+  border-color: palegreen;
+}
 /*Estilo de la tabla*/
 table, th, td {                 
   border-collapse: collapse;
