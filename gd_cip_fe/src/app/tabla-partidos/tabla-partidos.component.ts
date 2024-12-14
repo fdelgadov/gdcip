@@ -83,11 +83,11 @@ export class TablaPartidosComponent implements OnInit {
   loadMatches(): void {
     this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe(
       (data) => {
-        const processedData = data.map((match: PartidoResponseDTO) => ({
+        const processedData = data.map((match: PartidoDTO) => ({
           id: match.id,
           campeonatoId: match.campeonatoId,
-          equipo1Id: match.equipo1?.id,
-          equipo2Id: match.equipo2?.id,
+          equipo1Id: match.equipo1Id,
+          equipo2Id: match.equipo2Id,
           fecha: match.fecha ? moment(match.fecha).format('YYYY-MM-DD') : null,
           tipoResultado: match.tipoResultado || 'PREPARACION',
           marcadorEquipo1: match.marcadorEquipo1 || 0,
