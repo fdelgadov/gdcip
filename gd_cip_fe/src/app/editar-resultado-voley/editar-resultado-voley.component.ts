@@ -435,6 +435,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
         this.onGuardar.next()
         this.inicializarPartidoVacio()
         this.inicializarEliminarDetalles()
+
+        this.updatePartidosGlobal()
       })
 
     const detalle: VoleyMatchDetail = {
@@ -488,6 +490,8 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
         this.onEliminar.next()
         this.inicializarPartidoVacio()
         this.inicializarEliminarDetalles()
+
+        this.updatePartidosGlobal()
       })
   }
 
@@ -557,5 +561,13 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       case 'Final': return this.gs.Fase.FINAL;
       default: return -1; // O algún valor por defecto
     }
+  }
+
+  updatePartidosGlobal(){
+    this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
+    .pipe(take(1))
+    .subscribe(data => {
+      this.gs.updatePartidos(data)
+    })
   }
 }
