@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { EquipoVistaService, DatosEquipo, Partido, Jugador, Gol } from '../services/equipo-vista.service';
 import { PartidosService } from "../services/partidos.service";
 import { PlayerService, Player } from "../services/player.service";
@@ -32,6 +32,7 @@ export class VistaPartidoComponent implements OnInit{
   nameTeam1: string = '';
   nameTeam2: string = '';
   estadoPartido: string = '';
+
   partido: any;
   equipo1: any = [];
   equipo2: any = [];
@@ -63,6 +64,7 @@ export class VistaPartidoComponent implements OnInit{
   ) {}
 
   ngOnInit(): void {
+    /*
     const partidoId = 1;  // Cambiar de donde se obtenga !!!!!!
     const equipo1Id = 1;
     const equipo2Id = 2;
@@ -87,7 +89,7 @@ export class VistaPartidoComponent implements OnInit{
         this.processPlayerData(data, this.playersEquip2);
       }
     });
-
+    */
   }
 
   loadTeamsDetails(partidoId: number, equipo1Id: number, equipo2Id: number): void {
