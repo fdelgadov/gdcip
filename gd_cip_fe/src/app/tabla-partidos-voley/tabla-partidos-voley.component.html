@@ -10,7 +10,7 @@
         </button>
 
         <button *ngIf="phase === 'grupos'" class="btn btn-success" (click)="finalizarFase()"
-          [disabled]="eliminatoriaDates.length === 0 && !esAdministrador ">
+          [hidden]="eliminatoriaDates.length === 0 && !esAdministrador ">
           Eliminatorias
         </button>
       </div>
@@ -177,7 +177,7 @@
               {{ match.estado }}
             </div>
             <div class="group-stage text-center">
-              Grupo X
+              Grupo {{match.grupo}}
             </div>
           </div>
         </div>
@@ -294,9 +294,6 @@
                     match.estado === partidoVoleyEstado.NO_REALIZADO
                 }">
               {{ match.estado }}
-            </div>
-            <div class="group-stage text-center">
-              Grupo X
             </div>
           </div>
         </div>

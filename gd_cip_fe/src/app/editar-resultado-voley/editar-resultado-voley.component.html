@@ -28,13 +28,12 @@
           <option [value]="estado.REALIZADO">REALIZADO</option>
         </select>
       </div>
-      <div class="w-50 pe-2">
+      <div [hidden]="fase !== 1" class="w-50 pe-2">
         <label for="form-select" class="form-label">Grupo:</label>
         <select class="form-select" id="form-select"
           [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO">
           <option>GRUPO A</option>
           <option>GRUPO B</option>
-          <option>GRUPO C</option>
         </select>
       </div>
       <div class="w-50 ps-2">
