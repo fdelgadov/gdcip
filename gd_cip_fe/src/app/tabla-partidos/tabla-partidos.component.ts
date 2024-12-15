@@ -2,14 +2,13 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import * as moment from 'moment';
 import { lastValueFrom, Subject, take } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { Auth0Service } from '../auth0.service';
 import { ConfirmationPopupComponent } from '../confirmation-popup/confirmation-popup.component';
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
 import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
-import { PartidoDTO, PartidoResponseDTO, PartidosService } from '../services/partidos.service';
+import { PartidoDTO, PartidosService } from '../services/partidos.service';
 
 declare var bootstrap: any;
 
@@ -61,14 +60,11 @@ export class TablaPartidosComponent implements OnInit {
 
   constructor(
     private partidosService: PartidosService,
-    private authService: Auth0Service,
     private gs: GlobalService,
   ) { }
 
   ngOnInit(): void {
-    this.authService.getCurrentUserRole().subscribe((rol) => {
-      this.esAdministrador = rol === 'Administrador';
-    });
+    this.esAdministrador = this.gs.adminView;
     this.loadMatches();
 
     // Escuchar las actualizaciones emitidas desde el GlobalService
@@ -84,7 +80,7 @@ export class TablaPartidosComponent implements OnInit {
     this.partidosService.getPartidosByCampeonato(this.campeonato.id).subscribe(
       (data) => {
         console.log("loadMAtches()", data)
-        const processedData = data.map((match: PartidoResponseDTO) => ({
+        const processedData = data.map((match: PartidoDTO) => ({
           id: match.id,
           campeonatoId: match.campeonatoId,
           equipo1Id: match.equipo1Id,
