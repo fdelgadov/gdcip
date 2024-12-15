@@ -153,6 +153,7 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     this.selectedStatus = this.gs.partidoFutbolDTO.tipoResultado;
     this.equipo1Id = this.gs.partidoFutbolDTO.equipo1Id;
     this.equipo2Id = this.gs.partidoFutbolDTO.equipo2Id;
+    console.log("equiposId", this.equipo1Id, this.equipo2Id)
 
     // Si no hay equipos seleccionados, inicializa todo vacío
     if (
