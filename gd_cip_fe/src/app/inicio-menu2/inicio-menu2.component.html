@@ -194,6 +194,7 @@
                     <div *ngIf="equipos.length > 5" style="color:#4CAF50; font-weight: bold;">  {{getGrupoNombre(equipo[1]?.grupoId)}}</div>
                     
                 </button>
+                <div *appHasRole="'Administrador'" >
                 <div  *ngIf="equipos.length > 5"> 
                     <ng-select class="selectGroup" 
                                [items] = "Grupos" 
@@ -205,6 +206,7 @@
                                (change)="onGrupoChange(equipo[1])">
                     </ng-select>
                 </div>
+            </div>
             </div>
         </ul>
     </div>
