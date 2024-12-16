@@ -50,16 +50,16 @@
                         <div class="col" >
                             <div class="container-buttons-card d-inline-block">                                
                                 <button class="favorite btn btn-primary rounded-5 bg-success border-success " 
-                                (click)="toggleFavCamp(campeonato) ">Seguir
+                                (click)="toggleFavCampCategorias(campeonato) ">Seguir
                                     <i
                                         class="fa-regular fa-heart"
                                         id="favorite-regular"
-                                        *ngIf="!isCampeonatoFav(campeonato)"
+                                        *ngIf="!isCampeonatoFavCategorias(campeonato)"
                                     ></i>
                                     <i
                                         class="fa-solid fa-heart"
                                         id=".active"
-                                        *ngIf="isCampeonatoFav(campeonato)"
+                                        *ngIf="isCampeonatoFavCategorias(campeonato)"
                                     ></i>
                                 </button>
                             </div>
