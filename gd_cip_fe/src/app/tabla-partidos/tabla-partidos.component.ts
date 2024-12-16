@@ -9,6 +9,7 @@ import { Campeonato } from '../services/campeonato.service';
 import { Equipo } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
+import { Auth0Service } from '../auth0.service';
 
 declare var bootstrap: any;
 
@@ -60,11 +61,14 @@ export class TablaPartidosComponent implements OnInit {
 
   constructor(
     private partidosService: PartidosService,
+    private authService: Auth0Service,
     private gs: GlobalService,
   ) { }
 
   ngOnInit(): void {
-    this.esAdministrador = this.gs.adminView;
+    this.authService.getCurrentUserRole().subscribe((rol) => {
+      this.esAdministrador = rol === 'Administrador';
+    });
     this.loadMatches();
 
     // Escuchar las actualizaciones emitidas desde el GlobalService
