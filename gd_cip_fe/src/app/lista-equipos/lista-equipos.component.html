@@ -16,7 +16,7 @@
         </div>
 
         <div class="col-md-3 mb-3">
-            <div *ngIf="esAdministrador">
+            <div *appHasRole="'Administrador'" >
                 <button class="btn btn-success w-100" type="button" (click)="openAddEquipoDialog()">
                     <i class="bi bi-plus"></i> Añadir un Equipo
                 </button>

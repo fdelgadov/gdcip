@@ -21,6 +21,10 @@ export class CampeonatosCategoriasSeguidosService {
     private http: HttpClient,
   ) { }
 
+  getCampeonatoCaegoriaSeguidos(): Observable<CampeonatosCategoriasSeguidos[]> {
+      return this.http.get<CampeonatosCategoriasSeguidos[]>(`${this.enpoint}/1`);
+    }
+
   findByUsuarioCip(id: number): Observable<CampeonatosCategoriasSeguidos[]>{
     return this.http.get<CampeonatosCategoriasSeguidos[]>(`${this.enpoint}/${id}`)
   }
@@ -29,7 +33,7 @@ export class CampeonatosCategoriasSeguidosService {
     return this.http.post<CampeonatosCategoriasSeguidos>(`${this.enpoint}`, o)
   }
 
-  deleteById(id: number): Observable<void>{
+  deleteById(id: number | undefined): Observable<void>{
     return this.http.delete<void>(`${this.enpoint}/${id}`)
   }
 

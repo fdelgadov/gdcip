@@ -119,7 +119,7 @@
             <h3>Campeonatos con Categorias:</h3>
             <ul class="list-group list-group-flush list-group-item-action m-3">
                 <div *ngFor="let campeonatoCategorias of filteredCampeonatosWithCategories; let i = index">
-                    <div class="row">
+                    <div class="row" *ngIf="isCampeonatoFavCategorias(campeonatoCategorias)">
                         <div class="col-10">
                             <button (click)="navigateToMenuCampeonatoCategorias(campeonatoCategorias.id || 0)" type="button"
                                 class="list-group-item list-group-item-action ">
@@ -135,20 +135,19 @@
                             height="30"> 
                             
                             <div class="container-buttons-card d-inline-block">
-                                <button class="favorite">
-                                <!-- FUNCION CLICK LISTO PARA HABILITAR, FALTA SERVICIO (click)="toggleFavCamp(campeonatoCategorias) "> "!isCampeonatoFav(campeonatoCategorias)" "isCampeonatoFav(campeonatoCategorias)" -->
+								<button class="favorite" (click)="toggleFavCampCategorias(campeonatoCategorias) ">
                                     <i
                                         class="fa-regular fa-heart"
                                         id="favorite-regular"
-                                        *ngIf=false
+                                        *ngIf="!isCampeonatoFavCategorias(campeonatoCategorias)"
                                     ></i>
                                     <i
                                         class="fa-solid fa-heart"
                                         id=".active"
-                                        *ngIf=true
+                                        *ngIf="isCampeonatoFavCategorias(campeonatoCategorias)"
                                     ></i>
-                            </button>
-                            </div>
+                                </button>
+							</div>
                         </div>
                     </div>
                 </div>

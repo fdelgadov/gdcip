@@ -69,8 +69,9 @@
         </div>
 
         <!--LISTA DE CAMPEONATOS-->
-        <div class="row mt-3">
-            <h3>Campeonatos:</h3>
+        <div class="row mt-3" >
+             <!--   <h3> {{username}}</h3>    AQUI SE DEBE VALIDAR EL USARIO PARA MOSTRAR SOLO SUS FAVORITOS-->
+            <h3>Campeonatos: </h3>
             <ul class="list-group list-group-flush list-group-item-action m-3">
                 <div *ngFor="let campeonato of filteredCampeonatos; let i = index">
                     <div class="row">
@@ -139,24 +140,23 @@
                             <button (click)="navigateToMenuCampeonatoCategorias(campeonatoCategorias.id || 0)" type="button"
                                 class="list-group-item list-group-item-action ">
                                 <img src="../../assets/logoEquipo.jpg" class="mr-3" width="40" height="40">
-                                {{campeonatoCategorias.tituloCampeonato}}
+                                {{campeonatoCategorias.tituloCampeonato}} 
 
                             </button>
 
                         </div>
                         <div *ngIf="true" class="col-4">
                             <div class="container-buttons-card d-inline-block">
-								<button class="favorite">
-                                <!-- FUNCION CLICK LISTO PARA HABILITAR, FALTA SERVICIO (click)="toggleFavCamp(campeonatoCategorias) "> "!isCampeonatoFav(campeonatoCategorias)" "isCampeonatoFav(campeonatoCategorias)" -->
-                                <i
+								<button class="favorite" (click)="toggleFavCampCategorias(campeonatoCategorias) ">
+                                    <i
                                         class="fa-regular fa-heart"
                                         id="favorite-regular"
-                                        *ngIf=false
+                                        *ngIf="!isCampeonatoFavCategorias(campeonatoCategorias)"
                                     ></i>
                                     <i
                                         class="fa-solid fa-heart"
                                         id=".active"
-                                        *ngIf=true
+                                        *ngIf="isCampeonatoFavCategorias(campeonatoCategorias)"
                                     ></i>
                                 </button>
 							</div>
