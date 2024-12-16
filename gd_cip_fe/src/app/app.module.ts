@@ -186,8 +186,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     MatSnackBarModule,
     MatProgressBarModule,
     AuthModule.forRoot({
-      domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
-      clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp',
+      domain: 'dev-nhti1ktswj6imfpk.us.auth0.com',
+      clientId: 'HCdQS5yFOSg8mB3wMyjafGfQFNC98NpG',
       cacheLocation: 'localstorage', // O 'sessionstorage'
       useRefreshTokens: true,
     }),

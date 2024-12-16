@@ -23,9 +23,9 @@ export interface Auth0User {
 })
 export class Auth0Service {
   private readonly config = {
-    domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
-    clientId: 'LKPzsqZTbHT6HNm6PgIVd5BIu8wo8hrU',
-    clientSecret: 'PtSspZQXkibXY__Ml16hyRqPF69rng0OkqqCiyQlGuFRSyUzKph5ZY-Yfum7DIsF',
+    domain: 'dev-nhti1ktswj6imfpk.us.auth0.com',
+    clientId: 'pQ6jHtzXWNq79oidGsQRuS40LkluPxt1',
+    clientSecret: 'O7dcGw5UxqU8m2fOqbDluXi5osUiJkDohYsDo_EVvZFFYqBBSBWhRpABYH0WRHFy',
   };
 
   private readonly managementApiUrl = `https://${this.config.domain}/api/v2`;
