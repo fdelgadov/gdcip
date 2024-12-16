@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CampeonatoService, Campeonato } from '../services/campeonato.service';
 import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../services/campeonatos-seguidos.service';
+import { CampeonatosCategoriasSeguidosService, CampeonatosCategoriasSeguidos } from '../services/campeonatos-categorias-seguidos.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
 import { EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { EquipoCampeonato } from '../services/equipo-campeonato.service';
@@ -12,6 +13,8 @@ import { BehaviorSubject, combineLatest, Observable, Subject, takeUntil } from '
 import { ConfirmationComponent } from '../confirmation/confirmation.component';
 import { CampeonatoCategoriasService, CampeonatoCategorias } from '../services/campeonato-categorias.service';
 import { PartidosVolleyService } from '../services/partidos-volley.service';
+import { AuthService } from '@auth0/auth0-angular';
+import { GlobalService } from '../services/global.service';
 
 
 @Component({
@@ -26,13 +29,14 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
   @Input() esAdministrador: boolean = true;
   nuevoCampeonatoOpen = false;
-
+  username= this.gs.nombreUsuario;
   nombreCamp = "Vacio";
 
   //@Input() esAdministrador: boolean = true;
 
   campeonatos: Campeonato[] = [];
   campeonatosSeguidos: CampeonatosSeguidos[] = [];
+  campeonatosPorCategoriasSeguidos: CampeonatosCategoriasSeguidos[] = [];
   campeonatoWithCategories: CampeonatoCategorias[] = [];
   filteredCampeonatos: Campeonato[] = [];
   filteredCampeonatosWithCategories: CampeonatoCategorias[] = [];
@@ -65,11 +69,14 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     private equipoService: EquipoService,
     private CampeonatoService: CampeonatoService,
     private CampeonatosSeguidosService: CampeonatosSeguidosService,
+    private CampeonatosCategoriasSeguidosService: CampeonatosCategoriasSeguidosService,
     private route: ActivatedRoute,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private partidoService: PartidosService,
     private CampeonatoCategoriasService: CampeonatoCategoriasService,
     private PartidosVolleyService: PartidosVolleyService,
+    public auth: AuthService,
+    private gs: GlobalService,
   ) {
     
     
@@ -152,6 +159,31 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
   }
 
 
+  toggleFavCampCategorias(campeonatoCat: Campeonato) {    //funcion favoritos camp
+    
+    const newCampeonatoSeguidoCat: CampeonatosCategoriasSeguidos = { campeonatoCategoriasId: campeonatoCat.id, usuarioCipId: 1};
+    console.log('Creando nuevo campeonato POR CATEGORIAA fav con datos:', newCampeonatoSeguidoCat);
+
+    if(this.isCampeonatoFavCategorias(campeonatoCat)){
+      const currentCampFavCat = this.campeonatosPorCategoriasSeguidos.find(campSeg => campSeg.campeonatoCategoriasId === campeonatoCat.id)
+
+      this.CampeonatosCategoriasSeguidosService.deleteById(currentCampFavCat?.id).subscribe(() => {
+        console.log('Campeonato POR CATEGORIAA eliminado con éxito',campeonatoCat.id);
+        this.loadCampeonatosPorCategoriasSeguidos();
+      })
+    } else {
+      this.CampeonatosCategoriasSeguidosService.save(newCampeonatoSeguidoCat).subscribe(() => {
+        this.loadCampeonatosPorCategoriasSeguidos();
+        console.log('Campeonato POR CATEGORIAA fav agregado');
+    })
+    }
+  }
+
+  isCampeonatoFavCategorias(campeonatoCat: Campeonato): boolean {
+    const exists = this.campeonatosPorCategoriasSeguidos.some(campSegCat => campSegCat.campeonatoCategoriasId === campeonatoCat.id);
+    return exists
+  }
+
 
 
   ngOnInit(): void {
@@ -160,6 +192,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     this.loadCampeonatosWithCategories();
     this.loadEquipos();
     this.loadCampeonatosSeguidos();
+    this.loadCampeonatosPorCategoriasSeguidos();
   }
 
   ngOnDestroy(): void {
@@ -202,6 +235,13 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
     this.CampeonatosSeguidosService.getCampeonatosSeguidos().subscribe(campeonatosSeguidos => {
       console.log(campeonatosSeguidos);
       this.campeonatosSeguidos = campeonatosSeguidos;
+    });
+  }
+
+  loadCampeonatosPorCategoriasSeguidos(): void {
+    this.CampeonatosCategoriasSeguidosService.getCampeonatoCaegoriaSeguidos().subscribe(campeonatosCatSeguidos => {
+      console.log(campeonatosCatSeguidos);
+      this.campeonatosPorCategoriasSeguidos = campeonatosCatSeguidos;
     });
   }
 
