@@ -52,7 +52,8 @@ export class Menu1Component {
   }
 
   LogoutwithAuth0(){
-    this.auth.logout();
+    const returnToUrl = window.location.origin; // Detecta el origen dinámicamente
+    this.auth.logout({ logoutParams: { returnTo: returnToUrl } });
   }
 
   logout(): void {
