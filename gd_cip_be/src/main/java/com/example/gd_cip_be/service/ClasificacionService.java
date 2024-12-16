@@ -9,11 +9,11 @@ import org.springframework.stereotype.Service;
 
 import com.example.gd_cip_be.dto.ClasificacionPosDTO;
 import com.example.gd_cip_be.dto.ClasificacionPosDetDTO;
-import com.example.gd_cip_be.dto.PartidoCabDTO;
 import com.example.gd_cip_be.dto.PartidoDetDTO;
 import com.example.gd_cip_be.entity.ClasificacionCab;
 import com.example.gd_cip_be.entity.ClasificacionDet;
 import com.example.gd_cip_be.entity.Equipo;
+import com.example.gd_cip_be.entity.Partido;
 import com.example.gd_cip_be.entity.repository.ClasificacionCabRepository;
 import com.example.gd_cip_be.entity.repository.ClasificacionDetRepository;
 import com.example.gd_cip_be.enums.Criterio;
@@ -59,14 +59,15 @@ public class ClasificacionService {
         List<ClasificacionDet> detalles = new ArrayList<ClasificacionDet>();
         
         ArrayList<Long> equiposIds = new ArrayList<Long>();
-        for(PartidoCabDTO p: ps.getByCampeonatoId(id)) {
+        List<Partido> partidos = ps.getByCampeonatoId(id);
+        for(Partido p: partidos) {
             if(!p.getTipoResultado().contentEquals("REALIZADO"))
                 continue;
-            long equipoIdAux = p.getEquipo1().getId();
+            long equipoIdAux = p.getEquipo1Id();
             if(!equiposIds.contains(equipoIdAux))
                 equiposIds.add(equipoIdAux);
             
-            equipoIdAux = p.getEquipo2().getId();
+            equipoIdAux = p.getEquipo2Id();
             if(!equiposIds.contains(equipoIdAux))
                 equiposIds.add(equipoIdAux);
         }
@@ -88,21 +89,21 @@ public class ClasificacionService {
         res.setClaDetCabeceraId(cabeceraId);
         res.setClaDetEquipoId(equipoId);
         
-        List<PartidoCabDTO> partidos = ps.getByCampeonatoId(cabeceraId);
+        List<Partido> partidos = ps.getByCampeonatoId(cabeceraId);
         if(partidos.size() == 0) return res;
         
-        for(PartidoCabDTO p: partidos) {
+        for(Partido p: partidos) {
             if(!p.getTipoResultado().contentEquals("REALIZADO"))
                 continue;
             
             PartidoDetDTO partidoDetalle = ps.getByPartidoEquipoId(p.getId(), equipoId);
             
             int a, b, g=0, e=0, pe=0;
-            if(p.getEquipo1().getId() == equipoId) {
+            if(p.getEquipo1Id() == equipoId) {
                 a = p.getMarcadorEquipo1();
                 b = p.getMarcadorEquipo2();
             }
-            else if(p.getEquipo2().getId() == equipoId) {
+            else if(p.getEquipo2Id() == equipoId) {
                 b = p.getMarcadorEquipo1();
                 a = p.getMarcadorEquipo2();
             }

@@ -7,7 +7,6 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.example.gd_cip_be.dto.PartidoCabDTO;
 import com.example.gd_cip_be.dto.PartidoDetDTO;
 import com.example.gd_cip_be.entity.Equipo;
 import com.example.gd_cip_be.entity.Partido;
@@ -51,27 +50,8 @@ public class PartidoService {
         return pr.save(o);
     }
     
-    public ArrayList<PartidoCabDTO> getByCampeonatoId(Long id) {
-        ArrayList<PartidoCabDTO> res = new ArrayList<PartidoCabDTO>();
-        List<Partido> aux = pr.findByCampeonatoId(id);
-        
-        for(Partido o: aux) {
-            Equipo eq1, eq2;
-            eq1 = Optional.ofNullable(o.getEquipo1Id())
-                .map(es::getById)
-                .orElse(null);
-            eq2 = Optional.ofNullable(o.getEquipo2Id())
-                .map(es::getById)
-                .orElse(null);
-                        
-            res.add(new PartidoCabDTO(
-                o,
-                eq1, 
-                eq2
-            ));
-        }
-        
-        return res;
+    public List<Partido> getByCampeonatoId(Long id) {
+        return pr.findByCampeonatoId(id);
     }
     
     public PartidoDetDTO getByPartidoEquipoId(Long partidoId , Long equipoId){

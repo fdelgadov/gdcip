@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.gd_cip_be.dto.PartidoCabDTO;
 import com.example.gd_cip_be.dto.PartidoDetDTO;
 import com.example.gd_cip_be.entity.Partido;
 import com.example.gd_cip_be.service.PartidoService;
@@ -25,7 +24,7 @@ public class PartidoController {
     PartidoService ps;
     
     @GetMapping(path = "/byCampeonatoId/{id}")
-    public List<PartidoCabDTO> getByCampeonatoId(@PathVariable("id") Long campeonatoId){
+    public List<Partido> getByCampeonatoId(@PathVariable("id") Long campeonatoId){
         return ps.getByCampeonatoId(campeonatoId);
     }
     
