@@ -13,6 +13,7 @@ export class GlobalService {
   public adminView = false
   public nombreUsuario = "Usuario"
   public partidoId = 0
+  public isCIPAuthenticated = false;
   public partidoFutbolDTO: any = {}
 
   public alineacion1: any[] = []
@@ -45,10 +46,15 @@ export class GlobalService {
   //Service de equipos clasificados
   private equiposClasificadosSubject = new BehaviorSubject<any[]>([]);
   equiposClasificados$ = this.equiposClasificadosSubject.asObservable();
+  private equiposClasificadosMap = new Map<number, BehaviorSubject<any[]>>();
 
   //Evento que notifica la finalizacion de la fase en tablaPartidos
-  private faseFinalizadaSource = new BehaviorSubject<boolean>(false);
+  private faseFinalizadaSource = new BehaviorSubject<Map<number, boolean>>(new Map());
   faseFinalizada$ = this.faseFinalizadaSource.asObservable();
+
+  //Para pasarme el listado de partidos geenrados al crear eliminatorias
+  private eliminatoriaDatesSubject = new BehaviorSubject<any[]>([]);
+  eliminatoriaDates$ = this.eliminatoriaDatesSubject.asObservable();
 
   //<equipoId => listaJugadores>
   jugadoresEnCampeonato = new Map<number, Player[]>()
@@ -79,6 +85,7 @@ export class GlobalService {
     GENERAL: 2,
     PUNTOS_VOLEY: 3,
     SUSTITUCION: 4,
+    CARD_BOX: 5,
   }
 
   public Fase = {
@@ -138,18 +145,60 @@ export class GlobalService {
   updateJugadoresEnAlineacion2(jugadores: Player[]) {
     this.jugadoresEnAlineacion2Subject.next(jugadores)
   }
+  
+  getJugadoresEnAlineacion1(){
+    return this.jugadoresEnAlineacion1Subject.getValue()
+  }
+
+  getJugadoresEnAlineacion2(){
+    return this.jugadoresEnAlineacion2Subject.getValue()
+  }
 
   updateSetSeleccionado(set: number) {
     this.setSeleccionadoSubject.next(set)
   }
 
   //actualizar equipos clasificados
-  updateEquiposClasificados(equipos: any[]): void {
-    this.equiposClasificadosSubject.next(equipos);
+  //Obtener el observable de equipos clasificados para un campeonato
+  getEquiposClasificados$(campeonatoId: number): Observable<any[]> {
+    if (!this.equiposClasificadosMap.has(campeonatoId)) {
+      this.equiposClasificadosMap.set(campeonatoId, new BehaviorSubject<any[]>([]));
+    }
+    return this.equiposClasificadosMap.get(campeonatoId)!.asObservable();
+  }
+
+  // Método para actualizar los equipos clasificados para un campeonato
+  updateEquiposClasificados(campeonatoId: number, equipos: any[]): void {
+    if (!this.equiposClasificadosMap.has(campeonatoId)) {
+      this.equiposClasificadosMap.set(campeonatoId, new BehaviorSubject<any[]>([]));
+    }
+    this.equiposClasificadosMap.get(campeonatoId)!.next(equipos);
+  }
+
+  // Método para obtener los equipos clasificados actuales para un campeonato
+  getEquiposClasificados(campeonatoId: number): any[] {
+    return this.equiposClasificadosMap.get(campeonatoId)?.value || [];
   }
 
   //Finalizacion de la fase
-  finalizarFase(): void {
-    this.faseFinalizadaSource.next(true);
+  finalizarFase(campeonatoId: number): void {
+    const currentMap = this.faseFinalizadaSource.getValue();
+    currentMap.set(campeonatoId, true); // Marca la fase como finalizada para este campeonato
+    this.faseFinalizadaSource.next(currentMap);
+  }
+
+  isFaseFinalizada(campeonatoId: number): boolean {
+    return this.faseFinalizadaSource.value.get(campeonatoId) ?? false;
+  }
+
+  //Partidos generados en eliminatorias
+  updateEliminatoriaDates(dates: any[]) {
+    this.eliminatoriaDatesSubject.next(dates);
+  }
+
+  logout(): void {
+    this.isCIPAuthenticated = false;
+    this.nombreUsuario = '';
+    this.adminView = false;
   }
 }

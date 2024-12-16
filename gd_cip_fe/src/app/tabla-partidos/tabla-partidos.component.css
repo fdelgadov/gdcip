@@ -28,14 +28,17 @@
 .match {
   border-bottom: 1px solid #ddd;
   padding: 10px 0;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.match:hover {
+  background-color: #cff3a5;
+  border-radius: 5px;
 }
 
 .match:last-child {
   border-bottom: none;
-}
-
-.team {
-  cursor: pointer;
 }
 
 .team img {
@@ -51,7 +54,6 @@
 .score {
   font-size: 1.25rem;
   font-weight: bold;
-  cursor: pointer;
 }
 
 .group {

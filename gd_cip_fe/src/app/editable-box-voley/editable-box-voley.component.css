@@ -31,3 +31,7 @@
 .card-icon-double-yellow {
   background-image: linear-gradient(to right, yellow 50%, red 50%);
 }
+
+.right-space {
+  margin-right: 1%;
+}

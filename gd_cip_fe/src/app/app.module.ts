@@ -49,7 +49,8 @@ import { PlayerEditModalComponent } from './equipo-vista/player-edit-modal/playe
 
 import { OpcionesInfoCampeonatoComponent } from './opciones-info-campeonato/opciones-info-campeonato.component';
 import { GestionJugadoresComponent } from './gestion-jugadores/gestion-jugadores.component';
-
+import { MatProgressBarModule } from '@angular/material/progress-bar'; // Importar el módulo
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 // Importaciones de Angular Material
 import { MatListModule } from '@angular/material/list';
@@ -88,7 +89,10 @@ import { VfinalesComponent } from './clasificacion-voley/vfinales/vfinales.compo
 import { VOctavosComponent } from './clasificacion-voley/voctavos/voctavos.component';
 import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.component';
 import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
-import { CallbackComponent } from './callback/callback.component';
+import { HasRoleDirective } from './directives/has-role.directive';
+import { RoleService } from './services/role.service';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -146,7 +150,7 @@ import { CallbackComponent } from './callback/callback.component';
     VOctavosComponent,
     VCuartosComponent,
     VSemifinalesComponent,
-    CallbackComponent,
+    HasRoleDirective,
   ],
   imports: [
     BrowserModule,
@@ -178,15 +182,17 @@ import { CallbackComponent } from './callback/callback.component';
     NgSelectModule,
     MatTooltipModule,
     MatPaginatorModule, // Agregado el módulo de paginación
+    MatProgressSpinnerModule,
+    MatSnackBarModule,
+    MatProgressBarModule,
     AuthModule.forRoot({
-      domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
-      clientId: 'AYdxpJ7HvGoWl4pu5VycYJQQWK0kpSBp',
-      authorizationParams: {
-        redirect_uri: window.location.origin + '/callback' // URL de tu host en producción
-      },
+      domain: 'dev-nhti1ktswj6imfpk.us.auth0.com',
+      clientId: 'HCdQS5yFOSg8mB3wMyjafGfQFNC98NpG',
+      cacheLocation: 'localstorage', // O 'sessionstorage'
+      useRefreshTokens: true,
     }),
   ],
-  providers: [],
+  providers: [ RoleService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

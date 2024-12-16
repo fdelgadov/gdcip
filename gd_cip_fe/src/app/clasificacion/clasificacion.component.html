@@ -43,7 +43,7 @@
     </div>
       <ng-container *ngIf="selectedPhase === '1'; else phase2Content">
         <!--En caso los equpos en campeonato sean mayores a 5 carga la interfaz de grupos-->
-        <div *ngIf="equipos && equipos.size > 5; else allTeams">
+        <div *ngIf="equiposEnCampeonato && equiposEnCampeonato.length > 5; else allTeams">
           <h3 style="text-align: center;
                     font-size: 20px;
                     color: #04167a;
@@ -79,7 +79,7 @@
                 <!-- Fila -->
                 <tr *ngFor="let element of group.teams" (click)="onRowClick(element)">
                     <td class="columna-estatica fila-estatica-pos">{{ element.position }}</td>
-                    <td class="columna-estatica fila-estatica-eq">
+                    <td class="columna-estatica fila-estatica-eq" [class.clasificado]="isTeamClasificado(element)">
                         <div><img src="/assets/soccer-ball.jpg" alt="Equipo" width="40" height="40"></div> 
                         <div>{{ element.team }}</div>
                     </td>
@@ -151,9 +151,9 @@
           <h3 *ngIf="!faseFinalizada" style="color: #4CAF50;font-size: 16px;
           font-weight: 900; text-align: center;"> Debes iniciar la fase de eliminatorias</h3>
 
-          <app-semifinales *ngIf="faseFinalizada && equipos.size > 5 && equipos.size <= 9" [equipos]="equiposClasificados"></app-semifinales>
-          <app-cuartos  *ngIf="faseFinalizada && equipos.size > 9 && equipos.size <= 20" [equipos]="equiposClasificados"></app-cuartos>
-          <app-octavos  *ngIf=" faseFinalizada && equipos.size > 20" [equipos]="equiposClasificados"></app-octavos>
+          <app-semifinales *ngIf="faseFinalizada && equiposEnCampeonato.length > 5 && equiposEnCampeonato.length <= 9" [equipos]="equiposClasificados"></app-semifinales>
+          <app-cuartos  *ngIf="faseFinalizada && equiposEnCampeonato.length > 9 && equiposEnCampeonato.length <= 20" [equipos]="equiposClasificados"></app-cuartos>
+          <app-octavos  *ngIf=" faseFinalizada && equiposEnCampeonato.length > 20" [equipos]="equiposClasificados"></app-octavos>
       
         </div>
       </ng-template>

@@ -27,24 +27,29 @@
         </div>
 
         <!-- Columna para el botón de añadir jugador -->
-        <div class="col-md-3 d-flex justify-content-end">
-            <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
-                <i class="bi bi-plus"></i> Añadir un jugador
-            </button>
-        </div>
-        <div class="col-md-3 d-flex justify-content-end">
-            <button class="btn btn-success w-100" type="button" (click)="openFileUploadDialog()">
-                <i class="bi bi-upload"></i> Cargar Jugadores - UsuarioCIP
-            </button>
-        </div>
+         <ng-container *appHasRole="'Administrador'">
+            <div  class="col-md-3 d-flex justify-content-end">
+                <button class="btn btn-success w-100" type="button" (click)="openAddPlayerDialog()">
+                    <i class="bi bi-plus"></i> Añadir un jugador
+                </button>
+            </div>
+         </ng-container>
+         <ng-container  *appHasRole="'Administrador'" >
+            <div class="col-md-3 d-flex justify-content-end">
+                <button class="btn btn-success w-100" type="button" (click)="openFileUploadDialog()">
+                    <i class="bi bi-upload"></i> Cargar Jugadores - UsuarioCIP
+                </button>
+            </div>
+         </ng-container>
+        
 
     </div>
+
     <ng-template #fileUploadDialog>
         <div class="custom-file-upload-dialog">
             <h2 class="custom-dialog-title">Subir archivo Excel</h2>
             <p class="text-danger">
                 Por favor, suba un archivo Excel con las columnas <strong>II</strong> y <strong>COLEGIADO</strong>.
-
             </p>
             <div class="custom-form-group">
                 <label for="file" class="custom-form-label">Archivo</label>
@@ -52,14 +57,25 @@
             </div>
             <div class="custom-form-group">
                 <button (click)="uploadFile()" class="custom-btn custom-btn-success mt-3"
-                    [disabled]="!selectedFile">Subir Archivo
-                </button>
-                <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3">
-                    Cancelar
-                </button>
+                    [disabled]="!selectedFile || isLoading">Subir Archivo</button>
+                <button (click)="closeDialog()" class="custom-btn custom-btn-success mt-3"
+                    [disabled]="isLoading ">Cancelar</button>
+            </div>
+
+            <!-- Agregar spinner de carga y barra de progreso -->
+            <div *ngIf="isLoading" class="overlay">
+                <div class="loading-container">
+                    <mat-progress-spinner mode="indeterminate" diameter="50" class="spinner"></mat-progress-spinner>
+                    <mat-progress-bar mode="determinate" [value]="progress" *ngIf="progress > 0"></mat-progress-bar>
+                    <p>Procesando datos, por favor espera...</p>
+                    <p>Cargando {{ progress }}%</p>                   
+                </div>
             </div>
         </div>
+            
     </ng-template>
+
+
 
     <!-- Popup de Confirmación de Guardar -->
     <app-confirmation-popup #confirmationPopup class="popup-overlay"
@@ -77,19 +93,20 @@
         <table mat-table [dataSource]="dataSource" class="demo-table mat-mdc-table mat-elevation-z8">
             <ng-container matColumnDef="name">
                 <th mat-header-cell *matHeaderCellDef> LISTADO DE JUGADORES </th>
-                <td mat-cell *matCellDef="let player" (click)="openEditPlayerDialog(player)" class="clickable name-cell">
+                <td mat-cell *matCellDef="let player" (click)="openEditPlayerDialog(player)"
+                    class="clickable name-cell">
                     <span class="player-name">{{ player.name }}</span>
                     <mat-icon class="view-icon">visibility</mat-icon>
                 </td>
             </ng-container>
-    
+
             <tr mat-header-row *matHeaderRowDef="['name']"></tr>
             <tr mat-row *matRowDef="let player; columns: ['name'];" (click)="openEditPlayerDialog(player)"></tr>
         </table>
-    
+
         <mat-paginator class="mat-paginator" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
     </div>
-    
+
 
 
     <!-- Dialog Template -->
@@ -117,7 +134,8 @@
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="codCIP">COD. CIP / COD. INVITADO *</label>
-                                <input id="codCIP" type="number" class="form-control" formControlName="codCIP" (input)="onCodCIPInput()"/>
+                                <input id="codCIP" type="number" class="form-control" formControlName="codCIP"
+                                    (input)="onCodCIPInput()" />
                                 <div *ngIf="playerForm.get('codCIP')?.invalid && playerForm.get('codCIP')?.touched"
                                     class="text-danger">
                                     Campo obligatorio.
@@ -142,6 +160,12 @@
                             <div class="form-group col-md-6">
                                 <label for="document">Documento</label>
                                 <input id="document" type="number" class="form-control" formControlName="document" />
+                                <!-- Corrige la referencia a 'playerForm' -->
+                                <div *ngIf="playerForm.get('document')?.hasError('invalidDocument') && playerForm.get('document')?.touched"
+                                    class="text-danger">
+                                    El documento debe tener exactamente 8 dígitos.
+                                </div>
+
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="birthDate">Fecha de nacimiento</label>
@@ -193,15 +217,21 @@
                 </div>
                 <div *ngIf="esAdministrador">
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" *ngIf="isEditing" (click)="deletePlayer()">
-                            Quitar
-                        </button>
+                        <ng-container *appHasRole="'Administrador'">
+                            <button type="button"  class="btn btn-secondary" *ngIf="isEditing" (click)="deletePlayer()">
+                                Quitar
+                            </button>
+                        </ng-container>
+                        
                         <button type="button" class="btn btn-secondary" *ngIf="!isEditing" (click)="onCancelSave()">
                             Cancelar
                         </button>
-                        <button type="button" class="btn btn-success" (click)="savePlayer()">
-                            {{ isEditing ? "Actualizar" : "Guardar" }}
-                        </button>
+                        <ng-container *appHasRole="'Administrador'">
+                            <button  type="button" class="btn btn-success" (click)="savePlayer()">
+                                {{ isEditing ? "Actualizar" : "Guardar" }}
+                            </button>
+                        </ng-container>
+                        
                     </div>
                 </div>
             </div>

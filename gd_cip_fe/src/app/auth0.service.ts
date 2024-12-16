@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError, of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { AuthService } from '@auth0/auth0-angular';
+import { Usuario } from './services/usuario-admin.service';
 export interface Auth0User {
   email: string;
   password: string;
@@ -22,9 +23,9 @@ export interface Auth0User {
 })
 export class Auth0Service {
   private readonly config = {
-    domain: 'dev-4d75j5maowbmqvpz.us.auth0.com',
-    clientId: 'LKPzsqZTbHT6HNm6PgIVd5BIu8wo8hrU',
-    clientSecret: 'PtSspZQXkibXY__Ml16hyRqPF69rng0OkqqCiyQlGuFRSyUzKph5ZY-Yfum7DIsF',
+    domain: 'dev-nhti1ktswj6imfpk.us.auth0.com',
+    clientId: 'pQ6jHtzXWNq79oidGsQRuS40LkluPxt1',
+    clientSecret: 'O7dcGw5UxqU8m2fOqbDluXi5osUiJkDohYsDo_EVvZFFYqBBSBWhRpABYH0WRHFy',
   };
 
   private readonly managementApiUrl = `https://${this.config.domain}/api/v2`;
@@ -80,7 +81,7 @@ export class Auth0Service {
     );
   }
 
-  // Obtener todos los usuarios
+  // Método para obtener usuarios desde Auth0
   getUsers(): Observable<any[]> {
     return this.getAccessToken().pipe(
       switchMap(token => {
@@ -93,6 +94,28 @@ export class Auth0Service {
       catchError(error => {
         console.error('Error obteniendo usuarios:', error);
         return throwError(() => new Error('Error al obtener usuarios'));
+      })
+    );
+  }
+
+  // Método para mapear usuarios de Auth0 al formato de tu aplicación
+  getAll(): Observable<Usuario[]> {
+    return this.getUsers().pipe(
+      map(auth0Users => {
+        return auth0Users.map(user => ({
+          id: user.user_id,
+          email: user.email,
+          contraseña: '', // No se puede obtener la contraseña por seguridad
+          nombre: user.given_name || '',
+          apellidos: user.family_name || '',
+          fechaNacimiento: user.user_metadata?.fechaNacimiento || '',
+          dni: user.user_metadata?.dni || '',
+          rol: user.user_metadata?.rol || 'Sin Rol'
+        }));
+      }),
+      catchError(error => {
+        console.error('Error mapeando usuarios:', error);
+        return of([]); // Devolver un array vacío en caso de error
       })
     );
   }

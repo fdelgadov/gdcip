@@ -5,71 +5,64 @@
         <h2>Partidos</h2>
       </div>
       <div class="col-auto">
-        <!-- Botón para regresar a fase de grupos, visible solo en fase de eliminatorias -->
         <button *ngIf="phase === 'eliminatorias'" class="btn btn-success mr-1" (click)="regresarAFaseGrupos()">
           Grupos
         </button>
-
-        <button *ngIf="phase === 'grupos'" class="btn btn-success" (click)="finalizarFase()">
+        <button *ngIf="phase === 'grupos'" class="btn btn-success" (click)="finalizarFase()"
+          [hidden]="eliminatoriaDates.length === 0 && !esAdministrador ">
           Eliminatorias
         </button>
       </div>
-      <!-- Popup de confirmación para eliminar fecha -->
       <app-confirmation-popup #phaseChange [message]="'¿Estás seguro de crear la fase Eliminatorias?'"
         (confirmAction)="handleConfirmarFinalizacion()">
       </app-confirmation-popup>
-      <!-- Mensaje de confirmación tras cambiar fase -->
       <app-confirmation #phaseChanged></app-confirmation>
     </div>
     <div class="row align-items-center mt-2 justify-content-center">
       <div class="col-auto">
         <div class="dropdowns d-flex">
-          <!-- Selección de fecha -->
-          <!-- Opción para la fase de grupos -->
           <select *ngIf="phase === 'grupos'" class="form-select me-2" [(ngModel)]="selectedDate"
-            (change)="onDateSelectChange($event)">
-            <option *ngFor="let date of matchDates; let i = index" [value]="date.fecha">
+            (change)="onDateChange($event)">
+            <option *ngFor="let date of matchDates; let i = index;" [value]="date.fecha"
+              [selected]="date.fecha === (selectedDate || date.fecha || '')">
               {{ i + 1 }}° fecha
             </option>
           </select>
-          <!-- Opción para la fase de eliminatorias -->
           <select *ngIf="phase === 'eliminatorias'" class="form-select me-2" [(ngModel)]="selectedEliminatoriaPhase"
             (change)="onDateSelectChange($event)">
             <option *ngFor="let fase of eliminatoriaPhases" [value]="fase">{{ fase }}</option>
           </select>
-          <!-- Input de fecha formateada -->
           <input *ngIf="phase === 'grupos'" type="date" class="form-control me-2" [(ngModel)]="selectedDate"
             (change)="onDateChange($event)" [disabled]="eliminatoriasCreated === true" />
-          <!-- Botón para eliminar fecha -->
-          <button *ngIf="phase === 'grupos' && matchDates.length > 0" class="btn btn-danger me-2"
-            (click)="removeFecha(selectedDate)" [hidden]="eliminatoriasCreated === true">
-            <i class="bi bi-dash"></i>
-          </button>
-          <!-- Popup de confirmación para eliminar fecha -->
+          <ng-container *appHasRole="'Administrador'">
+            <button *ngIf="phase === 'grupos' && matchDates.length > 0" class="btn btn-danger me-2"
+              (click)="removeFecha(selectedDate)" [hidden]="eliminatoriasCreated === true">
+              <i class="bi bi-dash"></i>
+            </button>
+          </ng-container>
           <app-confirmation-popup #confirmationPopup
             [message]="'¿Estás seguro de eliminar la fecha y todos sus partidos?'"
             (confirmAction)="handleConfirmDelete()" (cancelAction)="handleCancelDelete()">
           </app-confirmation-popup>
-
-          <!-- Mensaje de confirmación tras eliminar -->
           <app-confirmation #confirmation [message]="'Fecha Removida Exitosamente!'" type="success"></app-confirmation>
         </div>
       </div>
     </div>
   </div>
-  <button *ngIf="(selectedDate && phase === 'grupos') && eliminatoriasCreated === false"
-    class="btn btn-success w-100 mb-2" (click)="addMatch(1)">
-    AGREGAR PARTIDO
-  </button>
-  <div *ngIf="matchDates.length === 0 && eliminatoriasCreated === false" class="no-matches">No hay partidos
-  </div>
+  <ng-container *appHasRole="'Administrador'">
+    <button *ngIf="(selectedDate && phase === 'grupos') && eliminatoriasCreated === false"
+      class="btn btn-success w-100 mb-2" (click)="addMatch(1)">
+      AGREGAR PARTIDO
+    </button>
+  </ng-container>
+  <div *ngIf="matchDates.length === 0 && eliminatoriasCreated === false" class="no-matches">No hay partidos</div>
 
   <div *ngFor="let date of matchDates">
     <div *ngIf="phase === 'grupos' && date.fecha === selectedDate">
       <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
         <div class="team col text-center" (click)="openTeamModal()">
           <i *ngIf="true" class="bi bi-trophy-fill"></i>
-          <div class="align-middle">
+          <div class="align-middle" (click)="openOptions(match)">
             <span class="align-middle">{{ getEquipoNombre(match.equipo1Id) }}</span>
           </div>
         </div>
@@ -97,10 +90,10 @@
     </div>
   </div>
 
-  <!-- Visualización de partidos en fase de eliminatorias -->
   <div *ngFor="let date of eliminatoriaPhaseSelectedDate">
     <div *ngIf="phase === 'eliminatorias'">
-      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3">
+      <div *ngFor="let match of date.partidos" class="match row align-items-center mb-3"
+        [ngStyle]="getMatchBackgroundColor(match, match.fase)">
         <div class="team col text-center" (click)="openTeamModal()">
           <i *ngIf="true" class="bi bi-trophy-fill"></i>
           <div class="align-middle">
@@ -128,19 +121,18 @@
     </div>
   </div>
 
-  <!-- Modal para opciones-->
   <div class="modal fade" id="matchModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-body">
           <app-editar-resultado (onGuardarExitoso)="handleGuardarExitoso($event)" [campeonato]="campeonato"
-            [isHidden]="eliminatoriasCreated" />
+            [isHidden]="eliminatoriasCreated" [EquiposEliminatorias]="equiposClasificados"
+            [faseInicial]="this.eliminatoriaPhases[0]" />
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal para elegir equipo-->
   <div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
       <div class="modal-content">

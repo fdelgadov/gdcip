@@ -9,6 +9,8 @@ import { Observable, pipe, Subject, take, takeUntil } from 'rxjs';
   styleUrls: ['./editable-box-voley.component.css']
 })
 export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
+  TAG = "editable-box-voley"
+
   @Input() title: string = '';
   @Input() items: any[] = [];
   @Input() itemsEliminar: any[] = []
@@ -24,6 +26,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
 
   isOpen: boolean = true;
   players: Player[] = [];
+  jugadoresEnEquipo: Player[] = []
   jugadorEntraId: number | null = null; // Selección del jugador que entra
   jugadorSaleId: number | null = null;
   equipoId = -1 
@@ -37,7 +40,7 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    console.log("EditableBoxVoleyComponent.ngOnInit()", this.items)
+    //console.log("EditableBoxVoleyComponent.ngOnInit()", this.items)
 
     //Cargar ID partido
     this.gs.partidoVoleyId$
@@ -67,12 +70,12 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['items']){
       this.items = changes['items'].currentValue || []
-      console.log("ngOnChanges", this.items)
+      //console.log("ngOnChanges", this.items)
     }
   }
 
   ngOnDestroy(): void {
-    console.log("EditableBoxComponent.onDestroy()")
+    //console.log("EditableBoxComponent.onDestroy()")
     this.destroy$.next()
     this.destroy$.complete()
   }
@@ -82,12 +85,23 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
     .pipe(takeUntil(this.destroy$))
     .subscribe(data => {
       this.equipoId = data
-      console.log("equipoId$", this.equipoId)
+      //console.log("equipoId$", this.equipoId)
 
       //Cargar jugadores en campeonato
       //console.log("jugadoresEnCampeonato", this.gs.jugadoresEnCampeonato)
       if (this.tipoEditable == this.tipoEditableBox.ALINEACION){
         this.players = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
+      }
+
+      if (this.tipoEditable == this.tipoEditableBox.SUSTITUCION){
+        this.jugadoresEnEquipo = this.gs.jugadoresEnCampeonato.get(this.equipoId) || []
+
+        let jugadoresEnAlineacion = this.players
+        this.items.forEach(element => {
+          let jugador = this.jugadoresEnEquipo.find(jugador => jugador.id == element.jugadorEntraId) 
+          if(jugador)
+            jugadoresEnAlineacion.push(jugador)
+        })
       }
     })
   }
@@ -158,13 +172,24 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
       set: this.setSeleccionado
     })
 
-    console.log("addItem()", this.items)
+    //console.log("addItem()", this.items)
   }
 
   removeItem(index: number) {
+    if (this.tipoEditable == this.tipoEditableBox.SUSTITUCION){
+      let jugadoresEnAlineacion = this.players
+      for (let i=0; i<jugadoresEnAlineacion.length; i++){
+        if (this.items[index].jugadorEntraId == jugadoresEnAlineacion[i].id){
+          jugadoresEnAlineacion.splice(i, 1)
+          //console.log("removeItem.SUSTITUCION" ,jugadoresEnAlineacion)
+          break
+        }
+      }
+    }
+
     this.itemsEliminar.push(this.items[index])
-    this.items.splice(index, 1);
-    console.log(`items eliminados`, this.itemsEliminar)
+    this.items.splice(index, 1)
+    this.onPuntosChange()
   }
 
   onCipChange(idx: number){
@@ -179,7 +204,20 @@ export class EditableBoxVoleyComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   onPuntosChange(){
+    //console.log(this.TAG, "onPuntosChange()")
     this.onCambiarPuntaje.emit()
+  }
+
+  onSustitucionChange(item: any){
+    if (item.jugadorSaleId && item.jugadorEntraId && item.numeroCamiseta){
+      let jugador = this.jugadoresEnEquipo.find(jugador => jugador.id === item.jugadorEntraId)
+      if (jugador){
+        let jugadoresEnAlineacion = this.players
+        jugadoresEnAlineacion.push(jugador)
+        
+        item.isDisabled = true
+      }
+    }
   }
 
   toggle() {

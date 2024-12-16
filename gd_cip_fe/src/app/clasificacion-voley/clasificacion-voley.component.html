@@ -75,7 +75,7 @@
               <!-- Fila -->
               <tr *ngFor="let element of group.teams" (click)="onRowClick(element)">
                 <td class="columna-estatica fila-estatica-pos">{{ element.position }}</td>
-                <td class="columna-estatica fila-estatica-eq">
+                <td class="columna-estatica fila-estatica-eq" [class.clasificado]="isTeamClasificado(element)">
                   <div><img src="/assets/team1-icon-voley.png" alt="Equipo" width="40" height="40"></div>
                   <div>{{ element.team }}</div>
                 </td>

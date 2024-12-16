@@ -3,7 +3,6 @@
   <div class="row mb-4">
       <div class="col-md-8 mb-3 mb-md-0">
           <div class="input-group">
-            <button *ngIf="userRole === 'Arbitro'" class="btn btn-primary">Botón de Administrador</button>
               <span class="input-group-text bg-white">
                   <i class="bi bi-search"></i>
               </span>
@@ -114,6 +113,7 @@
             <input type="text" class="form-control" id="dni" formControlName="dni" placeholder="Ingrese su numero de Indentidad">
             <div *ngIf="userForm.get('dni')?.touched && userForm.get('dni')?.invalid" class="text-danger mt-1">
               <small *ngIf="userForm.get('dni')?.hasError('required')">El DNI es obligatorio.</small>
+              <small *ngIf="userForm.get('dni')?.hasError('invalidDNI')">{{ userForm.get('dni')?.getError('invalidDNI') }}</small>
             </div>
           </div>
           <div class="col-md-6">
