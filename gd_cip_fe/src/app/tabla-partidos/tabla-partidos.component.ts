@@ -120,10 +120,13 @@ export class TablaPartidosComponent implements OnInit {
         /* if (this.eliminatoriaDates.length > 0) {
           this.eliminatoriasCreated = true;
         } */
-
-        if (!this.selectedDate && this.matchDates.length > 0) {
-          this.selectedDate = this.matchDates[0].fecha;
-        } else this.selectedDate = moment().format('YYYY-MM-DD')
+        console.log("Fecha seleccionada", this.selectedDate)
+        if (!this.selectedDate) {
+          this.selectedDate = this.matchDates.length > 0
+            ? this.matchDates[0].fecha
+            : moment().format('YYYY-MM-DD');
+        }
+        console.log("Fecha cambiada", this.selectedDate)
 
         if (!this.selectedEliminatoriaPhase && this.eliminatoriaPhases.length > 0) {
           this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
@@ -310,7 +313,7 @@ export class TablaPartidosComponent implements OnInit {
       if (this.matchDates.length > 0) {
         this.selectedDate = this.matchDates[0].fecha;
       } else {
-        this.selectedDate = null;
+        this.selectedDate = moment().format('YYYY-MM-DD');
       }
 
       console.log('Fechas actualizadas:', this.matchDates);
@@ -433,7 +436,6 @@ export class TablaPartidosComponent implements OnInit {
           this.eliminatoriaDates = this.groupMatchesByDate(
             this.eliminatoriaDates.flatMap((date) => date.partidos).filter((match) => match.fase > this.gs.Fase.GRUPOS)
           );
-          console.log(this.selectedDate)
           resolve();
         },
         (error) => {
