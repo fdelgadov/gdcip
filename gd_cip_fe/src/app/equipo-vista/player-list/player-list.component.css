@@ -68,6 +68,8 @@ td:nth-child(1) {
 .player-position {
     margin: 0; /* Elimina el margen predeterminado de los párrafos */
     color: rgb(0, 0, 0);
+    white-space: nowrap;
+
 }
 
 
