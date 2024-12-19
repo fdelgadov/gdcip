@@ -26,10 +26,10 @@
 
 <!-- Modal para Añadir/Editar Usuario -->
 <ng-template #userDialog>
-    <div class="modal-header bg-success text-white">
-        <h5 class="modal-title">{{ isEditing ? 'Editar Usuario' : 'Añadir Usuario' }}</h5>
-        <button type="button" class="btn-close btn-close-white" (click)="closeDialog()"></button>
-      </div>
+    <div class="modal-header">
+      <h5 class="modal-title">{{ isEditing ? 'Editar Usuario' : 'Añadir Usuario' }}</h5>
+      <button type="button" class="btn-close btn-close-white" (click)="closeDialog()"></button>
+    </div>
       <div class="modal-body">
         <form [formGroup]="userForm" class="row g-3">
           <div class="col-md-6">
@@ -129,10 +129,10 @@
           </div>
         </form>
       </div>
-      <div class="modal-footer justify-content-between">
+      <div class="modal-footer">
         <button type="button" class="btn btn-danger" (click)="deleteUser()" *ngIf="esAdministrador && isEditing">Eliminar</button>
         <div>
-          <button type="button" class="btn btn-secondary me-2" (click)="closeDialog()">Cerrar</button>
+          <button type="button" class="btn btn-secondary" (click)="closeDialog()">Cerrar</button>
           <button type="button" class="btn btn-success" (click)="saveUser()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>
         </div>
       </div>

@@ -1,11 +1,49 @@
-/* Estilo del modal */
+/* Estilos mejorados para el encabezado del modal */
 .modal-header {
   background-color: #28a745;
+  /*background-image: linear-gradient(135deg, #28a745, #20c997);*/
   color: white;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  padding: 1rem 1.5rem;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+.modal-header .modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header .btn-close-white {
+  padding: 0.5rem;
+  margin: -0.5rem -0.5rem -0.5rem auto;
+  transition: transform 0.2s ease;
+  opacity: 0.8;
+}
+
+.modal-header .btn-close-white:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Media query para dispositivos móviles */
+@media (max-width: 576px) {
+  .modal-header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .modal-header .modal-title {
+    font-size: 1.1rem;
+  }
+}
+/*-------------------------end modal-----------------------------------------------------*/
 .modal-body {
   background-color: #ffffff;
   padding: 20px;
@@ -128,7 +166,8 @@
   }
 }
 
-@media (max-width: 576px) {
+/*@media (max-width: 576px) {
+  
   .modal-dialog {
     margin: 0.5rem;
   }
@@ -145,4 +184,59 @@
   .modal-footer > * {
     margin: 0.25rem 0;
   }
+}
+*/
+/* Estilos mejorados para el footer del modal */
+.modal-footer {
+  padding: 1rem;
+  background-color: #f1f1f1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid #dee2e6;
+}
+
+.modal-footer .btn {
+  min-width: 100px;
+  transition: all 0.2s ease;
+}
+
+/* Contenedor para los botones de la derecha */
+.modal-footer > div {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Botón de eliminar (izquierda) */
+.modal-footer .btn-danger {
+  margin-right: auto;
+}
+
+/* Ajustes para dispositivos móviles */
+@media (max-width: 576px) {
+  .modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .modal-footer > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-left: 0;
+  }
+
+  .modal-footer .btn {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .modal-footer .btn-danger {
+    margin-bottom: 0.5rem;
+  }
+
 }
