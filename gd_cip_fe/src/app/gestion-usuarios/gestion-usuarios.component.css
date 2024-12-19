@@ -7,16 +7,26 @@
 }
 
 .modal-body {
-  background-color: #ffffff; /* Fondo blanco para mejor visibilidad */
+  background-color: #ffffff;
   padding: 20px;
 }
 
+.modal-dialog {
+  max-width: 600px;
+}
+
+.modal-footer {
+  padding: 1rem;
+  background-color: #f1f1f1;
+}
+
+/* Estilos de formulario */
 .form-control {
-  background-color: #f8f9fa; /* Fondo más claro para inputs */
-  border: 1px solid #ced4da; /* Bordes más visibles */
-  padding: 10px;
-  font-size: 16px;
-  color: #495057; /* Texto oscuro */
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  color: #495057;
 }
 
 .form-control:focus {
@@ -25,23 +35,21 @@
   box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
 }
 
-label {
-  font-weight: bold;
-  color: #333; /* Etiquetas con mejor contraste */
+.form-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #333;
 }
 
-.modal-footer {
-  padding: 15px;
-  background-color: #f1f1f1;
+.form-select {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
 }
 
-.btn-close-white {
-  background-color: white;
-}
-
+/* Estilos de botones */
 .btn {
-  padding: 10px 20px;
-  font-size: 16px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
 }
 
 .btn-danger {
@@ -59,49 +67,65 @@ label {
   border-color: #28a745;
 }
 
-/* Mejorando la apariencia general */
+.btn-close-white {
+  background-color: white;
+}
+
+/* Estilos del botón de contraseña */
+.password-toggle-btn {
+  border: 1px solid #ced4da;
+  background-color: transparent;
+  border-radius: 4px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle-btn:hover {
+  background-color: #f8f9fa;
+  border-color: #b1b7bd;
+}
+
+.password-toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.25);
+  border-color: #80bdff;
+}
+
+.password-toggle-btn:active {
+  background-color: #e9ecef;
+}
+
+.password-icon {
+  font-size: 20px;
+  color: #6c757d;
+}
+
+.material-icons {
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Mejoras visuales generales */
 .ng-template .modal-content {
   border-radius: 10px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Ajustes de responsividad */
+/* Media queries para responsividad */
 @media (max-width: 768px) {
   .modal-body {
-      padding: 10px;
+    padding: 10px;
   }
 
   .btn {
-      padding: 10px;
-      font-size: 14px;
+    padding: 10px;
+    font-size: 14px;
   }
-}
-/* Estilos adicionales para el formulario responsive */
-.modal-dialog {
-  max-width: 600px;
-}
-
-.modal-body {
-  padding: 20px;
-}
-
-.form-label {
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-}
-
-.form-control, .form-select {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.9rem;
-}
-
-.modal-footer {
-  padding: 1rem;
-}
-
-.btn {
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
 }
 
 @media (max-width: 576px) {

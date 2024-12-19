@@ -73,11 +73,11 @@
                 placeholder="Ingrese su Contraseña"
               >
               <button
-                class="btn btn-outline-secondary"
-                type="button"
-                (click)="showPassword = !showPassword"
+              class="password-toggle-btn"
+              type="button"
+              (click)="showPassword = !showPassword"
               >
-                <i class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</i>
+              <i class="material-icons password-icon">{{ showPassword ? 'visibility_off' : 'visibility' }}</i>
               </button>
             </div>
             <div *ngIf="userForm.get('contraseña')?.touched && userForm.get('contraseña')?.invalid" class="text-danger mt-1">
@@ -97,11 +97,11 @@
                 placeholder="Ingrese nuevamente su contraseña"
               >
               <button
-                class="btn btn-outline-secondary"
-                type="button"
-                (click)="showRepeatPassword = !showRepeatPassword"
-              >
-                <i class="material-icons">{{ showRepeatPassword ? 'visibility_off' : 'visibility' }}</i>
+              class="password-toggle-btn"
+              type="button"
+              (click)="showRepeatPassword = !showRepeatPassword"
+            >
+              <i class="material-icons password-icon">{{ showRepeatPassword ? 'visibility_off' : 'visibility' }}</i>
               </button>
             </div>
             <div *ngIf="userForm.hasError('passwordsMismatch')" class="text-danger mt-1">
