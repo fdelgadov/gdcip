@@ -51,9 +51,11 @@ td:nth-child(1) {
 .player-details{
   display: flex;
   align-items: center;
+  white-space: nowrap;
 }
 .player-name{
-  margin-top: 10px;
+ 
+  margin-bottom: 0px;
   white-space: nowrap;
 }
 
@@ -66,10 +68,11 @@ td:nth-child(1) {
   
 }
 .player-position {
-    margin: 0; /* Elimina el margen predeterminado de los párrafos */
-    color: rgb(0, 0, 0);
-    white-space: nowrap;
-
+  margin: 0; /* Elimina el margen predeterminado de los párrafos */
+  color: rgb(157 149 149);
+  white-space: nowrap;
+  font-weight: 600;
+  /* Otros estilos personalizados aquí */
 }
 
 

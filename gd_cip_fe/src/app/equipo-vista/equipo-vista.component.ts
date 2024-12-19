@@ -81,7 +81,7 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
         // Filtrar partidos por equipo
         this.filteredMatches = partidos.filter(match =>
           match.equipo1 && match.equipo2 &&
-          (match.equipo1.nombre === selectedTeam.name || match.equipo2.nombre === selectedTeam.name)
+          (match.equipo1.id === selectedTeam.id || match.equipo2.id === selectedTeam.id)
         );
         // Mapear para incluir iconos
         this.matches = this.filteredMatches.map(match => ({
@@ -96,47 +96,47 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
   }
 
   loadJugadorYActualizarStats(selectedTeam: any): Observable<any> {
-    const equipoId = selectedTeam.id;
-  
-    // Verificar que el Map contiene datos para el campeonato actual
-    const jugadoresCampeonato = this.gs.jugadoresEnCampeonato.get(equipoId);
-  
-    if (!jugadoresCampeonato) {
-      console.error('No se encontraron jugadores para el campeonato:', this.campeonatoId);
-      return EMPTY;
-    }
-  
-    // Continuar con la actualización de estadísticas
-    const partidoIds = this.filteredMatches.map(match => match.id);
-  
-    return this.updatePlayerStats(partidoIds, selectedTeam).pipe(
-      tap(datosCombinados => {
-        const jugadoresEnAlineacion = datosCombinados.alineacion.map((alineado: { jugadorId: any }) => alineado.jugadorId);
-  
-        // Filtrar jugadores por alineación
-        const jugadoresFiltrados = jugadoresCampeonato.filter(jugador => 
-          jugadoresEnAlineacion.includes(jugador.id)
-        );
-  
-        // Mapear los jugadores filtrados al formato esperado
-        this.players = jugadoresFiltrados.map(jugador => ({
-          id: jugador.id,
-          icon: '/assets/perfil.jpg',
-          name: jugador.name || 'Desconocido',
-          nrocamiseta: jugador.number || '',
-          posicion: jugador.position || 'Sin posicion',
-          goals: datosCombinados.goles.filter((gol: { jugadorId: any }) => gol.jugadorId === jugador.id).length,
-          matches: datosCombinados.alineacion.filter((alineado: { jugadorId: any }) => alineado.jugadorId === jugador.id).length,
-          yellowCards: datosCombinados.tarjetasAmarillas.filter((tarjeta: { jugadorId: any }) => tarjeta.jugadorId === jugador.id).length,
-          redCards: datosCombinados.tarjetasRojas.filter((tarjeta: { jugadorId: any }) => tarjeta.jugadorId === jugador.id).length,
-          blueCards: datosCombinados.tarjetasAzules.filter((tarjeta: { jugadorId: any }) => tarjeta.jugadorId === jugador.id).length,
-          fouls: datosCombinados.faltas.filter((falta: { jugadorId: any }) => falta.jugadorId === jugador.id).length,
-          assists: datosCombinados.goles.filter((gol: { asistenciaId: any }) => gol.asistenciaId === jugador.id).length,
-        }));
-      })
-    );
+  const equipoId = selectedTeam.id;
+
+  // Verificar que el Map contiene datos para el campeonato actual
+  const jugadoresCampeonato = this.gs.jugadoresEnCampeonato.get(equipoId);
+
+  if (!jugadoresCampeonato) {
+    console.error('No se encontraron jugadores para el campeonato:', this.campeonatoId);
+    return EMPTY;
   }
-  
+
+  // Continuar con la actualización de estadísticas
+  const partidoIds = this.filteredMatches.map(match => match.id);
+
+  return this.updatePlayerStats(partidoIds, selectedTeam).pipe(
+    tap(datosCombinados => {
+      const jugadoresEnAlineacion = datosCombinados.alineacion.map((alineado: { jugadorId: any }) => alineado.jugadorId);
+
+      // Filtrar jugadores por alineación
+      const jugadoresFiltrados = jugadoresCampeonato.filter(jugador => 
+        jugadoresEnAlineacion.includes(jugador.id)
+      );
+
+      // Mapear los jugadores filtrados al formato esperado
+      this.players = jugadoresFiltrados.map(jugador => ({
+        id: jugador.id,
+        icon: '/assets/perfil.jpg',
+        name: jugador.name || 'Desconocido',
+        nrocamiseta: jugador.number || '',
+        posicion: jugador.position || 'Sin posicion',
+        goals: datosCombinados.goles.filter((gol: { jugadorId: any }) => gol.jugadorId === jugador.id).length,
+        matches: datosCombinados.alineacion.filter((alineado: { jugadorId: any }) => alineado.jugadorId === jugador.id).length,
+        yellowCards: datosCombinados.tarjetasAmarillas.filter((tarjeta: { jugadorId: any }) => tarjeta.jugadorId === jugador.id).length,
+        redCards: datosCombinados.tarjetasRojas.filter((tarjeta: { jugadorId: any }) => tarjeta.jugadorId === jugador.id).length,
+        blueCards: datosCombinados.tarjetasAzules.filter((tarjeta: { jugadorId: any }) => tarjeta.jugadorId === jugador.id).length,
+        fouls: datosCombinados.faltas.filter((falta: { jugadorId: any }) => falta.jugadorId === jugador.id).length,
+        assists: datosCombinados.goles.filter((gol: { asistenciaId: any }) => gol.asistenciaId === jugador.id).length,
+      }));
+    })
+  );
+}
+
   
   
 
