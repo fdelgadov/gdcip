@@ -159,6 +159,7 @@ export class Menu2Component implements OnInit {
     this.router.navigate(["/menu1"])
   }
   LogoutwithAuth0(){
-    this.auth.logout();
+    const returnToUrl = window.location.origin; // Detecta el origen dinámicamente
+    this.auth.logout({ logoutParams: { returnTo: returnToUrl } });
   }
 }
