@@ -135,7 +135,7 @@ export class ListaCampeonatosComponent implements OnInit, OnDestroy {
 
   toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
     
-    const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: 1};
+    const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: Number(sessionStorage.getItem("usuarioCipId"))};
     console.log('Creando nuevo campeonato fav con datos:', newCampeonatoSeguido);
 
     if(this.isCampeonatoFav(campeonato)){
