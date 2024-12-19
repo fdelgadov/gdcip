@@ -83,7 +83,7 @@
                         </div>
                     </form>
                 </div>
-                <div *ngIf="esAdministrador">
+                <div *appHasRole="'Administrador'">
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" (click)="deleteEquipo()">Quitar</button>
                         <!--<button type="button" class="btn btn-success" (click)="saveEquipo()">{{ isEditing ? 'Actualizar' : 'Guardar' }}</button>-->
