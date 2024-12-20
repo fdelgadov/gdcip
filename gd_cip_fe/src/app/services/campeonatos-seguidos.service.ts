@@ -21,7 +21,8 @@ export class CampeonatosSeguidosService {
   ) { }
 
   getCampeonatosSeguidos(): Observable<CampeonatosSeguidos[]> {
-    return this.http.get<CampeonatosSeguidos[]>(`${this.enpoint}/1`);
+    let id = sessionStorage.getItem("usuarioCipId")
+    return this.http.get<CampeonatosSeguidos[]>(`${this.enpoint}/${id}`);
   }
 
   findByUsuarioCip(id: number): Observable<CampeonatosSeguidos[]>{
