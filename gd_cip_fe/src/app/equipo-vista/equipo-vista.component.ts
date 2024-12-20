@@ -1,6 +1,7 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
+import { Equipo } from '../services/equipo.service';
 import { forkJoin, Subject, takeUntil, switchMap, of, map, EMPTY, from, mergeMap, toArray, Observable, tap } from 'rxjs';
 import { ClasificacionService } from '../services/clasificacion.service';
 import { Alineacion, EquipoVistaService, Falta, Gol, JugadaPartido, Jugador, Partido, Tarjeta } from '../services/equipo-vista.service';
@@ -23,6 +24,9 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
   team = { name: '', wins: 0, draws: 0, losses: 0, image: '/assets/team1-icon.png' };
   players: any[] = [];
   matches: any[] = [];
+
+  equiposMap: Map<number, Equipo> = new Map();
+
   private filteredMatches: any[] = []; // Partidos filtrados por equipo
 
   constructor(
@@ -34,17 +38,29 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+
+    this.gs.equiposEnCampeonato$
+      .pipe(
+        takeUntil(this.destroy$)
+      )
+      .subscribe(equipos => {
+        // Almacenar los equipos en el mapa
+        this.equiposMap = new Map(equipos.map(equipo => [equipo.id, equipo]));
+        console.log('Equipos cargados en el mapa:', this.equiposMap);
+      });
+
     this.gs.campeonatoSelected$
       .pipe(
         takeUntil(this.destroy$),
         switchMap(id => {
+          console.log('Campeonato seleccionado:', id);
+
           if (id === -1) {
             console.warn('ID de campeonato no disponible');
             return of([]);
           }
 
           this.campeonatoId = id;
-          console.log('ID recibido en EquipoVistaComponent:', id);
 
           const selectedTeam = this.clasificacionService.getSelectedTeam();
           if (!selectedTeam) return EMPTY;
@@ -56,7 +72,7 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
         })
       )
       .subscribe({
-        next: () => console.log('Datos cargados correctamente'),
+        next: data => console.log('Datos cargados correctamente', data),
         error: (err) => console.error('Error al cargar los datos:', err)
       });
   }
@@ -76,19 +92,28 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
   }
 
   loadPartidos(selectedTeam: any): Observable<any> {
+    console.log('LOad Partidos')
+
     return this.partidosService.getPartidosByCampeonato(this.campeonatoId).pipe(
       tap(partidos => {
         // Filtrar partidos por equipo
         this.filteredMatches = partidos.filter(match =>
-          match.equipo1 && match.equipo2 &&
-          (match.equipo1.id === selectedTeam.id || match.equipo2.id === selectedTeam.id)
+          match.equipo1Id && match.equipo2Id &&
+          (match.equipo1Id=== selectedTeam.id || match.equipo2Id === selectedTeam.id)
+          
         );
+
+        
         // Mapear para incluir iconos
         this.matches = this.filteredMatches.map(match => ({
           ...match,
-          equipo1: { ...match.equipo1, icon1: '/assets/team1-icon.png' },
-          equipo2: { ...match.equipo2, icon2: '/assets/team2-icon.png' }
+          equipo1: { ...match.equipo1Id, nombre: this.getEquipoNombre(match.equipo1Id) , icon1: '/assets/team1-icon.png' },
+          equipo2: { ...match.equipo2Id, nombre: this.getEquipoNombre(match.equipo2Id), icon2: '/assets/team2-icon.png' }
         }));
+
+        console.log('partidos de equipo', this.matches)
+        
+
       }),
       // Cargar jugadores y actualizar estadísticas
       switchMap(() => this.loadJugadorYActualizarStats(selectedTeam))
@@ -96,10 +121,14 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
   }
 
   loadJugadorYActualizarStats(selectedTeam: any): Observable<any> {
+
+    console.log('loadJugadorYActualizarStats')
   const equipoId = selectedTeam.id;
 
+  console.log('equipoId', equipoId)
   // Verificar que el Map contiene datos para el campeonato actual
   const jugadoresCampeonato = this.gs.jugadoresEnCampeonato.get(equipoId);
+  console.log('Jugadores', jugadoresCampeonato)
 
   if (!jugadoresCampeonato) {
     console.error('No se encontraron jugadores para el campeonato:', this.campeonatoId);
@@ -108,15 +137,18 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
 
   // Continuar con la actualización de estadísticas
   const partidoIds = this.filteredMatches.map(match => match.id);
+  console.log('Partidos', partidoIds)
 
   return this.updatePlayerStats(partidoIds, selectedTeam).pipe(
     tap(datosCombinados => {
       const jugadoresEnAlineacion = datosCombinados.alineacion.map((alineado: { jugadorId: any }) => alineado.jugadorId);
-
+      console.log('Alineacion', jugadoresEnAlineacion)
       // Filtrar jugadores por alineación
       const jugadoresFiltrados = jugadoresCampeonato.filter(jugador => 
         jugadoresEnAlineacion.includes(jugador.id)
       );
+
+      console.log('Alineacion filtrada', jugadoresFiltrados)
 
       // Mapear los jugadores filtrados al formato esperado
       this.players = jugadoresFiltrados.map(jugador => ({
@@ -142,11 +174,12 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
 
   updatePlayerStats(partidoIds: number[], selectedTeam: any): Observable<any> {
     return from(partidoIds).pipe(
-      mergeMap(id => this.equipoVistaService.getPartidoData(id, selectedTeam.id), 5),
+      mergeMap(id => this.partidosService.getPartidoEquipo(id, selectedTeam.id), 5),
       toArray(),
       map(partidoDataArray => this.combinarPartidoData(partidoDataArray)),
-      tap(datosCombinados => {
+      tap(datosCombinados => {       
         this.players.forEach(player => {
+          console.log('player', player)
           player.goals = datosCombinados.goles.filter((gol: { jugadorId: any; }) => gol.jugadorId === player.id).length;
           player.matches = datosCombinados.alineacion.filter((jugada: { jugadorId: any; }) => jugada.jugadorId === player.id).length;
           player.yellowCards = datosCombinados.tarjetasAmarillas.filter((tarjeta: { jugadorId: any; }) => tarjeta.jugadorId === player.id).length;
@@ -155,25 +188,25 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
           player.fouls = datosCombinados.faltas.filter((falta: { jugadorId: any; }) => falta.jugadorId === player.id).length;
           player.assists = datosCombinados.goles.filter((gol: { asistenciaId: any; }) => gol.asistenciaId === player.id).length;
         });
+        console.log('datos combinados', datosCombinados)
       })
     );
   }
 
   combinarPartidoData(partidoDataArray: any[]) {
     return partidoDataArray.reduce((acc, data) => {
-      acc.goles.push(...data.goles);
-      acc.jugadasPartido.push(...data.jugadasPartido);
-      acc.tarjetasAmarillas.push(...data.tarjetasAmarillas);
-      acc.tarjetasRojas.push(...data.tarjetasRojas);
-      acc.tarjetasAzules.push(...data.tarjetasAzules);
-      acc.faltas.push(...data.faltas);
-      acc.alineacion.push(...data.alineacion);
+      for (const key of Object.keys(data)) {
+        if (Array.isArray(acc[key])) {
+          acc[key].push(...data[key]);
+        }
+      }
       return acc;
     }, {
-      goles: [], jugadasPartido: [], tarjetasAmarillas: [],
-      tarjetasRojas: [], tarjetasAzules: [], faltas: [], alineacion: []
+      goles: [], tarjetasAmarillas: [], tarjetasRojas: [],
+      tarjetasAzules: [], faltas: [], alineacion: []
     });
   }
+  
 
   goBack(): void {
     this.location.back();
@@ -188,4 +221,10 @@ export class EquipoVistaComponent implements OnInit, OnDestroy {
     this.destroy$.next();
     this.destroy$.complete();
   }
+
+   // Método para obtener el nombre del equipo dado su ID
+   getEquipoNombre(id: number): string {
+    return this.equiposMap.get(id)?.nombre || 'Equipo Desconocido';
+  }
+
 }
