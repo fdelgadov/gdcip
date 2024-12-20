@@ -52,9 +52,10 @@ button {
     display: flex;
     flex-direction: row;
     align-items: center;
+    white-space: nowrap;
   }
   .player-name{
-    margin-top: 10px;
+    margin-bottom: 0px;
     white-space: nowrap;
   }
   
@@ -68,7 +69,9 @@ button {
   }
   .player-position {
       margin: 0; /* Elimina el margen predeterminado de los párrafos */
-      color: rgb(0, 0, 0);
+      color: rgb(157 149 149);
+      white-space: nowrap;
+      font-weight: 600;
       /* Otros estilos personalizados aquí */
   }
   

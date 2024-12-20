@@ -166,7 +166,7 @@ export class EquipoVistaService {
     private gs: GlobalService,
   ) { }
 
-  getPartidoData(partidoId: number, equipoId: number): Observable<DatosEquipo> {
+  getPartidoData(partidoId: any, equipoId: number): Observable<DatosEquipo> {
     const url = `${this.partUrl}?partidoId=${partidoId}&equipoId=${equipoId}`;
     return this.http.get<DatosEquipo>(url);
   }

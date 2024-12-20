@@ -197,6 +197,7 @@ export class GlobalService {
   }
 
   logout(): void {
+    sessionStorage.removeItem("usuarioCipId")
     this.isCIPAuthenticated = false;
     this.nombreUsuario = '';
     this.adminView = false;
