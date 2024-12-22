@@ -74,7 +74,7 @@ export class EqvoleyVistaComponent implements OnInit, OnDestroy {
         })
       )
       .subscribe({
-        next: () => console.log('Datos cargados correctamente'),
+        next: data => console.log('Datos cargados correctamente', data),
         error: (err) => console.error('Error al cargar los datos:', err)
       });
   }
