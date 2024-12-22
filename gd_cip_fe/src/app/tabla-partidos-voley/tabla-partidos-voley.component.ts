@@ -70,12 +70,12 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     console.log("Campeonato", this.campeonato)
     this.loadMatches();
 
-    this.gs.updatePartido$
+    /* this.gs.updatePartido$
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
         console.log('Se recibió una actualización de partidos');
         this.loadMatches();
-      });
+      }); */
   }
 
   ngOnDestroy(): void {
@@ -118,14 +118,15 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
         this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
 
-        //Descomentar para que una vez se tenga partidos en eliminatorias no se puedan editar la fase de grupos
-        /* if (this.eliminatoriaDates.length > 0) {
+        if (this.eliminatoriaDates.length > 0) {
           this.eliminatoriasCreated = true;
-        } */
+        }
 
-        if (!this.selectedDate && this.matchDates.length > 0) {
-          this.selectedDate = this.matchDates[0].fecha;
-        } else this.selectedDate = moment().format('YYYY-MM-DD')
+        if (!this.selectedDate) {
+          this.selectedDate = this.matchDates.length > 0
+            ? this.matchDates[0].fecha
+            : moment().format('YYYY-MM-DD');
+        }
 
         if (!this.selectedEliminatoriaPhase && this.eliminatoriaPhases.length > 0) {
           this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
@@ -356,7 +357,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       if (this.matchDates.length > 0) {
         this.selectedDate = this.matchDates[0].fecha;
       } else {
-        this.selectedDate = null;
+        this.selectedDate = moment().format('YYYY-MM-DD');
       }
 
       console.log('Fechas actualizadas:', this.matchDates);
@@ -533,7 +534,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     this.isEliminatorias = false;
     this.loadMatches();
 
-    this.gs.partidosSubject$
+    /* this.gs.partidosSubject$
       .pipe(takeUntil(this.destroy$))
       .subscribe((data: VoleyMatchDTO[]) => {
         this.matches = data.map((match) => {
@@ -554,7 +555,7 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
         this.matchDates = this.groupMatchesByDate(this.matches);
         this.selectedDate = this.matchDates.length > 0 ? this.matchDates[0].fecha : moment().format('YYYY-MM-DD');
         this.filterMatchesByDate();
-      });
+      }); */
   }
 
   openTeamModal(): void {

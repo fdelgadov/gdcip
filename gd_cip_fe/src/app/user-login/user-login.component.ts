@@ -38,7 +38,7 @@ export class UserLoginComponent implements OnInit {
     // Redirige a la autenticación de Auth0
     this.auth.loginWithRedirect({
       authorizationParams: {
-        redirect_uri: 'https://delicate-alpaca-f7990d.netlify.app/callback'
+        redirect_uri: window.location.origin+'/callback'
       }
     });
   }
@@ -50,6 +50,7 @@ export class UserLoginComponent implements OnInit {
       // Lógica de inicio de sesión por CIP
       this.service.findByCip(v.cip).subscribe((data) => {
         if (data != null) {
+          sessionStorage.setItem("usuarioCipId", `${data.id}`)
           this.gs.adminView = false;
           this.gs.nombreUsuario = data.nombre;
           this.gs.isCIPAuthenticated = true; // Variable para indicar que el usuario se autenticó por CIP

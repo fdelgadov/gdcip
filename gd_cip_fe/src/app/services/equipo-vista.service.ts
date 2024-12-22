@@ -155,9 +155,7 @@ export interface Equipo {
 export class EquipoVistaService {
 
   private partUrl = `${this.gs.rootPath}/partido/detalle`;
-  private jugaUrl = `${this.gs.rootPath}/jugador`;
 
-  private pUrl = `${this.gs.rootPath}/partido?faseId=1`;
   private apiUrl = `${this.gs.rootPath}`;
 
 
@@ -166,27 +164,14 @@ export class EquipoVistaService {
     private gs: GlobalService,
   ) { }
 
-  getPartidoData(partidoId: number, equipoId: number): Observable<DatosEquipo> {
+  getPartidoData(partidoId: any, equipoId: number): Observable<DatosEquipo> {
     const url = `${this.partUrl}?partidoId=${partidoId}&equipoId=${equipoId}`;
     return this.http.get<DatosEquipo>(url);
   }
 
-  // Obtener todos los jugadores
-  getJugadoresData(): Observable<Jugador[]> {
-    return this.http.get<Jugador[]>(this.jugaUrl);
-  }
-
-  // Obtener jugador por id
-  getJugadorById(jugadorId: number): Observable<Jugador> {
-    const url = `${this.jugaUrl}/${jugadorId}`;
-    return this.http.get<Jugador>(url);
-  }
 
   getAllPartidosByCampeonato(campeonatoId:number):Observable<any[]>{
     return this.http.get<any[]>(`${this.apiUrl}/partido/byCampeonatoId/${campeonatoId}`);
   }
 
-  getAllPartidos(): Observable<any[]> {
-    return this.http.get<any[]>(this.pUrl);
-  }
 }

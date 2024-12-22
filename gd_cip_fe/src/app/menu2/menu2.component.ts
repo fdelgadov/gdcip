@@ -99,6 +99,7 @@ export class Menu2Component implements OnInit {
         this.equiposEnCampeonato = equipos
         this.gs.updateEquipoCampeonato(equipos)
         this.precargarJugadoresEnCampeonato()
+        
       });
     });
   }
@@ -127,6 +128,7 @@ export class Menu2Component implements OnInit {
     .pipe(take(1))
     .subscribe(data => {
       this.gs.jugadoresEnCampeonato = this.campeonatoService.getJugadoresEnCampeonato(this.equiposEnCampeonato, data)
+      console.log('precargaJugadores', data)
     })
   }
 
@@ -159,6 +161,7 @@ export class Menu2Component implements OnInit {
     this.router.navigate(["/menu1"])
   }
   LogoutwithAuth0(){
-    this.auth.logout();
+    const returnToUrl = window.location.origin; // Detecta el origen dinámicamente
+    this.auth.logout({ logoutParams: { returnTo: returnToUrl } });
   }
 }
