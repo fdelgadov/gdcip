@@ -118,10 +118,9 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
 
         this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
 
-        //Descomentar para que una vez se tenga partidos en eliminatorias no se puedan editar la fase de grupos
-        /* if (this.eliminatoriaDates.length > 0) {
+        if (this.eliminatoriaDates.length > 0) {
           this.eliminatoriasCreated = true;
-        } */
+        }
 
         if (!this.selectedDate) {
           this.selectedDate = this.matchDates.length > 0

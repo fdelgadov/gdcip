@@ -1,7 +1,7 @@
 <div [ngClass]="{'disabled': viewMode === 'user'}" class="match-summary" >
   <div class="team-icon">
     <img [src]="match.equipo1.icon1" alt="Team 1 Icon">
-    <div class="team-nam">{{ match.equipo1.nombre }}</div>
+    <div class="team-nam" >{{  match.equipo1.nombre }}</div>
   </div>
 
   <div class="state" [ngClass]="getStateClass(match.tipoResultado)">
@@ -14,7 +14,7 @@
   </div>
 
   <div class="team-icon">
-    <img [src]="match.equipo2.icon2" alt="Team 2 Icon">
+    <img [src]="match.equipo2.icon2" alt="Team 2 Icon" >
     <div class="team-nam">{{ match.equipo2.nombre }}</div>
   </div>
 </div>

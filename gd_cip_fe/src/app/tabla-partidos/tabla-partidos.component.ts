@@ -117,9 +117,9 @@ export class TablaPartidosComponent implements OnInit {
         this.gs.updateEliminatoriaDates(this.eliminatoriaDates);
 
         //Descomentar para que una vez se tenga partidos en eliminatorias no se puedan editar la fase de grupos
-        /* if (this.eliminatoriaDates.length > 0) {
+        if (this.eliminatoriaDates.length > 0) {
           this.eliminatoriasCreated = true;
-        } */
+        }
         console.log("Fecha seleccionada", this.selectedDate)
         if (!this.selectedDate) {
           this.selectedDate = this.matchDates.length > 0
