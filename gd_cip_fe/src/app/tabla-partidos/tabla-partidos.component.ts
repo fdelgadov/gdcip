@@ -151,6 +151,13 @@ export class TablaPartidosComponent implements OnInit {
       }
     );
   }
+  getDateLabel(item: MatchDate): string {
+    const index = this.matchDates.findIndex(date => date.fecha === item.fecha);
+    return index >= 0 ? `${index + 1}° fecha` : 'Sin fecha';
+  }
+  getDateLabelByIndex(index: number): string {
+    return `${index + 1}° fecha`;
+  }
 
   groupMatchesByDate(matches: any[]): MatchDate[] {
     const grouped = matches.reduce((acc: any, match: any) => {
@@ -504,49 +511,8 @@ export class TablaPartidosComponent implements OnInit {
       this.updateNextPhase(this.gs.partidoFutbolDTO)
         .then(() => console.log('Fase siguiente actualizada correctamente'))
         .catch(err => console.error('Error al actualizar fase siguiente:', err));
-
-      //Si es que se eliminó un partido, se recarga la tabla y se agregan los partidos de eliminatorias
-      this.reloadMatchesAndHandleEliminatorias()
-        .then(() => console.log("Reload completo"))
-        .catch((err) => console.error("Error recargando:", err));
     });
     modal.show();
-  }
-
-  private async reloadMatchesAndHandleEliminatorias(): Promise<void> {
-    if (this.phase === 'eliminatorias' && this.eliminatoriasCreated) {
-      let faseInicial = this.selectedEliminatoriaPhase ? this.getFaseValue(this.selectedEliminatoriaPhase) : this.gs.Fase.FINAL;
-
-      while (faseInicial >= this.gs.Fase.FINAL) {
-        if (!this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
-          this.eliminatoriaPhases.push(this.getFaseName(faseInicial));
-        }
-
-        const existingMatchesBackend = await this.partidosService.getPartidosByCampeonato(this.campeonato.id).toPromise();
-        const existingMatches = existingMatchesBackend!.filter((p) => p.fase === faseInicial).length;
-        const expectedMatches = this.getExpectedMatchesCount(this.getFaseName(faseInicial));
-        if (existingMatches < expectedMatches) {
-          const partidosPorCrear = expectedMatches - existingMatches;
-
-          for (let i = 0; i < partidosPorCrear; i++) {
-            await this.addMatch(faseInicial);
-          }
-        }
-        faseInicial--;
-      }
-
-      this.eliminatoriaPhases.sort((a, b) => {
-        if (a === 'Octavos') return -1;
-        if (a === 'Cuartos' && b === 'Semifinal') return -1;
-        if (a === 'Cuartos' && b === 'Final') return -1;
-        if (a === 'Semifinal' && b === 'Final') return -1;
-        return 1;
-      });
-
-      // Reordenar y actualizar la selección de fase
-      this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
-    }
-    this.loadMatches();
   }
 
   private async updateNextPhase(match: PartidoDTO): Promise<void> {

@@ -27,6 +27,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   @Input() campeonatoId!: number
   @Input() EquiposEliminatorias: any[] = []
   @Input() faseInicial: string = ""
+  @Input() isHidden: boolean = false;
 
   @Output() onEliminar = new Subject<void>()
   @Output() onGuardar = new Subject<void>()
@@ -479,7 +480,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   }
 
   eliminarPartido() {
-    if (this.partido.fase != 1){
+    if (this.partido.fase != 1) {
       this.limpiarPartido()
       return
     }
@@ -495,7 +496,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       })
   }
 
-  limpiarPartido(){
+  limpiarPartido() {
     console.log(this.TAG, "limpiarPartido()")
     const partido: VoleyMatchDTO = {
       id: this.partido.id,
@@ -563,11 +564,11 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     }
   }
 
-  updatePartidosGlobal(){
+  updatePartidosGlobal() {
     this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
-    .pipe(take(1))
-    .subscribe(data => {
-      this.gs.updatePartidos(data)
-    })
+      .pipe(take(1))
+      .subscribe(data => {
+        this.gs.updatePartidos(data)
+      })
   }
 }
