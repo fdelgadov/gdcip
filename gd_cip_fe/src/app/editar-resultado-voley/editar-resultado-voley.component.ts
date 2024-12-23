@@ -7,9 +7,11 @@ import { Tarjeta } from '../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
 import { Equipo, EquipoService } from '../services/equipo.service';
 
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, QueryList, Renderer2, SimpleChanges, ViewChildren } from '@angular/core';
 import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../services/partidos-volley.service';
 import { combineLatest, Observable, pipe, Subject, take, takeUntil } from 'rxjs';
+import { RoleService } from '../services/role.service';
+import { EditableBoxVoleyComponent } from '../editable-box-voley/editable-box-voley.component';
 
 interface DetallesPorSet {
   puntosPorSet: any[][]
@@ -21,12 +23,14 @@ interface DetallesPorSet {
   styleUrls: ['./editar-resultado-voley.component.css']
 })
 export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestroy {
+  @ViewChildren(EditableBoxVoleyComponent) editableBoxComponents!: QueryList<EditableBoxVoleyComponent>;
   TAG = "EditarResultadoVoleyComponent"
 
   @Input() partido!: VoleyMatchDTO
   @Input() campeonatoId!: number
   @Input() EquiposEliminatorias: any[] = []
   @Input() faseInicial: string = ""
+  @Input() isHidden: boolean = false;
 
   @Output() onEliminar = new Subject<void>()
   @Output() onGuardar = new Subject<void>()
@@ -84,15 +88,21 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   //Agregar para almacenar la fase de cada partido y eliminar el warning
   fase: number = 0
 
+  isAdministrador = false
+
   constructor(
     private partidoService: PartidosService,
     private playerService: PlayerService,
     private partidoVoleyService: PartidosVolleyService,
     private gs: GlobalService,
+    private rs: RoleService,
+    private el: ElementRef,
+    private renderer: Renderer2,
   ) { }
 
   ngOnInit() {
     console.log(this.TAG, "ngOnInit()");
+    this.isAdministrador = this.rs.hasRole('Administrador')
     this.inicializarEliminarDetalles()
     this.loadEquiposEnCampeonato()
     this.seleccionarSet(0)
@@ -479,7 +489,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
   }
 
   eliminarPartido() {
-    if (this.partido.fase != 1){
+    if (this.partido.fase != 1) {
       this.limpiarPartido()
       return
     }
@@ -495,7 +505,7 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
       })
   }
 
-  limpiarPartido(){
+  limpiarPartido() {
     console.log(this.TAG, "limpiarPartido()")
     const partido: VoleyMatchDTO = {
       id: this.partido.id,
@@ -563,11 +573,26 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     }
   }
 
-  updatePartidosGlobal(){
+  updatePartidosGlobal() {
     this.partidoVoleyService.findByCampeonatoId(this.campeonatoId)
-    .pipe(take(1))
-    .subscribe(data => {
-      this.gs.updatePartidos(data)
-    })
+      .pipe(take(1))
+      .subscribe(data => {
+        this.gs.updatePartidos(data)
+      })
+  }
+
+  soloVista(on: boolean) {
+    if (!on) return
+    if (this.editableBoxComponents) {
+      console.log('editable', this.editableBoxComponents)
+      this.editableBoxComponents.toArray().forEach((component) => {
+        this.renderer.setProperty(component, 'isDisabled', true)
+      })
+    }
+
+    const elementos = this.el.nativeElement.querySelectorAll('#btnEditar')
+    elementos.array.forEach((element: any) => {
+      this.renderer.setProperty(element, 'hidden', true)
+    });
   }
 }
