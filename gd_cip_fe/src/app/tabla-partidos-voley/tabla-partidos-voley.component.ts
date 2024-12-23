@@ -149,6 +149,14 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
     )
   }
 
+  getDateLabel(item: VoleyMatchDate): string {
+    const index = this.matchDates.findIndex(date => date.fecha === item.fecha);
+    return index >= 0 ? `${index + 1}° fecha` : 'Sin fecha';
+  }
+  getDateLabelByIndex(index: number): string {
+    return `${index + 1}° fecha`;
+  }
+
   getFaseName(fase: number): string {
     switch (fase) {
       case this.gs.Fase.OCTAVOS:
@@ -574,41 +582,6 @@ export class TablaPartidosVoleyComponent implements OnInit, OnDestroy {
       this.editarResultadoVoley.reloadPartidoData()
     }
 
-  }
-  private async reloadMatchesAndHandleEliminatorias(): Promise<void> {
-    if (this.phase === 'eliminatorias' && this.eliminatoriasCreated) {
-      let faseInicial = this.selectedEliminatoriaPhase ? this.getFaseValue(this.selectedEliminatoriaPhase) : this.gs.Fase.FINAL;
-
-      while (faseInicial >= this.gs.Fase.FINAL) {
-        if (!this.eliminatoriaPhases.includes(this.getFaseName(faseInicial))) {
-          this.eliminatoriaPhases.push(this.getFaseName(faseInicial));
-        }
-
-        const existingMatchesBackend = await this.pvs.findByCampeonatoId(this.campeonato.id).toPromise();
-        const existingMatches = existingMatchesBackend!.filter((p) => p.fase === faseInicial).length;
-        const expectedMatches = this.getExpectedMatchesCount(this.getFaseName(faseInicial));
-        if (existingMatches < expectedMatches) {
-          const partidosPorCrear = expectedMatches - existingMatches;
-
-          for (let i = 0; i < partidosPorCrear; i++) {
-            await this.addMatch(faseInicial);
-          }
-        }
-        faseInicial--;
-      }
-
-      this.eliminatoriaPhases.sort((a, b) => {
-        if (a === 'Octavos') return -1;
-        if (a === 'Cuartos' && b === 'Semifinal') return -1;
-        if (a === 'Cuartos' && b === 'Final') return -1;
-        if (a === 'Semifinal' && b === 'Final') return -1;
-        return 1;
-      });
-
-      // Reordenar y actualizar la selección de fase
-      this.selectedEliminatoriaPhase = this.eliminatoriaPhases[0];
-      this.onDateSelectChange({ target: { value: this.selectedEliminatoriaPhase } } as any);
-    }
   }
 
   private async updateNextPhase(match: VoleyMatchDTO): Promise<void> {

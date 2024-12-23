@@ -7,10 +7,10 @@
       EDITAR RESULTADO
     </h1>
     <div class="col-auto">
-      <button id=btnEditar class="btn btn-primary me-2" (click)="guardar()" [hidden]="!this.isAdministrador">
+      <button id=btnEditar class="btn btn-primary me-2" (click)="guardar()" [hidden]="(isHidden && fase === 1) || !this.isAdministrador">
         <i class="bi bi-save"></i> Guardar
       </button>
-      <button id=btnEditar class="btn btn-danger" (click)="eliminarPartido()" [hidden]="!this.isAdministrador">
+      <button id=btnEditar class="btn btn-danger" (click)="eliminarPartido()" [hidden]="(isHidden && fase === 1) || !this.isAdministrador">
         <i class="bi bi-trash"></i> Eliminar
       </button>
     </div>
