@@ -137,13 +137,12 @@ export class InicioMenu2Component implements OnInit {
 
   isCampeonatoFav(campeonato: Campeonato): boolean {
     const exists = this.campeonatosSeguidos.some(campSeg => campSeg.campeonatoId === campeonato.id);
-    console.log("CAMPEONATOS SEGUIDO BOTOOON");
     return exists
   }
 
   toggleFavCamp(campeonato: Campeonato) {    //funcion favoritos camp
     
-    const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: 1};
+    const newCampeonatoSeguido: CampeonatosSeguidos = { campeonatoId: campeonato.id, usuarioCipId: Number(sessionStorage.getItem("usuarioCipId"))};
     console.log('Creando nuevo campeonato fav con datos:', newCampeonatoSeguido);
 
     if(this.isCampeonatoFav(campeonato)){
