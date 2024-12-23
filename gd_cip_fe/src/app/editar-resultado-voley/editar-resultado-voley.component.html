@@ -7,10 +7,10 @@
       EDITAR RESULTADO
     </h1>
     <div class="col-auto">
-      <button class="btn btn-primary me-2" (click)="guardar()">
+      <button id=btnEditar class="btn btn-primary me-2" (click)="guardar()" [hidden]="!this.isAdministrador">
         <i class="bi bi-save"></i> Guardar
       </button>
-      <button class="btn btn-danger" (click)="eliminarPartido()">
+      <button id=btnEditar class="btn btn-danger" (click)="eliminarPartido()" [hidden]="!this.isAdministrador">
         <i class="bi bi-trash"></i> Eliminar
       </button>
     </div>
@@ -22,7 +22,7 @@
       <div class="w-50 pe-2">
         <label for="form-select" class="form-label">Estado del partido:</label>
         <select class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange($event)"
-          id="form-select">
+          id="form-select" [disabled]="!this.isAdministrador">
           <option [value]="estado.NO_REALIZADO">PREPARACION</option>
           <option [value]="estado.EN_VIVO">EN VIVO</option>
           <option [value]="estado.REALIZADO">REALIZADO</option>
@@ -31,7 +31,7 @@
       <div [hidden]="fase !== 1" class="w-50 pe-2">
         <label for="form-select" class="form-label">Grupo:</label>
         <select class="form-select" id="form-select"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO">
+          [disabled]="(selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO) || !this.isAdministrador">
           <option>GRUPO A</option>
           <option>GRUPO B</option>
         </select>
@@ -39,7 +39,7 @@
       <div class="w-50 ps-2">
         <label for="numeroDeSets" class="form-label">N° de Sets:</label>
         <select id="numeroDeSets" [(ngModel)]="numeroDeSets" class="form-select" (change)="onSetsChange()"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO">
+          [disabled]="(selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO) || !this.isAdministrador">
           <option *ngFor="let set of setsOptions" [ngValue]="set">
             {{ set }} Set(s)
           </option>
@@ -48,7 +48,7 @@
       <div class="w-50 ps-2">
         <label for="bestPlayer" class="form-label">Mejor Jugador:</label>
         <select id="bestPlayer" [(ngModel)]="mejorJugadorId" class="form-select"
-          [disabled]="selectedStatus === estado.NO_REALIZADO || selectedStatus === estado.REALIZADO">
+          [disabled]="(selectedStatus === estado.NO_REALIZADO || selectedStatus === estado.REALIZADO) || !this.isAdministrador">
           <option *ngFor="let player of jugadoresEnTodaAlineacion" [value]="player.id">
             {{ player.name }}
           </option>
@@ -78,7 +78,7 @@
         <ng-select class="selectTeam" style="margin-bottom: 20px; margin-top: 20px" [items]="allTeams"
           bindLabel="nombre" bindValue="id" placeholder="Selecciona al Equipo 1" [(ngModel)]="selectedTeam1"
           (ngModelChange)="onEquipoSeleccionado(1)" [searchable]="true"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || fase > 1 && fase != getFaseValue(faseInicial)">
+          [disabled]="(selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || fase > 1 && fase != getFaseValue(faseInicial)) || !this.isAdministrador">
         </ng-select>
         <div class="details w-100">
           <!-- Grilla -->
@@ -121,7 +121,7 @@
         <ng-select class="selectTeam" style="margin-bottom: 20px; margin-top: 20px" [items]="allTeams"
           bindLabel="nombre" bindValue="id" placeholder="Selecciona al Equipo 2" [(ngModel)]="selectedTeam2"
           (ngModelChange)="onEquipoSeleccionado(2)" [searchable]="true"
-          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || fase > 1 && fase != getFaseValue(faseInicial)">
+          [disabled]="selectedStatus === estado.EN_VIVO || selectedStatus === estado.REALIZADO || fase > 1 && fase != getFaseValue(faseInicial) || !this.isAdministrador">
         </ng-select>
         <div class="details w-100">
           <!-- Grilla -->
@@ -159,18 +159,18 @@
 
 <ng-template #detalleTemplate let-numeroEquipo="numeroEquipo" let-equipo="equipo" let-partidoDetDel="partidoDetDel">
   <app-editable-box-voley *ngIf="selectedStatus === estado.NO_REALIZADO" title="Alineación" [items]="equipo.alineacion"
-    [itemsEliminar]="partidoDetDel.alineacion" [isDisabled]="false" [numeroEquipo]="numeroEquipo"
+    [itemsEliminar]="partidoDetDel.alineacion" [isDisabled]="false || !this.isAdministrador" [numeroEquipo]="numeroEquipo"
     [tipoEditable]="tipoEditableBox.ALINEACION" />
 
   <ng-container *ngIf="selectedStatus === estado.EN_VIVO">
     <app-editable-box-voley title="Alineación" [items]="equipo.alineacion" [itemsEliminar]="partidoDetDel.alineacion"
       [isDisabled]="true" [numeroEquipo]="numeroEquipo" [tipoEditable]="tipoEditableBox.ALINEACION" [isHidden]="true" />
     <app-editable-box-voley title="Puntos" [items]="equipo.puntos" [itemsEliminar]="partidoDetDel.puntos"
-      (onCambiarPuntaje)="handleCambiarPuntaje()" [numeroEquipo]="numeroEquipo" [isDisabled]="false"
-      [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY" />
+      (onCambiarPuntaje)="handleCambiarPuntaje()" [numeroEquipo]="numeroEquipo" [isDisabled]="false || !this.isAdministrador"
+      [tipoEditable]="tipoEditableBox.PUNTOS_VOLEY" [isHidden]="!this.isAdministrador"/>
     <app-editable-box-voley title="Sustituciones" [tipoEditable]="tipoEditableBox.SUSTITUCION"
       [items]="equipo.sustituciones" [itemsEliminar]="partidoDetDel.sustituciones" [numeroEquipo]="numeroEquipo"
-      [isDisabled]="false" />
+      [isDisabled]="false || !this.isAdministrador" [isHidden]="!this.isAdministrador"/>
   </ng-container>
 
   <ng-container *ngIf="selectedStatus === estado.REALIZADO">
