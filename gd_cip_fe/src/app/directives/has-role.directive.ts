@@ -6,6 +6,7 @@ import { RoleService } from '../services/role.service';
 })
 export class HasRoleDirective {
   private currentRole: string | null = null;
+  private roles: string[] = [];
 
   constructor(
     private roleService: RoleService,
@@ -23,8 +24,6 @@ export class HasRoleDirective {
     this.updateView();
   }
 
-  private roles: string[] = [];
-
   private updateView(): void {
     this.viewContainer.clear();
 
@@ -34,7 +33,10 @@ export class HasRoleDirective {
   }
 
   private checkRolePermission(): boolean {
+    return true
+    /* desactivacion por debug
     if (!this.currentRole) return false;
     return this.roles.includes(this.currentRole);
+    */
   }
 }

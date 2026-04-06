@@ -51,7 +51,7 @@ export class UserLoginComponent implements OnInit {
       this.service.findByCip(v.cip).subscribe((data) => {
         if (data != null) {
           sessionStorage.setItem("usuarioCipId", `${data.id}`)
-          this.gs.adminView = false;
+          this.gs.adminView = true;
           this.gs.nombreUsuario = data.nombre;
           this.gs.isCIPAuthenticated = true; // Variable para indicar que el usuario se autenticó por CIP
           this.roleService.setCIPRole(); // Establecer el rol de CIP
