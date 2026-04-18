@@ -15,8 +15,8 @@ public class RefreshTokenService {
 	@Autowired
 	RefreshTokenRepository rtr;
 	
-	//public static final long REFRESH_TOKEN_DURATION_SEC = 60*60*24*7; //7 DAYS
-	public static final long REFRESH_TOKEN_DURATION_SEC = 60*7; //7 MIN
+	public static final long REFRESH_TOKEN_DURATION_SEC = 60*60*24*7; //7 DAYS
+	//public static final long REFRESH_TOKEN_DURATION_SEC = 60*7; //7 MIN
 	
 	@Transactional
 	public RefreshToken createRefreshToken(String username) {
