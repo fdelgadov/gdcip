@@ -18,19 +18,20 @@ import io.jsonwebtoken.security.Keys;
 public class JwtUtil {
 	private String SECRET = "SECRETTTSECRETTTSECRETTTSECRETTT";
 	private SecretKey key = Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
+	public static final long ACCESS_TOKEN_DURATION_MS = 1000*60*7; //7 MIN
 	
 	public String generateToken(String username) {
 		return Jwts.builder()
 				.subject(username)
 				.issuedAt(new Date())
-				.expiration(new Date(System.currentTimeMillis()+1000*60*10))
+				.expiration(new Date(System.currentTimeMillis()+ACCESS_TOKEN_DURATION_MS))
 				.signWith(key)
 				.compact();
 	}
 	
 	public ResponseCookie generateRefreshCookie(String refreshToken) {
 		return ResponseCookie.from("refreshToken", refreshToken)
-				.path("/auth/refreshtoken")
+				.path("/api/auth/refresh")
 				.maxAge(RefreshTokenService.REFRESH_TOKEN_DURATION_SEC)
 				.httpOnly(true)
 				.sameSite("Strict")
@@ -43,5 +44,16 @@ public class JwtUtil {
 				.build()
 				.parseSignedClaims(token)
 				.getPayload();
+	}
+	
+	public boolean validateToken(String token, String username) {
+		String tokenUsername = getClaims(token).getSubject();
+		
+		return (tokenUsername.equals(username) && !isTokenExpired(token));
+	}
+
+	
+	private boolean isTokenExpired(String token) {
+		return getClaims(token).getExpiration().before(new Date());
 	}
 }

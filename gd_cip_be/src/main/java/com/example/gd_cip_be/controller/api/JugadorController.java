@@ -17,7 +17,7 @@ import com.example.gd_cip_be.service.JugadorService;
 import jakarta.websocket.server.PathParam;
 
 @RestController
-@RequestMapping(path = "/jugador")
+@RequestMapping(path = "/api/jugador")
 public class JugadorController {
     
     @Autowired
