@@ -1,12 +1,37 @@
-<div class="background-container"></div>
-<div class="login-container">
-    <h2>LOGIN - CIP</h2>
-    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
-        <div class="form-group">
-            <label for="cip">Cod. CIP:</label>
-            <input type="text" id="cip" formControlName="cip">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<div class="background-container">
+    <div class="overlay"></div>
+</div>
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="logo-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h2>Bienvenido</h2>
+            <p class="subtitle">Ingresa tu código CIP para continuar</p>
         </div>
-        <button type="submit">LOGIN</button>
-    </form>
-    <a href="#" (click)="login_auth0()">Ingresar como administrador </a>
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <div class="form-group">
+                <label for="cip">Código CIP</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-id-card input-icon"></i>
+                    <input type="text" id="cip" formControlName="cip" placeholder="Ingresa tu código CIP">
+                </div>
+            </div>
+            <button type="submit" class="btn-login">
+                <i class="fas fa-arrow-right"></i>
+                <span>Ingresar</span>
+            </button>
+        </form>
+        <div class="divider">
+            <span>o</span>
+        </div>
+        <a href="#" class="btn-admin" (click)="onLogin()">
+            <i class="fas fa-user-shield"></i>
+            Ingresar como administrador
+        </a>
+    </div>
 </div>
