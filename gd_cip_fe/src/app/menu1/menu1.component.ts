@@ -57,7 +57,6 @@ export class Menu1Component {
   }
 
   logout(): void {
-    this.gs.logout();
     const returnToUrl = window.location.origin; // Detecta el origen dinámicamente
     this.auth.logout({ logoutParams: { returnTo: returnToUrl } });
     this.router.navigate([returnToUrl+'/user-login']);

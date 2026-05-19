@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { UsuarioService } from '../services/usuario.service';
 import { GlobalService } from '../services/global.service';
-import { AuthService } from '@auth0/auth0-angular';
-import { RoleService } from '../services/role.service';
+import { AuthService as Auth0AuthService } from '@auth0/auth0-angular';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-user-login',
@@ -13,14 +12,14 @@ import { RoleService } from '../services/role.service';
 })
 export class UserLoginComponent implements OnInit {
   loginForm!: FormGroup;
+  errorMessage: string = '';
 
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private service: UsuarioService,
     private gs: GlobalService,
-    public auth: AuthService,
-    private roleService: RoleService
+    public auth0: Auth0AuthService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -28,7 +27,7 @@ export class UserLoginComponent implements OnInit {
       cip: ['', Validators.required],
       password: ['', Validators.required]
     });
-    this.auth.isAuthenticated$.subscribe(isAuthenticated => {
+    this.auth0.isAuthenticated$.subscribe(isAuthenticated => {
       if (isAuthenticated) {
         this.router.navigate(['/menu1']);
       }
@@ -36,15 +35,21 @@ export class UserLoginComponent implements OnInit {
   }
 
   onLogin(): void {
-    const v = this.loginForm.value;
+    if (this.loginForm.invalid) return;
 
-    if (this.loginForm.valid) {
+    const { cip, password } = this.loginForm.value;
 
-    } else {
-      console.log('Formulario de usuario inválido');
-    }
+    this.authService.login(cip, password).subscribe({
+      next: () => {
+        this.router.navigate(['/menu1']);
+      },
+      error: () => {
+        this.errorMessage = 'CIP o contraseña incorrectos';
+      }
+    });
   }
 
   logout(): void {
+    this.authService.logout();
   }
 }

@@ -11,7 +11,7 @@
                 <i class="fas fa-users"></i>
             </div>
             <h2>Bienvenido</h2>
-            <p class="subtitle">Ingresa tu código CIP para continuar</p>
+            <p class="subtitle">Ingresa tus credenciales para continuar</p>
         </div>
         <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
             <div class="form-group">
@@ -28,6 +28,7 @@
                     <input type="password" id="password" formControlName="password" placeholder="Ingresa tu contraseña">
                 </div>
             </div>
+            <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
             <button type="submit" class="btn-login">
                 <i class="fas fa-arrow-right"></i>
                 <span>Ingresar</span>

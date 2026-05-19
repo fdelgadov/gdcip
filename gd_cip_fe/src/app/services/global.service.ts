@@ -195,11 +195,4 @@ export class GlobalService {
   updateEliminatoriaDates(dates: any[]) {
     this.eliminatoriaDatesSubject.next(dates);
   }
-
-  logout(): void {
-    sessionStorage.removeItem("usuarioCipId")
-    this.isCIPAuthenticated = false;
-    this.nombreUsuario = '';
-    this.adminView = false;
-  }
 }

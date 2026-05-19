@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginCipComponent } from './login-cip/login-cip.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
 import { MatDialogModule } from '@angular/material/dialog'//ng add @angular/material
 import { MatTableModule } from '@angular/material/table';
@@ -91,6 +91,7 @@ import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.compo
 import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
 import { HasRoleDirective } from './directives/has-role.directive';
 import { RoleService } from './services/role.service';
+import { JwtInterceptor } from './interceptors/jwt.interceptor';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
@@ -192,7 +193,10 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
       useRefreshTokens: true,
     }),
   ],
-  providers: [ RoleService],
+  providers: [
+    RoleService,
+    { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
