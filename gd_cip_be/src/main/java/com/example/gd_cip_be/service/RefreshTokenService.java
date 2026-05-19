@@ -56,4 +56,9 @@ public class RefreshTokenService {
 		
 		return createRefreshToken(oldToken.getUsername());
 	}
+
+	@Transactional
+	public void deleteByToken(String token){
+		rtr.findByToken(token).ifPresent(rtr::delete);
+	}
 }

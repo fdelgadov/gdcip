@@ -47,6 +47,7 @@ export class AuthService {
   }
 
   logout(): void {
+    this.http.post(`${this.apiUrl}/logout`, {}, { withCredentials: true}).subscribe();
     this.accessToken = null;
     this.loggedInSubject.next(false);
   }

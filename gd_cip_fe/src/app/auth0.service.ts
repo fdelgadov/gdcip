@@ -160,56 +160,56 @@ export class Auth0Service {
     );
   }
   // Obtener un usuario por ID
-getUserById(userId: string): Observable<Auth0User> {
-  return this.getAccessToken().pipe(
-    switchMap(token => {
-      const headers = this.getHeaders(token);
-      return this.http.get<Auth0User>(
-        `${this.managementApiUrl}/users/${userId}`,
-        { headers }
-      );
-    }),
-    catchError(error => {
-      console.error('Error obteniendo usuario:', error);
-      return throwError(() => new Error('Error al obtener el usuario'));
-    })
-  );
-}
+  getUserById(userId: string): Observable<Auth0User> {
+    return this.getAccessToken().pipe(
+      switchMap(token => {
+        const headers = this.getHeaders(token);
+        return this.http.get<Auth0User>(
+          `${this.managementApiUrl}/users/${userId}`,
+          { headers }
+        );
+      }),
+      catchError(error => {
+        console.error('Error obteniendo usuario:', error);
+        return throwError(() => new Error('Error al obtener el usuario'));
+      })
+    );
+  }
 
-getUserByEmail(email: string): Observable<Auth0User[]> {
-  return this.getAccessToken().pipe(
-    switchMap(token => {
-      const headers = this.getHeaders(token);
-      return this.http.get<Auth0User[]>(
-        `${this.managementApiUrl}/users?q=email:${email}&search_engine=v3`,
-        { headers }
-      );
-    }),
-    catchError(error => {
-      console.error('Error obteniendo usuario por email:', error);
-      return throwError(() => new Error('Error al obtener el usuario por email'));
-    })
-  );
-}
-getCurrentUserRole(): Observable<string | null> {
-  return this.auth0Angular.user$.pipe(
-    switchMap(user => {
-      if (!user || !user.email) {
-        return of(null);
-      }
+  getUserByEmail(email: string): Observable<Auth0User[]> {
+    return this.getAccessToken().pipe(
+      switchMap(token => {
+        const headers = this.getHeaders(token);
+        return this.http.get<Auth0User[]>(
+          `${this.managementApiUrl}/users?q=email:${email}&search_engine=v3`,
+          { headers }
+        );
+      }),
+      catchError(error => {
+        console.error('Error obteniendo usuario por email:', error);
+        return throwError(() => new Error('Error al obtener el usuario por email'));
+      })
+    );
+  }
+  getCurrentUserRole(): Observable<string | null> {
+    return this.auth0Angular.user$.pipe(
+      switchMap(user => {
+        if (!user || !user.email) {
+          return of(null);
+        }
 
-      // Use the email from the authenticated user
-      return this.getUserByEmail(user.email).pipe(
-        map(users => {
-          if (users.length > 0) {
-            return users[0].user_metadata?.rol || null;
-          }
-          return null;
-        }),
-        catchError(() => of(null))
-      );
-    })
-  );
-}
+        // Use the email from the authenticated user
+        return this.getUserByEmail(user.email).pipe(
+          map(users => {
+            if (users.length > 0) {
+              return users[0].user_metadata?.rol || null;
+            }
+            return null;
+          }),
+          catchError(() => of(null))
+        );
+      })
+    );
+  }
 
 }

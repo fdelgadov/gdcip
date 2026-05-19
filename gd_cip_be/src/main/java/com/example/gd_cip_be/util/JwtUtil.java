@@ -31,8 +31,17 @@ public class JwtUtil {
 	
 	public ResponseCookie generateRefreshCookie(String refreshToken) {
 		return ResponseCookie.from("refreshToken", refreshToken)
-				.path("/api/auth/refresh")
+				.path("/api/auth")
 				.maxAge(RefreshTokenService.REFRESH_TOKEN_DURATION_SEC)
+				.httpOnly(true)
+				.sameSite("Strict")
+				.build();
+	}
+
+	public ResponseCookie clearRefreshCookie(){
+		return ResponseCookie.from("refreshToken", "")
+				.path("/api/auth/refresh")
+				.maxAge(0)
 				.httpOnly(true)
 				.sameSite("Strict")
 				.build();

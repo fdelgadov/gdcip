@@ -35,10 +35,12 @@ public class UsuarioController {
         return s.getByEmail(u.getEmail());
     }
     
+    /*
     @PostMapping(path = "/login")
     public Usuario login(@RequestBody Usuario u) {
         return s.login(u.getEmail(), u.getContraseña());
     }
+    */
     
     @GetMapping
     public List<Usuario> getAll(){

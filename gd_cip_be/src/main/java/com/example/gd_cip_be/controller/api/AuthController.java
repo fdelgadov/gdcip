@@ -78,4 +78,21 @@ public class AuthController {
 		
 		return ResponseEntity.ok(Map.of("accessToken", newAccessToken));
 	}
+
+	@PostMapping("/logout")
+	public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response){
+		String refreshToken = Arrays.stream(request.getCookies())
+				.filter(cookie -> "refreshToken".equals(cookie.getName()))
+				.findFirst()
+				.map(Cookie::getValue)
+				.orElse("");
+
+		if(!refreshToken.isEmpty()){
+			rts.deleteByToken(refreshToken);
+		}
+
+		response.addHeader(HttpHeaders.SET_COOKIE, jwtu.clearRefreshCookie().toString());
+
+		return ResponseEntity.ok(Map.of("message", "Logout successful"));
+	}
 }
