@@ -40,7 +40,7 @@ public class JwtUtil {
 
 	public ResponseCookie clearRefreshCookie(){
 		return ResponseCookie.from("refreshToken", "")
-				.path("/api/auth/refresh")
+				.path("/api/auth")
 				.maxAge(0)
 				.httpOnly(true)
 				.sameSite("Strict")

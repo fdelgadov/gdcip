@@ -26,6 +26,7 @@ public class UsuarioService {
         return r.getByEmail(email);
     }
     
+    /*
     public Usuario login(String email, String contraseña) {
         Usuario u = r.getByEmail(email);
         
@@ -38,6 +39,7 @@ public class UsuarioService {
             return null;
         }
     }
+    */
     
     public List<Usuario> getAll(){
     	return r.findAll();
