@@ -25,7 +25,8 @@ export class UserLoginComponent implements OnInit {
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      cip: ['', Validators.required]
+      cip: ['', Validators.required],
+      password: ['', Validators.required]
     });
     this.auth.isAuthenticated$.subscribe(isAuthenticated => {
       if (isAuthenticated) {
