@@ -93,6 +93,8 @@ import { HasRoleDirective } from './directives/has-role.directive';
 import { RoleService } from './services/role.service';
 import { JwtInterceptor } from './interceptors/jwt.interceptor';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { SidebarComponent } from './layout/sidebar/sidebar.component';
+import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 
 @NgModule({
   declarations: [
@@ -152,6 +154,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
     VCuartosComponent,
     VSemifinalesComponent,
     HasRoleDirective,
+    SidebarComponent,
+    AppLayoutComponent,
   ],
   imports: [
     BrowserModule,

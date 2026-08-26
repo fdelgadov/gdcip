@@ -22,7 +22,7 @@
 | `UsuarioService.login()` / `UsuarioController.login()` | ✅ Comentados |
 | Usar campo `refRevoked` | ❌ Pendiente |
 | JWT secret hardcodeado y débil | ❌ Pendiente |
-| Organización de layouts (shell + child routes + MatSidenav) | ❌ Pendiente |
+| Organización de layouts (navbar + sidebar contextual + child routes) | 🔄 En progreso — Sidebar, SidebarItem y AppLayout creados, falta Navbar y rutas |
 
 ## Temas discutidos
 
@@ -42,11 +42,15 @@
 - `refRevoked` existe en la entidad pero nunca se verifica — pendiente
 - Access token stateless: no se puede revocar antes de expirar (7 min)
 
-### 4. Organización de interfaces (frontend) — Pendiente
+### 4. Organización de interfaces (frontend) — En progreso
 - Menu1: sidebar admin + contenido condicional con flags booleanos
 - Menu2: sidebar de campeonato + contenido condicional
-- Alternativas discutidas: componente navbar compartido, shell layout + child routes, MatSidenav, layout condicional (rutas públicas vs protegidas)
-- No se han implementado cambios aún
+- Decisión: navbar global fijo + sidebar contextual (cambia según ruta)
+- Archivos creados: `SidebarComponent`, `SidebarItem` (interfaz), `ADMIN_SIDEBAR` y `CHAMPIONSHIP_SIDEBAR` (constantes)
+- `AppLayoutComponent` creado (usa navbar + sidebar + router-outlet)
+- Pendiente: crear `NavbarComponent`
+- Pendiente: refactorizar rutas (separar públicas de protegidas con AppLayout como padre)
+- Opciones para rutas: (A) rutas individuales por sección, (B) Menu1/Menu2 como wrappers sin sidebar, (C) híbrida
 
 ### 5. Notas adicionales
 - `finalize` vs fire-and-forget: en logout se optó por limpiar estado local fuera del subscribe

@@ -1,0 +1,11 @@
+<ul class="nav flex-column">
+  <li *ngFor="let item of items">
+    <button 
+      (click)="navigate(item)"
+      [class.active]="isActive(item.route)"
+      class="">
+
+      {{item.label}}
+    </button>
+  </li>
+</ul>
