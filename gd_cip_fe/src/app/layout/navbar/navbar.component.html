@@ -1,10 +1,15 @@
-<nav>
-  <span>Gestión Deportiva</span>
-  <div>
-    <img  *ngIf="userPictureRoute"
-          [src]="userPictureRoute">
-    <span *ngIf="username">{{username}}</span>
-    <button (click)="logout()">
+<nav class="navbar-custom">
+  <div class="navbar-brand">
+    <div class="logo-icon-sm">
+      <i class="fas fa-futbol"></i>
+    </div>
+    <span>Gestión Deportiva</span>
+  </div>
+  <div class="navbar-user">
+    <img *ngIf="userPictureRoute" [src]="userPictureRoute" class="user-avatar" alt="avatar">
+    <span class="user-name">{{username}}</span>
+    <button class="btn-logout" (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i>
       Cerrar sesión
     </button>
   </div>

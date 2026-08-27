@@ -45,7 +45,7 @@ const routes: Routes = [
   { 
     path: 'home',
     component: AppLayoutComponent,
-    canActivate: [AuthGuard],
+    //canActivate: [AuthGuard],
     children: [
       { path: '', redirectTo: 'campeonatos', pathMatch: 'full'},
       { path: 'campeonatos', component: ListaCampeonatosComponent},

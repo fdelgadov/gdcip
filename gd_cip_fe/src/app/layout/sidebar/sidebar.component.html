@@ -1,11 +1,12 @@
-<ul class="nav flex-column">
-  <li *ngFor="let item of items">
-    <button 
-      (click)="navigate(item)"
-      [class.active]="isActive(item.route)"
-      class="">
-
-      {{item.label}}
-    </button>
-  </li>
-</ul>
+<div class="sidebar-container">
+  <ul class="nav flex-column">
+    <li class="nav-item" *ngFor="let item of items">
+      <button
+        (click)="navigate(item)"
+        [class.active]="isActive(item.route)"
+        class="sidebar-btn">
+        <span class="sidebar-label">{{item.label}}</span>
+      </button>
+    </li>
+  </ul>
+</div>
