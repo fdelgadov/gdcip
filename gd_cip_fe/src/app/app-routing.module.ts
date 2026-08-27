@@ -33,6 +33,8 @@ import { EditableBoxVoleyComponent } from './editable-box-voley/editable-box-vol
 import { AuthGuard } from './auth.guard';
 import { CallbackComponent } from './callback/callback.component';
 import { MenuCampeonatoCategoriasComponent } from './menu-campeonato-categorias/menu-campeonato-categorias.component';
+import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
+import { ListaCampeonatosComponent } from './lista-campeonatos/lista-campeonatos.component';
 const routes: Routes = [
   { path: 'categoria', component: CategoriaComponent, canActivate: [AuthGuard]},
   { path: 'crear-campeonato', component: CrearCampeonatoComponent, canActivate: [AuthGuard]},
@@ -40,7 +42,17 @@ const routes: Routes = [
   { path: 'register-user', component: RegisterUserComponent},
   { path: 'user-login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
-  { path: 'home', component: MisCampeonatosComponent, canActivate: [AuthGuard] },// mis-campeonatos = home
+  { 
+    path: 'home',
+    component: AppLayoutComponent,
+    canActivate: [AuthGuard],
+    children: [
+      { path: '', redirectTo: 'campeonatos', pathMatch: 'full'},
+      { path: 'campeonatos', component: ListaCampeonatosComponent},
+      { path: 'equipos', component: ListaEquiposComponent},
+      { path: 'jugadores', component: GestionJugadoresComponent},
+    ]
+  },
   { path: 'menu1', component: Menu1Component,},
   { path: 'cr-camp-cat', component: CrCampCatComponent, canActivate: [AuthGuard]},
   { path: 'mis-campeonatos', component: MisCampeonatosComponent, canActivate: [AuthGuard] },

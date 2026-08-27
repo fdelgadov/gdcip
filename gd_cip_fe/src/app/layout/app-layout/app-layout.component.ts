@@ -16,7 +16,7 @@ export class AppLayoutComponent {
   ) {
     this.sidebarItems$ = this.router.events.pipe(
       filter(e => e instanceof NavigationEnd),
-      map(() => this.router.url.startsWith('/championship') ? CHAMPIONSHIP_SIDEBAR : ADMIN_SIDEBAR),
+      map(() => this.router.url.startsWith('/menu2') ? CHAMPIONSHIP_SIDEBAR : ADMIN_SIDEBAR),
       startWith(ADMIN_SIDEBAR)
     )
   }

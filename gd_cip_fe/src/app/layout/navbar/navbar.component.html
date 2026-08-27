@@ -1,0 +1,11 @@
+<nav>
+  <span>Gestión Deportiva</span>
+  <div>
+    <img  *ngIf="userPictureRoute"
+          [src]="userPictureRoute">
+    <span *ngIf="username">{{username}}</span>
+    <button (click)="logout()">
+      Cerrar sesión
+    </button>
+  </div>
+</nav>

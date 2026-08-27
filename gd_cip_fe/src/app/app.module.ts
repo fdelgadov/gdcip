@@ -95,6 +95,7 @@ import { JwtInterceptor } from './interceptors/jwt.interceptor';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { SidebarComponent } from './layout/sidebar/sidebar.component';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
+import { NavbarComponent } from './layout/navbar/navbar.component';
 
 @NgModule({
   declarations: [
@@ -156,6 +157,7 @@ import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
     HasRoleDirective,
     SidebarComponent,
     AppLayoutComponent,
+    NavbarComponent,
   ],
   imports: [
     BrowserModule,

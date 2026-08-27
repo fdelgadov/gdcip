@@ -29,7 +29,7 @@ export class UserLoginComponent implements OnInit {
     });
     this.auth0.isAuthenticated$.subscribe(isAuthenticated => {
       if (isAuthenticated) {
-        this.router.navigate(['/menu1']);
+        this.router.navigate(['/home']);
       }
     });
   }
@@ -41,7 +41,7 @@ export class UserLoginComponent implements OnInit {
 
     this.authService.login(cip, password).subscribe({
       next: () => {
-        this.router.navigate(['/menu1']);
+        this.router.navigate(['/home']);
       },
       error: () => {
         this.errorMessage = 'CIP o contraseña incorrectos';
