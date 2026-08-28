@@ -27,7 +27,7 @@ export interface Equipo {
 })
 export class EquipoService {
 
-  private equipoUrl = this.gs.rootPath + '/equipo'; // Deberías obtener esta URL de tu servicio global o directamente en el constructor
+  private equipoUrl = this.gs.rootPath + '/equipo';
 
   constructor(private http: HttpClient, private gs: GlobalService) { }
 
