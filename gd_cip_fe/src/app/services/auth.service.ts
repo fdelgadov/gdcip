@@ -42,6 +42,7 @@ export class AuthService {
     return this.http.post<{ accessToken: string }>(`${this.apiUrl}/refresh`, {}, { withCredentials: true }).pipe(
       tap(res => {
         this.accessToken = res.accessToken;
+        localStorage.setItem(AuthService.TOKEN_KEY, res.accessToken)
       })
     );
   }
