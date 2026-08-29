@@ -22,7 +22,41 @@
 | `UsuarioService.login()` / `UsuarioController.login()` | ✅ Comentados |
 | Usar campo `refRevoked` | ❌ Pendiente |
 | JWT secret hardcodeado y débil | ❌ Pendiente |
-| Organización de layouts (navbar + sidebar contextual + child routes) | 🔄 En progreso — Sidebar, SidebarItem y AppLayout creados, falta Navbar y rutas |
+| Organización de layouts (navbar + sidebar contextual + child routes) | 🔄 En progreso |
+| **AuthGuard con JWT (solo JWT)** | ✅ Implementado — verifica `isLoggedIn()` de AuthService |
+| **NavbarComponent + SidebarComponent con estilos (estilo user-login)** | ✅ Implementado |
+| **AppLayoutComponent (navbar + sidebar + router-outlet)** | ✅ Creado |
+| **Rutas hijas de /home (AppLayout, AuthGuard)** | ✅ Implementado — campeonatos, equipos, jugadores |
+| **Persistencia de sesión JWT** | 🔄 En progreso — actualmente con localSorage, pendiente migrar a memoria + refresh cookie |
+
+## Flujo de sesión JWT (decisión final)
+- **Access token (7 min)** → debe vivir en **MEMORIA** (volátil, JS), NO en localStorage
+- **Refresh token (7 días)** → cookie httpOnly, rota con cada refresh
+- Al recargar (F5): memoria se pierde, PERO la cookie httpOnly sobrevive → recuperar sesión con POST /refresh al iniciar la app
+- Actualmente en localStorage (opción B), pendiente: (1) quitar localStorage, (2) recuperar sesión con /refresh al arrancar
+
+## Plan pendiente siguiente sesión
+
+### A. Seguridad de sesión JWT
+1. ✅ AuthGuard verifica solo JWT (`isLoggedIn()`)
+2. Quitar `localStorage` del `auth.service.ts` (volver a memoria)
+3. Agregar recuperación de sesión al iniciar la app con POST /refresh (cookie httpOnly)
+4. (Opcional) Agregar flag `secure` a las cookies + considerar CSRF (SameSite=Strict ya cubre)
+5. Backend: puede quedar access token en cookie httpOnly (Enfoque A) o memoria (Enfoque B). Decidido: Enfoque B (memoria) por simplicidad
+
+### B. Completar organización de layouts
+- Crear/verificar NavbarComponent (ya tiene estilos)
+- SidebarComponent (ya tiene estilos + items)
+- Refactorizar Menu1/Menu2 para eliminar sus sidebars duplicated HTML
+- Decidir opción de rutas (A rutas individuales / B wrappers / C híbrida)
+
+### C. Pendientes de seguridad backend
+- Usar campo `refRevoked` en la BD
+- Mover JWT secret a `application.properties` / variable de entorno
+
+### D. Notas de aprendizaje
+- `httpOnly` → XSS; `secure` → sniffing; `sameSite` → CSRF
+- Memoria + refresh cookie = flujo clásico JWT (Google usa httpOnly + Secure, no localStorage)  
 
 ## Temas discutidos
 

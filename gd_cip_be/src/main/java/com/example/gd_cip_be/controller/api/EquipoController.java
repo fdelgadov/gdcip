@@ -15,7 +15,7 @@ import com.example.gd_cip_be.entity.Equipo;
 import com.example.gd_cip_be.service.EquipoService;
 
 @RestController
-@RequestMapping(path = "/equipo")
+@RequestMapping(path = "/api/equipo")
 public class EquipoController {
 
     @Autowired

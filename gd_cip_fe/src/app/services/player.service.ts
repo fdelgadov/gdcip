@@ -23,7 +23,7 @@ export interface Player {
   providedIn: 'root'
 })
 export class PlayerService {
-  private urlApi = `${this.gs.rootPath}/jugador`;
+  private urlApi = `${this.gs.rootPath}/api/jugador`;
 
   constructor(
     private gs: GlobalService,

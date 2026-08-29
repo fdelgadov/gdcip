@@ -19,7 +19,7 @@ export interface CampeonatoCategorias {
   providedIn: 'root'
 })
 export class CampeonatoCategoriasService {
-  private endpoint = `${this.gs.rootPath}/campeonatoCategorias`
+  private endpoint = `${this.gs.rootPath}/api/campeonatoCategorias`
 
   constructor(
     private gs: GlobalService,

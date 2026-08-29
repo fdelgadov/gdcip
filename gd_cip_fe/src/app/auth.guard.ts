@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { AuthService } from './services/auth.service';
 import { Observable, of } from 'rxjs';
-import { tap, switchMap } from 'rxjs/operators';
+import { tap, switchMap, map, catchError } from 'rxjs/operators';
 import { UsuarioService } from './services/usuario.service';
 import { GlobalService } from './services/global.service';
 
@@ -15,11 +15,17 @@ export class AuthGuard implements CanActivate {
     private router: Router,
   ) {}
 
-  canActivate(): boolean {
+  canActivate(): Observable<boolean> {
     if(this.jwtAuth.isLoggedIn()){
-      return true
+      return of(true)
     }
-    this.router.navigate(['/user-login'])
-    return false
+
+    return this.jwtAuth.refreshToken().pipe(
+      map(() => true),
+      catchError(() => {
+        this.router.navigate(['/user-login'])
+        return of(false)
+      })
+    )
   }
 }

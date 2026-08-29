@@ -15,7 +15,7 @@ import com.example.gd_cip_be.entity.CampeonatoCategorias;
 import com.example.gd_cip_be.service.CampeonatoCategoriasService;
 
 @RestController
-@RequestMapping(path = "/campeonatoCategorias")
+@RequestMapping(path = "/api/campeonatoCategorias")
 public class CampeonatoCategoriasController {
     @Autowired
     CampeonatoCategoriasService ccs;
