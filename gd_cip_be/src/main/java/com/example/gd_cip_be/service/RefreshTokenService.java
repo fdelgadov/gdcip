@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.gd_cip_be.entity.RefreshToken;
 import com.example.gd_cip_be.entity.repository.RefreshTokenRepository;
+import com.example.gd_cip_be.exception.InvalidTokenException;
 
 @Service
 public class RefreshTokenService {
@@ -40,7 +41,7 @@ public class RefreshTokenService {
 	public RefreshToken verifyExpiration(RefreshToken token) {
 		if(token.getExpiryDate().isBefore(Instant.now())) {
 			rtr.delete(token);
-			throw new RuntimeException("Refresh token was expired");
+			throw new InvalidTokenException("Refresh token was expired");
 		}
 		
 		return token;
@@ -49,7 +50,7 @@ public class RefreshTokenService {
 	@Transactional
 	public RefreshToken rotateRefreshToken(String token) {
 		RefreshToken oldToken = rtr.findByToken(token)
-			.orElseThrow(() -> new RuntimeException("Refresh token not found"));
+			.orElseThrow(() -> new InvalidTokenException("Refresh token not found"));
 		
 		verifyExpiration(oldToken);
 		rtr.delete(oldToken);

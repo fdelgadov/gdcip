@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.gd_cip_be.entity.RefreshToken;
 import com.example.gd_cip_be.entity.User;
 import com.example.gd_cip_be.entity.repository.UserRepository;
+import com.example.gd_cip_be.exception.InvalidTokenException;
 import com.example.gd_cip_be.service.RefreshTokenService;
 import com.example.gd_cip_be.util.JwtUtil;
 
@@ -62,13 +63,11 @@ public class AuthController {
 	
 	@PostMapping("/refresh")
 	public ResponseEntity<?> refresh(HttpServletRequest request, HttpServletResponse response) {
-		String tokenCokkie = Arrays.stream(request.getCookies())
-				.filter(c -> "refreshToken".equals(c.getName()))
-				.findFirst()
-				.map(Cookie::getValue)
-				.orElseThrow(() -> new RuntimeException("No refresh token"));
-		
-		RefreshToken newRefreshToken = rts.rotateRefreshToken(tokenCokkie);
+    String tokenCookie = jwtu.getCookieValue(request, JwtUtil.COOKIE_REFRESH_TOKEN);
+    if(tokenCookie == null || tokenCookie.isBlank())
+      throw new InvalidTokenException("No refresh token");
+
+		RefreshToken newRefreshToken = rts.rotateRefreshToken(tokenCookie);
 		
 		String newAccessToken = jwtu.generateToken(newRefreshToken.getUsername());
 		
@@ -81,15 +80,8 @@ public class AuthController {
 
 	@PostMapping("/logout")
 	public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response){
-		String refreshToken = Arrays.stream(request.getCookies())
-				.filter(cookie -> "refreshToken".equals(cookie.getName()))
-				.findFirst()
-				.map(Cookie::getValue)
-				.orElse("");
-
-		if(!refreshToken.isEmpty()){
-			rts.deleteByToken(refreshToken);
-		}
+    String refreshToken = jwtu.getCookieValue(request, JwtUtil.COOKIE_REFRESH_TOKEN);
+		if(refreshToken != null && !refreshToken.isBlank()) rts.deleteByToken(refreshToken);
 
 		response.addHeader(HttpHeaders.SET_COOKIE, jwtu.clearRefreshCookie().toString());
 
