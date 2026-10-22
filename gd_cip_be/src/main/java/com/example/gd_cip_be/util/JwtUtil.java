@@ -15,8 +15,6 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletRequest;
 
 @Component
 public class JwtUtil {
@@ -70,19 +68,6 @@ public class JwtUtil {
 		String tokenUsername = getClaims(token).getSubject();
 
 		return (tokenUsername.equals(username) && !isTokenExpired(token));
-	}
-
-	public String getCookieValue(HttpServletRequest request, String name) {
-		Cookie[] cookies = request.getCookies();
-		if (cookies == null)
-			return null;
-
-		for (Cookie c : cookies) {
-			if (name.equals(c.getName()))
-				return c.getValue();
-		}
-
-		return null;
 	}
 
 	private boolean isTokenExpired(String token) {
