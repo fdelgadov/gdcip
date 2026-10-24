@@ -29,59 +29,64 @@ import jakarta.servlet.http.HttpServletResponse;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
-	@Autowired private AuthenticationManager authManager;
-	@Autowired private UserRepository ur;
-	@Autowired private PasswordEncoder pe;
-	@Autowired private JwtUtil jwtu;
-	@Autowired private RefreshTokenService rts;
-	
-	@PostMapping("/register")
-	public String register(@RequestBody User user) {
-		user.setPassword(pe.encode(user.getPassword()));
-		ur.save(user);
-		return "Register success";
-	}
-	
-	@PostMapping("/login")
-	public ResponseEntity<?> login(@RequestBody User user, HttpServletResponse response) {
-		Authentication auth = authManager.authenticate(
-			new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword())
-		);
-		
-		String accessToken = jwtu.generateToken(user.getUsername());
-		
-		String refreshToken = rts.createRefreshToken(user.getUsername()).getToken();
-		ResponseCookie cookie = jwtu.generateRefreshCookie(refreshToken);
-		
-		response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-		
-		return ResponseEntity.ok(Map.of("accessToken", accessToken));
-	}
-	
-	@PostMapping("/refresh")
-	public ResponseEntity<?> refresh(HttpServletRequest request, HttpServletResponse response) {
+  @Autowired
+  private AuthenticationManager authManager;
+  @Autowired
+  private UserRepository ur;
+  @Autowired
+  private PasswordEncoder pe;
+  @Autowired
+  private JwtUtil jwtu;
+  @Autowired
+  private RefreshTokenService rts;
+
+  @PostMapping("/register")
+  public String register(@RequestBody User user) {
+    user.setPassword(pe.encode(user.getPassword()));
+    ur.save(user);
+    return "Register success";
+  }
+
+  @PostMapping("/login")
+  public ResponseEntity<?> login(@RequestBody User user, HttpServletResponse response) {
+    Authentication auth = authManager.authenticate(
+        new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
+
+    String accessToken = jwtu.generateToken(user.getUsername());
+
+    String refreshToken = rts.createRefreshToken(user.getUsername()).getToken();
+    ResponseCookie cookie = jwtu.generateRefreshCookie(refreshToken);
+
+    response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+
+    return ResponseEntity.ok(Map.of("accessToken", accessToken));
+  }
+
+  @PostMapping("/refresh")
+  public ResponseEntity<?> refresh(HttpServletRequest request, HttpServletResponse response) {
     String tokenCookie = CookieUtil.getCookieValue(request, JwtUtil.COOKIE_REFRESH_TOKEN);
-    if(tokenCookie == null || tokenCookie.isBlank())
+    if (tokenCookie == null || tokenCookie.isBlank())
       throw new InvalidTokenException("No refresh token");
 
-		RefreshToken newRefreshToken = rts.rotateRefreshToken(tokenCookie);
-		
-		String newAccessToken = jwtu.generateToken(newRefreshToken.getUsername());
-		
-		ResponseCookie newCookie = jwtu.generateRefreshCookie(newRefreshToken.getToken());
-		
-		response.addHeader(HttpHeaders.SET_COOKIE, newCookie.toString());
-		
-		return ResponseEntity.ok(Map.of("accessToken", newAccessToken));
-	}
+    RefreshToken newRefreshToken = rts.rotateRefreshToken(tokenCookie);
 
-	@PostMapping("/logout")
-	public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response){
+    String newAccessToken = jwtu.generateToken(newRefreshToken.getUsername());
+
+    ResponseCookie newCookie = jwtu.generateRefreshCookie(newRefreshToken.getToken());
+
+    response.addHeader(HttpHeaders.SET_COOKIE, newCookie.toString());
+
+    return ResponseEntity.ok(Map.of("accessToken", newAccessToken));
+  }
+
+  @PostMapping("/logout")
+  public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response) {
     String refreshToken = CookieUtil.getCookieValue(request, JwtUtil.COOKIE_REFRESH_TOKEN);
-		if(refreshToken != null && !refreshToken.isBlank()) rts.deleteByToken(refreshToken);
+    if (refreshToken != null && !refreshToken.isBlank())
+      rts.deleteByToken(refreshToken);
 
-		response.addHeader(HttpHeaders.SET_COOKIE, jwtu.clearRefreshCookie().toString());
+    response.addHeader(HttpHeaders.SET_COOKIE, jwtu.clearRefreshCookie().toString());
 
-		return ResponseEntity.ok(Map.of("message", "Logout successful"));
-	}
+    return ResponseEntity.ok(Map.of("message", "Logout successful"));
+  }
 }
