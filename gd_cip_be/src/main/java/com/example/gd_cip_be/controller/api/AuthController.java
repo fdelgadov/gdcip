@@ -42,6 +42,7 @@ public class AuthController {
 
   @PostMapping("/register")
   public String register(@RequestBody User user) {
+    user.setRole(User.Role.USER);
     user.setPassword(pe.encode(user.getPassword()));
     ur.save(user);
     return "Register success";

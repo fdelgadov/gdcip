@@ -3,6 +3,7 @@ package com.example.gd_cip_be.controller.api;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,11 +31,13 @@ public class CampeonatoCategoriasController {
         return ccs.findAll();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping(path = "/{id}")
     public void deleteById(@PathVariable("id") Long id){
         ccs.deleteById(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public CampeonatoCategorias save(@RequestBody CampeonatoCategorias o){
         return ccs.save(o);
