@@ -1,7 +1,9 @@
 package com.example.gd_cip_be.util;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
+import java.util.UUID;
 
 import javax.crypto.SecretKey;
 
@@ -32,6 +34,20 @@ public class JwtUtil {
   public String generateToken(String username) {
     return Jwts.builder()
         .subject(username)
+        .issuedAt(new Date())
+        .expiration(new Date(System.currentTimeMillis() + ACCESS_TOKEN_DURATION_MS))
+        .signWith(key)
+        .compact();
+  }
+
+  public String generateToken(String username, String sessionId, String amr, Instant authTime, String role) {
+    return Jwts.builder()
+        .subject(username)
+        .id(UUID.randomUUID().toString()) //jti
+        .claim("sid", sessionId)
+        .claim("amr", amr)
+        .claim("authTime", authTime.getEpochSecond())
+        .claim("role", role)
         .issuedAt(new Date())
         .expiration(new Date(System.currentTimeMillis() + ACCESS_TOKEN_DURATION_MS))
         .signWith(key)
