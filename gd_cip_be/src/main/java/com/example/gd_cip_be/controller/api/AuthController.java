@@ -9,7 +9,7 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,9 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.gd_cip_be.entity.RefreshToken;
 import com.example.gd_cip_be.entity.User;
+import com.example.gd_cip_be.entity.AuthEvent.AuthEventType;
 import com.example.gd_cip_be.entity.repository.UserRepository;
 import com.example.gd_cip_be.exception.InvalidTokenException;
+import com.example.gd_cip_be.service.AuthAuditService;
 import com.example.gd_cip_be.service.RefreshTokenService;
+import com.example.gd_cip_be.service.SessionService;
+import com.example.gd_cip_be.service.SessionService.CreatedSession;
 import com.example.gd_cip_be.util.CookieUtil;
 import com.example.gd_cip_be.util.JwtUtil;
 
@@ -32,16 +36,13 @@ import jakarta.servlet.http.HttpServletResponse;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
-  @Autowired
-  private AuthenticationManager authManager;
-  @Autowired
-  private UserRepository ur;
-  @Autowired
-  private PasswordEncoder pe;
-  @Autowired
-  private JwtUtil jwtu;
-  @Autowired
-  private RefreshTokenService rts;
+  @Autowired private AuthenticationManager authManager;
+  @Autowired private UserRepository ur;
+  @Autowired private PasswordEncoder pe;
+  @Autowired private JwtUtil jwtu;
+  @Autowired private RefreshTokenService rts;
+  @Autowired private SessionService ss;
+  @Autowired private AuthAuditService aas;
 
   @PostMapping("/register")
   public String register(@RequestBody User user) {
@@ -52,20 +53,31 @@ public class AuthController {
   }
 
   @PostMapping("/login")
-  public ResponseEntity<?> login(@RequestBody User user, HttpServletResponse response) {
-    Authentication auth = authManager.authenticate(
-        new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
+  public ResponseEntity<?> login(@RequestBody User user, HttpServletRequest request, HttpServletResponse response) {
+    String ip = request.getRemoteAddr();
+    String userAgent = request.getHeader("User-Agent");
+
+    try {
+      authManager.authenticate(
+          new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
+    } catch (AuthenticationException e){
+      aas.record(AuthEventType.LOGIN_FAIL, null, null, ip, userAgent, Map.of("username", user.getUsername()).toString());
+      throw e;
+    }
+
 
     User u = ur.findByUsername(user.getUsername()).orElseThrow();
     String role = u.getRole() != null ? u.getRole().name() : "USER";
     Instant authTime = Instant.now();
 
-    String accessToken = jwtu.generateToken(user.getUsername(), "legacy", "pwd", authTime, role);
+    CreatedSession recordSession = ss.create(u.getId(), "pwd", ip, userAgent);
 
-    String refreshToken = rts.createRefreshToken(user.getUsername()).getToken();
-    ResponseCookie cookie = jwtu.generateRefreshCookie(refreshToken);
+    String accessToken = jwtu.generateToken(u.getUsername(), recordSession.sessionId(), "pwd", authTime, role);
 
+    ResponseCookie cookie = jwtu.generateRefreshCookie(recordSession.rawToken());
     response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+
+    aas.record(AuthEventType.LOGIN_OK, recordSession.sessionId(), u.getId(), ip, userAgent, Map.of("username", u.getUsername()).toString());
 
     return ResponseEntity.ok(Map.of("accessToken", accessToken));
   }
@@ -94,8 +106,19 @@ public class AuthController {
   @PostMapping("/logout")
   public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response) {
     String refreshToken = CookieUtil.getCookieValue(request, JwtUtil.COOKIE_REFRESH_TOKEN);
-    if (refreshToken != null && !refreshToken.isBlank())
+    if (refreshToken != null && !refreshToken.isBlank()) {
       rts.deleteByToken(refreshToken);
+      ss.revoke(refreshToken).ifPresent(s -> 
+        aas.record(
+          AuthEventType.LOGOUT,
+          s.getId(),
+          s.getUserId(),
+          request.getRemoteAddr(),
+          request.getHeader("User-Agent"),
+          null
+        )
+      );
+    }
 
     response.addHeader(HttpHeaders.SET_COOKIE, jwtu.clearRefreshCookie().toString());
 

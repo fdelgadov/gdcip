@@ -3,6 +3,7 @@ package com.example.gd_cip_be.service;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -23,7 +24,9 @@ public class SessionService {
 
   @Autowired SessionRepository sr;
 
-  public String create(Long userId, String amr, String ip, String userAgent){
+  public record CreatedSession(String rawToken, String sessionId) {}
+
+  public CreatedSession create(Long userId, String amr, String ip, String userAgent){
     String rawToken = UUID.randomUUID().toString();
     String tokenHash = HashUtil.sha256Hex(rawToken);
 
@@ -36,7 +39,7 @@ public class SessionService {
     s.setUserAgent(userAgent);
     s.setIpLastSeen(ip);
     s.setDeviceLabel(null);
-    s.setAuthAmtr(amr == null || amr.isBlank() ? "pwd" : amr);
+    s.setAuthAmr(amr == null || amr.isBlank() ? "pwd" : amr);
     s.setCreatedAt(now);
     s.setLastUsedAt(now);
     s.setIdleExpiresAt(now.plus(Duration.ofDays(IDLE_DAYS)));
@@ -45,10 +48,11 @@ public class SessionService {
 
     sr.save(s);
 
-    return rawToken;
+    return new CreatedSession(rawToken, s.getId());
   }
 
-  public Session validate(String rawToken){
+  @Transactional(noRollbackFor = InvalidTokenException.class)
+  public Session validateAndSlide(String rawToken){
     if (rawToken == null || rawToken.isBlank()) throw new InvalidTokenException("No refresh token");
 
     String tokenHash = HashUtil.sha256Hex(rawToken);
@@ -59,29 +63,37 @@ public class SessionService {
 
     if (session.getRevokedAt() != null) throw new InvalidTokenException("Refresh token revoked");
 
-    if (session.getIdleExpiresAt().isBefore(now) || session.getAbsoluteExpiresAt().isBefore(now)) {
+    if (session.getAbsoluteExpiresAt().isBefore(now)) {
       session.setRevokedAt(now);
-      sr.save(session);
-      throw new InvalidTokenException("Refresh token expired");
+      throw new InvalidTokenException("Refresh token expired (absolute)");
     }
 
+    if (session.getIdleExpiresAt().isBefore(now)) {
+      session.setRevokedAt(now);
+      throw new InvalidTokenException("Refresh token expired (idle)");
+    }
+      
     //renovar inactividad
+    Instant nextIdle = now.plus(Duration.ofDays(IDLE_DAYS));
     session.setLastUsedAt(now);
-    session.setIdleExpiresAt(now.plus(Duration.ofDays(IDLE_DAYS)));
+    session.setIdleExpiresAt(nextIdle.isAfter(session.getAbsoluteExpiresAt())
+      ? session.getAbsoluteExpiresAt()
+      : nextIdle
+    );
     sr.save(session);
 
     return session;
   }
 
-  public void revoke(String rawToken){
-    if (rawToken == null || rawToken.isBlank()) return;
+  public Optional<Session> revoke(String rawToken){
+    if (rawToken == null || rawToken.isBlank()) return Optional.empty();
 
     String tokenHash = HashUtil.sha256Hex(rawToken);
-    sr.findByTokenHash(tokenHash).ifPresent(s -> {
+    return sr.findByTokenHash(tokenHash).map(s -> {
       if (s.getRevokedAt() == null) {
-        s.setRevokedAt(Instant.now());
-        sr.save(s);
+        s.setRevokedAt(Instant.now()); 
       }
+      return s;
     });
   }
 

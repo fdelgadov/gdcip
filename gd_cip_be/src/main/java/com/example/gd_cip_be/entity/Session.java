@@ -5,12 +5,19 @@ import java.time.Instant;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity 
 @Data
-@Table(name = "sessions")
+@Table(
+  name = "sessions",
+  indexes = {
+    @Index(name = "idx_sessions_user", columnList = "sesUserId"),
+    @Index(name = "idx_sessions_revoked", columnList = "sesRevokedAt")
+  }
+)
 public class Session {
   @Id
   @Column(name = "sesId")
@@ -47,5 +54,5 @@ public class Session {
   private Instant revokedAt;  //NULL = active
 
   @Column(name = "sesAuthAmr", nullable = false)
-  private String authAmtr;  //pwd | mfa | oauth_google |...
+  private String authAmr;  //pwd | mfa | oauth_google |...
 }
