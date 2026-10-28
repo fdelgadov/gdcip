@@ -1,6 +1,7 @@
 package com.example.gd_cip_be.util;
 
 import java.io.IOException;
+import java.util.Map;
 
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -68,12 +69,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         catch(ExpiredJwtException e) {
           response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-          response.getWriter().write("Token expired");
+          response.setContentType("application/json");
+          response.getWriter().write(Map.of("message", "Token expired").toString());
           return;
         }
         catch(Exception e){
           response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-          response.getWriter().write("Invalid token");
+          response.setContentType("application/json");
+          response.getWriter().write(Map.of("message", "Invalid token").toString());
           return;
         }
 

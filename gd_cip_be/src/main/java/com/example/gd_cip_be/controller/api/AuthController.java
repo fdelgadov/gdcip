@@ -59,7 +59,7 @@ public class AuthController {
       authManager.authenticate(
           new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
     } catch (AuthenticationException e){
-      aas.record(AuthEventType.LOGIN_FAIL, null, null, ip, userAgent, Map.of("username", user.getUsername()).toString());
+      aas.record(AuthEventType.LOGIN_FAIL, null, null, ip, userAgent, user.getUsername());
       throw e;
     }
 
@@ -75,7 +75,7 @@ public class AuthController {
     ResponseCookie cookie = jwtu.generateRefreshCookie(recordSession.rawToken());
     response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
 
-    aas.record(AuthEventType.LOGIN_OK, recordSession.sessionId(), u.getId(), ip, userAgent, Map.of("username", u.getUsername()).toString());
+    aas.record(AuthEventType.LOGIN_OK, recordSession.sessionId(), u.getId(), ip, userAgent, u.getUsername());
 
     return ResponseEntity.ok(Map.of("accessToken", accessToken));
   }
