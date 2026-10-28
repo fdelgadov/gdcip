@@ -1,6 +1,7 @@
 package com.example.gd_cip_be.util;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
 import java.util.UUID;
@@ -11,8 +12,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Component;
 
-import com.example.gd_cip_be.service.RefreshTokenService;
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -22,7 +21,16 @@ import jakarta.annotation.PostConstruct;
 public class JwtUtil {
   @Value("${app.jwt.secret}")
   private String SECRET;
+
+  @Value("${app.cookie.secure:false}")
+  private boolean cookieSecure;
+
+  @Value("${app.session.idle-days:30}")
+  private long idleDays;
+
   private SecretKey key;
+
+
   public static final long ACCESS_TOKEN_DURATION_MS = 1000 * 60 * 7; // 7 MIN
   public static final String COOKIE_REFRESH_TOKEN = "refreshToken";
 
@@ -57,18 +65,20 @@ public class JwtUtil {
   public ResponseCookie generateRefreshCookie(String refreshToken) {
     return ResponseCookie.from(JwtUtil.COOKIE_REFRESH_TOKEN, refreshToken)
         .path("/api/auth")
-        .maxAge(RefreshTokenService.REFRESH_TOKEN_DURATION_SEC)
+        .maxAge(Duration.ofDays(idleDays))
         .httpOnly(true)
-        .sameSite("Strict")
+        .sameSite("Lax")
+        .secure(cookieSecure)
         .build();
   }
 
   public ResponseCookie clearRefreshCookie() {
     return ResponseCookie.from(JwtUtil.COOKIE_REFRESH_TOKEN, "")
         .path("/api/auth")
-        .maxAge(0)
+        .maxAge(Duration.ZERO)
         .httpOnly(true)
-        .sameSite("Strict")
+        .sameSite("Lax")
+        .secure(cookieSecure)
         .build();
   }
 

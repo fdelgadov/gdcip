@@ -8,6 +8,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,9 +20,12 @@ import com.example.gd_cip_be.util.HashUtil;
 @Service
 @Transactional
 public class SessionService {
-  public static final int IDLE_DAYS = 30;
-  public static final int ABS_DAYS = 90;
+  @Value("${app.session.idle-days:30}")
+  private long idleDays;
 
+  @Value("${app.session.absolute-days:90}")
+  private long absoluteDays;
+  
   @Autowired SessionRepository sr;
 
   public record CreatedSession(String rawToken, String sessionId) {}
@@ -42,8 +46,8 @@ public class SessionService {
     s.setAuthAmr(amr == null || amr.isBlank() ? "pwd" : amr);
     s.setCreatedAt(now);
     s.setLastUsedAt(now);
-    s.setIdleExpiresAt(now.plus(Duration.ofDays(IDLE_DAYS)));
-    s.setAbsoluteExpiresAt(now.plus(Duration.ofDays(ABS_DAYS)));
+    s.setIdleExpiresAt(now.plus(Duration.ofDays(idleDays)));
+    s.setAbsoluteExpiresAt(now.plus(Duration.ofDays(absoluteDays)));
     s.setRevokedAt(null);
 
     sr.save(s);
@@ -74,7 +78,7 @@ public class SessionService {
     }
       
     //renovar inactividad
-    Instant nextIdle = now.plus(Duration.ofDays(IDLE_DAYS));
+    Instant nextIdle = now.plus(Duration.ofDays(idleDays));
     session.setLastUsedAt(now);
     session.setIdleExpiresAt(nextIdle.isAfter(session.getAbsoluteExpiresAt())
       ? session.getAbsoluteExpiresAt()

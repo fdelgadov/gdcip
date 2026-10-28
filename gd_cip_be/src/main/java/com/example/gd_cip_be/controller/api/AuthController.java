@@ -23,7 +23,6 @@ import com.example.gd_cip_be.entity.AuthEvent.AuthEventType;
 import com.example.gd_cip_be.entity.repository.UserRepository;
 import com.example.gd_cip_be.exception.InvalidTokenException;
 import com.example.gd_cip_be.service.AuthAuditService;
-import com.example.gd_cip_be.service.RefreshTokenService;
 import com.example.gd_cip_be.service.SessionService;
 import com.example.gd_cip_be.service.SessionService.CreatedSession;
 import com.example.gd_cip_be.util.CookieUtil;
@@ -40,7 +39,6 @@ public class AuthController {
   @Autowired private UserRepository ur;
   @Autowired private PasswordEncoder pe;
   @Autowired private JwtUtil jwtu;
-  @Autowired private RefreshTokenService rts;
   @Autowired private SessionService ss;
   @Autowired private AuthAuditService aas;
 
@@ -124,7 +122,6 @@ public class AuthController {
   public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response) {
     String refreshToken = CookieUtil.getCookieValue(request, JwtUtil.COOKIE_REFRESH_TOKEN);
     if (refreshToken != null && !refreshToken.isBlank()) {
-      rts.deleteByToken(refreshToken);
       ss.revoke(refreshToken).ifPresent(s -> 
         aas.record(
           AuthEventType.LOGOUT,
