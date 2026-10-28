@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.gd_cip_be.entity.RefreshToken;
+import com.example.gd_cip_be.entity.Session;
 import com.example.gd_cip_be.entity.User;
 import com.example.gd_cip_be.entity.AuthEvent.AuthEventType;
 import com.example.gd_cip_be.entity.repository.UserRepository;
@@ -85,20 +85,37 @@ public class AuthController {
   @PostMapping("/refresh")
   public ResponseEntity<?> refresh(HttpServletRequest request, HttpServletResponse response) {
     String tokenCookie = CookieUtil.getCookieValue(request, JwtUtil.COOKIE_REFRESH_TOKEN);
-    if (tokenCookie == null || tokenCookie.isBlank())
+    String ip = request.getRemoteAddr();
+    String userAgent = request.getHeader("User-Agent");
+
+    if (tokenCookie == null || tokenCookie.isBlank()) {
+      aas.record(AuthEventType.REFRESH_FAIL, null, null, ip, userAgent, "No refresh token");
       throw new InvalidTokenException("No refresh token");
+    }
 
-    RefreshToken newRefreshToken = rts.rotateRefreshToken(tokenCookie);
+    Session s;
+    try {
+      s = ss.validateAndSlide(tokenCookie);
+    } catch (InvalidTokenException e) {
+      aas.record(AuthEventType.REFRESH_FAIL, null, null, ip, userAgent, e.getMessage());
+      throw e;
+    }
 
-    User u = ur.findByUsername(newRefreshToken.getUsername()).orElseThrow();
+    User u = ur.findById(s.getUserId()).orElse(null);
+    if (u == null) {
+      ss.revoke(tokenCookie);
+      aas.record(AuthEventType.REFRESH_FAIL, s.getId(), s.getUserId(), ip, userAgent, "User not found");
+      throw new InvalidTokenException("User not found");
+    }
+
     String role = u.getRole() != null ? u.getRole().name() : "USER";
-    Instant authTime = Instant.now();
 
-    String newAccessToken = jwtu.generateToken(newRefreshToken.getUsername(), "legacy", "pwd", authTime, role);
+    String newAccessToken = jwtu.generateToken(u.getUsername(), s.getId(), s.getAuthAmr(), s.getCreatedAt(), role);
 
-    ResponseCookie newCookie = jwtu.generateRefreshCookie(newRefreshToken.getToken());
-
+    ResponseCookie newCookie = jwtu.generateRefreshCookie(tokenCookie);
     response.addHeader(HttpHeaders.SET_COOKIE, newCookie.toString());
+
+    aas.record(AuthEventType.REFRESH_OK, s.getId(), u.getId(), ip, userAgent, null);
 
     return ResponseEntity.ok(Map.of("accessToken", newAccessToken));
   }
