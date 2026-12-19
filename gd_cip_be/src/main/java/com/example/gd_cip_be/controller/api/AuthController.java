@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,13 +18,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.gd_cip_be.dto.CreateUserRequest;
+import com.example.gd_cip_be.dto.RegisterRequest;
+import com.example.gd_cip_be.dto.UserResponse;
 import com.example.gd_cip_be.entity.Session;
 import com.example.gd_cip_be.entity.User;
 import com.example.gd_cip_be.entity.AuthEvent.AuthEventType;
+import com.example.gd_cip_be.entity.User.Role;
 import com.example.gd_cip_be.entity.repository.UserRepository;
 import com.example.gd_cip_be.exception.InvalidTokenException;
 import com.example.gd_cip_be.service.AuthAuditService;
 import com.example.gd_cip_be.service.SessionService;
+import com.example.gd_cip_be.service.UserService;
 import com.example.gd_cip_be.service.SessionService.CreatedSession;
 import com.example.gd_cip_be.util.CookieUtil;
 import com.example.gd_cip_be.util.JwtUtil;
@@ -31,6 +37,7 @@ import com.example.gd_cip_be.util.JwtUtil;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -41,13 +48,13 @@ public class AuthController {
   @Autowired private JwtUtil jwtu;
   @Autowired private SessionService ss;
   @Autowired private AuthAuditService aas;
+  @Autowired private UserService us;
 
   @PostMapping("/register")
-  public String register(@RequestBody User user) {
-    user.setRole(User.Role.USER);
-    user.setPassword(pe.encode(user.getPassword()));
-    ur.save(user);
-    return "Register success";
+  public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest r) {
+    UserResponse created = us.create(new CreateUserRequest(r.username(), r.password(), Role.USER));
+    return ResponseEntity.status(HttpStatus.CREATED)
+      .body(Map.of("message", "Register success"));
   }
 
   @PostMapping("/login")
