@@ -90,7 +90,6 @@ import { VOctavosComponent } from './clasificacion-voley/voctavos/voctavos.compo
 import { VCuartosComponent } from './clasificacion-voley/vcuartos/vcuartos.component';
 import { VSemifinalesComponent } from './clasificacion-voley/vsemifinales/vsemifinales.component';
 import { HasRoleDirective } from './directives/has-role.directive';
-import { RoleService } from './services/role.service';
 import { JwtInterceptor } from './interceptors/jwt.interceptor';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { SidebarComponent } from './layout/sidebar/sidebar.component';
@@ -200,7 +199,6 @@ import { NavbarComponent } from './layout/navbar/navbar.component';
     }),
   ],
   providers: [
-    RoleService,
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true }
   ],
   bootstrap: [AppComponent]

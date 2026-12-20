@@ -10,7 +10,6 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, QueryList, Renderer2, SimpleChanges, ViewChildren } from '@angular/core';
 import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../services/partidos-volley.service';
 import { combineLatest, Observable, pipe, Subject, take, takeUntil } from 'rxjs';
-import { RoleService } from '../services/role.service';
 import { EditableBoxVoleyComponent } from '../editable-box-voley/editable-box-voley.component';
 
 interface DetallesPorSet {
@@ -95,14 +94,12 @@ export class EditarResultadoVoleyComponent implements OnInit, OnChanges, OnDestr
     private playerService: PlayerService,
     private partidoVoleyService: PartidosVolleyService,
     private gs: GlobalService,
-    private rs: RoleService,
     private el: ElementRef,
     private renderer: Renderer2,
   ) { }
 
   ngOnInit() {
     console.log(this.TAG, "ngOnInit()");
-    this.isAdministrador = this.rs.hasRole('Administrador')
     this.inicializarEliminarDetalles()
     this.loadEquiposEnCampeonato()
     this.seleccionarSet(0)

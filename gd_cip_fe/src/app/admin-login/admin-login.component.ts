@@ -4,7 +4,6 @@ import { HttpClient } from '@angular/common/http';
 import { UsuarioAdminService } from '../services/usuario-admin.service';
 import { Router } from '@angular/router';
 import { GlobalService } from '../services/global.service';
-import { RolUsuarioService } from '../rol-usuario.service';
 
 declare var FB: any;
 
@@ -23,7 +22,6 @@ export class AdminLoginComponent implements OnInit {
     private router: Router,
     private http: HttpClient,
     private gs: GlobalService,
-    private rs: RolUsuarioService,
   ) {}
 
   ngOnInit(): void {
@@ -74,7 +72,6 @@ export class AdminLoginComponent implements OnInit {
           this.router.navigate(['/menu1'])
           this.gs.adminView = true
           this.gs.nombreUsuario = data.nombre
-          this.rs.cambiarEsAdministrador(true)
         }
       });
     } else {

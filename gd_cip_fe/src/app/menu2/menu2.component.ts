@@ -4,7 +4,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { GlobalService } from '../services/global.service';
 import { combineLatest, Observable, Subject, Subscription, take, takeUntil } from 'rxjs'; // Importa Subscription de rxjs
-import { RolUsuarioService } from '../rol-usuario.service';
 import { Campeonato, CampeonatoService } from '../services/campeonato.service';
 import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
 import { Equipo, EquipoService } from '../services/equipo.service';
@@ -43,7 +42,6 @@ export class Menu2Component implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private rolUsuarioService: RolUsuarioService,
     private campeonatoService: CampeonatoService,
     private equipoCampeonatoService: EquipoCampeonatoService,
     private equipoService: EquipoService,
@@ -60,11 +58,6 @@ export class Menu2Component implements OnInit {
   };
 
   ngOnInit(): void {
-
-    this.subscription = this.rolUsuarioService.esAdministrador$.subscribe(esAdministrador => {
-      this.esAdministrador = true;
-    });
-
     this.route.queryParamMap.subscribe(paramMap => {
       const id = paramMap.get('id');
       console.log('ID recibido:', id);

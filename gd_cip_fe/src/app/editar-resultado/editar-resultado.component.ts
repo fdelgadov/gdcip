@@ -5,7 +5,6 @@ import { Equipo, EquipoService } from '../services/equipo.service';
 import { GlobalService } from '../services/global.service';
 import { PartidoDTO, PartidosService } from '../services/partidos.service';
 import { Player, PlayerService } from '../services/player.service';
-import { RoleService } from '../services/role.service';
 
 //declare var $: any;
 
@@ -88,12 +87,10 @@ export class EditarResultadoComponent implements OnInit, OnDestroy {
     private playerService: PlayerService,
     private equipoService: EquipoService,
     private gs: GlobalService,
-    private rs: RoleService,
   ) { }
 
   async ngOnInit() {
     console.log("editar-resultado.ngOnInit()")
-    this.isAdministrador = this.rs.hasRole('Administrador')
     this.fase = this.gs.partidoFutbolDTO.fase;
     //console.log(this.faseInicial)
     if (this.fase !== 1) {

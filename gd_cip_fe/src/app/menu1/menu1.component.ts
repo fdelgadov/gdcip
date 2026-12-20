@@ -1,7 +1,6 @@
 import { GlobalService } from '../services/global.service';
 import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
-import { RolUsuarioService } from '../rol-usuario.service';
 import { AuthService } from '@auth0/auth0-angular';
 import { Router } from '@angular/router';
 @Component({
@@ -27,7 +26,6 @@ export class Menu1Component {
   };
   constructor(
     private router: Router,
-    private rolUsuarioService: RolUsuarioService,
     private gs: GlobalService,
     public auth: AuthService,
   ) {}
@@ -39,16 +37,12 @@ export class Menu1Component {
     });
   }
   ngOnInit(): void {
-    this.subscription = this.rolUsuarioService.esAdministrador$.subscribe(esAdministrador => {
-      this.esAdministrador = esAdministrador;
-    });
   }
 
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
   hacerAdministrador(): void {
-    this.rolUsuarioService.cambiarEsAdministrador(true);
   }
 
   LogoutwithAuth0(){

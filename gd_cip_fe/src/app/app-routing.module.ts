@@ -40,7 +40,7 @@ const routes: Routes = [
   { path: 'crear-campeonato', component: CrearCampeonatoComponent, canActivate: [AuthGuard]},
   { path: 'login_cip', component: LoginCipComponent},
   { path: 'register-user', component: RegisterUserComponent},
-  { path: 'user-login', component: UserLoginComponent },
+  { path: 'login', component: UserLoginComponent },
   { path: 'admin-login', component: AdminLoginComponent },
   { 
     path: 'home',
@@ -76,9 +76,9 @@ const routes: Routes = [
   { path: 'clasificacion-voley', component: ClasificacionVoleyComponent, canActivate: [AuthGuard]},
   { path: 'Team-Voley', component: EqvoleyVistaComponent, canActivate: [AuthGuard]},
   { path: 'menu-campeonato-categorias', component: MenuCampeonatoCategoriasComponent, canActivate: [AuthGuard]},
-  { path: '', redirectTo: '/user-login', pathMatch: 'full' }, // Ruta predeterminada
   { path: 'editar-resultado-voley', component: EditarResultadoVoleyComponent },
   { path: 'callback', component: CallbackComponent },
+  { path: '**', redirectTo: '/home/campeonatos' }
 ];
 
 @NgModule({

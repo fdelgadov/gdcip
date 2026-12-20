@@ -16,9 +16,8 @@ export class JwtInterceptor implements HttpInterceptor {
     }
 
     const token = this.authService.getAccessToken();
-    if (token) {
+    if (token)
       req = this.addToken(req, token);
-    }
 
     return next.handle(req).pipe(
       catchError(error => {
@@ -34,20 +33,21 @@ export class JwtInterceptor implements HttpInterceptor {
     return req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
   }
 
+  // 401 Unauthorized
   private handle401Error(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (!this.isRefreshing) {
       this.isRefreshing = true;
       this.refreshTokenSubject.next(null);
 
       return this.authService.refreshToken().pipe(
-        switchMap((res) => {
+        switchMap((accessToken: string) => {
           this.isRefreshing = false;
-          this.refreshTokenSubject.next(res.accessToken);
-          return next.handle(this.addToken(req, res.accessToken));
+          this.refreshTokenSubject.next(accessToken);
+          return next.handle(this.addToken(req, accessToken));
         }),
         catchError(err => {
           this.isRefreshing = false;
-          this.authService.logout();
+          this.authService.clearSession();
           return throwError(() => err);
         })
       );

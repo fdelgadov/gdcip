@@ -4,8 +4,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PlayerService } from '../services/player.service';
 import { EquipoService, Equipo } from '../services/equipo.service';
-import { RoleService } from '../services/role.service';
-
 
 interface Player {
   id?: number;
@@ -47,8 +45,6 @@ export class ListaEquiposComponent implements OnInit {
     private dialog: MatDialog,
     private playerService: PlayerService,
     private equipoService: EquipoService,
-    private roleService: RoleService,
-
   ) { 
     this.equipoForm = this.fb.group({
       email: [''],
@@ -70,12 +66,9 @@ export class ListaEquiposComponent implements OnInit {
   ngOnInit(): void {
     this.loadPlayers();
     this.loadEquipos();
-    this.esAdministrador = this.roleService.hasRole('Administrador');
     if(!this.esAdministrador){
       this.equipoForm.disable();
     }
-
-  
   }
 
 

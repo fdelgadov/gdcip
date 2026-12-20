@@ -12,7 +12,6 @@ import { UsuarioService, UsuarioCIP } from '../services/usuario.service';//NUEVO
 import { FileUploadServiceService } from '../services/file-upload-service.service';//NUEVO
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { RoleService } from '../services/role.service';
 
 // Validador personalizado para el documento
 export function validateDocument(): ValidatorFn {
@@ -113,7 +112,6 @@ export class GestionJugadoresComponent implements OnInit {
     private usuarioService: UsuarioService,
     private fileUpload: FileUploadServiceService,
     private snackBar: MatSnackBar,
-    private roleService: RoleService,
   ) {
     this.playerForm = this.fb.group({
       name: ['', Validators.required],
@@ -137,7 +135,6 @@ export class GestionJugadoresComponent implements OnInit {
     this.selectedTeam = null;  // Inicializar con 'Todos' seleccionado
     this.loadPlayers();
     this.loadEquipos();
-    this.esAdministrador = this.roleService.hasRole('Administrador');
     console.log("ADMIN"+ this.esAdministrador);
     if(!this.esAdministrador){
       this.playerForm.disable();

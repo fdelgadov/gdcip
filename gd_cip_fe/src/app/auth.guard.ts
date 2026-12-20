@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from './services/auth.service';
 import { Observable, of } from 'rxjs';
 import { tap, switchMap, map, catchError } from 'rxjs/operators';
@@ -11,21 +11,35 @@ import { GlobalService } from './services/global.service';
 })
 export class AuthGuard implements CanActivate {
   constructor(
-    private jwtAuth: AuthService,
+    private authService: AuthService,
     private router: Router,
   ) {}
 
-  canActivate(): Observable<boolean> {
-    if(this.jwtAuth.isLoggedIn()){
-      return of(true)
-    }
+  canActivate(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): any {
+    if (this.authService.getAccessToken())
+      return true;
 
-    return this.jwtAuth.refreshToken().pipe(
-      map(() => true),
+    return this.authService.refreshToken().pipe(
+      map(token => {
+        if (token) return true;
+        return this.router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+      }),
       catchError(() => {
-        this.router.navigate(['/user-login'])
-        return of(false)
-      })
+        return of(this.router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } }));
+      }),
     )
+  }
+
+  private canActivateRole(route: ActivatedRouteSnapshot): boolean {
+    const expectedRole = route.data['expectedRole'];
+    if (!expectedRole) return true;
+
+    const userRole = localStorage.getItem('userRole');
+    if (userRole === expectedRole) return true;
+  
+    return false;
   }
 }
