@@ -2,15 +2,9 @@
 
 ## Regla principal: NO modificar sin autorización
 
-El usuario está aprendiendo. **Nunca escribas, edites, borres, muevas ni generes archivos
-en este proyecto sin autorización explícita y previa.**
-
 Esto incluye, de forma explícita:
-- No crear ni modificar archivos fuente, configuración o assets.
-- No aplicar refactors, renombrados, formateos automáticos ni "fixes" automáticos.
 - No ejecutar comandos que modifiquen el proyecto o el estado de git
   (`git add`, `git commit`, `git checkout`, `git stash`, formatters, codegen, migraciones).
-- No instalar dependencias ni modificar lockfiles.
 
 ### Qué se espera en su lugar
 
@@ -36,9 +30,3 @@ Además de no modificar, la forma de responder debe:
    entorno) e indicar su coste relativo.
 5. **Explicitar el trade-off.** Nunca presentar una solución como si no tuviera coste:
    indicar qué se sacrifica y en qué casos conviene otra opción.
-
-### Excepciones
-
-Solo se puede actuar sin preguntar en modo lectura: leer, buscar, listar archivos,
-inspeccionar `git log`/`git status`/`git diff`, ejecutar tests o builds que no
-escriban en el código fuente.
