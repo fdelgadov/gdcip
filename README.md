@@ -10,7 +10,7 @@ Plataforma web integral para la administración, programación y seguimiento de 
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?logo=mysql)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## Description
+## Descripción
 
 El sistema **Gestión Deportiva CIP** proporciona una solución desacoplada y escalable para gestionar eventos deportivos institucionales. Su arquitectura separa un cliente de aplicación de página única (SPA) de una API RESTful con persistencia relacional y control de acceso seguro.
 
@@ -42,7 +42,8 @@ El sistema sigue una arquitectura **desacoplada de cliente-servidor** con un bac
 - **Spring Security** con autenticación stateless mediante **JWT de corta vigencia** (7 min) y autorización por roles (`@PreAuthorize`).
 - **Refresh token opaco** en cookie `httpOnly` (`path=/api/auth`), persistido **hasheado** en base de datos con control de expiración inactiva/absoluta y revocación; permite renovar el access token y cerrar sesión de forma efectiva.
 - **Auditoría** de eventos de autenticación (login, refresh, logout) asociada a la sesión, IP y User-Agent.
-## Visuals
+
+## Visuales
 
 ### Campeonatos
 ![Panel de campeonatos](docs/img/panel-campeonatos.png)
@@ -53,7 +54,7 @@ El sistema sigue una arquitectura **desacoplada de cliente-servidor** con un bac
 ### Equipos
 ![Panel de equipos](docs/img/panel-equipos.png)
 
-## Installation
+## Instalación
 
 ### Requisitos previos
 
@@ -110,7 +111,7 @@ ng serve
 
 La aplicación web estará disponible en `http://localhost:4200`.
 
-## Usage
+## Uso
 
 1. Acceda con su navegador a `http://localhost:4200`.
 2. Para interactuar con los servicios REST, la API expone endpoints bajo el prefijo `/api`:
@@ -120,7 +121,7 @@ La aplicación web estará disponible en `http://localhost:4200`.
    - `POST /api/auth/logout`: Revocación inmediata de la sesión actual.
    - `GET /api/...`: Endpoints de consulta y gestión de entidades deportivas.
 
-## Support
+## Soporte
 
 Para reportar incidencias técnicas, errores o solicitar nuevas funcionalidades, utilice el rastreador de incidentes en GitLab:
 
@@ -140,15 +141,15 @@ Para reportar incidencias técnicas, errores o solicitar nuevas funcionalidades,
 - [ ] **F8** — Step-up autenticación
 - [ ] **F9** — Interfaz de usuario para gestión de sesiones y auditoría
 
-## Authors and acknowledgment
+## Autores y agradecimientos
 
 - **Equipo de Desarrollo**: Proyecto desarrollado en el marco del sistema deportivo institucional.
 - **Agradecimientos**: Al Colegio de Ingenieros del Perú (CIP) por los requerimientos y el contexto funcional de aplicación.
 
-## License
+## Licencia
 
 Este proyecto se encuentra bajo la licencia [MIT](LICENSE).
 
-## Project status
+## Estado del proyecto
 
 **Desarrollo activo**: El proyecto se encuentra en fase de consolidación técnica de los módulos de seguridad y gestión deportiva.
