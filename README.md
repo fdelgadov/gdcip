@@ -71,10 +71,17 @@ Cree la base de datos en su instancia local de MySQL:
 CREATE DATABASE gd_cip_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Revise y ajuste las credenciales de conexión en `gd_cip_be/src/main/resources/application.properties`:
+Revise y ajuste la conexión en `gd_cip_be/src/main/resources/application.properties`:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/gd_cip_db?useSSL=false&serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3306/gd-cip
+```
+
+Revise y ajuste las credenciales de conexión y clave privada en `gd_cip_be/secrets.properties`:
+
+```properties
+app.jwt.secret=tu_clave_de_32_caracteres
+
 spring.datasource.username=tu_usuario
 spring.datasource.password=tu_contraseña
 ```
