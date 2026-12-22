@@ -21,13 +21,37 @@ El sistema **Gestión Deportiva CIP** proporciona una solución desacoplada y es
 - **Competencia y fixture**: Generación y programación de encuentros, carga de resultados y cómputo de tablas de posiciones.
 - **Seguridad y autenticación**: Arquitectura basada en Spring Security, hashing de credenciales con BCrypt, emisión de JSON Web Tokens (JWT) de corta vigencia y persistencia de sesiones en base de datos con control de revocación.
 
+## Arquitectura general
+
+El sistema sigue una arquitectura **desacoplada de cliente-servidor** con un backend monolítico modular y persistencia relacional:
+
+![Arquitectura general](docs/img/arch.svg)
+
+### Componentes
+
+- **Cliente web (Angular 16)**: SPA que gestiona la navegación, el estado de sesión en memoria y las vistas de campeonatos, equipos, jugadores, partidos y clasificación. Se comunica con el backend mediante peticiones HTTP/JSON y envía el access token en `Authorization: Bearer`.
+- **API REST (Spring Boot 3.3 / Java 21)**: expone los recursos bajo `/api/*`, organizados en capas:
+  - **Controladores**: contrato HTTP, validación y mapeo DTO.
+  - **Servicios**: reglas de negocio y transacciones (competencia, fixture/resultados, clasificación, usuarios y sesiones).
+  - **Entidades y repositorios (JPA)**: modelo de dominio y acceso a datos.
+- **Persistencia (MySQL 8)**: fuente de verdad para entidades deportivas, usuarios, sesiones y auditoría de autenticación.
+- **Almacenamiento de archivos**: recursos subidos por el backend (`gd_cip_be/uploads`).
+
+### Seguridad y sesión
+
+- **Spring Security** con autenticación stateless mediante **JWT de corta vigencia** (7 min) y autorización por roles (`@PreAuthorize`).
+- **Refresh token opaco** en cookie `httpOnly` (`path=/api/auth`), persistido **hasheado** en base de datos con control de expiración inactiva/absoluta y revocación; permite renovar el access token y cerrar sesión de forma efectiva.
+- **Auditoría** de eventos de autenticación (login, refresh, logout) asociada a la sesión, IP y User-Agent.
 ## Visuals
 
-> _Espacio reservado para capturas de pantalla de la interfaz de usuario._
+### Campeonatos
+![Panel de campeonatos](docs/img/panel-campeonatos.png)
 
-| Vista Principal / Fixture | Gestión de Delegaciones | Panel de Administración |
-|:---:|:---:|:---:|
-| `![Fixture](docs/img/fixture.png)` | `![Delegaciones](docs/img/delegaciones.png)` | `![Admin](docs/img/admin.png)` |
+### Jugadores
+![Panel de jugadores](docs/img/panel-jugadores.png)
+
+### Equipos
+![Panel de equipos](docs/img/panel-equipos.png)
 
 ## Installation
 
@@ -105,7 +129,7 @@ Para reportar incidencias técnicas, errores o solicitar nuevas funcionalidades,
 - [x] **F5** — Auditoría de eventos
 - [x] **F6** — Flujo sin rotación
 - [x] **F6.5** — Reestructuración a JWT único y endpoints administrativos
-- [ ] **F7** — Frontend y guardas de navegación
+- [x] **F7** — Frontend y guardas de navegación
 - [ ] **F8** — Step-up autenticación
 - [ ] **F9** — Interfaz de usuario para gestión de sesiones y auditoría
 
