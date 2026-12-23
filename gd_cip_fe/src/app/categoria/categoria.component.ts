@@ -1,7 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 
-import { CrearCampeonatoComponent } from '../crear-campeonato/crear-campeonato.component';
 import { DeporteService } from '../services/SCrearCamp/deporte.service';
 
 @Component({
