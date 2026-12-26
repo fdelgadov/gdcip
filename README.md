@@ -54,6 +54,38 @@ El sistema sigue una arquitectura **desacoplada de cliente-servidor** con un bac
 ### Equipos
 ![Panel de equipos](docs/img/panel-equipos.png)
 
+### Edición de partidos (voley)
+> Esta característica puede estar no operativa debido a cambios recientes
+
+![Edición de partidos (voley)](docs/img/editar-resultado-voley.png)
+
+
+### Tabla de clasificación y partidos (voley)
+> Esta característica puede estar no operativa debido a cambios recientes
+
+![Tabla de clasificación y partidos (voley)](docs/img/tabla-partidos-clasificacion-voley.png)
+
+### Vista de fase eliminatoria (voley)
+> Esta característica puede estar no operativa debido a cambios recientes
+
+![Fase eliminatoria (voley)](docs/img/vista-eliminatorias-voley.png)
+
+### Edición de partidos (fútbol)
+> Esta característica puede estar no operativa debido a cambios recientes
+
+![Edición de partidos (fútbol)](docs/img/editar-resultado-futbol.png)
+
+
+### Tabla de clasificación y partidos (fútbol)
+> Esta característica puede estar no operativa debido a cambios recientes
+
+![Tabla de clasificación y partidos (fútbol)](docs/img/tabla-partidos-clasificacion-futbol.png)
+
+### Vista de fase eliminatoria (fútbol)
+> Esta característica puede estar no operativa debido a cambios recientes
+
+![Fase eliminatoria (fútbol)](docs/img/vista-eliminatorias-futbol.png)
+
 ## Instalación
 
 ### Requisitos previos
