@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { EquipoVistaService, DatosEquipo, Partido, Jugador, Gol } from '../../../services/equipo-vista.service';
-import { PartidosService } from "../../../services/partidos.service";
-import { PlayerService, Player } from "../../../services/player.service";
+import { EquipoVistaService, DatosEquipo, Partido, Jugador, Gol } from '../../../services/teams/equipo-vista.service';
+import { PartidosService } from "../../../services/matches/partidos.service";
+import { PlayerService, Player } from "../../../services/players/player.service";
 
 // Definición de la interfaz PlayerData
 interface PlayerData {

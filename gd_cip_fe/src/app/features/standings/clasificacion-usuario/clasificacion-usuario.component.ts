@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ClasificacionService } from '../../../services/clasificacion.service';
+import { ClasificacionService } from '../../../services/standings/clasificacion.service';
 
 @Component({
   selector: 'app-clasificacion-usuario',

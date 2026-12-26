@@ -1,7 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 
-import { DeporteService } from '../services/SCrearCamp/deporte.service';
+import { DeporteService } from '../services/championships/SCrearCamp/deporte.service';
 
 @Component({
   selector: 'app-categoria',

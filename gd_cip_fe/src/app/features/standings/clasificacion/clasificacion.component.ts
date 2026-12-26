@@ -1,14 +1,14 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../../../menu-campeonato/menu-campeonato.component';
-import { ClasificacionService, ClasificacionData } from '../../../services/clasificacion.service';
+import { ClasificacionService, ClasificacionData } from '../../../services/standings/clasificacion.service';
 import { Router } from '@angular/router';
-import { GlobalService } from '../../../services/global.service';
-import { Campeonato } from '../../../services/campeonato.service';
-import { Equipo } from '../../../services/equipo.service';
+import { GlobalService } from '../../../services/util/global.service';
+import { Campeonato } from '../../../services/championships/campeonato.service';
+import { Equipo } from '../../../services/teams/equipo.service';
 import { combineLatest, filter, map, Observable, of, Subject, switchMap, take, takeUntil } from 'rxjs';
-import { PartidoDTO } from '../../../services/partidos.service';
-import { EquipoCampeonatoService } from '../../../services/equipo-campeonato.service';
+import { PartidoDTO } from '../../../services/matches/partidos.service';
+import { EquipoCampeonatoService } from '../../../services/teams/equipo-campeonato.service';
 
 @Component({
   selector: 'app-clasificacion',

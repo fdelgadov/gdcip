@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
-import { GlobalService } from 'src/app/services/global.service';
+import { GlobalService } from 'src/app/services/util/global.service';
 
 @Component({
   selector: 'app-cuartos',

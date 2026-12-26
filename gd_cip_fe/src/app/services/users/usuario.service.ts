@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { GlobalService } from './global.service';
+import { GlobalService } from '../util/global.service';
 import { AuthService } from '@auth0/auth0-angular';
 import { Observable, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';

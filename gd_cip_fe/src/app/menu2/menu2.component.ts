@@ -2,14 +2,14 @@ import { Input } from '@angular/core';
 import { Route, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { GlobalService } from '../services/global.service';
+import { GlobalService } from '../services/util/global.service';
 import { combineLatest, Observable, Subject, Subscription, take, takeUntil } from 'rxjs'; // Importa Subscription de rxjs
-import { Campeonato, CampeonatoService } from '../services/campeonato.service';
-import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
-import { Equipo, EquipoService } from '../services/equipo.service';
-import { PartidosVolleyService } from '../services/partidos-volley.service';
-import { PartidosService } from '../services/partidos.service';
-import { PlayerService } from '../services/player.service';
+import { Campeonato, CampeonatoService } from '../services/championships/campeonato.service';
+import { EquipoCampeonato, EquipoCampeonatoService } from '../services/teams/equipo-campeonato.service';
+import { Equipo, EquipoService } from '../services/teams/equipo.service';
+import { PartidosVolleyService } from '../services/matches/partidos-volley.service';
+import { PartidosService } from '../services/matches/partidos.service';
+import { PlayerService } from '../services/players/player.service';
 import { AuthService } from '@auth0/auth0-angular';
 @Component({
   selector: 'app-menu2',

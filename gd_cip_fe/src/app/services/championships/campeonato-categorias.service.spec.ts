@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { CampeonatoCategoriasService } from './campeonato-categorias.service';
+import { CampeonatoCategoriasService } from '../campeonato-categorias.service';
 
 describe('CampeonatoCategoriasService', () => {
   let service: CampeonatoCategoriasService;

@@ -1,14 +1,13 @@
 
-import { PartidoDetalleRequestDTO, PartidoDTO, PartidoResponseDTO, PartidosService } from '../../../services/partidos.service';
-import { Player, PlayerService } from '../../../services/player.service';
-import { GlobalService } from '../../../services/global.service';
+import { PartidoDetalleRequestDTO, PartidoDTO, PartidoResponseDTO, PartidosService } from '../../../services/matches/partidos.service';
+import { Player, PlayerService } from '../../../services/players/player.service';
+import { GlobalService } from '../../../services/util/global.service';
 import { RegisterUserComponent } from '../../../register-user/register-user.component';
-import { Tarjeta } from '../../../services/equipo-vista.service';
 import { TablaPartidosComponent } from '../tabla-partidos/tabla-partidos.component';
-import { Equipo, EquipoService } from '../../../services/equipo.service';
+import { Equipo, EquipoService } from '../../../services/teams/equipo.service';
 
 import { Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, QueryList, Renderer2, SimpleChanges, ViewChildren } from '@angular/core';
-import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../../../services/partidos-volley.service';
+import { PartidosVolleyService, VoleyMatchDetail, VoleyMatchDTO } from '../../../services/matches/partidos-volley.service';
 import { combineLatest, Observable, pipe, Subject, take, takeUntil } from 'rxjs';
 import { EditableBoxVoleyComponent } from '../editable-box-voley/editable-box-voley.component';
 

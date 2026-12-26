@@ -1,13 +1,13 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Equipo } from '../../../services/equipo.service';
+import { Equipo } from '../../../services/teams/equipo.service';
 import { forkJoin, Subject, takeUntil, switchMap, of, map, EMPTY, from, mergeMap, toArray, Observable, tap } from 'rxjs';
-import { ClasificacionService } from '../../../services/clasificacion.service';
-import { Alineacion, EquipoVistaService, Falta, Gol, JugadaPartido, Jugador, Partido, Tarjeta } from '../../../services/equipo-vista.service';
-import { PartidosService } from '../../../services/partidos.service';
-import { GlobalService } from '../../../services/global.service';
-import { Campeonato } from '../../../services/lista-campeonatos.service';
+import { ClasificacionService } from '../../../services/standings/clasificacion.service';
+import { Alineacion, EquipoVistaService, Falta, Gol, JugadaPartido, Jugador, Partido, Tarjeta } from '../../../services/teams/equipo-vista.service';
+import { PartidosService } from '../../../services/matches/partidos.service';
+import { GlobalService } from '../../../services/util/global.service';
+import { Campeonato } from '../../../services/championships/lista-campeonatos.service';
 
 @Component({
   selector: 'app-equipo-vista',

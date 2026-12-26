@@ -1,6 +1,6 @@
 import { Component , Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges, OnDestroy} from '@angular/core';
-import { Player } from '../../../services/player.service';
-import { GlobalService } from '../../../services/global.service';
+import { Player } from '../../../services/players/player.service';
+import { GlobalService } from '../../../services/util/global.service';
 import { Observable, pipe, Subject, take, takeUntil } from 'rxjs';
 
 @Component({

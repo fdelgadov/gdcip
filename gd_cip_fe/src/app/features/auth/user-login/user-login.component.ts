@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { GlobalService } from '../../../services/global.service';
+import { GlobalService } from '../../../services/util/global.service';
 import { AuthService as Auth0AuthService } from '@auth0/auth0-angular';
 import { AuthService } from '../../../core/auth/services/auth.service';
 

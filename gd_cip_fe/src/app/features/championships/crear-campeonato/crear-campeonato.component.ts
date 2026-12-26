@@ -1,8 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
-import { FasesService } from '../../../services/SCrearCamp/fases.service';
-import { CategoriasService } from '../../../services/SCrearCamp/categorias.service';
+import { FasesService } from '../../../services/championships/SCrearCamp/fases.service';
+import { CategoriasService } from '../../../services/championships/SCrearCamp/categorias.service';
 
 
 @Component({

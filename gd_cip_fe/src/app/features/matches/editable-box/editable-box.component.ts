@@ -1,8 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
-import { PlayerService, Player } from '../../../services/player.service';
-import { GlobalService } from '../../../services/global.service';
-import { Alineacion } from '../../../services/equipo-vista.service';
-import { AlineacionService } from '../../../services/alineacion.service';
+import { PlayerService, Player } from '../../../services/players/player.service';
+import { GlobalService } from '../../../services/util/global.service';
 import { reference } from '@popperjs/core';
 import { Observable, Subject, takeUntil } from 'rxjs';
 

@@ -2,8 +2,8 @@ import { Component, OnInit, TemplateRef, ViewChild, Input} from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { PlayerService } from '../../../services/player.service';
-import { EquipoService, Equipo } from '../../../services/equipo.service';
+import { PlayerService } from '../../../services/players/player.service';
+import { EquipoService, Equipo } from '../../../services/teams/equipo.service';
 
 interface Player {
   id?: number;

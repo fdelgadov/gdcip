@@ -1,15 +1,15 @@
 import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { PlayerService } from '../../../services/player.service';
-import { EquipoService, Equipo } from '../../../services/equipo.service';
-import { ConfirmationPopupComponent } from '../../../confirmation-popup/confirmation-popup.component';
-import { ConfirmationComponent } from '../../../confirmation/confirmation.component';
+import { PlayerService } from '../../../services/players/player.service';
+import { EquipoService, Equipo } from '../../../services/teams/equipo.service';
+import { ConfirmationPopupComponent } from '../../../shared/components/confirmation-popup/confirmation-popup.component';
+import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
 import { MatPaginator } from '@angular/material/paginator';  // Importar MatPaginator
 import { MatTableDataSource } from '@angular/material/table';  // Importar MatTableDataSource
 import * as XLSX from 'xlsx';
-import { UsuarioService, UsuarioCIP } from '../../../services/usuario.service';//NUEVO
-import { FileUploadServiceService } from '../../../services/file-upload-service.service';//NUEVO
+import { UsuarioService, UsuarioCIP } from '../../../services/users/usuario.service';//NUEVO
+import { FileUploadServiceService } from '../../../services/storage/file-upload-service.service';//NUEVO
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
 

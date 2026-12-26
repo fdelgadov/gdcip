@@ -1,6 +1,6 @@
 import { Component, Input, OnDestroy } from '@angular/core';
 import { distinctUntilChanged, Subject, takeUntil } from 'rxjs';
-import { GlobalService } from 'src/app/services/global.service';
+import { GlobalService } from 'src/app/services/util/global.service';
 
 
 @Component({

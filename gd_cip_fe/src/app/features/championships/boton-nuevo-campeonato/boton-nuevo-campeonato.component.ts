@@ -2,7 +2,7 @@ import { Component, OnInit, TemplateRef, ViewChild, Input} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { CampeonatoService, Campeonato } from '../../../services/campeonato.service';
+import { CampeonatoService, Campeonato } from '../../../services/championships/campeonato.service';
 
 @Component({
   selector: 'app-boton-nuevo-campeonato',

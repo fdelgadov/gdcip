@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { GlobalService } from './global.service';
+import { GlobalService } from '../util/global.service';
 
 export interface EquipoCampeonato {
   id: number

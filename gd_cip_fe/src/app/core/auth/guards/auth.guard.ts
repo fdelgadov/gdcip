@@ -3,8 +3,6 @@ import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from
 import { AuthService } from '../services/auth.service';
 import { Observable, of } from 'rxjs';
 import { tap, switchMap, map, catchError } from 'rxjs/operators';
-import { UsuarioService } from '../../../services/usuario.service';
-import { GlobalService } from '../../../services/global.service';
 
 @Injectable({
   providedIn: 'root'

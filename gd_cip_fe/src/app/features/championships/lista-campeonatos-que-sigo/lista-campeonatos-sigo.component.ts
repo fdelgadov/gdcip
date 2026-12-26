@@ -9,16 +9,16 @@ import {
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { CampeonatoService, Campeonato } from '../../../services/campeonato.service';
-import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../../../services/campeonatos-seguidos.service';
-import { CampeonatosCategoriasSeguidosService, CampeonatosCategoriasSeguidos } from '../../../services/campeonatos-categorias-seguidos.service';
-import { Equipo, EquipoService } from '../../../services/equipo.service';
-import { EquipoCampeonatoService } from '../../../services/equipo-campeonato.service';
-import { EquipoCampeonato } from '../../../services/equipo-campeonato.service';
-import { PartidoDTO, PartidosService } from '../../../services/partidos.service';
+import { CampeonatoService, Campeonato } from '../../../services/championships/campeonato.service';
+import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../../../services/championships/campeonatos-seguidos.service';
+import { CampeonatosCategoriasSeguidosService, CampeonatosCategoriasSeguidos } from '../../../services/championships/campeonatos-categorias-seguidos.service';
+import { Equipo, EquipoService } from '../../../services/teams/equipo.service';
+import { EquipoCampeonatoService } from '../../../services/teams/equipo-campeonato.service';
+import { EquipoCampeonato } from '../../../services/teams/equipo-campeonato.service';
+import { PartidoDTO, PartidosService } from '../../../services/matches/partidos.service';
 import { BehaviorSubject, combineLatest, Subject, takeUntil } from 'rxjs';
-import { ConfirmationComponent } from '../../../confirmation/confirmation.component';
-import { CampeonatoCategoriasService, CampeonatoCategorias } from '../../../services/campeonato-categorias.service';
+import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
+import { CampeonatoCategoriasService, CampeonatoCategorias } from '../../../services/championships/campeonato-categorias.service';
 
 
 @Component({

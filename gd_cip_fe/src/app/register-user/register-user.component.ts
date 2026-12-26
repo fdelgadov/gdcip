@@ -1,7 +1,7 @@
 import { Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { RegisterUserService } from '../services/register-user.service';
+import { RegisterUserService } from '../services/users/register-user.service';
 
 
 

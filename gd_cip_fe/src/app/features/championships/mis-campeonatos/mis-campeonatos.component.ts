@@ -1,15 +1,15 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { AuthGoogleService } from '../../../auth-google.service'; //servicio de autenticación
 import { Router } from '@angular/router';
-import { UsuarioAdminService } from '../../../services/usuario-admin.service';
+import { UsuarioAdminService } from '../../../services/users/usuario-admin.service';
 import { MatDialog } from '@angular/material/dialog';
 
 import { CategoriaComponent } from '../../../categoria/categoria.component';
 import { CrCampCatComponent } from '../cr-camp-cat/cr-camp-cat.component';
 import { CrearCampeonatoComponent } from '../crear-campeonato/crear-campeonato.component';
 
-import { TipoCampService } from '../../../services/SCrearCamp/tipo-camp.service';
-import { CampeonatoService } from '../../../services/SCrearCamp/campeonato.service';
+import { TipoCampService } from '../../../services/championships/SCrearCamp/tipo-camp.service';
+import { CampeonatoService } from '../../../services/championships/SCrearCamp/campeonato.service';
 
 @Component({
   selector: 'app-mis-campeonatos',

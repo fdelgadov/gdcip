@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { CampeonatoService } from '../../../services/SCrearCamp/campeonato.service';
+import { CampeonatoService } from '../../../services/championships/SCrearCamp/campeonato.service';
 
 @Component({
   selector: 'app-cr-camp-cat',

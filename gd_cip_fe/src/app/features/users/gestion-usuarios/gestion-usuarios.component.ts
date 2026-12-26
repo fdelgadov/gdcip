@@ -2,10 +2,10 @@ import { Component, OnInit, TemplateRef, ViewChild, Input } from '@angular/core'
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Auth0Service } from '../../../auth0.service';
-import { UsuarioAdminService } from '../../../services/usuario-admin.service';
-import { Usuario } from '../../../services/usuario-admin.service';
-import { ConfirmationPopupComponent } from '../../../confirmation-popup/confirmation-popup.component';
-import { ConfirmationComponent } from '../../../confirmation/confirmation.component';
+import { UsuarioAdminService } from '../../../services/users/usuario-admin.service';
+import { Usuario } from '../../../services/users/usuario-admin.service';
+import { ConfirmationPopupComponent } from '../../../shared/components/confirmation-popup/confirmation-popup.component';
+import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
 @Component({
   selector: 'app-gestion-usuarios',
   templateUrl: './gestion-usuarios.component.html',

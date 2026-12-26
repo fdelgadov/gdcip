@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { combineLatest, Subject, take, takeUntil } from 'rxjs';
-import { Campeonato } from '../../../services/campeonato.service';
-import { Equipo, EquipoService } from '../../../services/equipo.service';
-import { GlobalService } from '../../../services/global.service';
-import { PartidoDTO, PartidosService } from '../../../services/partidos.service';
-import { Player, PlayerService } from '../../../services/player.service';
+import { Campeonato } from '../../../services/championships/campeonato.service';
+import { Equipo, EquipoService } from '../../../services/teams/equipo.service';
+import { GlobalService } from '../../../services/util/global.service';
+import { PartidoDTO, PartidosService } from '../../../services/matches/partidos.service';
+import { Player, PlayerService } from '../../../services/players/player.service';
 
 //declare var $: any;
 

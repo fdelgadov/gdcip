@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { UsuarioAdminService } from '../services/usuario-admin.service';
+import { UsuarioAdminService } from '../services/users/usuario-admin.service';
 import { Router } from '@angular/router';
-import { GlobalService } from '../services/global.service';
+import { GlobalService } from '../services/util/global.service';
 
 declare var FB: any;
 

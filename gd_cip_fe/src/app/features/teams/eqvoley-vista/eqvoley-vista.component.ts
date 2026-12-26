@@ -2,16 +2,16 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { forkJoin, Subject, takeUntil, switchMap, of, map, EMPTY, Observable, tap, from, mergeMap, toArray } from 'rxjs';
-import { ClasificacionService } from '../../../services/clasificacion.service';
-import { Alineacion, EquipoVistaService, Gol } from '../../../services/equipo-vista.service';
-import { PartidosService } from 'src/app/services/partidos.service';
+import { ClasificacionService } from '../../../services/standings/clasificacion.service';
+import { Alineacion, EquipoVistaService, Gol } from '../../../services/teams/equipo-vista.service';
+import { PartidosService } from 'src/app/services/matches/partidos.service';
 import { TablaPartidosVoleyComponent } from '../../matches/tabla-partidos-voley/tabla-partidos-voley.component';
 
 
-import { GlobalService } from '../../../services/global.service';
+import { GlobalService } from '../../../services/util/global.service';
 import { group } from '@angular/animations';
-import { Campeonato } from '../../../services/lista-campeonatos.service';
-import { PartidosVolleyService, VoleyMatchDTO } from '../../../services/partidos-volley.service';
+import { Campeonato } from '../../../services/championships/lista-campeonatos.service';
+import { PartidosVolleyService, VoleyMatchDTO } from '../../../services/matches/partidos-volley.service';
 
 @Component({
   selector: 'app-eqvoley-vista',

@@ -4,7 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError, of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { AuthService } from '@auth0/auth0-angular';
-import { Usuario } from './services/usuario-admin.service';
+import { Usuario } from './services/users/usuario-admin.service';
 export interface Auth0User {
   email: string;
   password: string;

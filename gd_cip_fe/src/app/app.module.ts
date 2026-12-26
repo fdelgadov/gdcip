@@ -74,9 +74,9 @@ import { EqvoleyVistaComponent } from './features/teams/eqvoley-vista/eqvoley-vi
 import { VteamCardComponent } from './features/teams/eqvoley-vista/vteam-card/vteam-card.component';
 import { VplayerListComponent } from './features/teams/eqvoley-vista/vplayer-list/vplayer-list.component';
 import { VmatchSummaryComponent } from './features/teams/eqvoley-vista/vmatch-summary/vmatch-summary.component';
-import { ConfirmationComponent } from './confirmation/confirmation.component';
+import { ConfirmationComponent } from './shared/components/confirmation/confirmation.component';
 import { EditableBoxVoleyComponent } from './features/matches/editable-box-voley/editable-box-voley.component';
-import { ConfirmationPopupComponent } from './confirmation-popup/confirmation-popup.component';
+import { ConfirmationPopupComponent } from './shared/components/confirmation-popup/confirmation-popup.component';
 // Importa el módulo de paginación
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { OctavosComponent } from './features/standings/clasificacion/octavos/octavos.component';

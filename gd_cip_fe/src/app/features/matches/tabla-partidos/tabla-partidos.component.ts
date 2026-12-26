@@ -2,13 +2,13 @@ import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angu
 import * as moment from 'moment';
 import { lastValueFrom, Subject, take } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { ConfirmationPopupComponent } from '../../../confirmation-popup/confirmation-popup.component';
-import { ConfirmationComponent } from '../../../confirmation/confirmation.component';
+import { ConfirmationPopupComponent } from '../../../shared/components/confirmation-popup/confirmation-popup.component';
+import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
 import { EditarResultadoComponent } from '../editar-resultado/editar-resultado.component';
-import { Campeonato } from '../../../services/campeonato.service';
-import { Equipo } from '../../../services/equipo.service';
-import { GlobalService } from '../../../services/global.service';
-import { PartidoDTO, PartidosService } from '../../../services/partidos.service';
+import { Campeonato } from '../../../services/championships/campeonato.service';
+import { Equipo } from '../../../services/teams/equipo.service';
+import { GlobalService } from '../../../services/util/global.service';
+import { PartidoDTO, PartidosService } from '../../../services/matches/partidos.service';
 import { Auth0Service } from '../../../auth0.service';
 
 declare var bootstrap: any;

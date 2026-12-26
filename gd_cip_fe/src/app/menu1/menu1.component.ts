@@ -1,4 +1,4 @@
-import { GlobalService } from '../services/global.service';
+import { GlobalService } from '../services/util/global.service';
 import { Component, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs'; // Importa Subscription de rxjs
 import { AuthService } from '@auth0/auth0-angular';

@@ -1,11 +1,10 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Equipo, EquipoService } from '../services/equipo.service';
-import { ListaCampeonatosService } from '../services/lista-campeonatos.service';
-import { Campeonato, CampeonatoService } from '../services/campeonato.service';
-import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../services/campeonatos-seguidos.service';
-import { EquipoCampeonato, EquipoCampeonatoService } from '../services/equipo-campeonato.service';
+import { Equipo, EquipoService } from '../services/teams/equipo.service';
+import { Campeonato, CampeonatoService } from '../services/championships/campeonato.service';
+import { CampeonatosSeguidosService, CampeonatosSeguidos } from '../services/championships/campeonatos-seguidos.service';
+import { EquipoCampeonato, EquipoCampeonatoService } from '../services/teams/equipo-campeonato.service';
 import { map, Observable, Subject, takeUntil } from 'rxjs';
-import { GlobalService } from '../services/global.service';
+import { GlobalService } from '../services/util/global.service';
 import { ReturnStatement } from '@angular/compiler';
 
 export class Comentario {

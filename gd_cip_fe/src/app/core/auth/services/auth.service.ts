@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { GlobalService } from '../../../services/global.service';
+import { GlobalService } from '../../../services/util/global.service';
 import { BehaviorSubject, catchError, finalize, map, Observable, shareReplay, tap, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 

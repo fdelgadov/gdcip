@@ -1,13 +1,13 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import * as moment from 'moment';
 import { lastValueFrom, Subject, take, takeUntil } from 'rxjs';
-import { ConfirmationPopupComponent } from '../../../confirmation-popup/confirmation-popup.component';
-import { ConfirmationComponent } from '../../../confirmation/confirmation.component';
+import { ConfirmationPopupComponent } from '../../../shared/components/confirmation-popup/confirmation-popup.component';
+import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
 import { EditarResultadoVoleyComponent } from '../editar-resultado-voley/editar-resultado-voley.component';
-import { Campeonato } from '../../../services/campeonato.service';
-import { Equipo } from '../../../services/equipo.service';
-import { GlobalService } from '../../../services/global.service';
-import { PartidosVolleyService, VoleyMatchDTO } from '../../../services/partidos-volley.service';
+import { Campeonato } from '../../../services/championships/campeonato.service';
+import { Equipo } from '../../../services/teams/equipo.service';
+import { GlobalService } from '../../../services/util/global.service';
+import { PartidosVolleyService, VoleyMatchDTO } from '../../../services/matches/partidos-volley.service';
 import { Auth0Service } from '../../../auth0.service';
 
 declare var bootstrap: any

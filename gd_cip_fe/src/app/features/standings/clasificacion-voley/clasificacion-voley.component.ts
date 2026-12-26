@@ -1,14 +1,14 @@
 import { Component, Input, OnInit, OnDestroy, SimpleChanges } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MenuCampeonatoComponent } from '../../../menu-campeonato/menu-campeonato.component';//
-import { ClasificacionService, ClasificacionData } from '../../../services/clasificacion.service';//Por ahora usa el servicio de futbol
+import { ClasificacionService, ClasificacionData } from '../../../services/standings/clasificacion.service';//Por ahora usa el servicio de futbol
 import { Router } from '@angular/router';
-import { GlobalService } from '../../../services/global.service';
-import { Campeonato } from '../../../services/campeonato.service';
-import { Equipo } from '../../../services/equipo.service';
+import { GlobalService } from '../../../services/util/global.service';
+import { Campeonato } from '../../../services/championships/campeonato.service';
+import { Equipo } from '../../../services/teams/equipo.service';
 import { combineLatest, of, Subject, Subscription, take, takeUntil } from 'rxjs';
-import { VoleyMatchDTO } from '../../../services/partidos-volley.service';
-import { EquipoCampeonatoService } from '../../../services/equipo-campeonato.service';
+import { VoleyMatchDTO } from '../../../services/matches/partidos-volley.service';
+import { EquipoCampeonatoService } from '../../../services/teams/equipo-campeonato.service';
 
 
 @Component({

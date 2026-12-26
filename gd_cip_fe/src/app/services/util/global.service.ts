@@ -1,8 +1,7 @@
 import { EventEmitter, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
-import { PartidoDTO } from './partidos.service';
-import { Equipo } from './equipo.service';
-import { Player } from './player.service';
+import { Equipo } from '../teams/equipo.service';
+import { Player } from '../players/player.service';
 
 @Injectable({
   providedIn: 'root'

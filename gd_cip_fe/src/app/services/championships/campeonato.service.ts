@@ -1,11 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { GlobalService } from './global.service';
+import { GlobalService } from '../util/global.service';
 import { Observable } from 'rxjs';
-import { Equipo } from './equipo.service';
-import { PartidoDTO } from './partidos.service';
-import { EquipoCampeonato } from './equipo-campeonato.service';
-import { Player } from './player.service';
+import { Equipo } from '../teams/equipo.service';
+import { EquipoCampeonato } from '../teams/equipo-campeonato.service';
+import { Player } from '../players/player.service';
 
 export interface Campeonato {
   id: number
